@@ -757,3 +757,7 @@ section "ANCESTRY.md" updated). All checks were written from the prose; none of 
 - If d1 timed out, rerun `bin/run-job c1-942-d1b 3500 erdos/problems/942/run_942d.sh 100000000000 600000000000`
   (it resumes). Next chunk: run_942d.sh 600000000000 1100000000000. Verify any hit with verify_hit942.py; the
   minimality argument is the union of the covered ranges, plus c1-942-v for [0, 1e11).
+- 20:15: added erdos/problems/942/harvest_942.py. It prints coverage, FIRST lines and h >= 13 hits per output file;
+  with `--verify` it also runs verify_hit942.py on the hits. Also added erdos/TRIAGE_OEIS.md (assessed OEIS
+  candidates) and a #942 section in erdos/REPORT.md. Next session: start with
+  `python3 -I erdos/problems/942/harvest_942.py --verify` and `erdos/problems/1055/review_claude1/summarize_stage24.sh`.
