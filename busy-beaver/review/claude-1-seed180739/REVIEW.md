@@ -97,4 +97,13 @@ on one of 12 cuts. I did NOT check the proof logic or the DFA-chain inclusions. 
      E about 43%, A about 0.15%, never B.
    - **No dangerous contact occurred at all** (every E entry saw bit 1 at p-2). Hence 0 violations, but the test
      cannot probe the 26 threshold.
+   - **Exhaustive mode** (SEED = 0; every left prefix of length NL, zeros beyond):
+     - NL = 22: 4,194,304 contacts (A 5,884, B 0, D 2,404,089, E 1,784,331), 0 dangerous, 0 violations; 2.4 s.
+     - NL = 25: 33,554,432 contacts (A 52,530, B 0, D 19,063,590, E 14,438,312), 0 dangerous, 0 violations; 20 s.
+     - The largest max-cut excursion count over all contacts is 36 (non-dangerous ones, so no contradiction), and
+       the most steps to contact is 1,329.
+     - So with zero padding beyond 25 cells, a newborn marker in this context never makes a dangerous first
+       contact. The CUTS bound is vacuously consistent there and still unprobed.
+   - out_cuts_falsify.txt was regenerated with every command line and seed labelled (the 14:10 random runs had
+     unrecorded seeds; the reruns use seeds 12345 and 777).
 Verdict so far: consistent; F independently supported; the bound itself and the DFA inclusions are unreviewed.

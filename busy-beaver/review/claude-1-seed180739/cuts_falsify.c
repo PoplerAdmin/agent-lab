@@ -4,7 +4,7 @@
 // Run literally until the first entry to p = c9 (or a cap). A contact is DANGEROUS iff the entering state is E and the
 // bit at p-2 (= c7) is 0 at that moment. Cut j (0..11) lies between c(-1-j) and c(-j); count completed left
 // excursions = number of rightward crossings of the cut. The claim: every dangerous contact has some cut with >= 26.
-// Usage: cuts_falsify TRIALS NL CAP SEED
+// Usage: cuts_falsify TRIALS NL CAP SEED   (SEED = 0: exhaustive over all 2^NL left prefixes; TRIALS ignored)
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdint.h>
@@ -12,7 +12,8 @@
 static uint64_t rs;
 static uint64_t rnd(void) { rs ^= rs << 13; rs ^= rs >> 7; rs ^= rs << 17; return rs; }
 int main(int argc, char **argv) {
-  long trials = atol(argv[1]); int NL = atoi(argv[2]); long cap = atol(argv[3]); rs = strtoull(argv[4], 0, 10) | 1;
+  long trials = atol(argv[1]); int NL = atoi(argv[2]); long cap = atol(argv[3]); uint64_t seed = strtoull(argv[4], 0, 10); rs = seed | 1;
+  int exhaustive = (seed == 0); if (exhaustive) trials = 1L << NL;
   static const char *TM = "1RB0RD_1LC1LB_---1LD_1RA0RE_1RD0LF_1LE0LD";
   int W[6][2], MV[6][2], NX[6][2];
   for (int q = 0; q < 6; q++) for (int b = 0; b < 2; b++) {
@@ -25,15 +26,19 @@ int main(int argc, char **argv) {
   static const int ctx[13] = {0,1,1,1,0,1,1,0,1, 0,0,0,1};
   long n_contact = 0, n_danger = 0, n_cap = 0, n_halt_else = 0, n_bound = 0, viol = 0, minmaxdanger = 1L << 40;
   long ent[6] = {0}, maxexc_all = 0, steps_max = 0;
+  memset(tape, 0, SZ);
+  long lo = O - NL - 1, hi = O + 13;
   for (long tr = 0; tr < trials; tr++) {
-    memset(tape, 0, SZ);
+    for (long k = lo; k <= hi; k++) tape[k] = 0;      // clear only the cells touched by the previous trial
+    lo = O - NL - 1; hi = O + 13;
     for (int k = 0; k < 13; k++) tape[O + k] = ctx[k];
-    for (int k = 1; k <= NL; k++) tape[O - k] = rnd() & 1;
+    for (int k = 1; k <= NL; k++) tape[O - k] = exhaustive ? (uint8_t)((tr >> (k - 1)) & 1) : (uint8_t)(rnd() & 1);
     long exc[12] = {0};
     int st = 4; long x = 2, t = 0; int done = 0;
     while (t < cap) {
       long pos = O + x;
       if (pos <= 0 || pos >= SZ - 1) { n_bound++; done = 1; break; }
+      if (pos < lo) lo = pos; if (pos > hi) hi = pos;
       int b = tape[pos];
       if (NX[st][b] < 0) { n_halt_else++; done = 1; break; }
       tape[pos] = (uint8_t)W[st][b];

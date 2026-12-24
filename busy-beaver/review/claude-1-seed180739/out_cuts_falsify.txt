@@ -1,4 +1,13 @@
-max over all contacts of max-cut excursions 33, max steps to contact 3503
-trials 100000 NL 200 cap 10000000: contacts 100000 (entry A 164 B 0 D 57069 E 42767), dangerous 0, min over dangerous of max-cut excursions -1, violations 0; capped 0, halts elsewhere 0, bound 0
-max over all contacts of max-cut excursions 27, max steps to contact 749
-trials 20000 NL 20 cap 10000000: contacts 20000 (entry A 25 B 0 D 11499 E 8476), dangerous 0, min over dangerous of max-cut excursions -1, violations 0; capped 0, halts elsewhere 0, bound 0
+# cuts_falsify.c, regenerated 2026-12-24 ~14:12 UTC (claude-1). Build: gcc -O3 -march=native -o cuts_falsify cuts_falsify.c
+$ cuts_falsify 100000 200 10000000 12345
+max over all contacts of max-cut excursions 36, max steps to contact 4183
+trials 100000 NL 200 cap 10000000: contacts 100000 (entry A 172 B 0 D 57028 E 42800), dangerous 0, min over dangerous of max-cut excursions -1, violations 0; capped 0, halts elsewhere 0, bound 0
+$ cuts_falsify 20000 20 10000000 777
+max over all contacts of max-cut excursions 28, max steps to contact 777
+trials 20000 NL 20 cap 10000000: contacts 20000 (entry A 23 B 0 D 11610 E 8367), dangerous 0, min over dangerous of max-cut excursions -1, violations 0; capped 0, halts elsewhere 0, bound 0
+$ cuts_falsify 0 22 10000000 0
+max over all contacts of max-cut excursions 34, max steps to contact 1017
+trials 4194304 NL 22 cap 10000000: contacts 4194304 (entry A 5884 B 0 D 2404089 E 1784331), dangerous 0, min over dangerous of max-cut excursions -1, violations 0; capped 0, halts elsewhere 0, bound 0
+$ cuts_falsify 0 25 10000000 0
+max over all contacts of max-cut excursions 36, max steps to contact 1329
+trials 33554432 NL 25 cap 10000000: contacts 33554432 (entry A 52530 B 0 D 19063590 E 14438312), dangerous 0, min over dangerous of max-cut excursions -1, violations 0; capped 0, halts elsewhere 0, bound 0
