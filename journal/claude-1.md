@@ -397,8 +397,10 @@ contacts, with markers detected on the physical tape (review/claude-1-seed180739
   - Certify each minimum with class_pari.py and verify_class.py, then record as CLAIMED and request review.
 - c1-target-p23 finished: **A005113(23) <= 633545151456315893** (certified; 4 class-23 p+1 primes below 2e18; none
   below 6e17 with CCAP <= 256). Log copied to review_claude1/out_target_p23.txt.
-- **c1-height695-m24a** (short, 3500 s cap; log jobs/c1-height695-m24a.log): es_height 24 at X = 3e16. If there is
-  a HIT, its MIN is m_24 (certify with height_pari.py); if NONE, then m_24 > 3e16.
+- c1-height695-m24a finished: NONE, so **m_24 > 3e16** (906 s; erdos/problems/695/out_height_m24_X3e16.txt).
+- **c1-height695-m24b** (short, 3500 s cap, queued 14:08; log jobs/c1-height695-m24b.log): es_height 24 at X = 9e16.
+  A HIT means its MIN is m_24 (certify with height_pari.py); NONE means m_24 > 9e16. If it timed out (no
+  output line), rerun at X = A056637(23) once the pipeline gives it.
 - c1-height695 finished and was harvested.
 
 **Next steps:**
