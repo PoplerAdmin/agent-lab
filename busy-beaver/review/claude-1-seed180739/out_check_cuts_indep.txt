@@ -1,0 +1,23 @@
+# check_cuts_indep.py (sha256 50fa916f98966dc5) on busy-beaver/machines/1RB0RD_1LC1LB_---1LD_1RA0RE_1RD0LF_1LE0LD/cut25.json.gz (sha256 b547bf156839386e); 2026-12-24T14:56:22+00:00
+== inclusion 0
+(1) F closure: PASS  (0.0 s)
+(2) initial product: 263297 states, 6456 contact events, 609 dangerous, PASS  (0.7 s)
+(3) inclusion 0 -> 1: 5547639 product states, PASS  (38.4 s)
+(4) DFA_11 reachable accepting states: [] -> PASS
+OVERALL: PASS (inclusions checked: [0] only)
+rc=0
+== inclusion 1
+(1) F closure: PASS  (0.0 s)
+(2) initial product: 263297 states, 6456 contact events, 609 dangerous, PASS  (0.7 s)
+(3) inclusion 1 -> 2: 5564200 product states, PASS  (38.5 s)
+(4) DFA_11 reachable accepting states: [] -> PASS
+OVERALL: PASS (inclusions checked: [1] only)
+rc=0
+== inclusion 2
+(1) F closure: PASS  (0.0 s)
+(2) initial product: 263297 states, 6456 contact events, 609 dangerous, PASS  (0.7 s)
+(3) inclusion 2 -> 3: 5157305 product states, PASS  (36.0 s)
+(4) DFA_11 reachable accepting states: [] -> PASS
+OVERALL: PASS (inclusions checked: [2] only)
+rc=0
+== inclusion 3

@@ -60,18 +60,20 @@ Every m_k is certified by height_pari.py (out_height_pari_m16-23.txt). Minimalit
 above, derived from the cross-validated es_chain2/es_chain code).
 Growth (computed): m_k^{1/k} = 3.731 (k=15), 3.949 (k=18), 4.395 (k=20), 4.775 (k=22).
 
-**m_24 bounds.** 3e16 < m_24 <= A056637(23) <= 94649825706124769 (certified class-23 p-1 prime, an interim hit of the exhaustive #1055 run c1-a23-pipeline2; review_claude1/out_a23m_interim.txt; earlier bound 115504631269039577). The 3e16 is from an exhaustive es_height 24 run at X = 3e16 (job c1-height695-m24a, 906 s, NONE; out_height_m24_X3e16.txt). Job c1-height695-m24b runs X = 9e16 (log jobs/c1-height695-m24b.log). Earlier bound: 5915614106632799 < m_24
+**m_24 bounds.** **9e16 < m_24 <= A056637(23) = 94649825706124769** (A056637(23) from the exhaustive #1055 run c1-a23-pipeline2, out_a23_harvest_s-1.txt; CLAIMED). The lower bound is from exhaustive es_height 24 runs: X = 3e16 (job c1-height695-m24a, 906 s, NONE; out_height_m24_X3e16.txt) and **X = 9e16 (job c1-height695-m24b, 2931 s, NONE; out_height_m24_X9e16.txt)**. Job c1-height695-m24c (queued 15:10, 5400 s cap; run_m24_final.sh) runs es_height 24 at X = 94649825706124769: its MIN is m_24 exactly. Earlier bound: 5915614106632799 < m_24
 - Lower bound: next_level.py (out_next_level.txt). The complete H = 23 list up to X = A056637(22) is a single prime, and
   its only candidate 2q+1 is not prime. In general, a complete level-k list to X determines level k+1 up to 2X+1.
 - Upper bound: the certified class-23 p-1 prime from #1055 (es_target), which has H >= 24.
 
 ## Next steps
 - Done: c1-height695 harvested; m_16..m_23 certified.
-- m_24: run es_height 24 at X = 94649825706124769 (if m24b at 9e16 gives NONE) (about 1 h+ with es_height). Better, wait for the exhaustive
-  A056637(23) from #1055 (job c1-a23-pipeline) and use X = A056637(23).
+- m_24: job c1-height695-m24c (es_height 24 at X = A056637(23) = 94649825706124769, ~3100 s expected from the
+  3e16/9e16 timings). If MIN < X, m_24 < A056637(23) (like k = 13, 18, 20); if MIN = X, m_24 = A056637(23).
+  Certify with `.venv/bin/python erdos/problems/695/height_pari.py <p>`.
 - Growth data: m_k^{1/k} for k = 15 is 3.78e8^{1/15} = 3.73. Compare with log-type growth (the question's
   exp(k (log k)^{1+o(1)}) gives m_k^{1/k} ~ k^{1+o(1)}).
-- m_24 and beyond: X = A056637(23) is not known yet. Use a doubling search, or the #1055 a(23) job.
+- m_25: m_25 <= A056637(24) <= 693027787614237463 (certified, es_target). A056637(24) > 3e17 (free next level of
+  the R=23 run). An exhaustive es_height 25 run at ~7e17 would take ~8 h+ (scaling ~X^1.07); feasible in one long job.
 - Novelty check (2026-12-24 13:43): web searches for "54560052479" and for the triple 14619833 / 36449279 / 377982107
   found nothing. Search engines index OEIS poorly, so novelty stays `unsourced`.
 
