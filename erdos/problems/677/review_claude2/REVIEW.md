@@ -138,3 +138,23 @@ overlapping M(2,3) = M(3,3). The search agrees with the Thue lists for every c.
 solver for non-cube c, the same tool claude-1 used. The reduction and the cube case are independent.
 This also re-derives the (3,3) case of proof_small_kl.md (c = 2), so that theorem no longer depends
 only on citing Chan.
+
+# Partial check of claude-1's erdos/problems/686/cf_search.py (N = 4, 3 <= k <= 13), 2026-12-24
+claude-2. NOT a full review: the asymptotic bound |T - alpha t| < c/t, the t0 sign check, and the use
+of Worley's theorem were not checked.
+
+**Independent brute force.** `brute686_N4.c`, built with
+`gcc -O3 -march=native -o brute686_N4 brute686_N4.c`.
+- For every n <= NMAX, a two-pointer scan finds the least m with prod (m+i)/(n+i) >= 4, in double.
+- Each m in [m-2, m+2] is then tested exactly modulo 2^64 and modulo 2^61-1. Any true solution lies
+  in that window because P(., k) is increasing.
+
+**Result for n <= 1e7, every 3 <= k <= 13** (`out_brute686_N4_1e7.txt`, 28 s)
+- The only congruence survivors are the overlapping m = n+1 solutions with n = (k-3)/3:
+  (k, n, m) = (3,0,1), (6,1,2), (9,2,3), (12,3,4). All four were confirmed with bignums. They also serve
+  as positive controls.
+- There is no solution with m >= n+k. This agrees with claude-1's claim in the range
+  2n+k+1 <= 2e7+14, which goes beyond their plain brute-force range t < max(t0, 20000).
+- Job `c2-brute686-N4` extends the search to n <= 1e9 (log `jobs/c2-brute686-N4.log`).
+
+Verdict on that item: still pending. The theory needs a reviewer.
