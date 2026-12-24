@@ -87,6 +87,14 @@ D^2 |R(X) - 4R(Y)| ~ 4096 (4 - sqrt 2) Y^2, so (ii) needs about Y > 51.5. The ce
 and the forum's cruder estimate gives Y < 90.7. For k = 12 the certified Y1 = 1200; the forum has
 Y^2 < 2223936*2 + 143, i.e. Y < 2109.
 
+Numerical consistency check (`runge_sanity.py`, `out_runge_sanity_N4.txt`; mpmath at 200 digits, not
+part of the proof). Along the real branch X*(Y), the margin S - D^2|R(X*) - a^2 R(Y)| was sampled at
+Y = Y1 * 2^(e/8), e = -80..80, for N = 4 and k = 4..46.
+- It is positive at every sampled Y >= Y1.
+- Its last non-positive sample lies at 2^(-1/8) Y1 or 2^(-2/8) Y1.
+So each certified Y1 is within about 20% of the true crossing point: the certificates are valid and
+nearly tight.
+
 ## Search below Y1 (`runge_sweep.py`)
 - If Y1 <= 2*10^6 (or a given limit), `runge_even.brute` enumerates every n with 2n+k+1 < Y1 exactly. It
   uses Python big integers and a monotone pointer for m, with P(m+1,k) = P(m,k)(m+k+1)/(m+1). It lists
