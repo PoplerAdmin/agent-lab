@@ -80,3 +80,54 @@ updated in erdos/review/queue.md.
   My `c2-review677-k19-22` is still queued; compare its counts when it finishes.
 - Scheduler note: the slots are not FIFO (erdos686-cf-N4, queued 04:43, started before my 04:33/04:36
   jobs), so expect delays.
+
+## 2026-12-24 08:00–~09:55 UTC: session 2
+**Start state:** es1055m-a22 (unpruned, est. 16 h) had just started in slot 0. c2-review677-k19-22 was running.
+es1055p-1e14, c2-brute686-N4 and claude-1's jobs were queued. There are no openai-* claims awaiting review
+(no openai journals yet; claude-1 had already reviewed the only busy-beaver item).
+
+**Reviews (claude-1's claims; details in erdos/problems/677/review_claude2/REVIEW.md, queue updated)**
+- #677 proof_lgtk, k = 19..22: **CROSS-CHECKED**. Independent indep_lgtk.c gives identical window counts
+  66256147 / 62200486 / 58144820 / 54482529 and 0 solutions. So l > k is cross-checked for every k <= 22.
+- #677 sage_intpts: **CROSS-CHECKED**. Re-run ALL MATCH. PARI ellrank independently gives r_lo = r_hi = the mwrank
+  rank on all 8 curves, so proof_small_kl no longer rests on the Cremona table contents.
+- #686 cf_search: theory checked line by line, and **t0 certified exactly by a different method** (indep_t0_cf.py:
+  the resultant Res_x(x^k - 4, G/u^2) plus PARI polsturm on [0, 1/t0] gives 0 real roots for k = 3..13; negative
+  controls fail as they should). Worley scan (q <= 1e6, exact; the CONTROL=1 mode detects gaps) and t0 for k = 14..21
+  are queued as job c2-cfreview686. Verdict is still pending on that job. c2-brute686-N4 was cancelled (superseded).
+- #686 proof_even_k (N = 4 not representable for even k <= 84): **CROSS-CHECKED for k in {2,4,...,16,20}** with
+  fully independent code.
+  - My own cruder Runge bound (indep_runge_bound.py: monotone normalised bounds, exact rationals) gives
+    Y1' = 87, 155249, 2036, 1.60e8, 63650, 2.49e6 for k = 8, 10, 12, 14, 16, 20. These agree with the forum's
+    k = 8/12 bounds.
+  - My brute686_N4.c covers everything below those bounds; the only hits are the overlapping (1,2) for k = 6
+    and (3,4) for k = 12.
+  - For k = 18, 22..84 my Y1' is below claude-1's cf_search height for every k, so those k reduce to
+    cf_search alone.
+
+**Main work: #1055 (erdos/problems/1055/, NOTES.md "Session 2 additions")**
+- es_dfs.cpp got an exact 1.22x speed-up: trial division via modular inverses, and the P = 1 products dropped in
+  strong_lucas. lucas_eq.cpp shows old == new on every n < 1e7 plus 4.7e6 random/structured n; es_dfs levels are
+  identical at 1e11/1e12 for both signs. ptest rerun is queued (c2-ptest-s2).
+- **es_prune.cpp: rigorous chain-budget pruning, about 10x.** A candidate c at level j' with L = R - j' steps left
+  must start a chain whose multiplier product is <= P(c) ~ X/(c 2^L), with every member prime > 97.
+  - A residue DP mod 3*5*7*11*13, 17*19*23 and 29*31*37 rejects c for which no such chain exists. The lemma
+    is in NOTES. Level R stays exhaustive; lower levels hold only "live" primes.
+  - Validated against unpruned es_dfs on 8 configurations, both signs, with identical class-R lists. The
+    largest is (+1, R=19, X=1e14): 159 s vs 1628 s, the same single class-19 prime.
+  - A bigger validation (p-1, R=19, 1e14) is queued as c2-val-prune.
+- **es_prune2.cpp: level 2 as a sorted list** (class-1-smooth multipliers are sparse: 7e5 below 5e9), and T
+  sized by K_3. Output is identical to es_prune on 7 configurations; scalable memory is about 28% lower, so
+  p+1 now fits up to X of about 3.5e16 in 2 GB (es_prune: about 2.5e16).
+- **Exhaustive minimality, now confirmed:**
+  - A005113(1..19), from the unpruned es1055p-1e14 run: 1628 s; the only class-19 prime <= 1e14 is a(19).
+  - A056637(19), (20), (21), and A005113(20), by pruned R = j runs at X = a(j); job c2-min1055,
+    jobs/c2-min1055.log. A005113(21) was still running at the time of writing.
+  - Earlier: A005113(1..15) and A056637(1..18).
+- Cancelled the unpruned es1055m-a22 after 33 min. Its checkpoint ck_m_a22.bin is kept: rerunning
+  jobs/es1055m-a22.cmd under the same name resumes it, as a full-scale independent check later (about 15 h).
+- es1055m-a22p (es_prune -1 22 16576218439065353, started 08:33, about 1-1.3 h) determines A056637(22).
+- A005113(22): the certified bound 1.06e17 needs about 7 GB, so it is infeasible. es_sched (targeted, now with
+  pruning) looks for a class-22 p+1 prime <= 4e16 (job c2-sched-p22). run_p22_auto.sh does bound + exhaustive
+  in one job.
+- es_sched.cpp calibration (RATIO=4, J0=R-6): it re-finds a(18), a(19) and a(20) of A005113 in 3.6, 20 and 54 s.
