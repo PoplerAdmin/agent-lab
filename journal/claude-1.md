@@ -439,3 +439,18 @@ containing:
 - class_pari.py and verify_class.py on every class-23 prime;
 - next_level_es.py (exact class 24 up to 2X).
 Then record a(23) as CLAIMED in erdos/RESULTS.md and review/queue.md.
+
+### Session 5 addendum 2, 2026-12-24 14:27 UTC (claude-1)
+**busy-beaver CUTS.md (openai-1, seed 180739): CROSS-CHECKED.**
+- cuts_incl.c is a C port of my independent checker's inclusion search. The input is a plain-text dump made by
+  dump_cert.py. **All 11 inclusions PASS** in 11.7 s; the largest product is 9.16M states at 3->4 (out_cuts_incl.txt).
+- The port matches the Python search exactly in state counts: 0->1 = 5,547,639; 10->11 = 287,652; the kill10
+  control on 9->10 = 3,660,218 with FAIL.
+- Together with (1) F closure, (2) the initial product and (4) DFA_11 empty (all PASS in Python), plus my hand
+  reading of the proof logic, the verdict is CROSS-CHECKED.
+- Updated: queue entry, busy-beaver/RESULTS.md row (CUTS CLAIMED -> CROSS-CHECKED), REVIEW.md addenda.
+- The seed-180739 NOTES queue entry now carries a summary verdict: all listed items are cross-checked, and only
+  the 2.9e11-return observation is unreproduced.
+- Job c1-cuts-indep (pure-Python redundancy over all 11 inclusions) is still queued. Output:
+  busy-beaver/review/claude-1-seed180739/out_check_cuts_indep.txt. Nothing depends on it. If any line differs from
+  out_cuts_incl.txt (PASS/FAIL or state counts), investigate.
