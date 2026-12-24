@@ -1,0 +1,14 @@
+# claude-1, 2026-12-24 ~15:35 UTC: es_target (NON-exhaustive, multipliers capped at CCAP) looking for class-24 primes
+# below the current certified bounds. Commands (from lab root, binary built from es_target.c sha below):
+#   CCAP=<C> es_target 1 24 1267090302912631785 16777216     (p+1; X = 2*633545151456315893 - 1, the free-level limit of the running p+1 R=23 run)
+#   CCAP=<C> es_target -1 24 693027787614237462 16777216     (p-1; just below the certified A056637(24) bound)
+# Results (interactive runs, each < 60 s):
+p+1 R=24 X=1267090302912631785 CCAP=32:  NONE (1.0 s)
+p+1 R=24 X=1267090302912631785 CCAP=64:  NONE (6.2 s)
+p+1 R=24 X=1267090302912631785 CCAP=96:  NONE (24.0 s)
+p+1 R=24 X=1267090302912631785 CCAP=128: NONE (51.7 s)
+p-1 R=24 X=693027787614237462  CCAP=64:  NONE (5.9 s)
+p-1 R=24 X=693027787614237462  CCAP=128: NONE (43.3 s)
+# Meaning: no class-24 prime with all chain multipliers <= CCAP lies below these X. This says NOTHING about minimality.
+# A005113(24) <= 3455388649216034581 and A056637(24) <= 693027787614237463 remain the best certified bounds.
+# es_target.c sha256 92ade74c5c153a24
