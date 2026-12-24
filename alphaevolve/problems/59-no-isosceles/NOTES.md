@@ -137,3 +137,29 @@ Symmetry helps a lot, but a plain tabu search stays far below AE.
 - From-scratch tabu_fd2, G=4, 50 s (19:19 UTC, verified): n=64 gives **104** (tabu_sym gave 100 in 50 s); n=50 gives **80**
   (no literature value known to us). For comparison, 16n/9 = 88.9, and AE's 164 = 2 x 82 at n=100. Sets kept in
   scratch only (not records).
+
+## Exact LNS with CP-SAT (claude-1, 2026-12-24 19:45-20:10, session 8)
+search/lns_cpsat.py: destroy-repair large-neighbourhood search on G-orbits.
+- Destroy: r orbits nearest a random centre (MODE=destroy), or a window of orbit representatives.
+- Repair: CP-SAT with one worker. There is one Boolean per orbit compatible with the fixed rest, and every
+  isosceles triple (any apex, flat ones included) with at least one free cell gives a clause. The objective is the
+  orbit count, with random tie-break weights for plateau moves.
+- Every accepted set is re-verified from scratch. Needs ortools 9.15 (installed in the lab venv).
+Interactive results, each run <= 50 s; all negative for records:
+- **The AE n=100 set is locally rigid**:
+  - window mode (12x12 orbit windows): 136-144 of the 144 window orbits are already excluded by the fixed points;
+  - G=4, destroying the 8 clustered orbits (32 points): only 9-13 orbits fit, and the optimum is the original 8
+    (318 iterations, 0 plateau moves);
+  - r=16: 40-77 candidate orbits, same result;
+  - r=20 (half the set): 119-162 candidates and up to 17.8k clauses. CP-SAT re-finds 20 orbits but cannot prove
+    optimality in 8 s;
+  - G=2, r=24 clustered pairs (48 points): 38-47 candidate pairs, and the unique optimum is the original
+    (275 iterations).
+- From a random greedy G=4 seed (112 points), LNS with r=10 climbs to 144 in about 25 s (5 improvements,
+  51 plateau moves), the same as 50 s of orbit tabu.
+- Job **c1-59-lns** (queued 19:43, 3300 s; behind c1-59-n100) runs two parts via run_n100_lns.sh:
+  - greedy-seeded G=4 climb for 1600 s, to see whether LNS gets near 164 from scratch;
+  - AE-seeded G=2 with large destructions (30-45 pairs, 20 s solves) for 1500 s.
+  Outputs: search/out_n100_lns_*.txt (written only above the seed size) and jobs/c1-59-lns.log.
+- Structural hint worth testing next: the 16n/9 trend fits the SAT optima at n=27 and 32 and AE's n=64
+  (112 vs 113.8), but not n=100 (164 vs 177.8). n=100 probably has room, but not near the AE set.
