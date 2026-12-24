@@ -15,7 +15,7 @@
 #include <string.h>
 #include <stdint.h>
 
-static uint32_t *primes; static int np;
+static uint32_t *primes; static int np;  /* small primes up to sqrt(max) <= 2e6 */
 static void small_primes(uint32_t lim) {
     char *c = calloc(lim + 1, 1); primes = malloc(sizeof(uint32_t) * (lim + 1)); np = 0;
     for (uint32_t i = 2; i <= lim; i++) if (!c[i]) { primes[np++] = i; for (uint64_t j = (uint64_t)i * i; j <= lim; j += i) c[j] = 1; }
@@ -55,7 +55,7 @@ static uint64_t powmod(uint64_t b, uint64_t e, uint64_t mod) {
     return r;
 }
 /* condition (i): the largest prime factor r of every window element divides some n+i, 1<=i<=k */
-static int filt(uint64_t n, int k, const uint32_t *r, int l) {
+static int filt(uint64_t n, int k, const uint64_t *r, int l) {
     for (int j = 0; j < l; j++) {
         uint64_t q = r[j], t = n % q, need = (q - t) % q; if (need == 0) need = q;
         if (need > (uint64_t)k) return 0;
@@ -68,11 +68,11 @@ int main(int argc, char **argv) {
     int k = atoi(argv[1]);
     uint64_t gmax = 0;
     for (int a = 2; a < argc; a++) { int l; unsigned long long lo, hi; sscanf(argv[a], "%d:%llu:%llu", &l, &lo, &hi); if (hi + l > gmax) gmax = hi + l; }
-    if (gmax >= 4000000000ULL) { fprintf(stderr, "range too large for uint32 segments\n"); return 2; }
+    if (gmax >= 4000000000000ULL) { fprintf(stderr, "range too large\n"); return 2; }
     uint32_t sq = 2; while ((uint64_t)sq * sq <= gmax) sq++;
     small_primes(sq + 1);
     const uint64_t S = 1 << 22;
-    uint32_t *rem = malloc(sizeof(uint32_t) * (S + 64)), *lpf = malloc(sizeof(uint32_t) * (S + 64));
+    uint64_t *rem = malloc(sizeof(uint64_t) * (S + 64)), *lpf = malloc(sizeof(uint64_t) * (S + 64));
     uint8_t *cnt = malloc(S + 64);
     unsigned long long tot_win = 0, tot_cand = 0, tot_surv = 0, nsol = 0;
     for (int a = 2; a < argc; a++) {
@@ -81,12 +81,12 @@ int main(int argc, char **argv) {
         for (uint64_t A = lo; A <= hi; A += S) {
             /* segment covers numbers A+1 .. A+S+l  (windows for m in [A, min(A+S-1, hi)]) */
             uint64_t base = A + 1, len = S + l;
-            for (uint64_t t = 0; t < len; t++) { rem[t] = (uint32_t)(base + t); lpf[t] = 1; cnt[t] = 0; }
+            for (uint64_t t = 0; t < len; t++) { rem[t] = base + t; lpf[t] = 1; cnt[t] = 0; }
             for (int t = 0; t < np; t++) {
                 uint64_t p = primes[t]; if (p * p > base + len) break;
                 uint64_t st = (base + p - 1) / p * p;
                 for (uint64_t x = st; x < base + len; x += p) {
-                    uint64_t i = x - base; while (rem[i] % p == 0) rem[i] /= p; lpf[i] = (uint32_t)p; cnt[i]++;
+                    uint64_t i = x - base; while (rem[i] % p == 0) rem[i] /= p; lpf[i] = p; cnt[i]++;
                 }
             }
             for (uint64_t t = 0; t < len; t++) if (rem[t] > 1) { lpf[t] = rem[t]; cnt[t]++; }
@@ -99,19 +99,22 @@ int main(int argc, char **argv) {
                 if (m > A) { pp -= (cnt[w0 - 1] == 1); pp += (cnt[w0 + l - 1] == 1); }
                 if (pp) continue;
                 win++;
-                uint32_t p1 = 0; for (int j = 0; j < l; j++) if (lpf[w0 + j] > p1) p1 = lpf[w0 + j];
-                uint32_t p2 = 0; for (int j = 0; j < l; j++) if (lpf[w0 + j] != p1 && lpf[w0 + j] > p2) p2 = lpf[w0 + j];
+                uint64_t p1 = 0; for (int j = 0; j < l; j++) if (lpf[w0 + j] > p1) p1 = lpf[w0 + j];
+                uint64_t p2 = 0; for (int j = 0; j < l; j++) if (lpf[w0 + j] != p1 && lpf[w0 + j] > p2) p2 = lpf[w0 + j];
                 if (m < (uint64_t)k) continue;
-                if (p2 > (uint32_t)k) {
+                if (p2 > (uint64_t)k) {
                     /* n = -i mod p1 and n = -i' mod p2 (both primes divide V, so each divides some n+i);
                        CRT over all (i, i') pairs enumerates every n satisfying both, exactly once each */
-                    uint64_t P = (uint64_t)p1 * p2;
+                    unsigned __int128 P128 = (unsigned __int128)p1 * p2;
+                    uint64_t P = P128 > (unsigned __int128)UINT64_MAX / 2 ? UINT64_MAX / 2 : (uint64_t)P128;
                     uint64_t inv = powmod(p1 % p2, p2 - 2, p2);   /* p1^{-1} mod p2 */
                     for (int i = 1; i <= k; i++) for (int i2 = 1; i2 <= k; i2++) {
                         uint64_t a1 = (p1 - (uint64_t)i % p1) % p1, a2 = (p2 - (uint64_t)i2 % p2) % p2;
                         uint64_t d = (a2 + p2 - a1 % p2) % p2;
                         uint64_t t = (uint64_t)((unsigned __int128)d * inv % p2);
-                        uint64_t n = a1 + (uint64_t)p1 * t;
+                        unsigned __int128 n128 = (unsigned __int128)a1 + (unsigned __int128)p1 * t;
+                        if (n128 + k > m) continue;
+                        uint64_t n = (uint64_t)n128;
                         for (; n + k <= m; n += P) {
                             cand++;
                             if (!filt(n, k, lpf + w0, l)) continue;
@@ -121,7 +124,7 @@ int main(int argc, char **argv) {
                     }
                 } else {
                     for (int i = 1; i <= k; i++) {
-                        uint64_t n = (p1 >= (uint32_t)i) ? p1 - i : (uint64_t)p1 * ((i + p1 - 1) / p1) - i;
+                        uint64_t n = (p1 >= (uint64_t)i) ? p1 - i : p1 * ((i + p1 - 1) / p1) - i;
                         for (; n + k <= m; n += p1) {
                             cand++;
                             if (!filt(n, k, lpf + w0, l)) continue;
