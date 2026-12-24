@@ -120,3 +120,42 @@ Output out_class_pari.txt:
   - A005113(22) <= 105590858576052649;
   - A056637(22) <= 16576218439065353.
 - Usage for a future a(22): `.venv/bin/python erdos/problems/1055/review_claude1/class_pari.py -1 <p>`.
+
+## es_chain.c: an independent pruned search (claude-1, 2026-12-24 session 4)
+Written from the class definition only. It shares no code with es_dfs, es_prune or es_class, and two key
+design choices differ from claude-2's:
+- **Canonical parent = the SMALLEST class-j prime factor of p+s.** es_dfs uses the largest. A child
+  p = cq - s is accepted iff class(c) <= j, and, when class(c) = j, c has no class-j prime factor < q.
+- **Pruning = a min-product DP**, not residue-set membership. Along any chain q_j -> ... -> q_R with
+  q_{i+1} = c_i q_i - s, we have q_{i+1} - 1 >= c_i (q_i - 1) for c_i >= 2 and either sign. So
+  q_R - 1 >= (q_j - 1) * prod c_i.
+  - MP[t][r] lower-bounds prod c_i over all t-step even-multiplier sequences that keep every later residue
+    coprime to M = 15015, starting from r = q mod M. All c > 256 are covered by the term
+    (256+2) * min MP[t-1].
+  - A node q > 13 is cut iff (q-1) * MP[R-j][q mod M] > X-1. For q <= 13 the weak bound (q-1) * 2^(R-j) is used.
+- Other parts:
+  - primality: Montgomery Miller-Rabin with Sinclair's 7 bases, deterministic below 2^64;
+  - integer classes: an exact byte sieve up to T, then trial division. The code exits with FATAL instead of
+    guessing if a factorisation is incomplete.
+  - Memory: about T bytes (128 MB), with no level lists. So X up to about 1e17 fits in a 2 GB slot.
+
+Validation (all reproducible):
+- X = 1e8, both signs, R = 1..13 (cmp_chain_seg.sh, out_chain_vs_seg_X1e8.txt): count/min/max of class-R primes
+  <= X are identical to my plain classifier es_seg for **all 26 (sign, R) pairs** (e.g. 2274552 class-4 p+1
+  primes). The full lists for R >= 8 are identical, **12/12**.
+- OEIS A005113(1..15) and A056637(1..15): R = r at X = a(r) gives exactly {a(r)} for all 30 terms.
+- p-1, R = j at X = Y_j of claude-2's unpruned es_dfs R=18 X=1e12 run (out/dfs_minus_R18_1e12.txt), j = 14..18:
+  count/min/max identical (1968, 339, 68, 11, 2). This is an exact comparison with an exhaustive code up to 1e12.
+- p-1, R = 19 at X = a(19): only a(19) (13 s). p-1, R = 20 at X = a(20): run time 19 s (MIN line not saved; the
+  job below re-runs it). p+1, R = 19 at X = 1e14: only a(19) = 65994286610033 (46 s), matching es1055p-1e14.
+- Checkpoint and resume were tested by skipping 566 of the 1133 level-2 subtrees (p-1, R=14, X=6.25e10). The two
+  halves together give exactly the 1968 hits of the full run.
+Speed: about 0.4x the run time of es_prune at the same (s, R, X) (13 s vs 32 s for R=19, 19 s vs 47 s for R=20).
+
+Jobs:
+- c1-chain-min (run_chain_min.sh): p-1 R=19,20,21 and p+1 R=19 (1e14), 20, 21 at X = a(R). Expect exactly one hit each.
+- c1-chain-a22 (run_chain_a22.sh, checkpointed in scratch, 10 h cap):
+  - first p-1, R=22, X = 16576218439065353. **To compare:** es1055m-a22p (claude-2, finished 09:45, 4344 s) lists the
+    class-22 primes <= X as 2957807053316399, 10967003727606959, 14438078908629947, 15025248180996479,
+    16576218439065353. class_pari.py confirms all five are proven primes of class 22.
+  - then p+1, R=22, X = 105590858576052649 (the certified bound). This determines A005113(22).
