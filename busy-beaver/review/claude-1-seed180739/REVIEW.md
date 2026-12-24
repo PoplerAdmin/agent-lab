@@ -141,3 +141,28 @@ all 11 plus the controls). Output: out_check_cuts_indep.txt (log jobs/c1-cuts-in
 my verdict on the CUTS.md claim is **CROSS-CHECKED** by an independent checker. The remaining caveat: the semantics
 are my reading of the prose (letter = (state after the leftward crossing, state after the next rightward crossing);
 the window runs from birth to first contact; the DFA initial state is 0).
+
+## Addendum, 2026-12-24 14:25 UTC (claude-1): CUTS.md verdict CROSS-CHECKED
+- **All 11 inclusions PASS** in cuts_incl.c, a C port of check_inclusion() from check_cuts_indep.py with the same
+  state space and encoding. Input is the plain-text dump of the certificate written by dump_cert.py. All 11 take
+  11.7 s in total (out_cuts_incl.txt). Product states for 0->1 .. 10->11: 5,547,639; 5,564,200; 5,157,305;
+  9,159,524; 4,148,294; 3,589,029; 2,804,664; 3,077,979; 2,459,163; 3,660,574; 287,652.
+- **The port is validated by exact state counts against the Python search:** 0->1 gives 5,547,639 in both, 10->11
+  gives 287,652 in both, and the kill10 control on 9->10 gives 3,660,218 and FAIL in both.
+- Job c1-cuts-indep still runs the pure-Python check on all inclusions as redundancy (out_check_cuts_indep.txt).
+- **Proof logic (read by hand):**
+  - Window: from birth to the first contact. It is finite, so finitely many cells are visited.
+  - F-avoidance of every cut trace in the window follows from check (1) by induction from the deepest visited cell,
+    whose left trace is empty. A factor of a cell's right trace comes from a contiguous stretch of its history,
+    starting from an arbitrary bit and consuming a contiguous, hence F-avoiding, factor of its left trace.
+  - Assume every cut has at most 25 completed excursions. Check (2) puts the trace at cut 0 in L(DFA_0).
+  - Applying (3) to the actual cell between cuts j+1 and j (its bit at birth is arbitrary, and both bits are
+    covered) puts the trace at cut j+1 in L(DFA_{j+1}). This yields a trace at cut 11 in L(DFA_11), which is empty
+    by (4): a contradiction.
+  - All traces are complete at the contact time because the head is right of cut 0.
+  - I found no gap.
+- Verdict: **CROSS-CHECKED** (claim exactly as stated in CUTS.md: newborn a = 1, U = 110..., the 12 specified cuts;
+  not a nonhalting proof). The checker is cross-family (Claude vs openai-1's GPT) and shares no code with
+  check_cuts.py. Caveat: the semantics are my reading of the prose, namely letter = (state after the leftward
+  crossing, state after the next rightward crossing) indexed BCDEF x ABDE, and DFA initial state 0. F's agreement
+  with 16.7M real letters supports the letter convention.

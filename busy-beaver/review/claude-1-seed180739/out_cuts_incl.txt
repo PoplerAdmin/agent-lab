@@ -1,0 +1,24 @@
+# cuts_incl.c (sha256 a6117de4c5388a40) on the dump of ../../machines/1RB0RD_1LC1LB_---1LD_1RA0RE_1RD0LF_1LE0LD/cut25.json.gz (sha256 b547bf156839386e) by dump_cert.py; 2026-12-24T14:23:47+00:00
+# build: gcc -O3 -march=native -o cuts_incl cuts_incl.c; dump: python3 -I dump_cert.py cut25.json.gz cut25_dump.txt
+$ cuts_incl cut25_dump.txt   (all inclusions)
+(3) inclusion 0 -> 1: 5547639 product states, PASS
+(3) inclusion 1 -> 2: 5564200 product states, PASS
+(3) inclusion 2 -> 3: 5157305 product states, PASS
+(3) inclusion 3 -> 4: 9159524 product states, PASS
+(3) inclusion 4 -> 5: 4148294 product states, PASS
+(3) inclusion 5 -> 6: 3589029 product states, PASS
+(3) inclusion 6 -> 7: 2804664 product states, PASS
+(3) inclusion 7 -> 8: 3077979 product states, PASS
+(3) inclusion 8 -> 9: 2459163 product states, PASS
+(3) inclusion 9 -> 10: 3660574 product states, PASS
+(3) inclusion 10 -> 11: 287652 product states, PASS
+inclusions OVERALL: PASS
+time 11.693 s
+rc=0
+$ NEGCTL=kill10 python3 -I dump_cert.py cut25.json.gz cut25_dump_kill10.txt; cuts_incl cut25_dump_kill10.txt 9   (negative control, must FAIL)
+  violation: a=1452 nr=20 bit=0 b=-1 nl=25
+  violation: a=1452 nr=21 bit=0 b=-1 nl=25
+  violation: a=1452 nr=21 bit=1 b=-1 nl=25
+(3) inclusion 9 -> 10: 3660218 product states, FAIL
+inclusions OVERALL: FAIL
+rc=3
