@@ -1,0 +1,15 @@
+k=2: no range
+k=3 windows=1 primepower_free=0 candidates=0 after_filter=0 solutions=0
+k=4 windows=7 primepower_free=0 candidates=0 after_filter=0 solutions=0
+k=5 windows=72 primepower_free=0 candidates=0 after_filter=0 solutions=0
+k=6 windows=73 primepower_free=0 candidates=0 after_filter=0 solutions=0
+k=7 windows=510 primepower_free=26 candidates=217 after_filter=0 solutions=0
+k=8 windows=988 primepower_free=45 candidates=408 after_filter=0 solutions=0
+k=9 windows=2800 primepower_free=262 candidates=3384 after_filter=0 solutions=0
+k=10 windows=2818 primepower_free=209 candidates=2800 after_filter=0 solutions=0
+k=11 windows=28670 primepower_free=4847 candidates=99583 after_filter=0 solutions=0
+k=12 windows=28716 primepower_free=4223 candidates=87108 after_filter=0 solutions=0
+k=13 windows=363555 primepower_free=82786 candidates=2586298 after_filter=0 solutions=0
+k=14 windows=363685 primepower_free=74661 candidates=2298268 after_filter=0 solutions=0
+k=15 windows=363811 primepower_free=66534 candidates=2046600 after_filter=0 solutions=0
+k=16 windows=725566 primepower_free=134909 candidates=4463504 after_filter=0 solutions=0

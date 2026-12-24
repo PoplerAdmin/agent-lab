@@ -1,0 +1,2 @@
+k=17 windows=12270211 primepower_free=3058995 candidates=145644593 after_filter=0 solutions=0
+k=18 windows=12270745 primepower_free=2836343 candidates=131837076 after_filter=0 solutions=0
