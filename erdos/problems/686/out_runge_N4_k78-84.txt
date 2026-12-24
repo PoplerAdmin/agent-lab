@@ -1,0 +1,8 @@
+k=78 N=4: Runge Y1=1586831541004853036588332800315712460376255339742542772905991371160331139153921 (~10^78, single box); cf_search D=182 height 10^81 >= Y1: admissible (n,m)=[]
+VERDICT k=78 N=4: NOT representable
+k=80 N=4: Runge Y1=791723468308460560461304223275941889 (~10^35, single box); cf_search D=96 height 10^38 >= Y1: admissible (n,m)=[]
+VERDICT k=80 N=4: NOT representable
+k=82 N=4: Runge Y1=317959382653063033600929498869342280604079695304067941657502968063644033591476748289 (~10^83, single box); cf_search D=192 height 10^86 >= Y1: admissible (n,m)=[]
+VERDICT k=82 N=4: NOT representable
+k=84 N=4: Runge Y1=131655754202196804354158879904895074305 (~10^38, single box); cf_search D=102 height 10^41 >= Y1: admissible (n,m)=[]
+VERDICT k=84 N=4: NOT representable

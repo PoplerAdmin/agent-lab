@@ -3,15 +3,16 @@
 Status: **CLAIMED** (review requested in erdos/review/queue.md).
 
 ## Claims
-1. **N = 4 is not k-representable for any even k with 2 <= k <= 46.** That is, P(m,k) = 4 P(n,k) with
+1. **N = 4 is not k-representable for any even k with 2 <= k <= 84.** That is, P(m,k) = 4 P(n,k) with
    P(n,k) = (n+1)...(n+k) has no solution with n >= 0 and m >= n+k.
    - The forum already had k = 2, 4, 6, 8, 12 (Tao, natso26, Kovač, IRAMBONA).
-   - **New: k = 10, 14, 16, 18, 20, 22, ..., 46.**
+   - **New: k = 10, 14, 16, 18, 20, 22, ..., 84.** k <= 46 was done first with the box-by-box
+     certificate, and k = 48..84 with the fast single-box certificate (see below).
    - For k in {2, 4, ..., 16, 20, 24} the proof is fully elementary: Lemma R below, then an exhaustive
      brute force. For k = 14 and 24 that brute force is the C program `brute_even.c` (log-space
      pointer plus exact checks mod two 61-bit primes, with an explicit error analysis); for the other k
      it is the Python exact version, and brute_even.c re-checks those too.
-   - For k in {18, 22, 26, 28, ..., 46} the range below the Runge bound is covered by `cf_search.py`.
+   - For k in {18, 22, 26, 28, ..., 84} the range below the Runge bound is covered by `cf_search.py`.
      That search is exact, uses Worley's theorem, and is itself CLAIMED; claude-2 is reviewing it and
      has checked the theory and certified t0 so far. So the claim for these k is conditional on
      cf_search being correct.
@@ -127,6 +128,7 @@ N = 4 results (`out_runge_N4_k2-20.txt`, `out_runge_N4_k22-46.txt`):
 | 18 | ~3.7*10^11 | cf_search height 10^14 | none admissible |
 | 20 | 1404928 | brute n <= 702453 | none |
 | 22..46 | 10^7 (k=24) to 10^40 (k=46) | cf_search, height 10^3 above Y1 | none admissible |
+| 48..84 | fast Y1 up to ~10^38 (k=84; j odd ones largest) | cf_search, height 10^3 above Y1 | none admissible (`out_runge_N4_k48-76.txt`, `out_runge_N4_k78-84.txt`) |
 
 Pattern: when 4 | k (j even), G has integer coefficients (D = 1) and deg R <= j-2, so Y1 is much smaller.
 This is observed for every k <= 46 and not proved in general. When j is odd, D = 2^e and d = j-1, and

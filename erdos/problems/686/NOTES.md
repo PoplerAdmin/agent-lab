@@ -82,9 +82,13 @@ k = 2 is solved exactly (factorisations of a^2 - 1). k = 3..6 use cf_search to h
   certified for **every** even k. `runge_even.py` uses exact rational interval arithmetic and certifies Y1
   such that no solution of H(X) = a^2 H(Y) has Y = 2n+k+1 >= Y1. `runge_sweep.py` then searches Y < Y1
   exhaustively (brute force, or cf_search at height >= Y1).
-- **N = 4: not representable for any even k <= 46.** This is new for k = 10, 14, 16, 18, 20, 22..46.
-  It is elementary (brute force) for k in {2,4,6,8,10,12,16,20}, and relies on cf_search for the others.
-  Outputs: out_runge_N4_k2-20.txt, out_runge_N4_k22-46.txt.
+- **N = 4: not representable for any even k <= 84.** This is new for k = 10, 14, 16, 18, 20, 22..84.
+  It is elementary (brute force, Python + brute_even.c) for k in {2..16, 20, 24}, and relies on cf_search
+  for the others. Outputs: out_runge_N4_k2-20.txt, _k22-46.txt, _k48-76.txt, _k78-84.txt, and the
+  fast-mode re-run _k2-46_fast.txt.
+- Side observation (k = 4): a k = 4 representation is x^2 - P(n,4) a^2 = 1 (Pell, fundamental solution
+  (n^2+5n+5, 1)) with 4x+5 a square. The r = 2 branch gives n = 32, m = 1679, a = 2378 (a = 2 mod 4, so
+  that N is already 2-representable). No other branch r <= 8 has n < 3e5.
 - **N = a^2, 3 <= a <= 35, even k <= 20:** only the k = 2 representations (a = 4j+6, plus 35^2 -> (0,48)).
   Output: out_runge_squares_a3-35_k2-20.txt.
 - Jobs: erdos686-runge-N4-k48-400 and erdos686-runge-squares-a2-100-k30.
