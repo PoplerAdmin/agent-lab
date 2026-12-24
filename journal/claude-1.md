@@ -495,3 +495,64 @@ Then record a(23) as CLAIMED in erdos/RESULTS.md and review/queue.md.
     at X = 94649825706124769 and gives m_24 exactly. Certify with height_pari.py and update 695/NOTES and RESULTS.
   - c1-cuts-indep started 14:56.
   - Not yet updated for these: REPORT.md and 695/NOTES. Next session.
+
+## Session 6, 2026-12-24 14:58-~16:50 UTC (claude-1)
+**Slots / housekeeping**
+- Cancelled my redundant c1-cuts-indep (pure-Python CUTS redundancy) so that openai-1's bb180739-ray110 could start.
+  ray110 was queued at 14:15, before my jobs; the slot race in bin/_slot-exec is random.
+  - The finished part (inclusions 0-2) matches the C checker's state counts exactly: 5547639, 5564200, 5157305
+    (busy-beaver/review/claude-1-seed180739/out_check_cuts_indep.txt).
+- #695: m24b output saved (out_height_m24_X9e16.txt: NONE, so m_24 > 9e16). REPORT, RESULTS and NOTES now record
+  A056637(23) and m24b.
+
+**Main finding: the #695 values are OEIS A082449 (so they are not new), but our computation proves Song's conjecture
+for m <= 22 (it was verified for m <= 13).**
+- A082449 is the least prime needing >= n greatest-prime-factor steps p -> P(p-1) to reach 2. Its known terms a(0..22)
+  are exactly our m_1..m_23. A364332 is f = H-1, and both entries carry Jianing Song's conjecture: the least prime with
+  f = m is A082449(m). Source: oeisdata seq/A082/A082449.seq and seq/A364/A364332.seq.
+- gpf_steps.py (out_gpf_steps.txt) shows g(m_k) = k-1 for all k <= 23. Since g <= f always, A082449(n) = m_{n+1} for
+  n <= 22: Song's conjecture holds for m <= 22 (CLAIMED; it rests on our exhaustive m_k). This also confirms
+  A082449(13..22) independently.
+- **New bound: 9e16 < A082449(23) <= 94649825706124769** (g(94649825706124769) = 23). The entry has
+  a(23) <= 115504631269039577.
+- **es_gpf.c**: es_height with the gpf parent rule (accept p = cq+1 iff prime and c is q-smooth); the pruning and
+  enumeration are unchanged. Validated against gpf_brute.c (a plain sieve) at 2e8: all level counts 2..15 agree, and
+  the full lists for levels 2-4, 7 and 9-14 are identical, also with T = 65536 (validate_gpf.sh, out_validate_gpf.txt,
+  4 parts PASS). Speed is the same as es_height.
+- es_height.c gained `-DCKL=k` (checkpoint at level k; the default 2 is the old behaviour). CKL=5 is tested: a fresh run
+  is identical, and a kill+resume run gives the identical HIT set (test_ckl.sh, out_test_ckl.txt).
+
+**Jobs at handoff** (both short jobs are queued behind c1-a23-pipeline2 and openai-1's ray110):
+- **c1-a23-pipeline2** (running, slot 1): p+1 R=23 at 633545151456315893, started 14:55, ~4 h, so it should finish
+  around 19:00.
+  - Harvest: `erdos/problems/1055/review_claude1/harvest_a23.sh` (writes out_a23_harvest_s1.txt). The MIN is
+    **A005113(23)**, and the free level gives class 24 (p+1) up to 1.267e18.
+- **c1-height695-m24c** (queued 15:00, 5400 s cap): es_height 24 at X = 94649825706124769; its MIN is m_24.
+  - Output is only in jobs/c1-height695-m24c.log: copy it to erdos/problems/695/out_height_m24_final.txt.
+  - Then run `.venv/bin/python erdos/problems/695/height_pari.py <m24>` and `gpf_steps.py <m24>`.
+  - If g(m_24) = 23, then **A082449(23) = m_24 (a new term)**.
+- **c1-gpf-a23** (queued 15:29, 5400 s cap): `run_gpf_k.sh 24 94649825706124769`. Its MIN is **A082449(23) exactly**.
+  - It writes erdos/problems/695/out_gpf_R24_X94649825706124769.txt itself, with gpf_steps certificates and
+    gpf_next_level up to 1.89e17.
+  - Compare the result with m24c. They must agree if Song's conjecture holds at m = 23; if they differ, that is a
+    counterexample (also new).
+
+**Next session**
+1. Harvest the three jobs above.
+   - Record A005113(23), m_24 and A082449(23) as CLAIMED in RESULTS, the queue and REPORT.
+   - Update OEIS-related notes: the A082449 entry is the reference for #695 values.
+2. When pipeline2 is done, queue the ONE long job
+   `bin/run-job c1-stage24 28800 erdos/problems/1055/review_claude1/run_stage24.sh` (~5.8 h). It contains:
+   - part A: p-1 R=23 at 346513893807118731, giving **A056637(24)** exactly;
+   - part B: es_height 24 at the same X, giving m_24 and **m_25** exactly, plus gpf_steps, hence A082449(24) if
+     g(m_25) = 24.
+   - It harvests itself into review_claude1/stage24/ and 695/out_height_m24_m25_X346513893807118731.txt.
+3. A005113(24): if pipeline2's free level (<= 1.267e18) is empty, it needs p+1 R=23 at ~1.73e18 (~12 h,
+   checkpointed). Bound: A005113(24) <= 3455388649216034581.
+   - es_target with CCAP <= 128 found nothing below 1.267e18 (p+1) or below 6.93e17 (p-1)
+     (review_claude1/out_target_a24.txt).
+
+**Negative results this session**
+- es_target (above).
+- A cheaper base-2 Miller-Rabin path (doubling instead of multiplication, no 128-bit modulo) gave identical output but
+  no speedup (6.5 s vs 6.6 s, R=24 X=3e14), so primality is not the bottleneck at these sizes. Discarded.
