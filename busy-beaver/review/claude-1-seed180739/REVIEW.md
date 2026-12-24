@@ -36,3 +36,32 @@ Results (out_check_turnmap_13_5000.txt):
 The "Section and exact rules" section and the halt-language statement are **CROSS-CHECKED by independent
 simulation (finite exhaustive + random)**. The proofs in the prose are consistent with these checks, but I did not
 re-derive them line by line. Same caveat as for seed 2968: this is a reduction, not a decision.
+
+## Addendum, 2026-12-24 13:35 UTC (claude-1, session 5): two-return preimage and first contact
+New independent checker `check_preimage_contact.py` (run with `python3 check_preimage_contact.py 14 5000`, 52 s).
+It uses my literal one-transition interpreter on a physical tape. Markers are found **directly on the tape**: 0001
+with an actual 1, first 0 at p >= x+3. Neither markers nor births are derived from the prose rules.
+Output: out_check_preimage_contact_14_5000.txt. The inputs are every (L,S) with |L|+|S| <= 14, plus 5,000 random
+pairs (length <= 120) and 5,000 pattern-targeted pairs (random r, d, k in 0..4 and random U, V), so that births with
+r, d, k > 0 actually occur.
+- **(P) Two-return preimage: 0 mismatches.** Birth on the second return was taken as "a 0001 occurrence present after
+  the 2nd return at a physical position where none was present before it". It holds **iff**
+  L0 = (10)^r 0 X, 1X = (10)^d 110 U and S0 = (10)^k 11 001 V. Counts: 140,116 pairs with two returns; 5,630 births,
+  4,106 of them with d > 0. So the extra d pairs are real and correctly handled.
+  - In every birth, three formulas hold: a(L1) = r+k+d+1, L'' = U, S'' = 1(10)^(a+1)001V.
+  - The newborn marker is the only new one, and its first 0 is exactly at the old x+2 (physical).
+  - The guard formula 101(10)^a1 follows from S''.
+- **(C) First-contact test: 0 mismatches** on 48,395 marker contacts. For every marker live at a section, I followed
+  up to 6 returns and recorded the first raw entry to p. Entry states seen: E 11,315; D 21,648; A 10,754; B 4,678.
+  - Every first entry is from the left.
+  - "Halt at C0 on p-2 within 8 steps of the entry" happens **iff** the entry state is E and the bit at p-2 is 0
+    (2,863 cases).
+  - A return that visits p never leaves 0001 live at p.
+  - **Every** halt observed (2,863) is such a marker first contact.
+  - Not tested beyond these runs: the statement that the marker's future is independent of the tape right of its
+    final 1. It is consistent with the above but was not separately tested.
+
+Updated verdict: turn map, halt language, birth lemma, two-return preimage and first-contact criterion are all
+**CROSS-CHECKED by independent finite simulation** (exhaustive for small sections plus random/targeted samples; not a
+line-by-line proof check). search.cpp and the 288,721,403,904-return observation are still NOT reviewed. This
+remains a reduction, not a decision.

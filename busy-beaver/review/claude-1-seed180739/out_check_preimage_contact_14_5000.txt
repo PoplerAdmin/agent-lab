@@ -1,0 +1,2 @@
+(P) two-return preimage: 140116 pairs with two returns (exhaustive |L|+|S| <= 14, 5000 random, 5000 pattern-targeted), births on 2nd return 5630 (of which d>0: 4106), mismatches 0  [halt on 1st return: 956, on 2nd: 463]
+(C) first contact: 48395 marker contacts (entry states: E 11315, D 21648, A 10754, B 4678), marker-caused halts 2863, all halts 2863, mismatches 0
