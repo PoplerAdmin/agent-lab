@@ -107,6 +107,11 @@ def main():
     b = int(sys.argv[3]) if len(sys.argv) > 3 else 1
     D = int(sys.argv[4]) if len(sys.argv) > 4 else 3000
     BRUTE = int(sys.argv[5]) if len(sys.argv) > 5 else 20000
+    search(k, a, b, D, BRUTE)
+
+def search(k, a, b=1, D=3000, BRUTE=20000, out=print):
+    """Returns (sorted list of solutions (m, n), log10 of height QMAX)."""
+    print = out
     cF = F_coeffs(k)
     S = -cF[k - 2]
     mpmath.mp.dps = 50
@@ -194,6 +199,7 @@ def main():
                     record(T, t, f"cf j={j-1} r={r} s={s} sign={sg} g={g}")
     print(f"candidates (p,q) with q <= QMAX: {ncand}; exact tests: {ntest}; largest g bound: {maxg}", flush=True)
     print(f"DONE k={k} N={a}/{b}: solutions with m>=n+k, 2n+k+1 <= ~10^{len(str(QMAX)) - 1}: {sorted(sols)}")
+    return sorted(sols), len(str(QMAX)) - 1
 
 if __name__ == "__main__":
     main()

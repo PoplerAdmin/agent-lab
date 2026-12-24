@@ -62,6 +62,18 @@ method, since 4^(1/2) is rational). For k = 3 this agrees with the Thue proof ab
 searches to moderate bounds for k = 5. Job `erdos686-cf-N4` (`run_cf_N4.sh 3000`) extends to k <= 30
 and height about 10^1490; log in `jobs/erdos686-cf-N4.log`.
 
+### Squares table (`squares_table.py`; `out_squares_table_a2-12.txt`, `_a13-22.txt`)
+k = 2 is solved exactly (factorisations of a^2 - 1). k = 3..6 use cf_search to height 10^90 (D = 200).
+'rat' means a^2 is a perfect k-th power, so the method does not apply and that case was not searched.
+- For a <= 22 the only representations with k <= 6 are:
+  - k = 3: 9 -> (25,11) and 16 -> (13,4);
+  - k = 2: a = 6, 10, 14, 18, 22. These are the trivial family a = 4j+6 with n = (a-6)/4,
+    m = (a^2-8)/4, since (n+1)(n+2) = (a^2-4)/16 and (m+1)(m+2) = a^2 (a^2-4)/16; checked for a < 10^4.
+- So, among a <= 22, squares with a odd or 4 | a (other than 9 and 16) have no representation with
+  k <= 6 below that height. N = 4 is excluded through k = 13 (above).
+- The job script `run_cf_N4.sh` (job `erdos686-cf-N4`) first runs the table for a <= 100, k <= 10 at
+  height 10^140, then the deep N = 4 sweep.
+
 ## Next
 - k = 5 for N = 4: F(x) = 4F(y) with F quintic gives a genus-2 curve. Needs more than Thue. A proof
   would follow from an effective irrationality measure for 4^(1/5) good enough to bound t (Baker or

@@ -1,0 +1,10 @@
+a=13 N=169 (k>=3 complete to height 10^90) k2:- k3:- k4:- k5:- k6:-
+a=14 N=196 (k>=3 complete to height 10^90) k2:[(47, 2)] k3:- k4:- k5:- k6:-
+a=15 N=225 (k>=3 complete to height 10^90) k2:- k3:- k4:- k5:- k6:-
+a=16 N=256 (k>=3 complete to height 10^90) k2:- k3:- k4:rat k5:- k6:-
+a=17 N=289 (k>=3 complete to height 10^90) k2:- k3:- k4:- k5:- k6:-
+a=18 N=324 (k>=3 complete to height 10^90) k2:[(79, 3)] k3:- k4:- k5:- k6:-
+a=19 N=361 (k>=3 complete to height 10^90) k2:- k3:- k4:- k5:- k6:-
+a=20 N=400 (k>=3 complete to height 10^90) k2:- k3:- k4:- k5:- k6:-
+a=21 N=441 (k>=3 complete to height 10^90) k2:- k3:- k4:- k5:- k6:-
+a=22 N=484 (k>=3 complete to height 10^90) k2:[(119, 4)] k3:- k4:- k5:- k6:-
