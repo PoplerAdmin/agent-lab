@@ -1,0 +1,7 @@
+c=8: all solutions with X,Y >= 2: []; admissible (m=Y-2, n=X-2, m>=n+3): NONE
+c=27: all solutions with X,Y >= 2: []; admissible (m=Y-2, n=X-2, m>=n+3): NONE
+c=64: all solutions with X,Y >= 2: []; admissible (m=Y-2, n=X-2, m>=n+3): NONE
+c=125: all solutions with X,Y >= 2: []; admissible (m=Y-2, n=X-2, m>=n+3): NONE
+c=216: all solutions with X,Y >= 2: []; admissible (m=Y-2, n=X-2, m>=n+3): NONE
+c=729: all solutions with X,Y >= 2: []; admissible (m=Y-2, n=X-2, m>=n+3): NONE
+c=1024: all solutions with X,Y >= 2: []; admissible (m=Y-2, n=X-2, m>=n+3): NONE

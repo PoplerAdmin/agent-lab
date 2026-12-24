@@ -19,7 +19,8 @@ solvable for some k?
 - **every even k <= 84: impossible** (our Runge bound + exhaustive search below it, proof_even_k.md;
   CLAIMED). It is elementary for k in {2..16, 20, 24}; the other even k use cf_search below the bound.
   A job extends this to k = 86..400.
-- odd k >= 5: OPEN. Searches show no solution with 2n+k+1 <= 10^1490 for k <= 21, and with
+- odd k >= 5: OPEN for N = 4. (For N = b^p with p | k, generalised Runge decides odd k:
+  proof_runge_odd.md. For example, 1024 is not 5-representable. N = 4 is not a p-th power for odd p.) Searches show no solution with 2n+k+1 <= 10^1490 for k <= 21, and with
   2n+k+1 <= 10^140 for k <= 30 (cf_search, CLAIMED as a search). A job covers odd k = 31..101 to 10^140.
   - For odd k, Runge's method cannot work: T^k - 4t^k is irreducible, so there is one orbit of places at
     infinity.

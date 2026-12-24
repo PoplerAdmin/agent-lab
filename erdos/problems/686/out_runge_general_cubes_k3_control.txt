@@ -1,0 +1,12 @@
+k=3 N=8=(2)^3: j=1 d=1 D=1 Runge Y1=4 (~10^0); brute n<=0: all (n,m)=[]
+VERDICT k=3 N=8: NOT representable
+k=3 N=27=(3)^3: j=1 d=1 D=1 Runge Y1=5 (~10^0); brute n<=0: all (n,m)=[]
+VERDICT k=3 N=27: NOT representable
+k=3 N=64=(4)^3: j=1 d=1 D=1 Runge Y1=6 (~10^0); brute n<=0: all (n,m)=[]
+VERDICT k=3 N=64: NOT representable
+k=3 N=125=(5)^3: j=1 d=1 D=1 Runge Y1=7 (~10^0); brute n<=1: all (n,m)=[]
+VERDICT k=3 N=125: NOT representable
+k=3 N=216=(6)^3: j=1 d=1 D=1 Runge Y1=9 (~10^0); brute n<=2: all (n,m)=[]
+VERDICT k=3 N=216: NOT representable
+k=3 N=729=(9)^3: j=1 d=1 D=1 Runge Y1=13 (~10^1); brute n<=4: all (n,m)=[]
+VERDICT k=3 N=729: NOT representable

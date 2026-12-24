@@ -1,0 +1,36 @@
+k=3 N=64=(4)^3: j=1 d=1 D=1 Runge Y1=6 (~10^0); brute n<=0: all (n,m)=[]
+VERDICT k=3 N=64: NOT representable
+k=6 N=64=(4)^3: j=2 d=2 D=3 Runge Y1=25 (~10^1); brute n<=8: all (n,m)=[]
+VERDICT k=6 N=64: NOT representable
+k=9 N=64=(4)^3: j=3 d=5 D=1 Runge Y1=490 (~10^2); brute n<=239: all (n,m)=[]
+VERDICT k=9 N=64: NOT representable
+k=12 N=64=(4)^3: j=4 d=6 D=9 Runge Y1=962 (~10^2); brute n<=474: all (n,m)=[]
+VERDICT k=12 N=64: NOT representable
+k=15 N=64=(4)^3: j=5 d=9 D=9 Runge Y1=2064384 (~10^6); brute n<=1032183: all (n,m)=[]
+VERDICT k=15 N=64: NOT representable
+k=18 N=64=(4)^3: j=6 d=10 D=1 Runge Y1=11096 (~10^4); brute n<=5538: all (n,m)=[]
+VERDICT k=18 N=64: NOT representable
+k=21 N=64=(4)^3: j=7 d=13 D=81 Runge Y1=21223178240 (~10^10); cf_search height 10^13 >= Y1: admissible (n,m)=[]
+VERDICT k=21 N=64: NOT representable
+k=24 N=64=(4)^3: j=8 d=14 D=243 Runge Y1=7987200 (~10^6); cf_search height 10^9 >= Y1: admissible (n,m)=[]
+VERDICT k=24 N=64: NOT representable
+k=27 N=64=(4)^3: j=9 d=17 D=1 Runge Y1=548682072064 (~10^11); cf_search height 10^14 >= Y1: admissible (n,m)=[]
+VERDICT k=27 N=64: NOT representable
+k=3 N=729=(9)^3: j=1 d=1 D=1 Runge Y1=13 (~10^1); brute n<=4: all (n,m)=[]
+VERDICT k=3 N=729: NOT representable
+k=6 N=729=(9)^3: j=2 d=2 D=3 Runge Y1=37 (~10^1); brute n<=14: all (n,m)=[]
+VERDICT k=6 N=729: NOT representable
+k=9 N=729=(9)^3: j=3 d=5 D=1 Runge Y1=1230 (~10^3); brute n<=609: all (n,m)=[]
+VERDICT k=9 N=729: NOT representable
+k=12 N=729=(9)^3: j=4 d=6 D=9 Runge Y1=1508 (~10^3); brute n<=747: all (n,m)=[]
+VERDICT k=12 N=729: NOT representable
+k=15 N=729=(9)^3: j=5 d=9 D=9 Runge Y1=5373952 (~10^6); cf_search height 10^9 >= Y1: admissible (n,m)=[]
+VERDICT k=15 N=729: NOT representable
+k=18 N=729=(9)^3: j=6 d=10 D=1 Runge Y1=17480 (~10^4); brute n<=8730: all (n,m)=[]
+VERDICT k=18 N=729: NOT representable
+k=21 N=729=(9)^3: j=7 d=13 D=81 Runge Y1=55364812800 (~10^10); cf_search height 10^13 >= Y1: admissible (n,m)=[]
+VERDICT k=21 N=729: NOT representable
+k=24 N=729=(9)^3: j=8 d=14 D=243 Runge Y1=12697600 (~10^7); cf_search height 10^10 >= Y1: admissible (n,m)=[]
+VERDICT k=24 N=729: NOT representable
+k=27 N=729=(9)^3: j=9 d=17 D=1 Runge Y1=1428076625920 (~10^12); cf_search height 10^15 >= Y1: admissible (n,m)=[]
+VERDICT k=27 N=729: NOT representable

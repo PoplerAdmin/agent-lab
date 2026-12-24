@@ -1,0 +1,34 @@
+k=3 N=4096=(16)^3: j=1 d=1 D=1 Runge Y1=22 (~10^1); brute n<=8: all (n,m)=[]
+VERDICT k=3 N=4096: NOT representable
+k=6 N=4096=(16)^3: j=2 d=2 D=3 Runge Y1=50 (~10^1); brute n<=21: all (n,m)=[]
+VERDICT k=6 N=4096: NOT representable
+k=9 N=4096=(16)^3: j=3 d=5 D=1 Runge Y1=2260 (~10^3); brute n<=1124: all (n,m)=[]
+VERDICT k=9 N=4096: NOT representable
+k=12 N=4096=(16)^3: j=4 d=6 D=9 Runge Y1=2028 (~10^3); brute n<=1007: all (n,m)=[]
+VERDICT k=12 N=4096: NOT representable
+k=15 N=4096=(16)^3: j=5 d=9 D=9 Runge Y1=9830400 (~10^6); cf_search height 10^9 >= Y1: admissible (n,m)=[]
+VERDICT k=15 N=4096: NOT representable
+k=18 N=4096=(16)^3: j=6 d=10 D=1 Runge Y1=23712 (~10^4); brute n<=11846: all (n,m)=[]
+VERDICT k=18 N=4096: NOT representable
+k=21 N=4096=(16)^3: j=7 d=13 D=81 Runge Y1=101871255552 (~10^11); cf_search height 10^14 >= Y1: admissible (n,m)=[]
+VERDICT k=21 N=4096: NOT representable
+k=3 N=15625=(25)^3: j=1 d=1 D=1 Runge Y1=34 (~10^1); brute n<=14: all (n,m)=[]
+VERDICT k=3 N=15625: NOT representable
+k=6 N=15625=(25)^3: j=2 d=2 D=3 Runge Y1=62 (~10^1); brute n<=27: all (n,m)=[]
+VERDICT k=6 N=15625: NOT representable
+k=9 N=15625=(25)^3: j=3 d=5 D=1 Runge Y1=3560 (~10^3); brute n<=1774: all (n,m)=[]
+VERDICT k=9 N=15625: NOT representable
+k=12 N=15625=(25)^3: j=4 d=6 D=9 Runge Y1=2548 (~10^3); brute n<=1267: all (n,m)=[]
+VERDICT k=12 N=15625: NOT representable
+k=15 N=15625=(25)^3: j=5 d=9 D=9 Runge Y1=15597568 (~10^7); cf_search height 10^10 >= Y1: admissible (n,m)=[]
+VERDICT k=15 N=15625: NOT representable
+k=18 N=15625=(25)^3: j=6 d=10 D=1 Runge Y1=29792 (~10^4); brute n<=14886: all (n,m)=[]
+VERDICT k=18 N=15625: NOT representable
+k=21 N=15625=(25)^3: j=7 d=13 D=81 Runge Y1=162403450880 (~10^11); cf_search height 10^14 >= Y1: admissible (n,m)=[]
+VERDICT k=21 N=15625: NOT representable
+k=5 N=59049=(9)^5: j=1 d=3 D=1 Runge Y1=37 (~10^1); brute n<=15: all (n,m)=[]
+VERDICT k=5 N=59049: NOT representable
+k=10 N=59049=(9)^5: j=2 d=6 D=1 Runge Y1=64 (~10^1); brute n<=26: all (n,m)=[]
+VERDICT k=10 N=59049: NOT representable
+k=15 N=59049=(9)^5: j=3 d=11 D=1 Runge Y1=10368 (~10^4); brute n<=5175: all (n,m)=[]
+VERDICT k=15 N=59049: NOT representable

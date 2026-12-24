@@ -1,0 +1,26 @@
+k=3 N=64=(4)^3: j=1 d=1 D=1 Runge Y1=6 (~10^0); brute n<=0: all (n,m)=[]
+VERDICT k=3 N=64: NOT representable
+k=5 N=1024=(4)^5: j=1 d=3 D=1 Runge Y1=17 (~10^1); brute n<=5: all (n,m)=[]
+VERDICT k=5 N=1024: NOT representable
+k=7 N=16384=(4)^7: j=1 d=5 D=1 Runge Y1=32 (~10^1); brute n<=11: all (n,m)=[]
+VERDICT k=7 N=16384: NOT representable
+k=11 N=4194304=(4)^11: j=1 d=9 D=1 Runge Y1=79 (~10^1); brute n<=33: all (n,m)=[]
+VERDICT k=11 N=4194304: NOT representable
+k=13 N=67108864=(4)^13: j=1 d=11 D=1 Runge Y1=110 (~10^2); brute n<=47: all (n,m)=[]
+VERDICT k=13 N=67108864: NOT representable
+k=17 N=17179869184=(4)^17: j=1 d=15 D=1 Runge Y1=187 (~10^2); brute n<=84: all (n,m)=[]
+VERDICT k=17 N=17179869184: NOT representable
+k=19 N=274877906944=(4)^19: j=1 d=17 D=1 Runge Y1=232 (~10^2); brute n<=105: all (n,m)=[]
+VERDICT k=19 N=274877906944: NOT representable
+k=23 N=70368744177664=(4)^23: j=1 d=21 D=1 Runge Y1=339 (~10^2); brute n<=157: all (n,m)=[]
+VERDICT k=23 N=70368744177664: NOT representable
+k=29 N=288230376151711744=(4)^29: j=1 d=27 D=1 Runge Y1=540 (~10^2); brute n<=254: all (n,m)=[]
+VERDICT k=29 N=288230376151711744: NOT representable
+k=31 N=4611686018427387904=(4)^31: j=1 d=29 D=1 Runge Y1=616 (~10^2); brute n<=291: all (n,m)=[]
+VERDICT k=31 N=4611686018427387904: NOT representable
+k=37 N=18889465931478580854784=(4)^37: j=1 d=35 D=1 Runge Y1=874 (~10^2); brute n<=417: all (n,m)=[]
+VERDICT k=37 N=18889465931478580854784: NOT representable
+k=41 N=4835703278458516698824704=(4)^41: j=1 d=39 D=1 Runge Y1=1071 (~10^3); brute n<=514: all (n,m)=[]
+VERDICT k=41 N=4835703278458516698824704: NOT representable
+k=43 N=77371252455336267181195264=(4)^43: j=1 d=41 D=1 Runge Y1=1177 (~10^3); brute n<=566: all (n,m)=[]
+VERDICT k=43 N=77371252455336267181195264: NOT representable

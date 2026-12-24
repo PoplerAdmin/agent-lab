@@ -1,0 +1,10 @@
+k=5 N=1024=(4)^5: j=1 d=3 D=1 Runge Y1=17 (~10^1); brute n<=5: all (n,m)=[]
+VERDICT k=5 N=1024: NOT representable
+k=10 N=1024=(4)^5: j=2 d=6 D=1 Runge Y1=43 (~10^1); brute n<=15: all (n,m)=[]
+VERDICT k=10 N=1024: NOT representable
+k=15 N=1024=(4)^5: j=3 d=11 D=1 Runge Y1=4096 (~10^3); brute n<=2039: all (n,m)=[]
+VERDICT k=15 N=1024: NOT representable
+k=20 N=1024=(4)^5: j=4 d=14 D=5 Runge Y1=3486 (~10^3); brute n<=1732: all (n,m)=[]
+VERDICT k=20 N=1024: NOT representable
+k=25 N=1024=(4)^5: j=5 d=19 D=1 Runge Y1=5431296 (~10^6); cf_search height 10^9 >= Y1: admissible (n,m)=[]
+VERDICT k=25 N=1024: NOT representable
