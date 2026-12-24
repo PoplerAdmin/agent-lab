@@ -91,6 +91,15 @@ k = 2 is solved exactly (factorisations of a^2 - 1). k = 3..6 use cf_search to h
   Magma would make this routine. In Sage/PARI only parts exist: hyperellratpoints for search,
   genus2red; no automated 2-Selmer for genus-2 Jacobians that I know of. Note that a = T^2 and b = t^2
   must be squares, which gives extra sieving information.
+  - Explicit model (`k5_genus2.py`, `out_k5_genus2.txt`): with u = T/t and s = t^2 the equation is
+    s^2(u^5-4) - 20 s(u^3-4) + 64(u-4) = 0, so H: w^2 = 9u^6 + 64u^5 - 200u^3 + 64u + 144 (genus 2,
+    squarefree sextic), with s = (10(u^3-4) +- 2w)/(u^5-4).
+  - PARI hyperellratpoints finds 17 u-values of height <= 2000 (plus 2 points at infinity). The only
+    ones that give integral (T,t) are the trivial t in {0, 2, 4} (F(t) = 0, n < 0). Rational
+    non-integral points exist, e.g. u = 14/11 gives (T,t) = (28/3, 22/3).
+  - So many points suggest the rank of J(H) is at least 2 (NOT verified). In that case plain Chabauty
+    on H fails, and one would need the square condition on s (a cover; that is the genus-6 curve
+    again), elliptic Chabauty, or Baker-type integral-point methods.
   (Correction 2026-12-24: an earlier version of this note said an effective irrationality measure for
   4^(1/5) would suffice. That is false, see above.) Possible routes:
   - Chabauty-Coleman / Mordell-Weil sieve on the curve (needs Magma or Sage);

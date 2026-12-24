@@ -172,3 +172,7 @@ k = 22 is still running.
 - 05:08 UTC: **#686 N = 4, k = 5 lead.** The curve F(T) = 4F(t) (genus 6) double-covers the quotient
   a G(a)^2 = 16 b G(b)^2 (a = T^2, b = t^2), which has **genus 2** (Sage); for k = 7 the quotient has
   genus 6. Next: hyperelliptic model, Jacobian rank, then Chabauty if rank <= 1. See #686 NOTES "Next".
+- 05:10 UTC: explicit genus-2 model for k = 5, N = 4: H: w^2 = 9u^6 + 64u^5 - 200u^3 + 64u + 144
+  (u = T/t; erdos/problems/686/k5_genus2.py). There are 17 u-values of height <= 2000, and the only
+  integral lifts are trivial (t in {0, 2, 4}). The Jacobian rank is probably >= 2 (unverified), so
+  Chabauty is not straightforward. Session ends here.
