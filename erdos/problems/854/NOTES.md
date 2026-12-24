@@ -122,3 +122,13 @@ fix the classes of 3, 5, 7, 11 by enumeration and run the exact-cover DFS on the
   Together with j(p_45#) = 642 (Hagedorn, Math. Comp. 78 (2009), n < 50; OEIS A048670), this gives **A389839(45) = 644**,
   a new term (Ziller's table stops at k = 44). It also confirms Ziller's Conjecture 4.1 at k = 46 (h(45) <= N_min(46)),
   by the monotonicity lemma. The only external input is the Jacobsthal upper bound j(p_45#) <= 642.
+- **Calibration of the witness pipeline on n = 30 (23:44, 50 s, run_wit.sh 30 314 328 300000):** 164 witnesses, all
+  verified by check_wit854.py. The witness set equals row 30 of the A331118 b-file EXACTLY: the only even g <= 330
+  without a witness is 328, which is also the b-file's only non-gap <= 330 (out_wit854_n30.txt). So the heuristic
+  recovers every existing gap at n = 30, including the near-maximal ones.
+- Seeds from LARGER primorials help: u(47) - 1 restricted to the first 45 primes gave **n = 45 g = 626** (left-aligned),
+  where the u(45) seed had failed. run_wit.sh now cycles the seeds u(m) - 1 for m = n..n+3, each left- and right-aligned.
+  Witnesses saved interactively in out_wit854_n45.txt so far: g = 626, 630; Gerbicz's 642.
+- Queue change (23:45): c1-854-wit45 was given slot 0 first. The #942 chunks were requeued after it (c1-942-f1..f4,
+  all pw942f, [1e11, 8e12)), and so were rows 22-24 (c1-854x-r22; the partial row-22 file from the cancelled c1-854x-r21 is
+  overwritten).

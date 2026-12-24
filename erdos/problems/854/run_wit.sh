@@ -4,7 +4,8 @@
 # iff every even g in (j(p_{n-1}#), j(p_n#)) has a witness (g = j(p_n#) itself: Gerbicz's u(n) - 1, OEIS A048670
 # a048670.txt). This driver repeatedly runs wit854 (tabu search seeded from the extremal witness, window aligned at
 # the left or at the right end of the extremal run, new RNG seed every round) for each g still without a witness, and
-# appends YES lines to out_wit854_n<n>.txt. check_wit854.py re-verifies every witness with gcds.
+# appends YES lines to out_wit854_n<n>.txt. Seeds cycle over u(m)-1 for m = n..n+3 (Gerbicz table; session 10: u(47)
+# gave n=45 g=626). check_wit854.py re-verifies every witness with gcds.
 # Phase 0 also produces witnesses for all even g < GLO (greedy), so the round loop covers every even g in [2, GHI].
 # Usage (from lab root): erdos/problems/854/run_wit.sh n GLO GHI [ITERS=2000000]   (runs until killed by the timeout)
 set -u
@@ -26,9 +27,15 @@ for ((r=1; ; r++)); do
   for ((g=2; g<=GHI; g+=2)); do
     grep -q "^GAP $n $g YES" $OUT && continue
     left=$((left+1))
-    for off in 0 $(( (J - g) / 2 )); do
-      SEEDOFF=$off SEEDX=$X $SC/wit854 $n $g $g 1 $((r * 100003 + g * 7 + off)) 1 $ITERS 5 | grep "YES" >> $OUT
-      grep -q "^GAP $n $g YES" $OUT && break
+    # seeds: extremal witnesses u(m)-1 for m = n..n+3 (restricted to the first n primes), window aligned at the left
+    # end of the extremal run or at its right end
+    for m in $n $((n+1)) $((n+2)) $((n+3)); do
+      rowm=$(awk -v m=$m '$1==m{print $2, $3}' erdos/ext/oeis_a048670/a048670.txt); [ -n "$rowm" ] || continue
+      Jm=${rowm% *}; Xm=$(python3 -I -c "print(${rowm#* } - 1)")
+      for off in 0 $(( (Jm - g) / 2 )); do
+        SEEDOFF=$off SEEDX=$Xm $SC/wit854 $n $g $g 1 $((r * 100003 + g * 7 + off + 1000 * m)) 1 $ITERS 5 | grep "YES" >> $OUT
+        grep -q "^GAP $n $g YES" $OUT && break 2
+      done
     done
   done
   echo "# $(date -Is) round $r done, $left g without witness at its start" >> $OUT
