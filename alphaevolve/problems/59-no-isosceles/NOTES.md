@@ -79,3 +79,17 @@ Symmetry helps a lot, but a plain tabu search stays far below AE.
   mention AlphaEvolve. Degenerate (collinear equally spaced) triples are forbidden there too, as in our verifier.
   It cites Charton–Ellenberg–Wagner–Williamson arXiv:2411.00566 (PatternBoost) for small-grid computations; read that next
   for exact small-n values and their best constructions.
+- **PatternBoost, arXiv:2411.00566 Sec. 4.1** (HTML read via fetch, 19:20 UTC; flat triangles forbidden, same as ours):
+  - f(n) by SAT, stated as "for n up to ~32, SAT solvers can find the best constructions and prove their optimality":
+    f(4..10) = 6, 7, 9, 10, 13, 16, 18; f(16) = 28; f(27) = 48; f(32) = 56 (Figs. 11, 12).
+  - n=64: 108 by standard search, 110 by PatternBoost (Fig. 14). They found "dozens" of 110s but never more, and say the
+    Fig. 13 plot "would suggest that 112 is also possible". AE then found 112.
+  - n=100: 154 by standard search, 160 by PatternBoost (Fig. 15). The optimum is "likely around 176" (their estimate,
+    unproved), from the f(n) ~ 16n/9 trend (16*100/9 = 177.8). AE has 164, so there is plausibly room above 164.
+  - Their remark: "most constructions we found had some symmetries in them".
+  - So our n=16 (28) and n=32 (56) tabu results match the SAT optima.
+- Support-restricted probe (env SUPPORT=file in tabu_sym.c; G=4, 50 s, seed 11): only rows/columns used by the AE set
+  (n=100: 36 x 38 of 100 x 100; n=64: 31 x 28). Worse than unrestricted: n=100 reached k=152 with V=44 and no valid set
+  at k0=150; n=64 reached k=100 with V=44. The step rate does not improve because conflict counts still span all N cells,
+  and at n=64 the support is not x-symmetric, so G=4 bans extra orbits. Negative; a real speedup would need the counts
+  restricted to the support.

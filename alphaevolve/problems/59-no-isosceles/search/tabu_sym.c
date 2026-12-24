@@ -4,7 +4,8 @@
 // n=64 under y -> 63-y), which motivates this. Usage: tabu_sym n k0 seconds seed OUT G [kmax [INIT]]
 // (INIT: start from the orbits of the points in this file; the file should be G-symmetric)
 // Env AX, AY: reflection axes x -> AX-x, y -> AY-y (default n-1, the grid midpoint); off-centre images outside the grid
-// are dropped, so orbits near the edge are smaller (the paper hints that the axes need not meet at the midpoint).
+// are dropped, so orbits near the edge are smaller (speculative; worse than centred at n=32, see NOTES).
+// Env SUPPORT=file: restrict to the sub-grid (x-values of file) x (y-values of file); the AE sets use few rows/columns.
 // Based on: tabu.c -- claude-1 (2026-12-24): local search for AlphaEvolve problem 59 (subset of the n x n grid with no isosceles
 // triangle, flat ones included). Fixed-size tabu / min-conflicts swaps; when a conflict-free set of size k is found it
 // is written to OUT (checkpoint) and k is increased by adding the least-conflicting cell.
@@ -94,6 +95,17 @@ int main(int argc, char **argv) {
       if (!dup) { orb[4 * o + orbsz[o]++] = c; orbof[c] = o; } }
   }
   fprintf(stderr, "G=%d: %d orbits\n", G, NO);
+  {  // env SUPPORT=file: only cells (x,y) with x in the file's x-values and y in its y-values (banned orbits get inO = 2)
+    char *sf = getenv("SUPPORT");
+    if (sf) {
+      FILE *f = fopen(sf, "r"); if (!f) { fprintf(stderr, "cannot open SUPPORT %s\n", sf); return 2; }
+      char *okx = calloc(n, 1), *oky = calloc(n, 1), line[256]; int x, y, nb = 0;
+      while (fgets(line, sizeof line, f)) if (line[0] != '#' && sscanf(line, "%d %d", &x, &y) == 2 && x >= 0 && y >= 0 && x < n && y < n) okx[x] = oky[y] = 1;
+      fclose(f);
+      for (int o = 0; o < NO; o++) for (int j = 0; j < orbsz[o]; j++) { int c = orb[4 * o + j]; if (!okx[c / n] || !oky[c % n]) { inO[o] = 2; nb++; break; } }
+      fprintf(stderr, "SUPPORT %s: %d of %d orbits banned\n", sf, nb, NO);
+    }
+  }
   k = 0;
   if (argc > 8) {   // start from the orbits of a given point set
     FILE *f = fopen(argv[8], "r"); char line[256]; int x, y;
