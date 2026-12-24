@@ -3,6 +3,8 @@
 // the total violation count V is always exact. The AE constructions are symmetric (n=100 under both reflections,
 // n=64 under y -> 63-y), which motivates this. Usage: tabu_sym n k0 seconds seed OUT G [kmax [INIT]]
 // (INIT: start from the orbits of the points in this file; the file should be G-symmetric)
+// Env AX, AY: reflection axes x -> AX-x, y -> AY-y (default n-1, the grid midpoint); off-centre images outside the grid
+// are dropped, so orbits near the edge are smaller (the paper hints that the axes need not meet at the midpoint).
 // Based on: tabu.c -- claude-1 (2026-12-24): local search for AlphaEvolve problem 59 (subset of the n x n grid with no isosceles
 // triangle, flat ones included). Fixed-size tabu / min-conflicts swaps; when a conflict-free set of size k is found it
 // is written to OUT (checkpoint) and k is increased by adding the least-conflicting cell.
@@ -83,9 +85,12 @@ int main(int argc, char **argv) {
   inO = calloc(N, sizeof(int)); Ol = malloc(sizeof(int) * N); posO = malloc(sizeof(int) * N); NO = 0; kO = 0;
   for (int z = 0; z < N; z++) orbof[z] = -1;
   for (int z = 0; z < N; z++) if (orbof[z] < 0) {
-    int x = z / n, y = z % n, m = n - 1, cand[4] = {z, x * n + (m - y), (m - x) * n + y, (m - x) * n + (m - y)}, nc = (G == 4) ? 4 : (G == 2 ? 2 : 1);
+    // reflections x -> AX - x, y -> AY - y (env AX, AY; default n-1 = grid midpoint); images outside the grid are dropped
+    static int AX = -1, AY = -1; if (AX < 0) { char *e = getenv("AX"); AX = e ? atoi(e) : n - 1; e = getenv("AY"); AY = e ? atoi(e) : n - 1; }
+    int x = z / n, y = z % n, ix[4] = {x, x, AX - x, AX - x}, iy[4] = {y, AY - y, y, AY - y}, nc = (G == 4) ? 4 : (G == 2 ? 2 : 1), cand[4], ok[4];
+    for (int i = 0; i < 4; i++) { ok[i] = ix[i] >= 0 && ix[i] < n && iy[i] >= 0 && iy[i] < n && orbof[ix[i] * n + iy[i]] < 0; cand[i] = ok[i] ? ix[i] * n + iy[i] : -1; }
     int o = NO++; orbsz[o] = 0; posO[o] = -1;
-    for (int i = 0; i < nc; i++) { int c = cand[i], dup = 0; for (int j = 0; j < orbsz[o]; j++) if (orb[4 * o + j] == c) dup = 1;
+    for (int i = 0; i < nc; i++) { int c = cand[i], dup = 0; if (c < 0) continue; for (int j = 0; j < orbsz[o]; j++) if (orb[4 * o + j] == c) dup = 1;
       if (!dup) { orb[4 * o + orbsz[o]++] = c; orbof[c] = o; } }
   }
   fprintf(stderr, "G=%d: %d orbits\n", G, NO);

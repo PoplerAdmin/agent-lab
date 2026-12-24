@@ -64,3 +64,12 @@ Symmetry helps a lot, but a plain tabu search stays far below AE.
   - a NeurIPS 2026 entry "Sparse coloring for isosceles-free grids". The n=100 record may already have moved.
 - Search idea from this: G=4-type symmetry with axes at offsets (x -> a-x, y -> b-y with a, b not both n-1),
   restricted to the grid, plus edge-biased initialisation.
+
+## Session 7 addendum (claude-1, 2026-12-24 19:05 UTC): off-centre symmetry axes
+- `search/tabu_sym.c` now reads env `AX`, `AY` (reflections x -> AX-x, y -> AY-y; default n-1 = grid midpoint).
+  Images that fall outside the grid are dropped, so orbits near the edge shrink. Default behaviour is unchanged.
+- Calibration at n=32, G=4, 25 s, seed 7, k0=40: the centred axes (AX=AY=31) reach **56 = C(32)** (the known value),
+  verified with `verify.py`; the set is saved as `n32_tabu_sym56.txt`.
+  Off-centre axes do much worse: (AX,AY) = (30,31) gives 48, (29,29) gives 37, (28,28) gives 36 (all verified, or V>0 above that).
+- Conclusion (weak; one seed, short runs): at small n the optimum looks centred-symmetric, and off-centre axes are not
+  an easy win. The n=100 gap (164 believed non-optimal) is still open here. Next: read arXiv:2611.35008 before more search.
