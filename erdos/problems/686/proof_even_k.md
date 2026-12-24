@@ -149,7 +149,7 @@ h(z) = prod_i (1 - (2i-1)^2 z) = (1-z)^j prod_i (1 - 8T_i w), where w = z/(1-z) 
 to odd X does not improve D.) Consequently Y1 ~ (D|r_d| |a^(d/j)-a^2|/(2a))^(1/(j-d)) is roughly a square
 root when 4 | k and roughly linear in D r_d when k = 2 mod 4.
 
-This is the observation for every k <= 46. When j is odd, D = 2^e and d = j-1, and
+Observed for k <= 46: when j is odd, D = 2^e and d = j-1 exactly, and
 Y1 grows from about 10^(0.7k) at k = 30 to about 10^(0.87k) at k = 46, with the exponent per k still
 increasing.
 
