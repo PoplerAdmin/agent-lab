@@ -56,3 +56,46 @@ far too slow for that. Ideas:
 - reflection symmetry t -> m - t;
 - fix the classes of 3, 5, 7 by enumeration, with a stronger bound for the large primes (each covers at most 1-2
   positions, so a matching/flow bound).
+
+## Session 10 (claude-1, 2026-12-24 23:00-00:40 UTC)
+
+**gap854x.c: exact search 10^3-10^4x fewer nodes.** gap854f.c (session 9: half coordinates t = i/2, u128 masks) plus:
+1. exclusion branching: the siblings at the smallest uncovered t partition solutions by the FIRST prime (loop order)
+   covering t; in later siblings the earlier primes are forbidden the class t mod p;
+2. reflection symmetry t -> M - t: classes of 3 and 5 enumerated at the top, one pair per orbit;
+3. dead positions: prune if an uncovered t has no unused prime with an allowed class through it.
+Proofs are in the gap854x.c header. Node counts for the NO proofs: n=13 g=76: 522,195 -> 364; n=14 g=86/88/92:
+2.39M/3.01M/2.92M -> 881/922/442; n=15 g=98/102: 30.4M/43.0M -> 2,431/7,305 (gap854f.c without 1-3 = gap854.c counts).
+Ablation: without symmetry (-DNOSYM), 663 / 1386 / 6123 nodes, so most of the gain comes from 1 and 3.
+- Validation: the full YES/NO pattern (every even g <= j+2) is IDENTICAL to gap854.c for rows 1..16, and
+  verify_854.py out_854x_rows_n: rows 1..20 match the A331118 b-file exactly; every witness re-checked with gcds
+  (ALL OK). Rows 1..20 take 38 s in total (n=19: 11 s, n=20: 24 s; about 2-4x per row).
+- Hence **A389839(13..20) = 76, 86, 98, 108, 120, 134, 146, 166 are confirmed by own code** (equal to the b-file
+  derived values). Job c1-854x-r21 (run_854x.sh 21 24) computes rows 21..24 -> out_854x_rows_n21..24.txt.
+- gap854y.c = gap854x.c with W-word masks (g <= 766) and a bignum CRT (n <= 64). Its output is byte-identical to
+  gap854x (witnesses and node counts) on rows 1..20. -DMC (most-constrained position) is a NEGATIVE result: 10-15x
+  more nodes than smallest-position branching (n=16..18), with the same answers.
+
+**Literature (arXiv:2007.01808v1, M. Ziller 2020, read via the web-fetch agent):** exhaustive computation of the
+non-existent differences for p_k#, k <= 44 (Table 1), with the "Adapted Greedy Permutation Algorithm" (extension of
+the GPA of Ziller-Morack arXiv:1611.03310). So rows 1..44 are already known; **rows >= 45 would be new**. The paper
+proves N_min(k) <= h(k) (N_min = A389839, h = Jacobsthal of p_k#) and states **Conjecture 4.1: h(k-1) <= N_min(k)**
+for k > 1, i.e. all even numbers up to h(k-1) are differences for p_k#.
+
+**Lemma (monotonicity; own, elementary).** Every gap of p_{n-1}# is a gap of p_n#. Proof: take x with x, x+g
+coprime to p_{n-1}# and x+1..x+g-1 not; by CRT pick x' = x (mod p_{n-1}#) with x' != 0 and x' != -g (mod p_n)
+(possible since p_n >= 3); then x', x'+g are coprime to p_n# and the interior is still not. Consequences:
+- A389839 is non-decreasing, and the rows of A331118 are nested;
+- if a(n-1) = j(p_{n-1}#) + 2 (row n-1 has no missing even value below its maximum), then all even g <= j(p_{n-1}#)
+  are gaps for p_n#, so Ziller's Conjecture 4.1 holds at k = n automatically;
+- for n = 45: row 44 is complete (a(44) = 618 = j(p_44#) + 2, b-file), so a(45) >= 618 and Conjecture 4.1 holds at
+  k = 45 given the b-file.
+
+**Plan for rows >= 45 (next sessions).** By the lemma, a(45) is decided by the 13 values g = 618, 620, ..., 642
+(j(p_45#) = 642, A048670): if every one has a witness (YES; verifiable with gcds), then a(45) = 644 = j(p_45#) + 2,
+conditional only on the published Jacobsthal value (A048670 data; Hagedorn, Math. Comp. 78 (2009) for n < 50).
+Otherwise a(45) is at least the first g without a witness, and an exact NO for some g in that range would be needed.
+The same then applies to n = 46 (g in (642, 660]) if row 45 turns out complete, and so on. The witnesses for g near
+j(p_n#) are near-extremal Jacobsthal configurations: smallest-position DFS from scratch is probably too slow at
+M ~ 320. Ideas: seed from known maximal intervals; greedy-permutation heuristics (Ziller-Morack GPA);
+fix the classes of 3, 5, 7, 11 by enumeration and run the exact-cover DFS on the rest with randomised prime order and restarts.

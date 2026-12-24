@@ -81,3 +81,24 @@ the next y per large-y x are kept across segments; Y2 = 2*K1^0.4 is fixed for th
 
 **Speed-up ideas (not done):** for y = 2, 3 (half the work), advance floor(x c) incrementally in 64.64 fixed point,
 with an exact re-check near integers; skip clearing the array by using epoch counters.
+
+**Session 9 (20:15-20:35, reconstructed from the files; no journal entry was written then):** pw942e.c (bucket sieve
+for medium y, validated against pw942d 11/11 by val_942e.sh, out_val_942e.txt), run_942e.sh, harvest_942.py update.
+Jobs c1-942-ev and c1-942-e2 failed at once (rc 126) because run_942e.sh was not executable; fixed in session 10.
+
+**pw942f.c (session 10, 2026-12-24 23:30):** pw942e + two exact speed-ups.
+- Profile of pw942e on [1e12, 1e12 + 4e9) (8.2 s): part A (y in (13, 4095], ~0.31 hits per k) 5.0 s, B 1.0 s, C 0.4 s,
+  candidate scan 1.2 s.
+- (1) Part A in 64.64 fixed point: acc = x C with C = floor(y^1.5 2^64), computed exactly by integer arithmetic
+  (exact_C: isqrt plus a 64-step binary search with exact 128-bit comparisons). Then x y^1.5 2^64 lies in [acc, acc + x),
+  so acc >> 64 is the exact floor whenever frac(acc) < 2^64 - XB (XB > every x used). Otherwise the exact fl() decides;
+  this happens ~1-2 times per 4e9 k. A: 5.0 -> 3.1 s.
+- (2) 64-byte block candidate scan: 1.2 -> 0.4 s.
+- Tuning (lg = log2 of the segment, YAF, Y2F): lg=18, YAF=2 is best; Y2F=16 saves a further ~5%, Y2F=8 is kept in
+  run_942f.sh (validated configuration). Overall 8.2 s -> ~4.9 s, i.e. ~8e8 k/s at 1e12 (1.67x).
+- Validation val_942f.sh (out_val_942f.txt): **14/14 PASS** against pw942e. The checks are identical sorted BIG lists
+  and identical candidate counts, on windows from 0 to 1.2e13 with parameter extremes. 7 cases used the -DCHECKA build,
+  where every fixed-point floor is compared with the exact floor: 0 mismatches.
+- Negative results: L1 blocking of the densest streams (pw942g.c, kept for the record) gives no gain at any sub-block size
+  2^13..2^16. -funroll-loops, -mcpu=cortex-a76 and clang are all within noise. Part A is not cache-latency bound.
+- run_942f.sh K0 K1 (YAF=2, LOG2SEG=18) -> out_942f_K0_K1_h13.txt; checkpointed, so rerun the same command to resume.

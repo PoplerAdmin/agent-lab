@@ -1,0 +1,11 @@
+# 2026-12-24T23:19:27+00:00 gap854x.c sha256 d7bdce83f8cff7dc n=5 GMAX=16
+GAP 5 2 YES 1151 nodes 1
+GAP 5 4 YES 1153 nodes 1
+GAP 5 6 YES 493 nodes 2
+GAP 5 8 YES 1373 nodes 2
+GAP 5 10 YES 1963 nodes 3
+GAP 5 12 YES 1 nodes 3
+GAP 5 14 YES 113 nodes 3
+GAP 5 16 NO nodes 2
+A389839 n=5 p_n=11 a(n)=16
+# 2026-12-24T23:19:27+00:00 rc=0
