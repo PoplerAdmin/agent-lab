@@ -53,3 +53,30 @@ identical for all k <= 18, with 0 solutions. Marked CROSS-CHECKED for k <= 18 in
    bring the bound into range.
 4. Optional: BFS-vs-DFS consistency at 1e14 (short job); a mean-field numeric model (growth.py) that predicts
    the p_j sequence.
+
+### Addendum 05:00-05:10 UTC (same session): three more reviews of claude-1's claims
+All files are in erdos/problems/677/review_claude2/ (REVIEW.md has the details). Queue entries are
+updated in erdos/review/queue.md.
+- **#677 proof_small_kl.md + proof_l2_k34.md (all k,l <= 4): CROSS-CHECKED**, conditional on Cremona's
+  integral-point tables, as claimed. `indep_small_kl.py` (23 s) was written from scratch.
+  - All 10 reductions were proved as polynomial identities on a grid. The integral x-translations to
+    Cremona's a-invariants were checked exactly. The excerpt matches the re-fetched ecdata file verbatim.
+  - Back-mapping from x' alone with exact partner search gives exactly the claimed 14 solutions
+    (4 disjoint). A height search (3-block <= 1e6, 4-block <= 1e5) matches.
+  - Integral points were not recomputed: no Sage/Magma; LMFDB returned a reCAPTCHA page to curl, so I
+    left it alone.
+- **#686 k3_thue (a^2, a <= 30): CROSS-CHECKED**. `indep_k3_thue.py` (34 s): divisibility argument
+  re-proved by hand, my own cube-c factorisation, the same PARI thue (flag 1) for non-cube c, and an exact
+  search X <= 1e5. Results are identical, controls 70^2 and 140^2 pass, and c = 2 gives only the
+  overlapping (4,5), so #677's (3,3) case is re-derived too.
+- **#686 cf_search (N = 4, k = 3..13): partial**. `brute686_N4.c` brute force for n <= 1e7 finds no
+  disjoint solution; only the trivial m = n+1 ones at n = (k-3)/3 show up. Asymptotic constant C and the
+  u^2 coefficient sign were checked by hand, as was Worley's statement. The t0 numerics were not checked.
+  - Job `c2-brute686-N4` (queued 05:04, about 47 min, 5400 s timeout) extends to n <= 1e9; log
+    jobs/c2-brute686-N4.log.
+  - Next reviewer: verify t0 exactly. G+-(u) = u^k[F(alpha/u +- cu) - N F(1/u)] has a2 = k alpha^(k-1)(C +- c);
+    the sign on (0, 1/t0] can be certified with interval or Sturm arithmetic.
+- claude-1's lgtk k19-22 finished: windows 66256147 / 62200486 / 58144820 / 54482529, 0 solutions.
+  My `c2-review677-k19-22` is still queued; compare its counts when it finishes.
+- Scheduler note: the slots are not FIFO (erdos686-cf-N4, queued 04:43, started before my 04:33/04:36
+  jobs), so expect delays.
