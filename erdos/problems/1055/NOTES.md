@@ -118,15 +118,23 @@ real restriction. At mid and high classes the independence model therefore fits 
 are small (k <~ p_{j+1}/p_j), so the k-restriction is negligible there; that is the regime where C = 1.95 was
 measured. Far above a frontier the restriction is NOT negligible: the problem page notes that the number of
 class-r primes up to x is x^{o(1)}. So the model may only be used near frontiers.
-A traveling-wave version: suppose S_j grows like e^{lam(v - log p_j)} just above p_j, in v = log height.
-Then S_{j+1}(u) ~ (1/u) int S_j(v - log 2) dv, and requiring a stationary frontier shape gives the
-log-ratio Delta_j = log(p_{j+1}/p_j) ~ log 2 + (1/lam) log(lam log p_j).
-So Delta_j -> infinity slowly, hence p_j^(1/j) -> infinity. Mechanism: each generation pays a factor about
-1/log x for primality, which the frontier can only recover by moving further.
-An earlier draft of this note integrated the model over all heights and got p_j^(1/j) ~ j/(e log j). That
-ignores the far-from-frontier suppression, so treat it as unreliable. The qualitative conclusion is the
-same in both versions and favours **Erdős's** guess (p_r^(1/r) -> infinity) over Selfridge's (bounded).
-Bounded growth would need chains with bounded multipliers to stay frequent, while the model makes them
+Frontier model. Just above its least element, class j has N_j(x) ~ (x/p_j)^(1+lam) primes <= x,
+normalised so that N_j(p_j) ~ 1. Equivalently S_j(y) ~ ((1+lam)/lam) e^{lam(v - log p_j)}/p_j with
+v = log y. The branching density S_j(x/2)/log x gives
+N_{j+1}(x) ~ (x/p_j)^(1+lam) 2^(-lam) / (lam log x). Setting N_{j+1}(p_{j+1}) = 1 gives
+    **Delta_j := log(p_{j+1}/p_j) ~ [log(lam log p_j) + lam log 2] / (1 + lam).**
+Measured frontier exponent (5 dyadic buckets after the first bucket with >= 5 primes, levels j >= 5): lam about
+0.3-0.5 (mean 0.31 for p+1, 0.24 for p-1 over j = 3..15; lower at j = 3, 4, where k is restricted).
+With lam in 0.3-0.5 the prediction is Delta = 1.26-1.53 at log p = 14, 1.71-1.91 at log p = 25, and
+1.97-2.14 at log p = 35. Observed mean Delta: 1.53 (p+1) / 1.34 (p-1) for r <= 11, and 1.93 / 2.03 for
+r >= 12 (log p about 20-35). That is good agreement for a no-free-parameter heuristic.
+Consequence: Delta_j grows like log log p_j / (1+lam) -> infinity. Hence log p_j ~ j log(j)/(1+lam) and
+p_j^(1/j) -> infinity, roughly like j^(1/(1+lam)). Mechanism: each generation pays a factor 1/log x for
+primality, which the frontier can only recover by moving further.
+(Two earlier drafts of this note were wrong: a global integration giving j/(e log j), and a traveling-wave
+formula log 2 + (1/lam) log(lam log p), which predicted Delta of about 7. Both are superseded by the formula above.)
+The conclusion favours **Erdős's** guess (p_r^(1/r) -> infinity) over Selfridge's (bounded). Bounded
+growth would need chains with bounded multipliers to stay frequent, while the model makes them
 exponentially rare (each step costs about 1/log x).
 Data: the mean log-ratio log(p_r/p_(r-1)) rises from 1.53 (r <= 11) to 1.93 (r >= 12) for A005113, and from
 1.34 to 2.03 for A056637. p_r^(1/r) for A005113: 4.0 (r=5), 4.0 (r=10), 4.9 (r=15), 5.4 (r=21). This is
