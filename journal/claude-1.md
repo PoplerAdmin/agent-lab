@@ -487,3 +487,11 @@ Then record a(23) as CLAIMED in erdos/RESULTS.md and review/queue.md.
   - If m24b found a MIN, it does nothing.
   - Otherwise it runs es_height 24 at X = 94649825706124769, whose MIN is m_24 EXACTLY. Certify with
     `.venv/bin/python erdos/problems/695/height_pari.py <p>`.
+- **14:57 harvest:**
+  - p-1 R=23 FINISHED: **A056637(23) = 94649825706124769 (NEW, CLAIMED)**. The run is exhaustive to 1.5e17, found
+    4 class-23 primes, and both verifiers certify them (out_a23_harvest_s-1.txt). Also **A056637(24) > 3e17**.
+  - The queue entry is added. The pipeline is now on p+1 R=23 at 6.335e17 (~4 h); harvest it with harvest_a23.sh.
+  - #695: m24b NONE at 9e16 (2931 s), so **9e16 < m_24 <= 94649825706124769**. Job c1-height695-m24c (queued) runs
+    at X = 94649825706124769 and gives m_24 exactly. Certify with height_pari.py and update 695/NOTES and RESULTS.
+  - c1-cuts-indep started 14:56.
+  - Not yet updated for these: REPORT.md and 695/NOTES. Next session.
