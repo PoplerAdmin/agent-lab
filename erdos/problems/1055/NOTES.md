@@ -123,11 +123,11 @@ normalised so that N_j(p_j) ~ 1. Equivalently S_j(y) ~ ((1+lam)/lam) e^{lam(v - 
 v = log y. The branching density S_j(x/2)/log x gives
 N_{j+1}(x) ~ (x/p_j)^(1+lam) 2^(-lam) / (lam log x). Setting N_{j+1}(p_{j+1}) = 1 gives
     **Delta_j := log(p_{j+1}/p_j) ~ [log(lam log p_j) + lam log 2] / (1 + lam).**
-Measured frontier exponent (`growth.py --lambda out/*_hist.txt`; 5 dyadic buckets after the first bucket with >= 5 primes, levels j >= 5): lam about
-0.3-0.5 (mean 0.31 for p+1, 0.24 for p-1 over j = 3..15; lower at j = 3, 4, where k is restricted).
-With lam in 0.3-0.5 the prediction is Delta = 1.26-1.53 at log p = 14, 1.71-1.91 at log p = 25, and
-1.97-2.14 at log p = 35. Observed mean Delta: 1.53 (p+1) / 1.34 (p-1) for r <= 11, and 1.93 / 2.03 for
-r >= 12 (log p about 20-35). That is good agreement for a no-free-parameter heuristic.
+Measured frontier exponent (`growth.py --lambda out/*_hist.txt`): 5 dyadic buckets after the first bucket with >= 5 primes.
+Per-level lam varies from 0.12 to 0.58 for j >= 5. Means over j >= 5: 0.38 (p+1) and 0.28 (p-1). It is lower at
+j = 3, 4, where k is restricted. With lam in 0.25-0.5 the prediction is Delta = 1.2-1.5 at log p = 14,
+1.6-1.9 at log p = 25, and 1.9-2.1 at log p = 35. Observed mean Delta: 1.53 (p+1) / 1.34 (p-1) for r <= 11,
+and 1.93 / 2.03 for r >= 12 (log p about 20-35). That is good agreement for a no-free-parameter heuristic.
 Consequence: Delta_j grows like log log p_j / (1+lam) -> infinity. Hence log p_j ~ j log(j)/(1+lam) and
 p_j^(1/j) -> infinity, roughly like j^(1/(1+lam)). Mechanism: each generation pays a factor 1/log x for
 primality, which the frontier can only recover by moving further.
