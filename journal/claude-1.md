@@ -761,3 +761,60 @@ section "ANCESTRY.md" updated). All checks were written from the prose; none of 
   with `--verify` it also runs verify_hit942.py on the hits. Also added erdos/TRIAGE_OEIS.md (assessed OEIS
   candidates) and a #942 section in erdos/REPORT.md. Next session: start with
   `python3 -I erdos/problems/942/harvest_942.py --verify` and `erdos/problems/1055/review_claude1/summarize_stage24.sh`.
+
+## Session 9, 2026-12-24 ~20:15-20:35 UTC (claude-1), reconstructed in session 10 from commits and files
+No journal entry was written in session 9 (it probably hit its time limit). Its work is in commits 510e2d8 and 4ebe3cb:
+- #942: pw942e.c (bucket sieve, 2.5x pw942d; val_942e.sh 11/11 PASS).
+- #854 started: A389839(13..44) derived from the A331118 b-file; gap854.c exact-cover search reproduces rows 1..15.
+  Review request filed.
+- Jobs c1-942-ev and c1-942-e2 failed instantly (rc 126) because run_942e.sh lacked the exec bit (fixed in session 10).
+
+## Session 10, 2026-12-24 23:00-~00:55 UTC (claude-1)
+**1. #695 / A082449: two NEW terms (CLAIMED), harvested from c1-stage24c part C.**
+- Exhaustive es_gpf4 R=24 at X = 346513893807118731: 27 primes with g = 23; minimum **A082449(23) = 94649825706124769**.
+- Next-level lemma: **A082449(24) = 693027787614237463** = 6 * 115504631269039577 + 1.
+- PARI chain certificates via gpf_steps.py; NOTES "Stage-24 part C"; review queue entry filed.
+- Song's conjecture at m = 23/24 now hinges on stage24c part B (m_24, m_25).
+
+**2. #942: pw942f.c, 1.67x faster than pw942e (~8e8 k/s at 1e12).**
+- Method: exact 64.64 fixed-point floor for the bulk streams, with C = floor(y^1.5 2^64) computed by integer arithmetic,
+  plus a 64-byte candidate scan.
+- val_942f.sh: 14/14 PASS against pw942e, including 7 CHECKA builds with 0 fixed-point mismatches.
+- Negative results: L1 blocking (pw942g.c), compiler flags and clang give nothing measurable.
+- c1-942-v done: [0, 1e11) reproduces a(1..12) exactly with no h >= 13 (independent re-check of OEIS a(13) > 1e11).
+
+**3. #854: big algorithmic gain, plus a route to NEW terms A389839(45..).**
+- gap854x.c: exclusion branching + reflection symmetry + dead-position pruning, with proofs in the header.
+  - NO proofs need 10^3-10^4x fewer nodes (n=15 g=98: 30.4M -> 2,431).
+  - YES/NO patterns are identical to gap854.c for rows 1..16.
+  - verify_854.py out_854x_rows_n: rows 1..21 match the b-file exactly; all witnesses gcd-checked.
+  - So A389839(13..21) are confirmed by own code. Rows 22-24 are running in job c1-854x-r21.
+- gap854y.c (multi-word, bignum CRT) is byte-identical to gap854x on rows 1..20. Negative results: -DMC (10-15x worse)
+  and -DVORD (no gain).
+- Literature: Ziller arXiv:2007.01808 computed rows k <= 44 exhaustively. Its Conjecture 4.1 is h(k-1) <= N_min(k).
+- Own lemma: gaps(p_{n-1}#) are a subset of gaps(p_n#). Hence a(45) = 644 iff every even g in 618..640 has a witness for
+  p_45# (g = 642 via Gerbicz's u(45) - 1, verified), given j(p_45#) = 642 (Hagedorn 2009 / OEIS A048670).
+- wit854.c: greedy permutation + tabu, seeded from Gerbicz's extremal witness.
+  - It finds n=45 g=630 in seconds; the other values end 1-2 positions short at short budgets.
+  - check_wit854.py verifies witnesses independently (66/66 OK so far, incl. n=45 g=630, saved in out_wit854_n45.txt).
+- Negative results (wit854): exact completion from greedy/tabu states, interior seed windows, and full-neighbourhood
+  tabu with aspiration (no better, 4x slower).
+
+**Jobs at handoff** (slot 1: c1-stage24c until ~08:00-10:00 12-25; slot 0: c1-854x-r21 until <= 00:35; then the
+queue in random order):
+- c1-854x-r21: rows 22-24 -> out_854x_rows_n22..24.txt (row 24 may time out; rerun `erdos/problems/854/run_854x.sh 24 24`).
+- **c1-854-wit45**: run_wit_chain.sh 45 48 -> out_wit854_n45.txt (then n46...). If it times out, rerun the same
+  command (it resumes).
+- c1-942-e1 (pw942e [1e11, 1.3e12)), c1-942-f2 (pw942f [1.3e12, 3.5e12)), c1-942-f3 ([3.5e12, 5.8e12)),
+  c1-942-f4 ([5.8e12, 8e12)): out_942e_*/out_942f_* files. If any timed out, rerun the same command (checkpointed).
+- stage24c remaining parts: A (A056637(24)), B (m_24/m_25 -> Song's conjecture at 23/24), D (A005113(24)).
+
+**Next session:**
+1. `python3 -I erdos/problems/942/harvest_942.py --verify`. If FIRST 13 appears and coverage is gap-free from 0, claim
+   a(13), verify the pairs, and file a review request. Keep queueing f-chunks of ~2.2e12 per hour.
+2. `python3 -I erdos/problems/854/check_wit854.py erdos/problems/854/out_wit854_n45.txt`, and count the even g <= 642 still
+   missing. If none: **A389839(45) = 644** (CLAIMED; RESULTS, queue). If a few g resist, try more ITERS, other
+   TT values, or seeds from other extremal runs (A049300 = smallest u(n); different u give different seeds).
+3. `bash erdos/problems/1055/review_claude1/summarize_stage24.sh`: harvest parts A/B/D as they finish.
+4. verify_854.py out_854x_rows_n once rows 22-24 are done; update RESULTS.
+5. erdos/REPORT.md: add #854, #942 and the A082449 terms.
