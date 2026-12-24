@@ -81,7 +81,9 @@ so (i) and (ii) read: r != 0 and s > D y^(j-d) |r|.
   rational bounds from an integer j-th root, and the square roots are rounded outward.
 - Every monomial xi^e y^f is evaluated on the box using monotonicity (xi > 0, y >= 0). No floating point
   is used anywhere in the certificate.
-- Y1 is found by trying powers of 2 and then refining by factors of 7/8. Only the reported Y1 is certified.
+- Slow mode (the original certificate; `find_Y1` / `certify_from`, option `slow` of runge_sweep.py):
+  Y1 is found by trying powers of 2 and then refining by factors of 7/8. Only the reported Y1 is
+  certified.
 - **Fast mode** (`certify_single` / `find_Y1_fast`, the default in runge_sweep.py since 08:45): a single
   box y in [0, 1/Y1] already covers all Y >= Y1, because the xi-box of certify_box depends only on y_hi
   and monomials are bounded monotonically over [0, y_hi]. Y1 is searched upward from a leading-order
@@ -113,7 +115,8 @@ nearly tight.
 - Otherwise it calls `cf_search.search(k, a^2, 1, D, 2000)` with D chosen so that QMAX = isqrt(10^D)/10^10
   >= Y1 (asserted). This finds every solution with t = Y <= QMAX and m >= n+k.
 
-N = 4 results (`out_runge_N4_k2-20.txt`, `out_runge_N4_k22-46.txt`):
+N = 4 results (`out_runge_N4_k2-20.txt`, `out_runge_N4_k22-46.txt`, `out_runge_N4_k48-76.txt`,
+`out_runge_N4_k78-84.txt`; fast-mode re-run of k <= 46: `out_runge_N4_k2-46_fast.txt`):
 
 | k | Y1 (certified) | search below Y1 | solutions (n,m) found |
 |---|---|---|---|
@@ -177,9 +180,15 @@ Build with `gcc -O3 -march=native -o brute_even brute_even.c -lm`; run with `bru
     .venv/bin/python erdos/problems/686/runge_sweep.py A 2 20       # N = A^2
     .venv/bin/python erdos/problems/686/runge_even.py k a [brute_limit]   # one case, prints Y1 details
 
-Jobs (queued 2026-12-24 08:15):
-- `erdos686-runge-N4-k48-400`: N = 4, even k = 48..400.
-- `erdos686-runge-squares-a2-100-k30`: N = a^2, a = 2..100, even k <= 30.
+    .venv/bin/python erdos/problems/686/runge_sweep.py 2 22 46 2000000 slow   # original 63-box certificate
+    .venv/bin/python erdos/problems/686/runge_sanity.py 2 4 46   # numerical consistency check (not a proof)
+    gcc -O3 -march=native -o brute_even erdos/problems/686/brute_even.c -lm && ./brute_even 14 2 51380224
+
+Jobs (queued 2026-12-24; logs in jobs/):
+- `erdos686-runge-N4-k86-400`: N = 4, even k = 86..400, fast mode, 8 h cap. It replaces
+  erdos686-runge-N4-k48-400, which was cancelled before it started, since k <= 84 was done interactively.
+- `erdos686-runge-squares-a2-100-k30`: N = a^2, a = 2..100, even k <= 30 (fast mode).
+- `erdos686-cf-N4-odd31-101`: a search only, for odd k = 31..101 at height 10^140 (cf_search).
 
 ## What a reviewer should check
 1. The identity and the integrality of Delta and S (D*G in Z[Z]; a is an integer).
@@ -188,5 +197,7 @@ Jobs (queued 2026-12-24 08:15):
    [Y1, inf).
 4. The `brute` loop bounds (n <= (Y1-k-2)/2 is equivalent to Y < Y1) and the m pointer.
 5. Ideally an independent re-implementation of the Y1 bound, even a cruder (larger) one, for a few k.
-   Also an independent brute force below Y1 for k = 14 (n <= 2.6*10^7) and k = 24 (n <= 3.4*10^7), so
-   that those two cases do not depend on cf_search.
+6. `brute_even.c` (by the claimant) covers k = 14 and 24 below Y1. An independent brute force by the
+   reviewer would be better, as would checking its floating-point error analysis.
+7. Lemma D (integrality of G when 4 | k). It is not needed for correctness, since D is computed
+   exactly, but it explains the Y1 pattern.
