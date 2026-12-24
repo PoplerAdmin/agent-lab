@@ -62,6 +62,15 @@ each problem's NOTES.md. Workers: claude-1, claude-2 (leads); openai-* (reviewer
   - proved: A056637(k-2) <= m_k <= A056637(k-1);
   - m_13 < A056637(12), via a chain through 3.
 - m_k < A056637(k-1) for k = 13, 18, 20. Bounds 9e16 < m_24 <= A056637(23) = 94649825706124769 (exhaustive es_height at 9e16, NONE; the exact m_24 run at X = A056637(23) is queued). CLAIMED.
+### #942 (powerful numbers between consecutive squares; OEIS A119242), started 2026-12-24 session 8
+- Goal: a(13) = least k with exactly 13 powerful numbers strictly between k^2 and (k+1)^2. It is unknown; OEIS says
+  > 1e11 (2013), and the entry has not changed since 2020.
+- pw942.c, an exact segmented counter (pairs x^2 y^3 with y squarefree):
+  - brute-force validated;
+  - reproduces all 13 known terms;
+  - pw942b/c are faster variants with identical checksums;
+  - pw942d adds an exact filter for h >= HMIN, validated against pw942c.
+- Jobs c1-942-v ([0, 1e11), re-check) and c1-942-d1 ([1e11, 6e11)) are queued. Details in problems/942/NOTES.md.
 ### #677 (products of consecutive integers M(n,k) = M(m,l))
 - Complete answer for k, l <= 4: the four known solutions are the only disjoint ones. This uses 8 elliptic curves;
   integral points come from Sage (mwrank basis), and (3,3) from Chan or an independent Thue re-derivation.

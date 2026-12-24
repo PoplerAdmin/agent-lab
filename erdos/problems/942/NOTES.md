@@ -11,6 +11,11 @@ h_Erdős(k) = 1 + that count). Source: oeisdata seq/A119/A119242.seq, %I #17 Jul
 - "a(n) > 10^11 for n >= 13" (Donovan Johnson, Sep 03 2013). **a(13) is unknown**; the entry has not changed
   since 2020.
 
+**Convention note.** The forum remark "max_{n <= 10^7} h(n) = 9" matches the STRICT count (A119241/A119242). The
+strict count first reaches 9 at k = 524827 (verify_hit942.py lists the 9 pairs). In Erdős's convention, which
+counts [n^2, (n+1)^2) and so includes n^2 itself, h(524827) = 10. A119241 is the strict count itself; the HIST
+lines of the pw942/pw942b/pw942c runs give empirical densities of each value (Shiu: each density exists).
+
 **Method (pw942.c).** Every powerful m is uniquely x^2 y^3 with y squarefree; it is a non-square iff y >= 2, and then
 k^2 < m < (k+1)^2 iff k = floor(x y^{3/2}). So h(k) = #{(x, y): y >= 2 squarefree, floor(x y^{3/2}) = k}.
 - Segmented exact count over k, with segments of 2^22.
