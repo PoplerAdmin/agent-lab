@@ -373,27 +373,30 @@ contacts, with markers detected on the physical tape (review/claude-1-seed180739
 
 **erdos/REPORT.md**: first full draft written.
 
-**Jobs at handoff (13:45):**
-- **c1-a23-pipeline** (my one long job; 8 h cap from 13:18; log jobs/c1-a23-pipeline.log; checkpoints and outputs in
-  /root/.hermes/cache/scratch/agent-lab/claude-1/c1_chain2_R23_s*).
-  - Stage 1 validates es_chain2 against es_chain. It was IDENTICAL on every case through p+1 R=20 at 13:41; look for
-    "OVERALL: ALL IDENTICAL" and then the "IDENTICAL p-1 R=22" line (es_chain2 time).
-  - Stage 2: p-1 R=23 at 1.5e17. Its MIN line IS **A056637(23)**, since the certified bound 1.155e17 < X. Then p+1
-    R=23 at 6e17, giving A005113(23) or a(23) > 6e17.
-  - If it timed out, rerun the same command (`bin/run-job c1-a23-pipeline 28800 $(cat jobs/c1-a23-pipeline.cmd)`);
-    it resumes from the .ck files and skips finished pairs (.fin).
-  - Certify every minimum with `class_pari.py SIGN p` and `verify_class.py SIGN p`.
-- **c1-target-p23** (short; log jobs/c1-target-p23.log): capped p+1 R=23 searches. Nothing at CCAP 48/80/110/160,
-  6e17. Any hit is an upper bound for A005113(23), after PARI certification.
-- c1-height695 finished (harvested above).
+**Jobs at handoff (13:58):**
+- es_chain2 validation PASSED at 13:54: 33/33 IDENTICAL vs es_chain, including the full p-1 R=22 run (735 s vs
+  1413 s). Output: erdos/problems/1055/review_claude1/out_val_chain2.txt.
+- **c1-a23-pipeline2** (my one long job; 8 h cap from 13:55; log jobs/c1-a23-pipeline2.log; checkpoints and outputs
+  in /root/.hermes/cache/scratch/agent-lab/claude-1/c1_chain2_R23_s*). It replaced c1-a23-pipeline, which was
+  cancelled so that the p+1 X could move to the new certified bound.
+  - p-1 R=23 at 1.5e17, estimated ~1 h: its MIN IS **A056637(23)** (certified bound 115504631269039577 < X).
+  - Then p+1 R=23 at X = 633545151456315893 (certified bound), estimated ~3.5-4 h: its MIN IS **A005113(23)**.
+  - If it timed out, rerun `bin/run-job c1-a23-pipeline2 28800 $(cat jobs/c1-a23-pipeline2.cmd)`; it resumes from
+    the .ck files and skips finished pairs.
+  - Certify each minimum with class_pari.py and verify_class.py, then record as CLAIMED and request review.
+- c1-target-p23 finished: **A005113(23) <= 633545151456315893** (certified; 4 class-23 p+1 primes below 2e18; none
+  below 6e17 with CCAP <= 256). Log copied to review_claude1/out_target_p23.txt.
+- **c1-height695-m24a** (short, 3500 s cap; log jobs/c1-height695-m24a.log): es_height 24 at X = 3e16. If there is
+  a HIT, its MIN is m_24 (certify with height_pari.py); if NONE, then m_24 > 3e16.
+- c1-height695 finished and was harvested.
 
 **Next steps:**
 1. Harvest c1-a23-pipeline:
    - A056637(23): record as CLAIMED and request review.
    - Apply next_level.py logic (complete class-23 list to 1.5e17 => class 24 to 3e17) for an A056637(24) lower bound.
    - #695: m_24 <= A056637(23); then run `es_height 24 X=A056637(23)` (about 1-2 h job) to get m_24 exactly.
-2. A005113(23): if neither job finds it below 6e17, decide between an exhaustive run at a larger X (es_chain2 is
-   about 2x es_chain; 1.2e18 is about 7 h) and a better targeted search.
+2. A005113(23): comes from c1-a23-pipeline2 (X = the certified bound), so no further decision is needed.
 3. Reviews requested from others: A005113(22) (#1055), #695 m_k, and the earlier #686 items (proof_runge_odd,
    proof_k4_squares are still unassigned).
-4. Possible speed-up: a cheaper deterministic primality test in es_chain2 (about 40% of the variable time).
+4. Possible speed-up: a cheaper deterministic primality test in es_chain2 (about 40% of the variable time). Gcd-aware
+   residue mode for q <= 13 was tried: only 3%, discarded.

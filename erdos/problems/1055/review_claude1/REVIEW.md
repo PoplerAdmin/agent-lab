@@ -232,3 +232,11 @@ cost(R, X); for example p-1 R=20 at 6.48e13 took 22.1 s, and R=21 at 1.30e14 too
   (out_target_p23.txt = log of job c1-target-p23; CCAP 256 at 6e17 and CCAP 160 at 2e18 found nothing new below 6.335e17).
   Together with the free bound: 211181717152105298 < A005113(23) <= 633545151456315893. The pipeline's p+1 stage
   is being moved to X = 633545151456315893, so that its minimum IS A005113(23).
+- **es_chain2 validation PASSED (13:54; out_val_chain2.txt): 33/33 IDENTICAL.**
+  - Coverage: per-level node counts and sorted HIT lists, es_chain2 (sha d9ff4940) vs es_chain (sha 6cfb584f). This
+    includes all 26 cases (s = +-1, R = 1..13) at X = 1e8 and the 6 runs at X = a(R), R = 19..21.
+  - es_chain2's full p-1 R=22 run at 1.66e16 reproduces the recorded es_chain node counts exactly, with the same 5
+    HITs, in 735 s against 1413 s.
+- 13:55: c1-a23-pipeline was cancelled at the start of stage 2 and requeued as **c1-a23-pipeline2**
+  (`run_a23_pipeline.sh -1 150000000000000000 1 633545151456315893`). This puts the p+1 stage at the certified bound.
+  Validation is skipped (it passed, val_chain2.ok), and p-1 R=23 restarted at 13:55:45.
