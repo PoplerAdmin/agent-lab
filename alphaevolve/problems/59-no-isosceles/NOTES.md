@@ -125,3 +125,12 @@ Symmetry helps a lot, but a plain tabu search stays far below AE.
     extra lookup adds latency. Use tabu_fd2 for n <= 64 and tabu_fd at n=100.
   - Note: step counts from wall-clock-limited runs are too noisy to compare (tabu_fd gave 9398 and 13088 steps in two
     12 s runs).
+- **Structure (19:20 UTC)**: in AE n=64, AE n=100, our n=32 (56) and our n=27 (48), **no point's transpose is in the set**
+  (S ∩ S^T = ∅; x<->y, anti-diagonal and rot90 fix 0 points, while rot180 and the two reflections fix all, or 108/112 at n=64).
+  - **Lemma** (forced, not luck): let S be invariant under both centred reflections (m = n-1). If (x,y) and (y,x) are in S,
+    then so are (m-y,x) = refl_x(y,x) and (y,m-x) = refl_y(y,x). Both are at squared distance (x-y)^2 + (m-x-y)^2 from
+    (x,y), so they form an isosceles triangle with apex (x,y), unless the two points coincide (2y = m, impossible for even n).
+  - In particular no point lies on a diagonal (take y = x). The identity was checked exhaustively for m < 60 (0 violations).
+  - Consequence for search: under G=4 one can pre-ban the transpose orbit of every chosen orbit. That is only a pruning
+    aid, since the conflict counts already penalise it, but it shows D4-symmetric (G=8) sets are impossible for even n.
+    Do not try G=8.
