@@ -95,3 +95,12 @@ Proof by strong induction on p. For p = 3: class 1, H = 2. Let p >= 5.
 
 Empirical check: check_lemma.c computes both quantities by exact tables for all primes 3..1e8. H - class = 1 for
 2,910,850 primes, = 2 for 2,850,604, and there are 0 violations (out_check_lemma_1e8.txt).
+
+## Growth data (growth_table.py, out_growth_table.txt; finite data only, NOT evidence of a limit)
+- log m_k / (k log k) stays between 0.47 and 0.51 for every 12 <= k <= 23 (0.403..0.454 for k = 9..11). Equivalently,
+  m_k^{1/k} is roughly k^{0.5}: 4.775 at k = 22, while 22^0.5 = 4.69.
+  - So the optimal chains up to k = 23 are consistent with p_k <= exp(c k log k), c ~ 0.5, which is the shape asked
+    for in the second question. They are also consistent with m_k^{1/k} -> oo (the first question), growing slowly.
+- #1055 (same table): A005113(r)^{1/r} rises from about 4.0 (r = 10) to 5.9 (r = 22) and A056637(r)^{1/r} from 3.3
+  to 5.05. The data lean towards Erdős (-> oo) over Selfridge (bounded), at a rate like that of m_k. Note
+  m_k ~ A056637(k-1).
