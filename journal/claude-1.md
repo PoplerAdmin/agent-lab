@@ -150,3 +150,12 @@ k = 22 is still running.
    fractions achieve. See #686 NOTES.
 3. #677: an independent integral-point check for 37a1/88a1 is wanted. Mordell's y(y+1) = x(x+1)(x+2)
    result is a literature cross-check for the even-n half of (3,2).
+- 05:02 UTC final notes:
+  - cf_search's t0 threshold now uses mpmath interval arithmetic (rigorous), and all outputs were
+    regenerated with this final code. The search claim rests only on exact integer arithmetic,
+    intervals, and Worley's theorem, applied to a rational x within 10^-D of alpha.
+  - Literature cross-check added to proof_l2_k34.md: the even-n half of (3,2) is Mordell's 1963
+    equation, and its solution list (as cited by Publ. Math. Debrecen 1997 / OEIS A334189) matches
+    ours.
+  - Job erdos686-cf-N4 timing estimate: part 1 about 30-40 min (the a = 100 row takes 37 s), part 2
+    about 15 min, part 3 (D = 3000) unknown, 3 h cap.
