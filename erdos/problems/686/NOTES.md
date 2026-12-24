@@ -149,6 +149,10 @@ k = 2 is solved exactly (factorisations of a^2 - 1). k = 3..6 use cf_search to h
     If that list is complete (e.g. Chabauty when rank J(C5) <= 1, which needs Magma or a genus-2 descent), the
     composition argument rules out every r divisible by 5. That covers r = 10 and 50 and odd r = 25, 35, 55, ..., so
     the open set would shrink to r whose prime factors are 2 (at most once) and primes >= 7.
+    Structure (PARI): the quintic is irreducible with Galois group F20, and genus2red gives odd conductor
+    part 3^2 * 5^5. The Frobenius charpolys are irreducible at p = 7, 11, 13, 17, 23, 29, 31 and split over
+    Q(sqrt 2) at 7 but over Q(sqrt 5) at 11. So J(C5) looks simple with no RM shortcut; the rank is unknown
+    (it needs Magma).
   - **Open:** r = 2 mod 4 with 3 not dividing r and r >= 10 (10, 14, 22, 26, ...), and odd r >= 25 with 3 not
     dividing r (job erdos686-k4-branches-r31 runs odd r <= 31). All of these have a > 1e14, by the classification above.
     - r = 8: w^2 = 4T_8(s)+5 is a quartic in z with the rational point z = 0, so it has genus 1. Its
