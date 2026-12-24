@@ -1,0 +1,20 @@
+k=2 N=4: Runge Y1=2 (~10^0, 63 boxes); brute n<=0: all (n,m)=[]
+VERDICT k=2 N=4: NOT representable
+k=4 N=4: Runge Y1=5 (~10^0, 63 boxes); brute n<=0: all (n,m)=[]
+VERDICT k=4 N=4: NOT representable
+k=6 N=4: Runge Y1=64 (~10^1, 63 boxes); brute n<=28: all (n,m)=[(1, 2)]
+VERDICT k=6 N=4: NOT representable
+k=8 N=4: Runge Y1=56 (~10^1, 63 boxes); brute n<=23: all (n,m)=[]
+VERDICT k=8 N=4: NOT representable
+k=10 N=4: Runge Y1=50176 (~10^4, 63 boxes); brute n<=25082: all (n,m)=[]
+VERDICT k=10 N=4: NOT representable
+k=12 N=4: Runge Y1=1200 (~10^3, 63 boxes); brute n<=593: all (n,m)=[(3, 4)]
+VERDICT k=12 N=4: NOT representable
+k=14 N=4: Runge Y1=51380224 (~10^7, 63 boxes); cf_search D=40 height 10^10 >= Y1: admissible (n,m)=[]
+VERDICT k=14 N=4: NOT representable
+k=16 N=4: Runge Y1=38416 (~10^4, 63 boxes); brute n<=19199: all (n,m)=[]
+VERDICT k=16 N=4: NOT representable
+k=18 N=4: Runge Y1=368293445632 (~10^11, 63 boxes); cf_search D=48 height 10^14 >= Y1: admissible (n,m)=[]
+VERDICT k=18 N=4: NOT representable
+k=20 N=4: Runge Y1=1404928 (~10^6, 63 boxes); brute n<=702453: all (n,m)=[]
+VERDICT k=20 N=4: NOT representable

@@ -77,6 +77,32 @@ k = 2 is solved exactly (factorisations of a^2 - 1). k = 3..6 use cf_search to h
 - The job script `run_cf_N4.sh` (job `erdos686-cf-N4`) first runs the table for a <= 100, k <= 10 at
   height 10^140, then the deep N = 4 sweep.
 
+## Even k: Runge bound + exhaustive search (CLAIMED, 2026-12-24 session 3): `proof_even_k.md`
+- Kovač's/IRAMBONA's expansion argument (forum; done there for k = 6, 8, 12) is made explicit and
+  certified for **every** even k. `runge_even.py` uses exact rational interval arithmetic and certifies Y1
+  such that no solution of H(X) = a^2 H(Y) has Y = 2n+k+1 >= Y1. `runge_sweep.py` then searches Y < Y1
+  exhaustively (brute force, or cf_search at height >= Y1).
+- **N = 4: not representable for any even k <= 46.** This is new for k = 10, 14, 16, 18, 20, 22..46.
+  It is elementary (brute force) for k in {2,4,6,8,10,12,16,20}, and relies on cf_search for the others.
+  Outputs: out_runge_N4_k2-20.txt, out_runge_N4_k22-46.txt.
+- **N = a^2, 3 <= a <= 35, even k <= 20:** only the k = 2 representations (a = 4j+6, plus 35^2 -> (0,48)).
+  Output: out_runge_squares_a3-35_k2-20.txt.
+- Jobs: erdos686-runge-N4-k48-400 and erdos686-runge-squares-a2-100-k30.
+- k = 5 (odd), negative result: the Jacobian of the genus-2 quotient is simple over Q
+  (k5_jacobian_split.py: the Frobenius charpoly is irreducible at p = 11, 19, 23, ...), so there is no
+  elliptic-curve shortcut. A Chabauty / Mordell-Weil sieve would need the rank of J(H). PARI's genus2red
+  gives conductor odd part 3^2 * 5^5 * 139 * 349 (2-part not computed). Parked.
+
+## Harvest of job erdos686-cf-N4 (3 h, timed out during k = 22 of part 3)
+- out_squares_table_a2-100_k2-10_h140.txt: a = 2..100, k = 2..10, height 10^140. Representations found:
+  - k = 2: a = 4j+6, plus a = 35 (0,48) and a = 99 (1,241);
+  - k = 3: a = 3, 4, 70 (70^2 -> (47,1)).
+  'rat' marks a^2 being a perfect k-th power; those cases were not searched.
+- out_cf_hard_squares_k11-30_h140.txt: a in {2,5,7,8,9,11,12,13,15,16,17,19,20,21}, k = 11..30, height
+  10^140: no solution.
+- out_cf_N4_D3000_k3-21.txt: **N = 4, k = 3..21, height ~10^1490: no solution.** Previously k <= 13 to
+  10^490.
+
 ## Next
 - k = 5 for N = 4: F(T) = 4F(t) is an irreducible plane quintic of **geometric genus 6**. Sage
   (passagemath, lab venv) gives, for F(T) - 4F(t), irreducible over Q with geometric genus 1, 3, 6, 10,

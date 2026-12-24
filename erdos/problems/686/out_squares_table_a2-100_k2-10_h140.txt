@@ -1,0 +1,99 @@
+a=2 N=4 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=3 N=9 (k>=3 complete to height 10^140) k2:- k3:[(25, 11)] k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=4 N=16 (k>=3 complete to height 10^140) k2:- k3:[(13, 4)] k4:rat k5:- k6:- k7:- k8:- k9:- k10:-
+a=5 N=25 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=6 N=36 (k>=3 complete to height 10^140) k2:[(7, 0)] k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=7 N=49 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=8 N=64 (k>=3 complete to height 10^140) k2:- k3:rat k4:- k5:- k6:rat k7:- k8:- k9:- k10:-
+a=9 N=81 (k>=3 complete to height 10^140) k2:- k3:- k4:rat k5:- k6:- k7:- k8:- k9:- k10:-
+a=10 N=100 (k>=3 complete to height 10^140) k2:[(23, 1)] k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=11 N=121 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=12 N=144 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=13 N=169 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=14 N=196 (k>=3 complete to height 10^140) k2:[(47, 2)] k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=15 N=225 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=16 N=256 (k>=3 complete to height 10^140) k2:- k3:- k4:rat k5:- k6:- k7:- k8:rat k9:- k10:-
+a=17 N=289 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=18 N=324 (k>=3 complete to height 10^140) k2:[(79, 3)] k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=19 N=361 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=20 N=400 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=21 N=441 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=22 N=484 (k>=3 complete to height 10^140) k2:[(119, 4)] k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=23 N=529 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=24 N=576 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=25 N=625 (k>=3 complete to height 10^140) k2:- k3:- k4:rat k5:- k6:- k7:- k8:- k9:- k10:-
+a=26 N=676 (k>=3 complete to height 10^140) k2:[(167, 5)] k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=27 N=729 (k>=3 complete to height 10^140) k2:- k3:rat k4:- k5:- k6:rat k7:- k8:- k9:- k10:-
+a=28 N=784 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=29 N=841 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=30 N=900 (k>=3 complete to height 10^140) k2:[(223, 6)] k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=31 N=961 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=32 N=1024 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:rat k6:- k7:- k8:- k9:- k10:rat
+a=33 N=1089 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=34 N=1156 (k>=3 complete to height 10^140) k2:[(287, 7)] k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=35 N=1225 (k>=3 complete to height 10^140) k2:[(48, 0)] k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=36 N=1296 (k>=3 complete to height 10^140) k2:- k3:- k4:rat k5:- k6:- k7:- k8:- k9:- k10:-
+a=37 N=1369 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=38 N=1444 (k>=3 complete to height 10^140) k2:[(359, 8)] k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=39 N=1521 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=40 N=1600 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=41 N=1681 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=42 N=1764 (k>=3 complete to height 10^140) k2:[(439, 9)] k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=43 N=1849 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=44 N=1936 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=45 N=2025 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=46 N=2116 (k>=3 complete to height 10^140) k2:[(527, 10)] k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=47 N=2209 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=48 N=2304 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=49 N=2401 (k>=3 complete to height 10^140) k2:- k3:- k4:rat k5:- k6:- k7:- k8:- k9:- k10:-
+a=50 N=2500 (k>=3 complete to height 10^140) k2:[(623, 11)] k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=51 N=2601 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=52 N=2704 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=53 N=2809 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=54 N=2916 (k>=3 complete to height 10^140) k2:[(727, 12)] k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=55 N=3025 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=56 N=3136 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=57 N=3249 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=58 N=3364 (k>=3 complete to height 10^140) k2:[(839, 13)] k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=59 N=3481 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=60 N=3600 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=61 N=3721 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=62 N=3844 (k>=3 complete to height 10^140) k2:[(959, 14)] k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=63 N=3969 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=64 N=4096 (k>=3 complete to height 10^140) k2:- k3:rat k4:rat k5:- k6:rat k7:- k8:- k9:- k10:-
+a=65 N=4225 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=66 N=4356 (k>=3 complete to height 10^140) k2:[(1087, 15)] k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=67 N=4489 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=68 N=4624 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=69 N=4761 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=70 N=4900 (k>=3 complete to height 10^140) k2:[(1223, 16)] k3:[(47, 1)] k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=71 N=5041 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=72 N=5184 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=73 N=5329 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=74 N=5476 (k>=3 complete to height 10^140) k2:[(1367, 17)] k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=75 N=5625 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=76 N=5776 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=77 N=5929 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=78 N=6084 (k>=3 complete to height 10^140) k2:[(1519, 18)] k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=79 N=6241 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=80 N=6400 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=81 N=6561 (k>=3 complete to height 10^140) k2:- k3:- k4:rat k5:- k6:- k7:- k8:rat k9:- k10:-
+a=82 N=6724 (k>=3 complete to height 10^140) k2:[(1679, 19)] k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=83 N=6889 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=84 N=7056 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=85 N=7225 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=86 N=7396 (k>=3 complete to height 10^140) k2:[(1847, 20)] k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=87 N=7569 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=88 N=7744 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=89 N=7921 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=90 N=8100 (k>=3 complete to height 10^140) k2:[(2023, 21)] k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=91 N=8281 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=92 N=8464 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=93 N=8649 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=94 N=8836 (k>=3 complete to height 10^140) k2:[(2207, 22)] k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=95 N=9025 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=96 N=9216 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=97 N=9409 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=98 N=9604 (k>=3 complete to height 10^140) k2:[(2399, 23)] k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=99 N=9801 (k>=3 complete to height 10^140) k2:[(241, 1)] k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=100 N=10000 (k>=3 complete to height 10^140) k2:- k3:- k4:rat k5:- k6:- k7:- k8:- k9:- k10:-
