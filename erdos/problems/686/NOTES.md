@@ -25,7 +25,8 @@ c = 16 gives (13,4), matching the forum.
 **Results** (`out_k3_squares_2-30.txt`): for N = a^2 with 2 <= a <= 30, N is representable with k = 3
 only for a = 3 (unique: m = 25, n = 11) and a = 4 (unique: m = 13, n = 4). In particular **N = 4, 25, 49,
 64, 81, ... are not representable with k = 3**. This settles the forum's open k = 3 entries for
-N = 4, 25, 49, 64, 81. For N = 4 the open k are now 5, 7, 9, 10, 11, 13, ...
+N = 4, 25, 49, 64, 81. For N = 4 the k not yet excluded (going by the forum comments I read, which may be
+incomplete) include 5, 7, 9, 10, 11, 13, ...
 Positive controls (`out_k3_positive_controls.txt`): c = 70^2 gives exactly (m,n) = (47,1), and
 c = 140^2 gives exactly (m,n) = (47,0) (that is C(50,3) = 140^2, Lucas). Both match vilc's search,
 and the method shows these are the only k = 3 representations of those N.
