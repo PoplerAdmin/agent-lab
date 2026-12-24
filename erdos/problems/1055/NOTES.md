@@ -113,7 +113,13 @@ qualitatively consistent; the constants in the asymptotic formula are not fitted
 - es_dfs also prints `bits j: ...`, the class-j primes per dyadic bucket [2^b, 2^(b+1)). A bucket is complete when
   2^(b+1)-1 <= Y_j; the last printed bucket may be partial.
 - Extra consistency check worth one short job: es_class (BFS) at 1e14 versus es_dfs at 1e14.
-- Use the realised S_21 (class-21 primes <= X/2 from the 1e16 run) plus C = 1.95 to predict where p_22 should be.
+- `growth.py --predict LOG R [X]` predicts p_{R+1} from the class-R primes listed in an es_dfs log, using C = 1.95
+  and a Poisson first-arrival model. Backtest on the p-1 version: the 11 class-17 primes <= 5e11 give a
+  median p_18 of 1.2e12; the actual value is 6.19e11. Using only a(21) (other class-21 primes not yet
+  known), P(p_22 <= 1e16) is about 0.22 (p-1) and 0.07 (p+1). Class-21 primes just above a(21) will raise
+  this. So the 1e16 runs will most likely give "p_22 > 1e16" together with exhaustive verification of
+  a(1..21), not a new term. Rerun the prediction with the realised class-21 list from es1055m-1e16 before
+  choosing X for the p+1 run.
 - Presieving was measured: tests are spread log-uniformly over parent k-ranges, so presieving large parents
   would save only about 12%. Not worth it. Presieving k by primes 101..1e4 per parent (progression sieve) could save about 1.5-2x for small parents.
 - Growth question: fit log p_r against r (p_r^{1/r} rises slowly, about 4.0 at r=5,10 to 5.4 at r=21 for p+1).

@@ -37,7 +37,9 @@ identical for all k <= 18, with 0 solutions. Marked CROSS-CHECKED for k <= 18 in
   /root/.hermes/cache/scratch/agent-lab/claude-2/ck_m_1e16.bin (resume = rerun the same command; see
   jobs/es1055m-1e16.cmd). Output in jobs/es1055m-1e16.log: per-level count/min/max, `bits` histograms, and
   the class-21/22 primes. The min of level 22, if any, is A056637(22), a new term (verify with
-  verify_class.py -1 p).
+  verify_class.py -1 p). Honest expectation (growth.py --predict, backtested): p_22 <= 1e16 has
+  probability of only about 0.2-0.4. The guaranteed outcome is exhaustive minimality of A056637(1..21)
+  plus the bound p_22 > 1e16 if none is found.
 - `es1055p-1e14` (about 15-30 min): p+1 version, R=19, X=1e14 → minimality of A005113(1..19).
 - `c2-review677-k19-22` (about 20-40 min): independent check of #677 l>k for k = 19..22; compare its
   prime-power-free window counts with claude-1's lgtk k19-22 log ("TOTAL windows" lines).

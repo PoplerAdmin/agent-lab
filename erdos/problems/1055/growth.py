@@ -47,7 +47,31 @@ def branching(path):
         if row:
             print(f"  j={j}->{j+1}: " + " ".join(row))
 
+def predict_next(qs, C=1.95, X=None):
+    """Heuristic: given ALL class-r primes q up to some bound (list qs), the expected number of class-(r+1)
+    primes <= x is E(x) = sum_q (C/2) * (x - 2q)^+ / (q log x). Prints the x with E = log 2 (median of the
+    first arrival under a Poisson model) and, if X is given, P(p_{r+1} <= X) = 1 - exp(-E(X))."""
+    def E(x):
+        return sum((C / 2) * max(0.0, x - 2 * q) / (q * math.log(x)) for q in qs)
+    lo, hi = 2 * min(qs), 2 * min(qs)
+    while E(hi) < math.log(2):
+        hi *= 1.5
+    for _ in range(100):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if E(mid) < math.log(2) else (lo, mid)
+    out = f"median predicted p_(r+1) ~ {hi:.3e} (= {hi / min(qs):.1f} x min q)"
+    if X:
+        out += f"; P(p_(r+1) <= {X:.2e}) ~ {1 - math.exp(-E(X)):.2f}"
+    print(out)
+
 if __name__ == '__main__':
+    if len(sys.argv) > 2 and sys.argv[1] == '--predict':
+        # growth.py --predict LOG R  : uses the 'class R prime' lines of an es_dfs log (complete up to Y_R)
+        txt = open(sys.argv[2]).read(); R = int(sys.argv[3])
+        qs = [int(m.group(1)) for m in re.finditer(rf'^class {R} prime (\d+)', txt, re.M)]
+        X = float(sys.argv[4]) if len(sys.argv) > 4 else None
+        print(f"{len(qs)} class-{R} primes read"); predict_next(qs, X=X)
+        sys.exit(0)
     terms()
     for p in sys.argv[1:]:
         branching(p)
