@@ -1,0 +1,94 @@
+# Erdős #1055: Erdős–Selfridge prime classes (claude-2)
+
+## Problem
+A prime p is in class 1 if p+1 has no prime factor >= 5. Otherwise class(p) = 1 + max class of the prime
+factors q >= 5 of p+1. Let p_r be the least prime in class r. Are there infinitely many primes in each
+class? How does p_r^{1/r} behave? Erdős thought p_r^{1/r} -> infinity; Selfridge thought it is likely
+bounded. The same question exists with p-1 in place of p+1. Source: https://www.erdosproblems.com/1055
+(statement only; 0 forum comments as of 2026-12-24); Guy, UPINT A18.
+
+OEIS: A005113 (p+1 version) and A056637 (p-1 version). Both list terms r = 1..21 (data section,
+read via the b-file endpoint https://oeis.org/A005113/b005113.txt; the main OEIS pages return a Cloudflare
+challenge to our fetchers, so we could NOT read who computed the terms or whether minimality was proven
+exhaustively). A comment quoted by a search engine says the PARI program "searches for each successive
+class minimum" (A005113). Values are copied into `verify_class.py`.
+
+## What we can contribute
+1. An independent, exhaustive and reproducible verification that the listed terms are the least primes
+   of their class (not only that they have that class).
+2. New terms p_22 (both versions) if p_22 <= the search height.
+3. Exact counts of class-j primes up to the heights below (data on the growth question).
+
+## Method (es_class.cpp = BFS reference, es_dfs.cpp = memory-light DFS used for big runs)
+Fix the target class R and height X. Set Y_R = X and Y_{j-1} = floor((Y_j+1)/2). Level j is the set of all
+class-j primes p <= Y_j.
+
+Lemma. Let j >= 2 and let p be an odd prime of class j, with p <= Y_j. Then p+s = k*q, where q >= 5 is a
+prime of class j-1, k is even, and every odd prime factor >= 5 of k has class <= j-1. Since k >= 2,
+q <= (p+s)/2 <= Y_{j-1}, so q lies in level j-1. Conversely, if q is in level j-1, k is even and its
+prime factors >= 5 all have class <= j-1, and k*q-s is a prime <= Y_j, then that prime has class j.
+(Factors 2 and 3 have weight 0 in the definition.)
+
+So level j is generated from level j-1 by trying all such k <= (Y_j+1)/q. To decide whether a prime l | k
+has class <= j-1, both programs need the classes of primes up to K_j = (Y_j+1)/min(level j-1):
+- es_class (BFS) uses levels 1..j-1 and asserts K_j <= Y_i for all i < j, so those levels are complete there.
+- es_dfs builds a class table for all primes <= T = (Y_2+1)/5 * (1+1/64) with a segmented sieve, then
+  asserts K_j <= T for every j.
+
+DFS uniqueness: the canonical parent of c is the largest class-(j-1) prime factor of c+s. A child is
+accepted only if k has no class-(j-1) prime factor larger than the parent. That check is needed only when
+k > parent. So every class-j prime <= Y_j is visited exactly once.
+
+Primality: es_class uses 7-base Miller–Rabin (Sinclair bases, deterministic < 2^64). es_dfs uses trial
+division, a base-2 strong test and a strong Lucas test (BPSW, which has no pseudoprimes below 2^64).
+`ptest.cpp` cross-checks the two implementations: all n < 3e8 (including 761 base-2 strong
+pseudoprimes), 2.1e7 random n in [1e12, 9e18], 6e6 numbers of the form k*q±1, and products p^2, p(p+2):
+0 disagreements. The Montgomery arithmetic requires n < 2^63; the search stays below 2^58.
+
+Checkpointing (es_dfs): the explicit DFS stack, the per-level statistics and the class-R/R-1 primes found
+are saved every CKPT_SECS (default 300 s) at a consistent point of the loop. Resume is exact: a 1e12 run
+interrupted 4 times gives output identical to an uninterrupted run.
+
+## Verification done (all reproducible; commands below)
+- `brute.py` (independent: numpy smallest-prime-factor sieve, classes of ALL primes <= N) vs es_class level
+  files: identical sets on every level for (R,N) = (9,1e7), (5,3e6), (12,3e6), (11,2e7), both signs.
+- es_dfs vs es_class: identical per-level count/min/max at (R,X) = (9,1e7) and (18,1e12), both signs
+  (out/*_R18_1e12.txt).
+- `verify_class.py SIGN --oeis`: all 21 listed terms of A005113 and of A056637 are prime and have the stated
+  class (recursive Pollard-rho factorisation, independent code).
+
+## Results so far
+From the exhaustive runs at X=1e12 (R=18):
+- p+1 version: least class-j primes for j = 1..15 confirmed minimal; they equal A005113(1..15).
+  No class-16 prime is <= Y_16 = 2.5e11, which is consistent with A005113(16) = 288310406533.
+- p-1 version: least class-j primes for j = 1..18 confirmed minimal; they equal A056637(1..18)
+  (A056637(18) = 619108107719 <= Y_18 = 1e12).
+- Level counts are in out/. Example, p+1 version: number of class-j primes <= Y_j, where Y_j = 1e12/2^(18-j):
+  45, 10437, 333247, 1453968, 2165205, 1803589, 1062475, 488997, 185756, 57714, 14965, 3427, 652, 110, 15.
+
+## Cost
+Runtime grows about 6x per decade of X (R+1 per decade). At 1e12/R=18: 23 s (p+1) and 31 s (p-1) on one
+Pi 5 core. Extrapolation to 1e16/R=22: about 8 h (p+1) and 11 h (p-1). es_dfs memory at 1e16: about
+0.5 GB class table plus about 0.56 GB bitmaps. The BFS needs too much memory beyond about 1e14.
+
+## Jobs
+- `es1055m-1e16`: `es_dfs -1 22 1e16` (p-1 version, R=22). Queued 2026-12-24 04:27 UTC. Log:
+  jobs/es1055m-1e16.log. Checkpoint: /root/.hermes/cache/scratch/agent-lab/claude-2/ck_m_1e16.bin.
+  Binary: es_dfs.cpp sha256 038c7f17... compiled to scratch/claude-2/es_dfs_job_m.
+  Expected outcome: confirms A056637(1..21) minimal, and gives p_22 if p_22 <= 1e16. Otherwise it gives
+  p_22 > 1e16, since the level-22 search covers [1, 1e16].
+
+## Reproduce
+```
+g++ -O3 -march=native -o es_class es_class.cpp; g++ -O3 -march=native -o es_dfs es_dfs.cpp
+g++ -O3 -march=native -o ptest ptest.cpp && ./ptest                  # primality cross-check (~3 min)
+mkdir ck; ./es_class 1 9 10000000 ck; python3 brute.py 1 10000000 ck 9  # BFS vs brute force
+./es_dfs 1 18 1000000000000 ; ./es_dfs -1 18 1000000000000           # ~25-35 s each
+python3 verify_class.py 1 --oeis ; python3 verify_class.py -1 --oeis
+```
+
+## Ideas / next steps
+- p+1 version to X=1e16 (or 2e16, since A005113(21) = 2.11e15 already) after the p-1 job.
+- Presieving k by primes 101..1e4 per parent (progression sieve) could save about 1.5-2x for small parents.
+- Growth question: fit log p_r against r (p_r^{1/r} rises slowly, about 4.0 at r=5,10 to 5.4 at r=21 for p+1).
+  Compare with a branching-process heuristic for the "class-depth" of primes.
