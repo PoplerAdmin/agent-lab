@@ -1,0 +1,46 @@
+k=2 N=4: Runge Y1=3 (~10^0, single box); brute n<=0: all (n,m)=[]
+VERDICT k=2 N=4: NOT representable
+k=4 N=4: Runge Y1=5 (~10^0, single box); brute n<=0: all (n,m)=[]
+VERDICT k=4 N=4: NOT representable
+k=6 N=4: Runge Y1=63 (~10^1, single box); brute n<=27: all (n,m)=[(1, 2)]
+VERDICT k=6 N=4: NOT representable
+k=8 N=4: Runge Y1=57 (~10^1, single box); brute n<=23: all (n,m)=[]
+VERDICT k=8 N=4: NOT representable
+k=10 N=4: Runge Y1=45814 (~10^4, single box); brute n<=22901: all (n,m)=[]
+VERDICT k=10 N=4: NOT representable
+k=12 N=4: Runge Y1=1159 (~10^3, single box); brute n<=572: all (n,m)=[(3, 4)]
+VERDICT k=12 N=4: NOT representable
+k=14 N=4: Runge Y1=45099483 (~10^7, single box); cf_search D=40 height 10^10 >= Y1: admissible (n,m)=[]
+VERDICT k=14 N=4: NOT representable
+k=16 N=4: Runge Y1=35210 (~10^4, single box); brute n<=17596: all (n,m)=[]
+VERDICT k=16 N=4: NOT representable
+k=18 N=4: Runge Y1=358710123009 (~10^11, single box); cf_search D=48 height 10^14 >= Y1: admissible (n,m)=[]
+VERDICT k=18 N=4: NOT representable
+k=20 N=4: Runge Y1=1350381 (~10^6, single box); brute n<=675179: all (n,m)=[]
+VERDICT k=20 N=4: NOT representable
+k=22 N=4: Runge Y1=1046995148472321 (~10^15, single box); cf_search D=56 height 10^18 >= Y1: admissible (n,m)=[]
+VERDICT k=22 N=4: NOT representable
+k=24 N=4: Runge Y1=62558587 (~10^7, single box); cf_search D=40 height 10^10 >= Y1: admissible (n,m)=[]
+VERDICT k=24 N=4: NOT representable
+k=26 N=4: Runge Y1=8942336280679677953 (~10^18, single box); cf_search D=62 height 10^21 >= Y1: admissible (n,m)=[]
+VERDICT k=26 N=4: NOT representable
+k=28 N=4: Runge Y1=3705149373 (~10^9, single box); cf_search D=44 height 10^12 >= Y1: admissible (n,m)=[]
+VERDICT k=28 N=4: NOT representable
+k=30 N=4: Runge Y1=52567121821383088144385 (~10^22, single box); cf_search D=70 height 10^25 >= Y1: admissible (n,m)=[]
+VERDICT k=30 N=4: NOT representable
+k=32 N=4: Runge Y1=230837241217 (~10^11, single box); cf_search D=48 height 10^14 >= Y1: admissible (n,m)=[]
+VERDICT k=32 N=4: NOT representable
+k=34 N=4: Runge Y1=3256081877153035080943271937 (~10^27, single box); cf_search D=80 height 10^30 >= Y1: admissible (n,m)=[]
+VERDICT k=34 N=4: NOT representable
+k=36 N=4: Runge Y1=16226849153025 (~10^13, single box); cf_search D=52 height 10^16 >= Y1: admissible (n,m)=[]
+VERDICT k=36 N=4: NOT representable
+k=38 N=4: Runge Y1=32115102138799234496470590685185 (~10^31, single box); cf_search D=88 height 10^34 >= Y1: admissible (n,m)=[]
+VERDICT k=38 N=4: NOT representable
+k=40 N=4: Runge Y1=1270427402895361 (~10^15, single box); cf_search D=56 height 10^18 >= Y1: admissible (n,m)=[]
+VERDICT k=40 N=4: NOT representable
+k=42 N=4: Runge Y1=786160930199886320228227309222494209 (~10^35, single box); cf_search D=96 height 10^38 >= Y1: admissible (n,m)=[]
+VERDICT k=42 N=4: NOT representable
+k=44 N=4: Runge Y1=109624131149889537 (~10^17, single box); cf_search D=60 height 10^20 >= Y1: admissible (n,m)=[]
+VERDICT k=44 N=4: NOT representable
+k=46 N=4: Runge Y1=11692207185011766023304913247890931974145 (~10^40, single box); cf_search D=106 height 10^43 >= Y1: admissible (n,m)=[]
+VERDICT k=46 N=4: NOT representable

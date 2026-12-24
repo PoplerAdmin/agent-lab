@@ -216,6 +216,36 @@ def find_Y1(k, a, data):
     return best
 
 
+def certify_single(k, a, Y1, data):
+    """Fast variant: ONE box y in [0, 1/Y1] (it contains every y = 1/Y with Y >= Y1, and the xi-range of
+    certify_box depends only on y_hi), so success proves Lemma R for all Y >= Y1 at once."""
+    j, H, c, G, R, d, D = data
+    prec = 2 * Y1.bit_length() + 64
+    Alo, Ahi = root_bounds(a * a, j, prec)
+    return certify_box(k, a, j, c, R, d, D, Alo, Ahi, Fraction(0), Fraction(1, Y1), prec)
+
+
+def find_Y1_fast(k, a, data):
+    """Leading-order estimate Y_est = (D |r_d| |a^(d/j) - a^2| / (2a))^(1/(j-d)) (floating point, used only
+    as a starting point), then the smallest Y1 = ceil(Y_est * 2^(i/8)), i >= -8, accepted by certify_single."""
+    import math
+    j, H, c, G, R, d, D = data
+    rd = abs(R[d])
+    lr = math.log(D) + math.log(rd.numerator) - math.log(rd.denominator) + math.log(abs(a ** (d / j) - a * a)) - math.log(2 * a)
+    est2 = lr / (j - d) / math.log(2)          # log2 of the estimate
+    i = -8
+    while True:
+        t = est2 + i / 8
+        e = math.floor(t)
+        Y1 = (int(2 ** (t - e) * 2 ** 30) << e) >> 30 if e >= 0 else 1
+        Y1 = max(k + 1, Y1 + 1)
+        if certify_single(k, a, Y1, data):
+            return Y1
+        i += 1
+        if i > 400:
+            raise RuntimeError("no Y1 found")
+
+
 def P(n, k):
     v = 1
     for i in range(1, k + 1):

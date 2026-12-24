@@ -81,6 +81,16 @@ so (i) and (ii) read: r != 0 and s > D y^(j-d) |r|.
 - Every monomial xi^e y^f is evaluated on the box using monotonicity (xi > 0, y >= 0). No floating point
   is used anywhere in the certificate.
 - Y1 is found by trying powers of 2 and then refining by factors of 7/8. Only the reported Y1 is certified.
+- **Fast mode** (`certify_single` / `find_Y1_fast`, the default in runge_sweep.py since 08:45): a single
+  box y in [0, 1/Y1] already covers all Y >= Y1, because the xi-box of certify_box depends only on y_hi
+  and monomials are bounded monotonically over [0, y_hi]. Y1 is searched upward from a leading-order
+  floating-point estimate (used only as a starting point) in steps of 2^(1/8). Each certificate is still
+  exact rational arithmetic.
+  - It is about 100x faster (k = 60: 0.14 s instead of 16 s), and its Y1 values are within about 10% of
+    the box-by-box ones.
+  - Re-run for N = 4, even k <= 46 (`out_runge_N4_k2-46_fast.txt`, 8.6 s): same verdicts.
+  - It is still above the numerical crossing points found by runge_sanity.py; for example, k = 46 has
+    fast Y1 = 1.17e40 against a crossing at 9.99e39.
 
 Sanity check against hand computation. For k = 8, a = 2, asymptotically S ~ 4Y^4 and
 D^2 |R(X) - 4R(Y)| ~ 4096 (4 - sqrt 2) Y^2, so (ii) needs about Y > 51.5. The certified value is Y1 = 56,

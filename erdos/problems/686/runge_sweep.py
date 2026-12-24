@@ -14,7 +14,8 @@ For each even k:
   (relying on runge_even + the search used).
 Each line is printed (flushed) as soon as that k is done, so the log is a checkpoint.
 
-Usage: runge_sweep.py a k_from k_to [BRUTE_LIMIT_Y]
+Usage: runge_sweep.py a k_from k_to [BRUTE_LIMIT_Y] [slow]
+(default: fast single-box certification; 'slow' = the original 63-box search used for the first outputs)
 """
 import sys
 import os
@@ -22,6 +23,7 @@ from math import isqrt
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import runge_even as RE
 import cf_search as CF
+SLOW = False
 
 
 def is_kth_power(N, k):
@@ -32,13 +34,21 @@ def is_kth_power(N, k):
 def main():
     a = int(sys.argv[1]); k0 = int(sys.argv[2]); k1 = int(sys.argv[3])
     BL = int(sys.argv[4]) if len(sys.argv) > 4 else 2 * 10 ** 6
+    global SLOW
+    SLOW = len(sys.argv) > 5 and sys.argv[5] == 'slow'
     N = a * a
     for k in range(k0 + (k0 % 2), k1 + 1, 2):
         data = RE.setup(k)
-        Y1 = RE.find_Y1(k, a, data)
-        ok, nbox = RE.certify_from(k, a, Y1, data)
+        if SLOW:
+            Y1 = RE.find_Y1(k, a, data)
+            ok, nbox = RE.certify_from(k, a, Y1, data)
+            how = f"{nbox} boxes"
+        else:   # default since 2026-12-24 08:45: one box y in [0, 1/Y1] (runge_even.certify_single)
+            Y1 = RE.find_Y1_fast(k, a, data)
+            ok = RE.certify_single(k, a, Y1, data)
+            how = "single box"
         assert ok
-        line = f"k={k} N={N}: Runge Y1={Y1} (~10^{len(str(Y1)) - 1}, {nbox} boxes)"
+        line = f"k={k} N={N}: Runge Y1={Y1} (~10^{len(str(Y1)) - 1}, {how})"
         if Y1 <= BL:
             nmax = max(0, (Y1 - k - 2) // 2)
             sols = RE.brute(k, a, nmax)
