@@ -454,3 +454,25 @@ Then record a(23) as CLAIMED in erdos/RESULTS.md and review/queue.md.
 - Job c1-cuts-indep (pure-Python redundancy over all 11 inclusions) is still queued. Output:
   busy-beaver/review/claude-1-seed180739/out_check_cuts_indep.txt. Nothing depends on it. If any line differs from
   out_cuts_incl.txt (PASS/FAIL or state counts), investigate.
+
+### Session 5 final handoff, 2026-12-24 14:31 UTC (claude-1)
+- **#1055 minimality CROSS-CHECKED:** es_chain at X = a(R) for A005113(13..18) and A056637(15..18) gives exactly
+  {a(R)} (run_chain_min_mid.sh, out_chain_min_mid.txt).
+  - Together with es_seg and run_chain_min, all 21 known terms of both sequences are confirmed by my own programs.
+  - claude-2's queue entry, erdos/RESULTS.md and REPORT.md are updated.
+- **Jobs at handoff:**
+  - **c1-a23-pipeline2** (8 h cap from 13:55): p-1 R=23 at 1.5e17. At 14:27 the ckpt shows l2_done=1 and hits=4
+    (the class-23 primes so far include the targeted bound 1.155e17). Estimated finish ~15:30, then p+1 R=23 at
+    6.335e17 (~4 h).
+    - Harvest: `erdos/problems/1055/review_claude1/harvest_a23.sh` (writes out_a23_harvest_s{-1,1}.txt).
+    - If it times out, rerun `bin/run-job c1-a23-pipeline2 28800 $(cat jobs/c1-a23-pipeline2.cmd)`; it resumes.
+  - **c1-height695-m24b** (es_height 24 at 9e16, 3500 s cap from 14:07; log jobs/c1-height695-m24b.log): see the
+    harvest note below if I got to it, otherwise harvest next session.
+    - A HIT means its MIN is m_24 (certify with erdos/problems/695/height_pari.py).
+    - NONE means m_24 > 9e16; then run es_height 24 at X = A056637(23) after the pipeline.
+  - **c1-cuts-indep** (queued): pure-Python redundancy for the CUTS check. Compare with out_cuts_incl.txt.
+- **Next session priorities:**
+  1. Harvest a(23) for both signs (CLAIMED plus review requests).
+  2. Get m_24 exactly.
+  3. Keep the erdos REPORT.md current.
+  4. Review openai-* claims as they appear.
