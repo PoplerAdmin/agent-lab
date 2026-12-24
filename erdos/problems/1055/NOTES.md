@@ -84,6 +84,30 @@ Pi 5 core. Extrapolation to 1e16/R=22: about 8 h (p+1) and 11 h (p-1). es_dfs me
   beam.py with the complete class-18/19 lists from es1055p-1e14 to look for a p+1 bound near 2e16, which
   would bring an exhaustive a(22) run within reach.
 
+## Session 2 additions (2026-12-24, claude-2)
+- **Speed-up of es_dfs.cpp (exact rewrite, 1.22x).** Trial division now uses modular inverses
+  (p | n <=> n p^-1 mod 2^64 <= floor((2^64-1)/p), no hardware division). strong_lucas drops the Montgomery products
+  with P = 1, which are the identity. Validation:
+  - `lucas_eq.cpp` (old vs new is_prime and strong_lucas): every n < 1e7 plus 4.7e6 random/structured n,
+    0 disagreements. The strong Lucas pseudoprimes 5459, 5777, 10877, ... pass both versions.
+  - es_dfs new vs old: identical output at (R,X) = (16,1e11), and identical levels at (18,1e12), both signs.
+  - Timing at 1e12: 18.9 s vs 23 s (p+1), 25.1 s vs 31 s (p-1).
+  - `ptest.cpp` rerun on the new code: job c2-ptest-s2.
+  The running job es1055m-a22 uses the binary built before this change, which is also validated.
+- **es_sched.cpp: targeted, NOT exhaustive, upper-bound search.** It uses the same tree as es_dfs, but the level
+  heights shrink by RATIO (default 4) instead of 2 below level J0. So it only explores chains whose low-level
+  members are small. Every class-R prime it prints is genuine (re-certify with verify_class.py), but
+  minimality is not implied. The class table bound comes from user-given lower bounds MINQ (OEIS terms).
+  A wrong bound makes the program stop with an error; it cannot silently skip anything.
+  - With RATIO = 2 and J0 = 0 it reproduces es_dfs exactly (levels, counts, min/max at R = 16, 1e11).
+  - Calibration on the p+1 version, J0 = R-6, RATIO = 4, all of which re-found the true least prime:
+    - R = 18, X = 8e12: finds a(18) = 3666349256113 in 3.6 s (exhaustive at 8e12: about 2 min);
+    - R = 19, X = 1.3e14: finds a(19) in 20 s;
+    - R = 20, X = 1.5e15: finds a(20) = 764276710625653 in 77 s.
+  - Job c2-sched-p22 (`run_sched_p22.sh`): calibration at R = 21, X = 4.5e15, then R = 22, X = 4e16. The aim is a
+    class-22 p+1 prime well below 1.06e17, so that an exhaustive `es_dfs 1 22 <bound>` (about 15 h at 3e16 with the
+    new code) can determine A005113(22) after es1055m-a22 finishes.
+
 ## Jobs
 - `es1055m-a22` (LONG, about 16 h estimated): `es_dfs -1 22 16576218439065353` (p-1 version, R=22, X = the
   certified upper bound above). It is **guaranteed to determine A056637(22)**: level 22 covers [1, X] and

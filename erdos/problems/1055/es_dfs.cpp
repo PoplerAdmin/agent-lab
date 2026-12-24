@@ -83,16 +83,16 @@ static bool strong_lucas(u64 n) {
   auto add = [&](u64 a, u64 b) { u64 c = a + b; return c >= n ? c - n : c; };
   auto sub = [&](u64 a, u64 b) { return a >= b ? a - b : a + n - b; };
   auto half = [&](u64 a) { return (a & 1) ? (u64)(((u128)a + n) >> 1) : a >> 1; };
-  u64 mD = tom(D), mQ = tom(Q), mP = M.one;
+  u64 mD = tom(D), mQ = tom(Q);  // P = 1: Montgomery products with P (= M.one) are the identity and are omitted
   u64 d = n + 1; int s = __builtin_ctzll(d); d >>= s;
   // left-to-right: start with k=1: U_1 = 1, V_1 = P, Q^1 = Q
-  u64 U = M.one, V = mP, Qk = mQ;
+  u64 U = M.one, V = M.one, Qk = mQ;
   int top = 63 - __builtin_clzll(d);
   for (int i = top - 1; i >= 0; i--) {
     // double: k -> 2k
     U = M.mul(U, V); V = sub(M.mul(V, V), add(Qk, Qk)); Qk = M.mul(Qk, Qk);
     if ((d >> i) & 1) {  // k -> k+1
-      u64 U2 = half(add(M.mul(mP, U), V)); u64 V2 = half(add(M.mul(mD, U), M.mul(mP, V)));
+      u64 U2 = half(add(U, V)); u64 V2 = half(add(M.mul(mD, U), V));
       U = U2; V = V2; Qk = M.mul(Qk, mQ);
     }
   }
@@ -100,13 +100,24 @@ static bool strong_lucas(u64 n) {
   for (int i = 1; i < s; i++) { V = sub(M.mul(V, V), add(Qk, Qk)); if (V == 0) return true; Qk = M.mul(Qk, Qk); }
   return false;
 }
+// 2026-12-24 08:45 (session 2): trial division via modular inverses, and the P = 1 multiplications dropped from
+// strong_lucas. Both are exact rewrites (same boolean results); re-validated with ptest.cpp and lucas_eq.cpp.
 // Deterministic for n < 2^64: trial division, base-2 strong test, strong Lucas test (BPSW; no BPSW
 // pseudoprime exists below 2^64). Cross-validated against 7-base Miller-Rabin in ptest.cpp.
+// Trial division by odd p <= 97 without hardware division: for odd p, p | n <=> n * p^-1 (mod 2^64) <= floor((2^64-1)/p).
+struct TDiv { u64 inv, lim, p; };
+static const std::vector<TDiv> TDT = [] {
+  std::vector<TDiv> t;
+  for (u64 p : {3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97}) {
+    u64 x = p; for (int i = 0; i < 6; i++) x *= 2 - p * x;  // p^-1 mod 2^64
+    t.push_back({x, ~0ULL / p, p});
+  }
+  return t;
+}();
 static bool is_prime(u64 n) {
-  static const u32 SP[] = {3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97};
   if (n < 2) return false;
   if (!(n & 1)) return n == 2;
-  for (u32 p : SP) if (n % p == 0) return n == p;
+  for (const TDiv& d : TDT) if (n * d.inv <= d.lim) return n == d.p;
   if (n < 97 * 97) return true;
   if (!sprp2_fast(n)) return false;
   return strong_lucas(n);
