@@ -1,0 +1,53 @@
+#!/usr/bin/env python3
+"""Exploratory analysis for Erdős #1055 (growth of p_r). Heuristic; NOT a proof.
+
+1. p_r^(1/r) and p_{r+1}/p_r for the known terms of A005113 and A056637.
+2. Branching heuristic test on es_dfs histograms. Write c+s = k*q with q of class j. If kq - s behaves
+   like a random integer, a dyadic bucket B=[2^b,2^(b+1)) should contain about
+       N_{j+1}(B) ~ C * sum_{q class j} sum_{even k: kq in B} 1/log(kq) ~ C * |B| * S_j(2^b) / (2 log 2^b),
+   where S_j(y) = sum of 1/q over class-j primes q <= y. Here S_j is approximated from the dyadic counts of
+   level j (each prime is placed at 1.5*2^b'). The script prints the implied C for every complete
+   bucket. A roughly constant C means the branching picture is self-consistent. In that case p_{r+1}
+   solves C x S_r(x/2) / (2 log x) ~ 1, so p_{r+1}/p_r grows like log p_r, which favours Erdős
+   (p_r^(1/r) -> infinity).
+Usage: growth.py [es_dfs_output.txt ...]
+"""
+import sys, re, math
+sys.path.insert(0, __import__('os').path.dirname(__file__))
+from verify_class import OEIS
+
+def terms():
+    for s, name in ((1, 'A005113 (p+1)'), (-1, 'A056637 (p-1)')):
+        a = OEIS[s]
+        print(f"{name}: r, p_r^(1/r), ratio p_r/p_(r-1)")
+        for r, p in enumerate(a, 1):
+            rat = p / a[r - 2] if r > 1 else float('nan')
+            print(f"  {r:2d} {p ** (1 / r):7.3f} {rat:8.3f}")
+        lr = [math.log(a[i] / a[i - 1]) for i in range(1, len(a))]
+        h = len(lr) // 2
+        print(f"  mean log-ratio r=2..{h+1}: {sum(lr[:h])/h:.3f}; r={h+2}..{len(a)}: {sum(lr[h:])/(len(lr)-h):.3f}")
+
+def branching(path):
+    txt = open(path).read()
+    Y = {int(m.group(1)): int(m.group(2)) for m in re.finditer(r'^level +(\d+) Y=(\d+)', txt, re.M)}
+    H = {int(m.group(1)): list(map(int, m.group(2).split())) for m in re.finditer(r'^bits +(\d+):(.*)$', txt, re.M)}
+    print(f"\n{path}: implied branching constant C_j(b) for complete buckets with >= 20 class-(j+1) primes")
+    for j in sorted(H):
+        if j + 1 not in H:
+            continue
+        row = []
+        for b, n in enumerate(H[j + 1]):
+            if n < 20 or (1 << (b + 1)) - 1 > Y[j + 1]:
+                continue
+            S = sum(c / (1.5 * 2 ** bb) for bb, c in enumerate(H[j]) if 2 ** (bb + 1) <= 2 ** b)  # q < 2^b (crude)
+            if S == 0:
+                continue
+            pred = (2 ** b) * S / (2 * b * math.log(2))
+            row.append(f"{b}:{n / pred:.2f}")
+        if row:
+            print(f"  j={j}->{j+1}: " + " ".join(row))
+
+if __name__ == '__main__':
+    terms()
+    for p in sys.argv[1:]:
+        branching(p)

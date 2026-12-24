@@ -212,7 +212,7 @@ static bool has_bigger_same_class_factor(u64 k, u64 p, int j) {
 }
 
 // ---------- DFS with statistics ----------
-struct Stats { u64 cnt[64], mn[64], mx[64]; };
+struct Stats { u64 cnt[64], mn[64], mx[64]; u64 bits[64][64]; };  // bits[j][b]: class-j primes with bit length b+1
 // Iterative DFS with an explicit stack; the checkpoint stores the exact stack, so resume is exact.
 struct Frame { u64 p, imax, w, b; int64_t j; };
 static Stats S;
@@ -220,6 +220,7 @@ static u64 tests_run = 0;
 static std::vector<u64> topfound;  // class R and R-1 primes
 static inline void record(int j, u64 p) {
   S.cnt[j]++; if (!S.mn[j] || p < S.mn[j]) S.mn[j] = p; if (p > S.mx[j]) S.mx[j] = p;
+  S.bits[j][63 - __builtin_clzll(p)]++;
   if (j >= R - 1 && topfound.size() < 1000000) topfound.push_back((u64)j << 58 | p);
 }
 static inline u64 word_masked(const Frame& f) {  // allowed-k bits of word f.w for children of f.p (level f.j+1)
@@ -268,7 +269,7 @@ int main(int argc, char** argv) {
   const char* ckfile = argc > 4 ? argv[4] : nullptr;
   double ck_secs = getenv("CKPT_SECS") ? atof(getenv("CKPT_SECS")) : 300;
   if (ckfile) { FILE* f = fopen(ckfile, "rb"); if (f) { u64 hdr[6];
-      bool good = fread(hdr, 8, 6, f) == 6 && hdr[0] == 0x45534446u && hdr[1] == (u64)(SIGN + 2) && hdr[2] == (u64)R && hdr[3] == X;
+      bool good = fread(hdr, 8, 6, f) == 6 && hdr[0] == 0x45534447u && hdr[1] == (u64)(SIGN + 2) && hdr[2] == (u64)R && hdr[3] == X;
       if (good) { ri = hdr[4]; st.resize(hdr[5]); good = (st.empty() || fread(st.data(), sizeof(Frame), st.size(), f) == st.size()) && fread(&S, sizeof S, 1, f) == 1 && fread(&tests_run, 8, 1, f) == 1; }
       u64 ntf = 0; if (good) good = fread(&ntf, 8, 1, f) == 1; if (good) { topfound.resize(ntf); good = !ntf || fread(topfound.data(), 8, ntf, f) == ntf; }
       fclose(f);
@@ -277,7 +278,7 @@ int main(int argc, char** argv) {
   } }
   auto save_ck = [&]() {
     if (!ckfile) return; std::string tmp = std::string(ckfile) + ".tmp"; FILE* f = fopen(tmp.c_str(), "wb"); if (!f) { perror("ckpt"); exit(1); }
-    u64 hdr[6] = {0x45534446u, (u64)(SIGN + 2), (u64)R, X, ri, (u64)st.size()}; fwrite(hdr, 8, 6, f);
+    u64 hdr[6] = {0x45534447u, (u64)(SIGN + 2), (u64)R, X, ri, (u64)st.size()}; fwrite(hdr, 8, 6, f);
     if (!st.empty()) fwrite(st.data(), sizeof(Frame), st.size(), f);
     fwrite(&S, sizeof S, 1, f); fwrite(&tests_run, 8, 1, f);
     u64 ntf = topfound.size(); fwrite(&ntf, 8, 1, f); if (ntf) fwrite(topfound.data(), 8, ntf, f);
@@ -310,6 +311,8 @@ int main(int argc, char** argv) {
   for (int j = 1; j <= R; j++)
     printf("level %2d Y=%llu K=%llu count=%llu min=%llu max=%llu\n", j, (unsigned long long)Y[j], (unsigned long long)K[j],
            (unsigned long long)S.cnt[j], (unsigned long long)S.mn[j], (unsigned long long)S.mx[j]);
+  // counts of class-j primes in [2^b, 2^(b+1)), complete for 2^(b+1)-1 <= Y_j
+  for (int j = 1; j <= R; j++) { printf("bits %2d:", j); for (int b = 0; b < 64 && (1ULL << b) <= Y[j]; b++) printf(" %llu", (unsigned long long)S.bits[j][b]); printf("\n"); }
   std::sort(topfound.begin(), topfound.end());
   for (u64 v : topfound) printf("class %d prime %llu\n", (int)(v >> 58), (unsigned long long)(v & ((1ULL << 58) - 1)));
   printf("# tests=%llu total %.1fs (this process)\n", (unsigned long long)tests_run, now() - t0);

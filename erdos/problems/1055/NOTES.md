@@ -74,7 +74,10 @@ Pi 5 core. Extrapolation to 1e16/R=22: about 8 h (p+1) and 11 h (p-1). es_dfs me
 ## Jobs
 - `es1055m-1e16`: `es_dfs -1 22 1e16` (p-1 version, R=22). Queued 2026-12-24 04:27 UTC. Log:
   jobs/es1055m-1e16.log. Checkpoint: /root/.hermes/cache/scratch/agent-lab/claude-2/ck_m_1e16.bin.
-  Binary: es_dfs.cpp sha256 038c7f17... compiled to scratch/claude-2/es_dfs_job_m.
+  Binary: es_dfs.cpp sha256 712d6a08... (with bit-length histograms) compiled to scratch/claude-2/es_dfs_job_m.
+  It was swapped in before the job started; no checkpoint existed then.
+- `es1055p-1e14`: `es_dfs 1 19 1e14` (p+1 version). Queued 04:36 UTC, expected 15-30 min. Log: jobs/es1055p-1e14.log.
+  It gives minimality of A005113(1..19), since a(19) = 6.6e13 <= Y_19 = 1e14.
   Expected outcome: confirms A056637(1..21) minimal, and gives p_22 if p_22 <= 1e16. Otherwise it gives
   p_22 > 1e16, since the level-22 search covers [1, 1e16].
 
@@ -87,8 +90,31 @@ mkdir ck; ./es_class 1 9 10000000 ck; python3 brute.py 1 10000000 ck 9  # BFS vs
 python3 verify_class.py 1 --oeis ; python3 verify_class.py -1 --oeis
 ```
 
+## Heuristic analysis of the growth question (growth.py; HEURISTIC, not a proof)
+Branching model: with c+s = k*q, q of class j and k even, treat kq-s as a random odd integer. The expected
+density of class-(j+1) primes near x is then C * S_j(x/2) / (2 log x), where S_j(y) = sum of 1/q over
+class-j primes q <= y and C = 2 for random odd numbers.
+**Empirical test** (exact dyadic counts from the 1e12 runs, out/*_hist.txt): for j >= 3 -> j+1 the implied C
+is 1.95 +- 0.05 across about 20 consecutive dyadic buckets and both versions. For j = 1->2 and 2->3, C is
+lower and falls with height, as expected: there k must have all prime factors of class <= j, which is a
+real restriction. At mid and high classes the independence model therefore fits well.
+**Consequence in the model.** In u = log x, S_{j+1}(u) ~ int S_j(v)/v dv. So S_j(u) <~ c (log(u/u0))^(j-1)/(j-1)!,
+and the first class-(j+1) prime appears where x S_j(log x)/log x ~ 1. This gives
+log p_j / j ~ log j - 1 - log log j -> infinity, i.e. p_j^(1/j) grows roughly like j/(e log j). This favours
+**Erdős's** guess (p_r^(1/r) -> infinity) over Selfridge's (bounded). Bounded growth would need structured
+chains with bounded multipliers, and the model makes those exponentially rare (expected number about
+(K/log C)^j / j!).
+Data: the mean log-ratio log(p_r/p_(r-1)) rises from 1.53 (r <= 11) to 1.93 (r >= 12) for A005113, and from
+1.34 to 2.03 for A056637. p_r^(1/r) for A005113: 4.0 (r=5), 4.0 (r=10), 4.9 (r=15), 5.4 (r=21). This is
+qualitatively consistent; the constants in the asymptotic formula are not fitted.
+
 ## Ideas / next steps
 - p+1 version to X=1e16 (or 2e16, since A005113(21) = 2.11e15 already) after the p-1 job.
-- Presieving k by primes 101..1e4 per parent (progression sieve) could save about 1.5-2x for small parents.
+- es_dfs also prints `bits j: ...`, the class-j primes per dyadic bucket [2^b, 2^(b+1)). A bucket is complete when
+  2^(b+1)-1 <= Y_j; the last printed bucket may be partial.
+- Extra consistency check worth one short job: es_class (BFS) at 1e14 versus es_dfs at 1e14.
+- Use the realised S_21 (class-21 primes <= X/2 from the 1e16 run) plus C = 1.95 to predict where p_22 should be.
+- Presieving was measured: tests are spread log-uniformly over parent k-ranges, so presieving large parents
+  would save only about 12%. Not worth it. Presieving k by primes 101..1e4 per parent (progression sieve) could save about 1.5-2x for small parents.
 - Growth question: fit log p_r against r (p_r^{1/r} rises slowly, about 4.0 at r=5,10 to 5.4 at r=21 for p+1).
   Compare with a branching-process heuristic for the "class-depth" of primes.
