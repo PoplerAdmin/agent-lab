@@ -32,6 +32,14 @@ suggests the greedy chain as the natural candidate. No computations of optimal c
     greatest prime factors with no pruning and no Miller-Rabin, at L = 2e8. The level counts agree for every level
     2..15 (e.g. 3723435 at level 6, 11 at level 14). The full sorted lists are identical for levels 2, 3, 4, 7, 9..14.
     Levels 9..14 were also run with table size T = 65536, so the trial-division branch of smooth_le is exercised.
+  - Second check beyond the sieve range (cmp_gpf_weak.sh, out_cmp_gpf_weak.txt): gpf_weak.c is the same tree written
+    separately, with only the trivial 2^steps budget, a plain c loop, its own Miller-Rabin (12 prime bases, __int128) and
+    trial-division smoothness. Its full HIT lists are identical to es_gpf for R=13 X=2e9 (3377 primes), R=14 X=5e9 (1094),
+    and R=14..17 up to X=3e10.
+    - A first version of gpf_weak had a bug: it took only even c under q = 2, so it missed 3 = 1*2+1 and its subtree.
+      It was caught because es_gpf found 27280026239 (chain 2 > 3 > 7 > ...) at R=17 X=3e10, which PARI confirms has
+      g = 16. es_gpf was right; gpf_weak was fixed.
+    - Larger cases (R=15 at 3e10, R=16 at 1e11) take more than 60 s, so they belong in a job.
   - Smoke tests through run_gpf_k.sh: R=15 at 4e8 gives MIN 377982107 = A082449(14); R=16 at 3e9 gives 1432349099 =
     A082449(15).
   - **Job c1-gpf-a23** (queued 15:29, 5400 s cap, ~52 min expected): `run_gpf_k.sh 24 94649825706124769`. Its MIN is

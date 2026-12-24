@@ -1,0 +1,7 @@
+es_gpf.c sha256 1b4ea562462945e4  gpf_weak.c sha256 adf9941aed39854d
+R=14 X=200000000: gpf_weak MIN 36449279 (level-14 primes found: 11) [1 s] | es_gpf MIN 36449279 (level-14 primes <= X found: 11) | lists (11 primes) IDENTICAL
+R=15 X=400000000: gpf_weak MIN 377982107 (level-15 primes found: 1) [0 s] | es_gpf MIN 377982107 (level-15 primes <= X found: 1) | lists (1 primes) IDENTICAL
+R=16 X=3000000000: gpf_weak MIN 1432349099 (level-16 primes found: 3) [3 s] | es_gpf MIN 1432349099 (level-16 primes <= X found: 3) | lists (3 primes) IDENTICAL
+R=17 X=30000000000: gpf_weak MIN 22111003847 (level-17 primes found: 3) [13 s] | es_gpf MIN 22111003847 (level-17 primes <= X found: 3) | lists (3 primes) IDENTICAL
+R=13 X=2000000000: gpf_weak MIN 14619833 (level-13 primes found: 3377) [14 s] | es_gpf MIN 14619833 (level-13 primes <= X found: 3377) | lists (3377 primes) IDENTICAL
+R=14 X=5000000000: gpf_weak MIN 36449279 (level-14 primes found: 1094) [18 s] | es_gpf MIN 36449279 (level-14 primes <= X found: 1094) | lists (1094 primes) IDENTICAL
