@@ -9,10 +9,12 @@ M(n,k) = M(m,l) holds exactly for
 
   M(4,3) = M(13,2) = 210,  M(3,4) = M(19,2) = 420,  M(8,4) = M(43,2) = 1980,  M(153,3) = M(1363,2) = 1861860.
 
-In particular there is no solution with l >= k when k, l <= 4, as Erdős predicted. The pair (3,3) uses
-the published theorem for k = 3 (T. H. Chan, arXiv:2408.01306, Period. Math. Hungar. 2025; also
-laaielichter/erdos-677 via Thue equations), not re-proved here. (2,2) is trivial since
-(n+1)(n+2) is injective. Every other pair is proved below, given Cremona's complete integral-point tables.
+In particular there is no solution with l >= k when k, l <= 4, as Erdős predicted. (2,2) is trivial
+since (n+1)(n+2) is injective. (3,3) is the known k = 3 theorem (T. H. Chan, arXiv:2408.01306, Period.
+Math. Hungar. 2025; laaielichter/erdos-677). We also re-derive it: m > n and M(n,3) = M(m,3) force
+P(m,3) = 2P(n,3), and the Thue reduction in `../686/k3_thue.py` (c = 2) gives only (X,Y) = (4,5), i.e.
+the overlapping M(2,3) = M(3,3) = 60 (verifier step 5). Every other pair is proved below, given
+Cremona's complete integral-point tables.
 The pair (4,4) gives an independent proof of the k = 4 same-length case (previously Danesh–Bianchetti
 2026, per T-Julsgaard/Erdos677).
 

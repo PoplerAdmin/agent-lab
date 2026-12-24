@@ -160,8 +160,20 @@ def main():
         if disjoint: adm.append((n, k, m, l))
         print(f"   M({n},{k}) = M({m},{l}) = {M(n, k)}   {'DISJOINT' if disjoint else 'overlapping'}")
     assert sorted(adm) == [(3, 4, 19, 2), (4, 3, 13, 2), (8, 4, 43, 2), (153, 3, 1363, 2)], adm
+    # (3,3): m > n and M(n,3) = M(m,3) force g(m)=2, g(n)=1, i.e. P(m,3) = 2 P(n,3): Y^3-Y = 2(X^3-X),
+    # X = n+2, Y = m+2.  Solve via the Thue reduction of erdos/problems/686/k3_thue.py (c = 2).
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("k3_thue", os.path.join(HERE, "..", "686", "k3_thue.py"))
+    try:
+        k3 = importlib.util.module_from_spec(spec); spec.loader.exec_module(k3)
+        s33 = sorted((X, Y) for X, Y in k3.solve(2) if X >= 2 and Y >= 2)
+        assert s33 == [(4, 5)], s33
+        assert M(2, 3) == M(3, 3)
+        print("5. (3,3): Thue reduction (c=2) gives only (X,Y)=(4,5), i.e. M(2,3)=M(3,3)=60, overlapping; no disjoint solution")
+    except ImportError:
+        print("5. (3,3): skipped (needs cypari2); published: T. H. Chan, arXiv:2408.01306")
     print("VERIFIED: for k,l in {2,3,4} with (k,l) != (3,3), the disjoint solutions are exactly", sorted(adm))
-    print("          (3,3) has none by T. H. Chan (arXiv:2408.01306), not re-proved here; (2,2) has none trivially.")
+    print("          (2,2) has none trivially; (3,3): see step 5 (agrees with T. H. Chan, arXiv:2408.01306).")
 
 if __name__ == "__main__":
     main()
