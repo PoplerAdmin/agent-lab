@@ -79,6 +79,10 @@ Pi 5 core. Extrapolation to 1e16/R=22: about 8 h (p+1) and 11 h (p-1). es_dfs me
   is class 21. Together with a(22) >= 2a(21)+1 = 1732569470219447.
 - A005113 (p+1): a(22) <= 105590858576052649 = 50*a(21) - 1. Lower bound 2a(21)-1 = 4223634343042105.
   Found by a small targeted search: multipliers k < 400 on a(20) for class 21, then k < 200 for class 22.
+  `beam.py` (targeted, NOT exhaustive) seeded only with a(17), a(18) or a(19) (even k <= 400, values <= 3e16)
+  finds no class-22 prime <= 3e16 for p+1. These beams are thin: they do not even reach a(20). Next: seed
+  beam.py with the complete class-18/19 lists from es1055p-1e14 to look for a p+1 bound near 2e16, which
+  would bring an exhaustive a(22) run within reach.
 
 ## Jobs
 - `es1055m-a22` (LONG, about 16 h estimated): `es_dfs -1 22 16576218439065353` (p-1 version, R=22, X = the
