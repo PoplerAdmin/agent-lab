@@ -79,6 +79,19 @@ n+1 = 2, so M(1,4) = P/2 and it is rejected. A brute-force search (n < 3000, any
 Run: `.venv/bin/python erdos/problems/677/verify_l2_k34.py` (needs cypari2 in the lab venv for Step 4's
 PARI checks; the other checks need only the standard library).
 
+## Literature cross-check (even-n half of k = 3), added 2026-12-24
+For even n, M(n,3) = P(n,3), so M(n,3) = M(m,2) is (m+1)(m+2) = (n+1)(n+2)(n+3). With x = m+1 and
+y = n+2 this is x(x+1) = (y-1)y(y+1), the equation solved by L. J. Mordell, "On the integer solutions
+of y(y+1) = x(x+1)(x+2)", Pacific J. Math. 13 (1963) 1347-1351, doi:10.2140/pjm.1963.13.1347.
+- I could not read Mordell's text. The solution list is taken from its citation in Publ. Math. Debrecen
+  (publi.math.unideb.hu, paper 391, 1997): (x,y) = (-15,6), (-3,2), (-1,-1), (-1,0), (-1,1), (0,-1),
+  (0,0), (0,1), (2,2), (14,6). OEIS A334189 cites the same result.
+- The admissible ones (x >= 1, y >= 2, y even) are (2,2) and (14,6), that is (n,m) = (0,1) and (4,13).
+  This is exactly the even-n part of our Step 5 list. It is independent of the Cremona tables, but
+  unsourced at the level of the original paper.
+- The odd-n half, x(x+1)(x+2) = 2y(y+1) with x = n+1, y = m+1 (solutions (2,3) and (154,1364)), has no
+  literature cross-check found yet.
+
 ## What this does not cover
 l = 2 with k >= 5 leads to genus-2-or-higher curves y^2 = (4/g)P(n,k) + 1. (k,l) = (4,3) and others with
 3 <= l < k lead to curves of higher genus. Those cases are only covered by the value-bounded search
