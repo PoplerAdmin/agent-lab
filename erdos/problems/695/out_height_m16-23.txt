@@ -1,0 +1,44 @@
+[2026-12-24T13:27:09+00:00] queued: erdos/problems/695/run_height.sh
+[2026-12-24T13:27:09+00:00] slot 0 start (timeout 3600s)
+N=400000000
+H=1 least prime 2 count 1
+H=2 least prime 3 count 5
+H=3 least prime 7 count 829
+H=4 least prime 23 count 246546
+H=5 least prime 47 count 3774485
+H=6 least prime 283 count 8019627
+H=7 least prime 719 count 5977583
+H=8 least prime 1439 count 2462124
+H=9 least prime 2879 count 686488
+H=10 least prime 34549 count 141246
+H=11 least prime 138197 count 23509
+H=12 least prime 1266767 count 3447
+H=13 least prime 14619833 count 409
+H=14 least prime 36449279 count 26
+H=15 least prime 377982107 count 1
+R=1 sieve(min,count)=(2 1) es_height=(2 1) OK
+R=2 sieve(min,count)=(3 5) es_height=(3 5) OK
+R=3 sieve(min,count)=(7 829) es_height=(7 829) OK
+R=4 sieve(min,count)=(23 246546) es_height=(23 246546) OK
+R=5 sieve(min,count)=(47 3774485) es_height=(47 3774485) OK
+R=6 sieve(min,count)=(283 8019627) es_height=(283 8019627) OK
+R=7 sieve(min,count)=(719 5977583) es_height=(719 5977583) OK
+R=8 sieve(min,count)=(1439 2462124) es_height=(1439 2462124) OK
+R=9 sieve(min,count)=(2879 686488) es_height=(2879 686488) OK
+R=10 sieve(min,count)=(34549 141246) es_height=(34549 141246) OK
+R=11 sieve(min,count)=(138197 23509) es_height=(138197 23509) OK, full list IDENTICAL (bc07330f9642)
+R=12 sieve(min,count)=(1266767 3447) es_height=(1266767 3447) OK, full list IDENTICAL (cc44f274a331)
+R=13 sieve(min,count)=(14619833 409) es_height=(14619833 409) OK, full list IDENTICAL (8852e6c823f6)
+R=14 sieve(min,count)=(36449279 26) es_height=(36449279 26) OK, full list IDENTICAL (feb5220591d6)
+R=15 sieve(min,count)=(377982107 1) es_height=(377982107 1) OK, full list IDENTICAL (0c7a1480e387)
+OVERALL: ALL OK
+k=16 X=A056637(15)=1432349099: H=16 primes <= X: 1432349099 | MIN 1432349099 (class-16 primes <= X found: 1) | 7 s
+k=17 X=A056637(16)=22111003847: H=17 primes <= X: 22111003847 | MIN 22111003847 (class-17 primes <= X found: 1) | 7 s
+k=18 X=A056637(17)=110874748763: H=18 primes <= X: 54560052479 110874748763 | MIN 54560052479 (class-18 primes <= X found: 2) | 6 s
+k=19 X=A056637(18)=619108107719: H=19 primes <= X: 619108107719 | MIN 619108107719 (class-19 primes <= X found: 1) | 7 s
+k=20 X=A056637(19)=19811459447009: H=20 primes <= X: 7242080052479 14403853854463 19641618892471 19811459447009 | MIN 7242080052479 (class-20 primes <= X found: 4) | 15 s
+k=21 X=A056637(20)=64750853277599: H=21 primes <= X: 64750853277599 | MIN 64750853277599 (class-21 primes <= X found: 1) | 19 s
+k=22 X=A056637(21)=866284735109723: H=22 primes <= X: 866284735109723 | MIN 866284735109723 (class-22 primes <= X found: 1) | 101 s
+k=23 X=A056637(22)=2957807053316399: H=23 primes <= X: 2957807053316399 | MIN 2957807053316399 (class-23 primes <= X found: 1) | 164 s
+DONE
+[2026-12-24T13:39:40+00:00] finished rc=0 after 751s

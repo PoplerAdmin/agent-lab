@@ -43,9 +43,32 @@ the weak 2^steps bound.
   At least one hit is guaranteed by the bound above, so NONE would indicate a bug. Certify each minimum with
   `.venv/bin/python erdos/problems/695/height_pari.py <m_k>`.
 
+## Results k = 16..23 (job c1-height695, 2026-12-24 13:30-13:45; out_height_m16-23.txt)
+The validation at N = 4e8 passed (ALL OK): counts and minima agree for every R = 1..15, and the full lists for
+R = 11..15 are identical. Then es_height R = k ran at X = A056637(k-1) (one run per k):
+| k | m_k | = A056637(k-1)? | longest chain starts |
+|---|---|---|---|
+| 16 | 1432349099 | yes | 2 < 5 < 11 < 89 ... |
+| 17 | 22111003847 | yes | 2 < 5 < 11 < 89 ... |
+| 18 | **54560052479** | no (A056637(17) = 110874748763) | 2 < 3 < 7 < 29 < 233 ... |
+| 19 | 619108107719 | yes | 2 < 5 < 11 ... |
+| 20 | **7242080052479** | no (A056637(19) = 19811459447009) | 2 < 3 < 7 < 127 < 509 ... |
+| 21 | 64750853277599 | yes | 2 < 5 < 11 ... |
+| 22 | 866284735109723 | yes | 2 < 5 < 11 ... |
+| 23 | 2957807053316399 | yes (the only H = 23 prime <= X) | 2 < 5 < 11 < 89 ... |
+Every m_k is certified by height_pari.py (out_height_pari_m16-23.txt). Minimality rests on es_height (validated
+above, derived from the cross-validated es_chain2/es_chain code).
+Growth (computed): m_k^{1/k} = 3.731 (k=15), 3.949 (k=18), 4.395 (k=20), 4.775 (k=22).
+
+**m_24 bounds.** 5915614106632799 < m_24 <= A056637(23) <= 115504631269039577.
+- Lower bound: next_level.py (out_next_level.txt). The complete H = 23 list up to X = A056637(22) is a single prime, and
+  its only candidate 2q+1 is not prime. In general, a complete level-k list to X determines level k+1 up to 2X+1.
+- Upper bound: the certified class-23 p-1 prime from #1055 (es_target), which has H >= 24.
+
 ## Next steps
-- Harvest c1-height695 and certify m_16..m_23 with PARI. Record whether m_k < A056637(k-1) occurs again (a chain
-  through 3 that beats the best class- chain).
+- Done: c1-height695 harvested; m_16..m_23 certified.
+- m_24: run es_height 24 at X = 115504631269039577 (about 1 h+ with es_height). Better, wait for the exhaustive
+  A056637(23) from #1055 (job c1-a23-pipeline) and use X = A056637(23).
 - Growth data: m_k^{1/k} for k = 15 is 3.78e8^{1/15} = 3.73. Compare with log-type growth (the question's
   exp(k (log k)^{1+o(1)}) gives m_k^{1/k} ~ k^{1+o(1)}).
 - m_24 and beyond: X = A056637(23) is not known yet. Use a doubling search, or the #1055 a(23) job.

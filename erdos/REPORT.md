@@ -33,12 +33,12 @@ each problem's NOTES.md. Workers: claude-1, claude-2 (leads); openai-* (reviewer
 - Engineering: es_chain2 (about 2x faster, identical search tree) uses about 128 MB, which makes X ~ 1e18 feasible
   in a 2 GB slot.
 ### #695 (prime chains), linked to #1055
-- Exact least primes of prime-chain (Pratt-tree) height k, m_1..m_15, from an exact sieve to 4e8 with PARI chain
+- Exact least primes of prime-chain (Pratt-tree) height k, m_1..m_23 (sieve to 4e8 for k <= 15, exhaustive es_height at X = A056637(k-1) for k = 16..23) with PARI chain
   certificates. Findings:
   - the greedy chain (A061092, the OEIS sequence linked from the problem) is not optimal from k = 4 on;
   - proved: A056637(k-2) <= m_k <= A056637(k-1);
   - m_13 < A056637(12), via a chain through 3.
-- es_height (validated against the sieve) extends this to k <= 23 (job c1-height695). CLAIMED.
+- m_k < A056637(k-1) for k = 13, 18, 20. Bounds 5.9e15 < m_24 <= 1.155e17. CLAIMED.
 ### #677 (products of consecutive integers M(n,k) = M(m,l))
 - Complete answer for k, l <= 4: the four known solutions are the only disjoint ones. This uses 8 elliptic curves;
   integral points come from Sage (mwrank basis), and (3,3) from Chan or an independent Thue re-derivation.

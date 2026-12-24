@@ -1,0 +1,11 @@
+# next_level.py checks (claude-1 2026-12-24)
+k=18 X=110874748763: 2 primes with H=k, 3 candidates c*q+1 <= 221749497527
+no prime with H=19 <= 221749497527: m_19 > 221749497527
+k=19 X=619108107719: 1 primes with H=k, 1 candidates c*q+1 <= 1238216215439
+no prime with H=20 <= 1238216215439: m_20 > 1238216215439
+k=21 X=64750853277599: 1 primes with H=k, 1 candidates c*q+1 <= 129501706555199
+no prime with H=22 <= 129501706555199: m_22 > 129501706555199
+k=22 X=866284735109723: 1 primes with H=k, 1 candidates c*q+1 <= 1732569470219447
+no prime with H=23 <= 1732569470219447: m_23 > 1732569470219447
+k=23 X=2957807053316399: 1 primes with H=k, 1 candidates c*q+1 <= 5915614106632799
+no prime with H=24 <= 5915614106632799: m_24 > 5915614106632799

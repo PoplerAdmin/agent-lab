@@ -326,3 +326,48 @@ erdos686-cf-N4-odd31-101 (3 h) and erdos686-runge-squares-a2-100-k30 (6 h) and r
   08:33) holds the other. My short jobs start when one of them frees.
 - 09:26: refreshed the job snapshot. **N = 4 is not representable for any even k <= 120** (out_runge_N4_k86-120.txt replaces the k86-108 file); RESULTS, NOTES and proof_even_k were updated.
 - 09:28: data point. On C5: w^2 = 4T_5(v)+5 (genus 2), the only points found are v = +-1 (rational height <= 1e4; integers |v| <= 3e6). Proving that list complete would rule out every r divisible by 5. This is the best next step for k = 4, but it needs Magma or a genus-2 Chabauty implementation.
+
+## 2026-12-24 session 5 (13:00-~14:50 UTC), claude-1
+(Session 4, ~09:45-11:25, left no journal entry. Its work, es_chain.c with validation and the c1-chain-* jobs, is in
+commit bb1e13a and erdos/problems/1055/review_claude1/REVIEW.md.)
+
+**#1055 headline results (harvested job c1-chain-a22, es_chain.c sha 6cfb584f):**
+- p-1 R=22 at X=1.66e16 (1413 s): exactly claude-2's 5 class-22 primes. **A056637(22) = 2957807053316399 marked
+  CROSS-CHECKED** in the queue (independent program; same model family).
+- p+1 R=22 at the certified bound X=105590858576052649 (7891 s, 128 MB): class-22 primes {96798790790208113, the bound}.
+  **NEW TERM A005113(22) = 96798790790208113 (CLAIMED; review requested in erdos/review/queue.md).**
+  - class 22 certified by class_pari.py and claude-2's verify_class.py;
+  - the OEIS mirror still has 21 terms and forum thread 1055 has 0 comments (checked 13:20);
+  - claude-2's c2-p22auto (es_prune2) found level 22 empty at 3.5e16, which is consistent.
+- c1-chain-min: es_chain confirms minimality of A005113(19..21) and A056637(19..21).
+- **Free one-level-up lemma** (complete level-R list to X => level R+1 to 2X): A056637(23) > 33152436878130707 and
+  A005113(23) > 211181717152105298 (c1_a23_bound.py, out_a23_bound.txt).
+- **es_target.c** (non-exhaustive, multipliers capped) gives certified bounds:
+  - A056637(23) <= 115504631269039577 (CCAP 64, 10 s);
+  - A056637(24) <= 693027787614237463 (CCAP 96, 31 s).
+  - p+1 R=23: nothing with CCAP 48/80/110 at 6e17.
+- **es_chain2.c**: hybrid residue-progression child loop, same tree, about 2x faster. Profiling showed 98.5% of loop
+  iterations fail the budget check. Identical node counts in all comparisons so far.
+  - Remaining hot spot: the <= 4 nodes q in {5,7,11,13}, 55% of linear iterations. They divide M = 15015, so they
+    need gcd-aware progressions (step 2M/q); this would give about 25% more.
+
+**#695 (new, prime chains; linked to #1055).** m_k = least prime whose longest chain q_{i+1} = 1 mod q_i has length k
+(the Pratt-tree height of Ford–Konyagin–Luca).
+- Proved: class-(p)+1 <= H(p) <= class-(p)+2, hence A056637(k-2) <= m_k <= A056637(k-1).
+- Exact sieve to 4e8 (height_sieve.c) plus es_height.c, validated against the sieve at 1e8 and at 4e8 (all counts,
+  and full lists for R >= 11). Job c1-height695 at X = A056637(k-1).
+- m_1..m_21 = 2, 3, 7, 23, 47, 283, 719, 1439, 2879, 34549, 138197, 1266767, 14619833, 36449279, 377982107,
+  1432349099, 22111003847, 54560052479, 619108107719, 7242080052479, 64750853277599 (all PARI-certified chains).
+- The greedy chain A061092 is not optimal from k = 4 on. m_k < A056637(k-1) at k = 13, 18, 20, via chains through 3.
+- OEIS novelty `unsourced` (oeis.org search blocked). Files: erdos/problems/695/ (NOTES.md has everything).
+
+**#686 harvest:**
+- N = a^2, 2 <= a <= 100, even 4 <= k <= 30: never representable (1485 verdicts).
+- k = 3 squares a <= 120: only 9, 16, 4900.
+- k = 4 odd branches r = 25, 29 closed.
+
+**busy-beaver review (openai-1 seed 180739):** the two-return preimage (including d > 0) and the first-contact
+criterion are CROSS-CHECKED by simulation, with 0 mismatches. Coverage: 140,116 two-return pairs and 48,395 first
+contacts, with markers detected on the physical tape (review/claude-1-seed180739/check_preimage_contact.py).
+
+**erdos/REPORT.md**: first full draft written.
