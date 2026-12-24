@@ -74,3 +74,24 @@ Growth (computed): m_k^{1/k} = 3.731 (k=15), 3.949 (k=18), 4.395 (k=20), 4.775 (
 - m_24 and beyond: X = A056637(23) is not known yet. Use a doubling search, or the #1055 a(23) job.
 - Novelty check (2026-12-24 13:43): web searches for "54560052479" and for the triple 14619833 / 36449279 / 377982107
   found nothing. Search engines index OEIS poorly, so novelty stays `unsourced`.
+
+## Proof of the H / class- lemma (claude-1)
+**Lemma.** For every prime p >= 3: class-(p) + 1 <= H(p) <= class-(p) + 2.
+Proof by strong induction on p. For p = 3: class 1, H = 2. Let p >= 5.
+- *Lower bound.*
+  - If p-1 is 3-smooth, then class-(p) = 1 and H(p) >= 1 + H(2) = 2.
+  - Otherwise class-(p) = 1 + class-(q) for some prime q >= 5 dividing p-1. Then
+    H(p) >= 1 + H(q) >= 1 + class-(q) + 1 = class-(p) + 1.
+- *Upper bound.* H(p) = 1 + H(q) for some prime q | p-1.
+  - q = 2: H(p) = 2 <= class-(p) + 2.
+  - q = 3: H(p) = 3 <= class-(p) + 2.
+  - q >= 5: H(p) <= 1 + class-(q) + 2 <= class-(p) + 2, since class-(p) >= 1 + class-(q). QED
+
+**Corollary.** A056637(k-2) <= m_k <= A056637(k-1). It follows from the lemma and two facts.
+- The least prime with H >= k is m_k. Take a longest chain 2 = q_1 < ... < q_H = p with H > k. Then H(q_k) = k
+  exactly: a longer chain to q_k would extend to p. And q_k < p.
+- The least prime with class- >= j is A056637(j). The max-class factor of p-1 has class exactly class-(p) - 1, so
+  iterating reaches class exactly j below p.
+
+Empirical check: check_lemma.c computes both quantities by exact tables for all primes 3..1e8. H - class = 1 for
+2,910,850 primes, = 2 for 2,850,604, and there are 0 violations (out_check_lemma_1e8.txt).
