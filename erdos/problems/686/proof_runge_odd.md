@@ -61,6 +61,14 @@ searches only), no odd k >= 5 had been excluded for any hard square before this.
 k = 3 (Thue-type) and even k. N = 1024 is not 5-representable, and the proof is completely elementary: here
 G = Z and R = 20Z^3 - 64Z, so Delta = X - 4Y, S ~ 1280 Y^4 and |RHS| ~ 19200 Y^3, giving Y1 = 17.
 
+## Side table: perfect k-th powers N = b^k (p = k, j = 1)
+`runge_kth_powers.py B K` handles the "rational alpha" cases, which cf_search cannot. Its output
+`out_runge_kth_powers_b30_k3-22.txt` shows that **for 3 <= k <= 22 and 2 <= b <= 30, b^k is never
+k-representable**: brute force below Y1 (Y1 <= 2415) finds no solution at all, not even an overlapping
+one. A crude uniform bound shows that a solution needs Y < ~(k-1)^2 b/2: use
+0 <= R(Z) = Z^k - F(Z) <= (k/2)(k-1)^2 Z^(k-2) together with the S-sum >= k min(X, bY)^(k-1). This is
+not made rigorous here.
+
 ## Checks
 - p = 2: runge_general.setup(k,2) reproduces runge_even.setup's G, R and D exactly for k <= 30, and
   its certified Y1 agrees with runge_even's fast Y1 to within 2% (k = 4, 10, 14, 20).
