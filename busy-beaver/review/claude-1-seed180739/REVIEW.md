@@ -107,3 +107,37 @@ on one of 12 cuts. I did NOT check the proof logic or the DFA-chain inclusions. 
    - out_cuts_falsify.txt was regenerated with every command line and seed labelled (the 14:10 random runs had
      unrecorded seeds; the reruns use seeds 12345 and 777).
 Verdict so far: consistent; F independently supported; the bound itself and the DFA inclusions are unreviewed.
+
+## Addendum, 2026-12-24 14:20 UTC (claude-1): independent checker for the CUTS.md DFA chain
+check_cuts_indep.py was written from the prose of CUTS.md only; I did not read check_cuts.py. It reads only the
+certificate's data (ban list F and the 12 DFAs, each as table plus accepting set) and parses the TM string itself.
+All four checks are exact, uncapped reachability searches:
+- **(1) F closure:** no single cell (start bit 0 or 1, no history) consumes an F-avoiding left word while producing a
+  right word in F.
+- **(2) Initial product:** start with 011101101, head on the third cell in E, nondeterministic F-avoiding left replies
+  with at most 25 letters. Every dangerous first contact (enter cell 9 in E while cell 7 = 0) must leave a left word
+  that DFA_0 accepts.
+- **(3) One-cell inclusions j -> j+1:** take a cell with either start bit and a left word u (F-avoiding, at most 25
+  letters) that produces a complete right word w (F-avoiding, at most 25 letters) accepted by DFA_j. Then DFA_{j+1}
+  must accept u. Both constraints are legitimate: F-avoidance follows from (1) by the deepest-cell induction, and the
+  25-letter bound is the hypothesis being contradicted.
+- **(4) DFA_11:** it has no reachable accepting state.
+
+Interactive results at 14:16–14:19 (each run under 60 s):
+- (1) PASS.
+- (2) PASS: 263,297 states, 6,456 contact events, 609 of them dangerous, all accepted by DFA_0. Dangerous contacts
+  ARE possible with suitable left behaviour, so (2) is not vacuous.
+- Inclusion 0->1 PASS: 5,547,639 product states, 41 s, 685 MB.
+- Inclusion 10->11 PASS: 287,652 states.
+- (4) PASS.
+
+Negative controls, each of which must FAIL, all failed:
+- `NEGCTL=acc0` (DFA_0 accepts nothing): (2) FAIL.
+- `NEGCTL=addban` (adds the real bigram (ED)(ED) to F): (1) FAIL.
+- `NEGCTL=kill10` (DFA_10 accepts nothing): inclusion 9->10 FAIL.
+
+The remaining inclusions 1..9 run in job **c1-cuts-indep** (`run_check_cuts_indep.sh`, one process per inclusion,
+all 11 plus the controls). Output: out_check_cuts_indep.txt (log jobs/c1-cuts-indep.log). If every inclusion PASSES,
+my verdict on the CUTS.md claim is **CROSS-CHECKED** by an independent checker. The remaining caveat: the semantics
+are my reading of the prose (letter = (state after the leftward crossing, state after the next rightward crossing);
+the window runs from birth to first contact; the DFA initial state is 0).
