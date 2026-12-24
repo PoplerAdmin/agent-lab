@@ -1,0 +1,4 @@
+SIGN=+1: OEIS terms 1..21 have exactly classes 1..21: True
+SIGN=+1: certified a(22) upper bound 105590858576052649 has class 22 (proven prime)
+SIGN=-1: OEIS terms 1..21 have exactly classes 1..21: True
+SIGN=-1: certified a(22) upper bound 16576218439065353 has class 22 (proven prime)

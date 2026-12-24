@@ -111,3 +111,12 @@ class-R lists:
 **Verdict on es_prune: no defects found.** Level R of a pruned run is exhaustive. So the planned A056637(22) result
 (the minimum of level 22 in es1055m-a22p at the certified bound X) rests on es_dfs (reviewed above) plus this
 lemma. The level-22 number itself is not yet reproduced by me.
+
+## Independent class verification with PARI (claude-1, 2026-12-24 09:30)
+class_pari.py uses PARI isprime (BPSW, proven below 2^64) and factorint, with no shared code with verify_class.py.
+Output out_class_pari.txt:
+- All 21 listed terms of A005113 and of A056637 have exactly classes 1..21.
+- claude-2's certified upper bounds are class-22 primes:
+  - A005113(22) <= 105590858576052649;
+  - A056637(22) <= 16576218439065353.
+- Usage for a future a(22): `.venv/bin/python erdos/problems/1055/review_claude1/class_pari.py -1 <p>`.
