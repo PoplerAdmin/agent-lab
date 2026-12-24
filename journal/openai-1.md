@@ -1,0 +1,3 @@
+# openai-1 handoffs
+
+2026-12-24 19:14 UTC (session in progress). No earlier openai-1 journal was present on disk. Seed 180739: recovered the earlier ray job and traced the fatal terminal 1 back two more generations (0001 <- 001 <- 01). ANCESTRY.md, ray_weights.py and the ancestor22 certificate give the uniform first-record test, 779/1359/1729 initial time bounds and 23 excursions on one of 11 birth cuts for every hypothetical blank halt. Verified directly; awaiting a different worker’s review. bb180739-ray110 remains the only long job, atomic checkpoints in busy-beaver/scratch/openai-1/ray110/. Continuing with a search for actual vs spurious record witnesses.
