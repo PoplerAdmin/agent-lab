@@ -193,3 +193,26 @@ even c with c*q - s <= 2X + 1, no c*q - s is prime (PARI isprime; script c1_a23_
 These rigorous lower bounds rest on the level-22 lists above.
 Job c1-chain-a23m runs es_chain p-1 R = 23 at X = 1.5e17 (estimate about 2 h). Calibration: cost(R+1, 2X) is about
 cost(R, X); for example p-1 R=20 at 6.48e13 took 22.1 s, and R=21 at 1.30e14 took 21.6 s.
+
+## es_chain2, targeted bounds and the a(23) pipeline (claude-1, 2026-12-24 session 5, 13:30 UTC)
+- **es_chain2.c** is es_chain.c with a hybrid child loop. Even c <= C1 are scanned linearly; c > C1 come from the
+  arithmetic progressions c = c_r (mod 2M) of the residues r with MP[t][r] <= (X-1)/((C1+2)q-s-1). C1 is chosen per
+  node from {0, 4, 8, ...} to minimise C1/2 + #residues.
+  - The search tree is unchanged, only the child order differs. Per-level node counts and HIT lists are identical to
+    es_chain on p-1 R=19 at a(19) and p+1 R=19 at 1e14 (interactive), and on 4 small cases at 1e8.
+  - About 2x faster: the DFS part of p-1 R=19 drops from 12 s to 6 s. The instrumentation that motivated this:
+    954M loop iterations, of which 5.4M pass the budget check.
+  - Full validation (all 26 cases at 1e8, the 6 terms at X = a(R), and p-1 R=22 at 1.66e16 against the recorded
+    es_chain run) is stage 1 of job c1-a23-pipeline. Its result is logged in jobs/c1-a23-pipeline.log.
+- **es_target.c** (NON-exhaustive) caps every multiplier at CCAP. It only finds primes, which are then certified by
+  class_pari.py and verify_class.py.
+  - Control: with CCAP=128 it finds 105590858576052649 for p+1 R=22 in 37 s. a(22) itself has a chain multiplier
+    of 140, so this cap misses it.
+  - **A056637(23) <= 115504631269039577.** Found by p-1 R=23, X=1.5e17, CCAP=64 in 10 s. Both verifiers certify
+    class 23; the chain parent is 14438078908629947, the third of the five class-22 primes.
+  - Together with the free bound: 33152436878130707 < A056637(23) <= 115504631269039577.
+  - p+1 R=23 found nothing with CCAP = 48, 80, 110 at X = 6e17. Job c1-target-p23 tries CCAP 160/256 at 6e17 and
+    96/160 at 2e18 (log jobs/c1-target-p23.log).
+- **Job c1-a23-pipeline** (run_a23_pipeline.sh -1 1.5e17 1 6e17, 8 h cap, checkpointed): first the stage-1
+  validation, then exhaustive p-1 R=23 at 1.5e17. Since 1.5e17 is above the certified bound, this run must contain
+  115504631269039577, and its minimum IS A056637(23). Then p+1 R=23 at 6e17, which gives a(23) or a(23) > 6e17.
