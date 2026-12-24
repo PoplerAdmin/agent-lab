@@ -29,7 +29,12 @@ solvable for some k?
 Other squares N = a^2:
 - k = 2 is classified on the forum;
 - k = 3 by Thue for a <= 30 (job to 120);
-- even k <= 20 complete for a <= 35: no representations besides k = 2 (job: a <= 100, k <= 30).
+- even k <= 20 complete for a <= 35: no representations besides k = 2. **Extended 2026-12-24 13:30: for every
+  2 <= a <= 100 and every even 4 <= k <= 30, N = a^2 is NOT k-representable** (1485 verdicts, 644 by brute force
+  below Y1 and 841 by cf_search below Y1; job erdos686-runge-squares-a2-100-k30b, out_runge_squares_a2-100_k2-30.txt).
+  The cf_search cases inherit the cf_search review status.
+- k = 3 (Thue, k3_thue.py): for 31 <= a <= 120 only 70^2 = 4900 is 3-representable, via (n, m) = (1, 47)
+  (out_k3_squares_31-120.txt). So for 2 <= a <= 120 the 3-representable squares are exactly 9, 16, 4900.
 Tools in this directory:
 - runge_even.py / runge_sweep.py: even k, any a;
 - cf_search.py: any k, search to a given height;
@@ -153,8 +158,10 @@ k = 2 is solved exactly (factorisations of a^2 - 1). k = 3..6 use cf_search to h
     part 3^2 * 5^5. The Frobenius charpolys are irreducible at p = 7, 11, 13, 17, 23, 29, 31 and split over
     Q(sqrt 2) at 7 but over Q(sqrt 5) at 11. So J(C5) looks simple with no RM shortcut; the rank is unknown
     (it needs Magma).
-  - **Open:** r = 2 mod 4 with 3 not dividing r and r >= 10 (10, 14, 22, 26, ...), and odd r >= 25 with 3 not
-    dividing r (job erdos686-k4-branches-r31 runs odd r <= 31). All of these have a > 1e14, by the classification above.
+  - **Open:** r = 2 mod 4 with 3 not dividing r and r >= 10 (10, 14, 22, 26, ...), and odd r >= 31 with 3 not
+    dividing r. Update 2026-12-24 13:30: job erdos686-k4-branches-r31 closed r = 25 and 29 (Runge in s, exact
+    polsturm bounds B = 3.6e12 and 3.8e14, exact scans n <= 1.9e6 and 1.96e7, no solutions) before its 3500 s cap.
+    r = 31 was not reached. Output: out_k4_branches_odd3-29.txt. All of these have a > 1e14, by the classification above.
     - r = 8: w^2 = 4T_8(s)+5 is a quartic in z with the rational point z = 0, so it has genus 1. Its
       leading coefficient 512 is not a square, so it needs an integral-quartic-points method.
     - Even r = 2q in general: w^2 = 8T_q(s)^2 + 1.

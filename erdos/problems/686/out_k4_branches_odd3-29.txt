@@ -1,0 +1,24 @@
+[2026-12-24T09:10:26+00:00] queued: .venv/bin/python erdos/problems/686/k4_branches.py 31
+[2026-12-24T09:49:41+00:00] slot 0 start (timeout 3500s)
+r=2: E = (0, 10, 0, 8, 80), rank 1, conductor 384, integral x: [-10, -8, -4, -1, 2, 8, 38, 44, 9512]
+r=2: solutions (n, m) with n >= 0: [(32, 1679)]; a = [2378]
+r=4: E = (0, -32, 0, 288, 0), rank 1, conductor 768, integral x: [0, 9, 12, 24, 32, 300]; solutions (n, m) with n >= 0: []
+r=6: E = (0, -192, 0, 9216, 16384), rank 1, conductor 216, integral x: [0, 32, 68, 80, 96, 128, 224, 416, 1488]; solutions (n, m) with n >= 0: []
+composition d=4: integral x [0, 9, 12, 24, 32, 300] -> integer v with 4T_4(v)+5 square: [-1, 0, 1]; hence every r divisible by 4 has no solution with s >= 2
+composition d=6: integral x [0, 32, 68, 80, 96, 128, 224, 416, 1488] -> integer v with 4T_6(v)+5 square: [-1, 0, 1]; hence every r divisible by 6 has no solution with s >= 2
+composition d=3: integral x [-16, -8, 1, 4, 8, 16, 40, 88, 356] -> integer v with 4T_3(v)+5 square: [-1, 1]; hence every r divisible by 3 has no solution with s >= 2
+r=3: D=2^4, Runge bound s < B = 13 (exact polsturm; rem has no root >= B), n checked: 0..1, solutions (n, m): []
+r=5: D=2^6, Runge bound s < B = 25 (exact polsturm; rem has no root >= B), n checked: 0..2, solutions (n, m): []
+r=7: D=2^10, Runge bound s < B = 709 (exact polsturm; rem has no root >= B), n checked: 0..24, solutions (n, m): []
+r=9: D=2^12, Runge bound s < B = 4830 (exact polsturm; rem has no root >= B), n checked: 0..67, solutions (n, m): []
+r=11: D=2^15, Runge bound s < B = 65712 (exact polsturm; rem has no root >= B), n checked: 0..253, solutions (n, m): []
+r=13: D=2^17, Runge bound s < B = 450191 (exact polsturm; rem has no root >= B), n checked: 0..668, solutions (n, m): []
+r=15: D=2^22, Runge bound s < B = 24915094 (exact polsturm; rem has no root >= B), n checked: 0..4989, solutions (n, m): []
+r=17: D=2^24, Runge bound s < B = 174100823 (exact polsturm; rem has no root >= B), n checked: 0..13192, solutions (n, m): []
+r=19: D=2^27, Runge bound s < B = 2456345959 (exact polsturm; rem has no root >= B), n checked: 0..49559, solutions (n, m): []
+r=21: D=2^29, Runge bound s < B = 17478466988 (exact polsturm; rem has no root >= B), n checked: 0..132203, solutions (n, m): []
+r=23: D=2^33, Runge bound s < B = 501359803504 (exact polsturm; rem has no root >= B), n checked: 0..708065, solutions (n, m): []
+r=25: D=2^35, Runge bound s < B = 3620338637991 (exact polsturm; rem has no root >= B), n checked: 0..1902716, solutions (n, m): []
+r=27: D=2^38, Runge bound s < B = 52610302143912 (exact polsturm; rem has no root >= B), n checked: 0..7253293, solutions (n, m): []
+r=29: D=2^40, Runge bound s < B = 384389821137675 (exact polsturm; rem has no root >= B), n checked: 0..19605859, solutions (n, m): []
+[2026-12-24T10:48:01+00:00] finished rc=124 after 3500s
