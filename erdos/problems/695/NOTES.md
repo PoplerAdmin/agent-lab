@@ -97,7 +97,7 @@ Every m_k is certified by height_pari.py (out_height_pari_m16-23.txt). Minimalit
 above, derived from the cross-validated es_chain2/es_chain code).
 Growth (computed): m_k^{1/k} = 3.731 (k=15), 3.949 (k=18), 4.395 (k=20), 4.775 (k=22).
 
-**m_24 bounds.** **9e16 < m_24 <= A056637(23) = 94649825706124769** (A056637(23) from the exhaustive #1055 run c1-a23-pipeline2, out_a23_harvest_s-1.txt; CLAIMED). The lower bound is from exhaustive es_height 24 runs: X = 3e16 (job c1-height695-m24a, 906 s, NONE; out_height_m24_X3e16.txt) and **X = 9e16 (job c1-height695-m24b, 2931 s, NONE; out_height_m24_X9e16.txt)**. Job c1-height695-m24c (queued 15:10, 5400 s cap; run_m24_final.sh) runs es_height 24 at X = 94649825706124769: its MIN is m_24 exactly. Earlier bound: 5915614106632799 < m_24
+**m_24 bounds.** **9e16 < m_24 <= A056637(23) = 94649825706124769** (A056637(23) from the exhaustive #1055 run c1-a23-pipeline2, out_a23_harvest_s-1.txt; CLAIMED). The lower bound is from exhaustive es_height 24 runs: X = 3e16 (job c1-height695-m24a, 906 s, NONE; out_height_m24_X3e16.txt) and **X = 9e16 (job c1-height695-m24b, 2931 s, NONE; out_height_m24_X9e16.txt)**. Job c1-height695-m24c (queued 15:00, 5400 s cap; run_m24_final.sh) runs es_height 24 at X = 94649825706124769: its MIN is m_24 exactly. Earlier bound: 5915614106632799 < m_24
 - Lower bound: next_level.py (out_next_level.txt). The complete H = 23 list up to X = A056637(22) is a single prime, and
   its only candidate 2q+1 is not prime. In general, a complete level-k list to X determines level k+1 up to 2X+1.
 - Upper bound: the certified class-23 p-1 prime from #1055 (es_target), which has H >= 24.
