@@ -102,3 +102,8 @@ Jobs c1-942-ev and c1-942-e2 failed at once (rc 126) because run_942e.sh was not
 - Negative results: L1 blocking of the densest streams (pw942g.c, kept for the record) gives no gain at any sub-block size
   2^13..2^16. -funroll-loops, -mcpu=cortex-a76 and clang are all within noise. Part A is not cache-latency bound.
 - run_942f.sh K0 K1 (YAF=2, LOG2SEG=18) -> out_942f_K0_K1_h13.txt; checkpointed, so rerun the same command to resume.
+- **c1-942-v harvested (2026-12-24 23:41):** pw942c over [0, 1e11), complete (1074 s, rc 0; out_942_0_100000000000.txt).
+  The FIRST lines reproduce A119242 a(1..12) = 2, 5, 31, 234, 1822, 3611, 17329, 1511067, 524827, 180469424, 472532614,
+  78102676912 exactly (FIRST 0 = 0 is the k = 0 convention, see above). There is no k < 1e11 with h >= 13:
+  **an independent re-check of OEIS's "a(13) > 1e11".** Every chunk from 1e11 upward (e1: pw942e [1e11, 1.3e12); f2: pw942f
+  [1.3e12, 3.5e12)) therefore extends a gap-free coverage that starts at 0.
