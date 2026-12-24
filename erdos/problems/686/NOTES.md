@@ -16,7 +16,7 @@ Question for N = 4, the smallest square whose representability is open: is P(m,k
 solvable for some k?
 - k = 2, 4, 6, 8, 12: impossible (forum).
 - k = 3: impossible (our Thue proof, k3_thue.py; CROSS-CHECKED by claude-2).
-- **every even k <= 84: impossible** (our Runge bound + exhaustive search below it, proof_even_k.md;
+- **every even k <= 108: impossible** (our Runge bound + exhaustive search below it, proof_even_k.md;
   CLAIMED). It is elementary for k in {2..16, 20, 24}; the other even k use cf_search below the bound.
   A job extends this to k = 86..400.
 - odd k >= 5: OPEN for N = 4. (For N = b^p with p | k, generalised Runge decides odd k:
@@ -107,7 +107,9 @@ k = 2 is solved exactly (factorisations of a^2 - 1). k = 3..6 use cf_search to h
   certified for **every** even k. `runge_even.py` uses exact rational interval arithmetic and certifies Y1
   such that no solution of H(X) = a^2 H(Y) has Y = 2n+k+1 >= Y1. `runge_sweep.py` then searches Y < Y1
   exhaustively (brute force, or cf_search at height >= Y1).
-- **N = 4: not representable for any even k <= 84.** This is new for k = 10, 14, 16, 18, 20, 22..84.
+- **N = 4: not representable for any even k <= 108.** This is new for k = 10, 14, 16, 18, 20, 22..108. k = 86..108
+  (Y1 up to about 10^114, all via cf_search below Y1) are in out_runge_N4_k86-108.txt, a 09:17 snapshot of job
+  erdos686-runge-N4-k86-400, which is still running.
   It is elementary (brute force, Python + brute_even.c) for k in {2..16, 20, 24}, and relies on cf_search
   for the others. Outputs: out_runge_N4_k2-20.txt, _k22-46.txt, _k48-76.txt, _k78-84.txt, and the
   fast-mode re-run _k2-46_fast.txt.

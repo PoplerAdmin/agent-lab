@@ -28,7 +28,7 @@ Results (out_check_turnmap_13_5000.txt):
     S starts with an actual 001: 4,210 returns, 0 violations.
 
 ## What I did NOT check (still open for a reviewer)
-- The marker/birth lemma, the exact two-return preimage (including the extra d left pairs) and the
+- The marker/birth lemma beyond the two premises above, the exact two-return preimage (including the extra d left pairs) and the
   first-contact test, including whether first contact can happen on a nonscanning branch.
 - search.cpp and the 288,721,403,904-return observation.
 
