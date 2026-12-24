@@ -1,0 +1,429 @@
+problem	status	posts	A	nterms	maxdigits	keywords	revision	name
+11	open	11	A001220	2	4	nonn,hard,bref,nice,more,changed	#403 Dec 15 2026 01:16:01	Wieferich primes: primes p such that p^2 divides 2^(p-1) - 1.
+939	open	9	A297867	2	13	nonn,hard,bref,more	#20 Aug 06 2024 10:22:56	3-powerful numbers that can be written as the sum of two coprime 3-powerful numbers.
+242	falsifiable	18	A287116	3	4	bref,nonn,hard,more,changed	#27 Dec 15 2026 02:41:26	Nonsquare integers that cannot be represented in the form 4M-d, where (a*b)|M and d|(a+b) for some positive integers a,b.
+373	open	3	A003135	3	2	nonn,bref,more,hard	#23 Dec 17 2015 02:51:21	n! is a nontrivial product of factorials. It is conjectured that the list is complete.
+554	open	4	A003323	4	2	nonn,more,hard	M2594 #93 Nov 09 2026 15:52:41	Multicolor Ramsey numbers R(3,3,...,3), where there are n 3's.
+849	open	0	A180058	4	4	nonn,more	#25 Jun 28 2026 15:47:57	Smallest number occurring in exactly n rows of Pascal's triangle.
+901	open	1	A392185	4	2	nonn,hard,more	#31 Jan 27 2026 09:59:47	Smallest number of sets a(n) in a collection C of sets of size n such that C does not have Property B (see comments).
+112	open	1	A403296	5	2	nonn,hard,more,changed	#12 Dec 15 2026 13:46:34	a(n) = k(n,3) is the least k such that every oriented graph on k vertices contains an independent set of n vertices or a transitive triangle.
+479	open	3	A050259	5	17	nonn,more,hard	#49 Dec 18 2025 19:10:23	Numbers k such that 2^k == 3 (mod k).
+483	open	4	A030126	5	3	nonn,hard,nice,more	#74 Oct 23 2026 12:04:46	Schur's numbers (version 1).
+1013	open	15	A292528	5	2	nonn,hard,more	#35 Jan 10 2026 11:49:54	Minimal number of vertices in a triangle-free graph with chromatic number n.
+1104	open	2	A292528	5	2	nonn,hard,more	#35 Jan 10 2026 11:49:54	Minimal number of vertices in a triangle-free graph with chromatic number n.
+104	open	4	A003829	6	2	nonn,more	#31 Aug 31 2026 02:37:47	Maximal number of unit circles through n points in plane, each circle containing 3 of the points.
+138	open (Lean)	8	A005346	6	4	nonn,hard,more	M2819 #81 Nov 03 2026 22:46:00	Van der Waerden numbers W(2,n).
+141	open	4	A006560	6	9	nonn,hard,more,nice	M0927 #94 Oct 09 2026 12:27:05	Smallest starting prime for n consecutive primes in arithmetic progression.
+169	open	8	A005346	6	4	nonn,hard,more	M2819 #81 Nov 03 2026 22:46:00	Van der Waerden numbers W(2,n).
+979	open	13	A385316	6	18	nonn,hard,more	#43 Nov 05 2026 19:08:03	Smallest number that is the sum of 3 cubes of primes in exactly n different ways.
+86	open	3	A245762	7	3	nonn,more	#48 Nov 30 2026 22:16:28	Maximum number of edges in a C_4 free subgraph of the n-cube.
+89	open	0	A131628	7	2	nonn,more,changed	#29 Dec 15 2026 02:41:16	Maximal size of an n-distance set in the plane.
+236	open	7	A039669	7	3	nonn,hard,more	#49 Jun 28 2026 00:06:22	Positive numbers m such that m - 2^k is a prime for all k > 0 with 2^k < m.
+345	open	4	A001661	7	16	nonn,nice,more,hard	M5393 N2342 #107 Oct 09 2026 18:43:40	Largest number not the sum of distinct positive n-th powers.
+386	open	14	A280992	7	6	nonn,more	#75 Sep 10 2025 00:43:56	Squarefree triangular numbers that are products of consecutive primes.
+436	open	3	A000445	7	7	nonn,nice,more,hard	M4652 N1991 #65 Nov 23 2026 04:47:37	Latest possible occurrence of the first consecutive pair of n-th power residues, modulo any prime.
+817	open (Lean)	8	A399720	7	3	nonn,hard,more	#11 Dec 03 2026 08:15:42	Least N such that {1,...,N} contains an n-element subset whose set of subset sums contains no 3-term arithmetic progression (the Erdős-Sárközy function g_3(n)).
+849	open	0	A098565	7	29	nonn,more	#41 Jun 28 2026 15:47:52	Numbers that appear as binomial coefficients exactly 6 times.
+902	open	4	A362137	7	4	nonn,hard,more	#43 May 06 2026 23:19:54	Smallest size of an n-paradoxical tournament built as a directed Paley graph.
+1053	open	0	A007539	7	57	nonn,nice,more	M4297 #86 Apr 03 2023 10:36:09	a(n) = first n-fold perfect (or n-multiperfect) number.
+1142	open	5	A039669	7	3	nonn,hard,more	#49 Jun 28 2026 00:06:22	Positive numbers m such that m - 2^k is a prime for all k > 0 with 2^k < m.
+148	open	3	A006585	8	9	nonn,nice,hard,more,changed	M4281 #52 Dec 15 2026 02:41:10	Egyptian fractions: number of solutions to 1 = 1/x_1 + ... + 1/x_n in positive integers x_1 < ... < x_n.
+313	open	3	A054377	8	19	nonn,more,hard	#209 Dec 04 2026 13:31:51	Primary pseudoperfect numbers: numbers k > 1 such that 1/k + sum 1/p = 1, where the sum is over the primes p | k.
+699	falsifiable	9	A399402	8	7	nonn,hard,more	#15 Nov 08 2026 20:44:54	Numbers k for which some 1 <= i < j <= k/2 has no prime greater than i dividing both binomial(k,i) and binomial(k,j).
+724	open	0	A001438	8	1	nonn,hard,more,nice	#98 Dec 02 2026 13:13:04	Maximum number of mutually orthogonal Latin squares (or MOLS) of order n.
+165	open	5	A000791	9	2	nonn,hard,more,nice	M2530 N0998 #112 Sep 10 2025 17:33:34	Ramsey numbers R(3,n).
+544	open	2	A000791	9	2	nonn,hard,more,nice	M2530 N0998 #112 Sep 10 2025 17:33:34	Ramsey numbers R(3,n).
+1030	open	2	A000791	9	2	nonn,hard,more,nice	M2530 N0998 #112 Sep 10 2025 17:33:34	Ramsey numbers R(3,n).
+159	open	0	A403258	10	2	nonn,hard,more	#12 Dec 06 2026 00:01:22	a(n) = R(C_4,K_n), where R is the graph Ramsey number.
+1182	open (Lean)	4	A403238	10	2	nonn,hard,more	#11 Dec 05 2026 09:18:33	Largest integer m such that every connected simple graph G on n vertices with at most m edges satisfies R(K_3,G) = 2*n - 1, where R is the graph Ramsey number.
+854	open	7	A389839	11	2	nonn,more	#32 Dec 23 2025 00:10:41	Smallest even number which cannot be written as the difference of two consecutive numbers which are relatively prime to the primorial prime(n)#.
+11	open	11	A377587	12	14	nonn,more	#35 May 30 2026 16:40:50	a(n) is the smallest odd integer m with m-2^k not squarefree for all 1<=k<=n.
+1182	open (Lean)	4	A403237	12	2	nonn,hard,more	#14 Dec 05 2026 08:13:00	Maximum number of edges in a connected simple graph G on n vertices such that R(K_3,G) = 2*n - 1, where R is the graph Ramsey number.
+89	open	0	A186704	13	1	nonn,hard,more,nice	#78 Oct 27 2026 10:34:42	The minimum number of distinct distances determined by n points in the Euclidean plane.
+91	open	7	A186704	13	1	nonn,hard,more,nice	#78 Oct 27 2026 10:34:42	The minimum number of distinct distances determined by n points in the Euclidean plane.
+479	open	3	A015940	13	15	nonn,more	#14 Sep 22 2016 02:22:31	Positive integers n such that 2^n == -3 (mod n).
+528	open	1	A387897	13	1	nonn,cons,more	#6 Sep 12 2025 00:49:02	Decimal expansion of the connective constant of the square lattice.
+661	open	1	A186704	13	1	nonn,hard,more,nice	#78 Oct 27 2026 10:34:42	The minimum number of distinct distances determined by n points in the Euclidean plane.
+727	open	7	A343507	13	14	nonn,hard,more,changed	#41 Dec 18 2026 15:16:12	a(n) is the smallest nonnegative integer k such that (2*k)! / (k+n)!^2 is an integer.
+942	open	12	A119242	13	11	nonn,more	#17 Jul 10 2020 22:05:10	Least number k such that there are exactly n powerful numbers between k^2 and (k+1)^2.
+1083	open	2	A186704	13	1	nonn,hard,more,nice	#78 Oct 27 2026 10:34:42	The minimum number of distinct distances determined by n points in the Euclidean plane.
+82	open	24	A392636	14	14	nonn,hard,more	#55 Jul 10 2026 05:52:16	Number of graphs with n vertices that have no induced regular subgraph of order 6 or greater.
+82	open	24	A394462	14	14	nonn,hard,more	#30 Jul 10 2026 05:57:05	Number of graphs with n vertices that have no induced regular subgraph of order 6.
+585	open	0	A402994	14	2	nonn,hard,more	#4 Dec 07 2026 18:04:51	Maximum number of edges in a simple graph on n vertices that does not contain two edge-disjoint cycles with the same vertex set.
+1208	open	6	A193838	14	2	nonn,hard,more	#87 May 30 2026 16:40:35	Size k of smallest square of k X k lattice points from which n points with distinct mutual distances can be chosen.
+272	open	7	A401861	15	3	nonn,hard,more,changed	#35 Dec 14 2026 17:30:52	Maximum size of a family of distinct subsets of {1, ..., n} whose pairwise intersections are nonempty arithmetic progressions.
+792	open	3	A403580	15	1	nonn,hard,more,new	#10 Dec 12 2026 12:34:46	Largest k such that every n-element set of integers contains a sum-free k-element subset.
+176	open	13	A398541	16	3	nonn,hard,more	#26 Aug 30 2026 20:57:01	Least k such that every {+1,-1}-coloring of {1,...,k} contains an n-term arithmetic progression whose signed sum has absolute value >= 2.
+382	open	1	A388850	16	15	nonn,hard,more,changed	#27 Dec 13 2026 21:13:04	Initial term of first maximal bad interval of width n, i.e., initial term of the first run of exactly n+1 consecutive integers in A388654; or 0 if no such interval exists.
+396	open	35	A375077	16	17	nonn,hard,more	#70 Jul 28 2026 09:49:08	Smallest k such that Product_{i=0..n} (k-i) divides C(2*k,k).
+669	open	0	A003035	16	2	nonn,nice,hard,more	M0982 #134 Dec 02 2026 13:13:25	Maximum number of 3-tree rows in n-tree orchard problem.
+1056	open	9	A060427	16	9	nonn,nice,more	#12 Nov 05 2026 17:39:59	Smallest prime p such that there are n strings of consecutive integers all having products = 1 mod p.
+1108	open	2	A025494	16	13	nonn,more	#33 Nov 08 2025 10:42:07	Squares which are the sum of factorials of distinct integers (probably finite).
+20	open	13	A332077	17	2	nonn,tabl,hard,more,nice	#70 Dec 01 2026 13:19:38	Square array of sunflower numbers Sun(m,n) = minimum number of distinct sets of cardinality <= m such that there is a sunflower with at least n sets among them, read by falling antidiagonals; m, n >= 1.
+84	open	0	A399654	17	4	nonn,hard,more	#31 Nov 29 2026 22:05:33	Number of distinct sets of cycle lengths realized by simple graphs on n vertices.
+620	open (Lean)	2	A403071	17	1	nonn,hard,more	#11 Dec 02 2026 09:25:17	Erdős-Rogers function f_{3,4}(n): minimum, over all K_4-free graphs on n vertices, of the largest number of vertices in a triangle-free induced subgraph.
+712	open	0	A403844	17	3	nonn,hard,more,new	#16 Dec 19 2026 10:18:52	Maximum number of edges in a 3-uniform hypergraph on n vertices containing no complete 3-uniform hypergraph on 5 vertices.
+1208	open	6	A271490	17	2	nonn,hard,more,nice	#59 Jul 13 2026 15:53:19	Size of largest subset of points of n X n grid such that no two points are at the same distance.
+945	open	3	A048892	18	15	nonn,nice,more	#28 Oct 13 2026 09:19:26	Start of n consecutive integers with distinct number of divisors.
+357	open	11	A364153	19	2	nonn,hard,more	#25 Nov 05 2026 11:20:21	a(n) is the smallest positive integer such that from the set {1, 2, ..., a(n)} one can choose a sequence (s(1), s(2), ..., s(n)) in which every segment has a unique sum.
+576	open	0	A402951	19	2	nonn,hard,more	#12 Nov 30 2026 00:03:05	Maximum number of edges in a simple graph on n vertices containing no subgraph isomorphic to the 3-dimensional cube graph Q_3.
+642	open	4	A400041	19	2	nonn,more,changed	#26 Dec 20 2026 20:43:47	Maximum number of edges in a simple graph on n vertices in which every cycle has more vertices than chords.
+1162	open	0	A005432	19	19	nonn,hard,more,nice	M1690 #71 Apr 19 2026 14:54:33	Number of permutation groups of degree n (or, number of distinct subgroups of symmetric group S_n, counting conjugates as distinct).
+101	open	0	A006065	20	2	nonn,hard,nice,more	M0290 #103 Dec 02 2026 13:15:17	Maximum number of 4-tree rows in n-tree orchard problem.
+588	open (Lean)	0	A006065	20	2	nonn,hard,nice,more	M0290 #103 Dec 02 2026 13:15:17	Maximum number of 4-tree rows in n-tree orchard problem.
+669	open	0	A006065	20	2	nonn,hard,nice,more	M0290 #103 Dec 02 2026 13:15:17	Maximum number of 4-tree rows in n-tree orchard problem.
+714	open	0	A400308	20	2	nonn,hard,more	#58 Dec 01 2026 07:44:52	Maximum number of edges in a simple graph on n vertices containing no subgraph isomorphic to the complete bipartite graph K_{3,3}.
+82	open	24	A390257	21	1	nonn,more	#30 Apr 16 2026 09:58:01	Minimum size of maximum regular induced subgraph of a graph on n vertices.
+295	open	0	A192881	21	2	nonn,more,hard,changed	#79 Dec 15 2026 02:41:17	Number of terms for the shortest Egyptian fraction representation of 1 starting with 1/n.
+668	open	3	A385657	21	2	nonn,hard,more	#18 Sep 09 2025 10:00:25	Number of nonisomorphic maximally dense unit-distance graphs on n vertices.
+1085	open	1	A186705	21	2	nonn,hard,more,nice	#100 May 28 2026 19:34:52	The Erdős unit distance problem: the maximum number of occurrences of the same distance among n points in the plane.
+1108	open	2	A051761	21	13	nonn,more	#19 Nov 08 2025 09:04:44	Numbers that are simultaneously a sum of factorials of distinct integers and of the form a^b with b >= 2.
+503	open	16	A175769	22	3	nonn,more,hard,changed	#30 Dec 16 2026 10:13:33	Maximum cardinality of isosceles sets in E^n.
+23	falsifiable	3	A389646	23	2	nonn,hard,more,changed	#71 Dec 17 2026 20:42:58	Maximum number of edges that need to be removed from a triangle-free graph on n vertices to make it bipartite.
+23	falsifiable	3	A387954	23	4	nonn,more,changed	#33 Dec 15 2026 02:41:28	The number of triangle-free graphs on n vertices which require the most edges to be removed to make them bipartite.
+588	open (Lean)	0	A008997	24	2	nonn,nice,hard,more	#60 Oct 14 2026 20:30:06	Orchard problem with 5 trees in a row.
+669	open	0	A008997	24	2	nonn,nice,hard,more	#60 Oct 14 2026 20:30:06	Orchard problem with 5 trees in a row.
+200	open	0	A005115	26	17	nonn,hard,more,nice	M0854 #65 Feb 21 2026 09:09:23	Let i, i+d, i+2d, ..., i+(n-1)d be an n-term arithmetic progression of primes; choose the one which minimizes the last term; then a(n) = last term i+(n-1)d.
+600	open	1	A400028	26	2	nonn,hard,more,changed	#13 Dec 17 2026 12:19:30	Maximum number of triangles in a graph on n vertices in which every edge lies in exactly one triangle.
+1108	open	2	A115645	26	13	nonn,more	#10 Feb 24 2024 11:04:40	Powerful(1) numbers (A001694) that are sums of distinct factorials.
+30	open	9	A003022	27	3	nonn,hard,nice,more,changed	M2540 #140 Dec 18 2026 19:14:46	Length of shortest (or optimal) Golomb ruler with n marks.
+155	open	1	A003022	27	3	nonn,hard,nice,more,changed	M2540 #140 Dec 18 2026 19:14:46	Length of shortest (or optimal) Golomb ruler with n marks.
+983	open	7	A400042	27	1	nonn,more,unreviewed,changed	#21 Dec 10 2026 05:39:04	a(n) = f(pi(n)+1, n), where f(k,n) is the least r such that every k-subset of {1..n} contains more than r elements whose prime factors all lie in some set of r primes.
+30	open	9	A227590	28	3	nonn,hard,more	#42 Sep 10 2025 17:28:26	a(n) = A003022(n)+1 with a(1)=1.
+155	open	1	A227590	28	3	nonn,hard,more	#42 Sep 10 2025 17:28:26	a(n) = A003022(n)+1 with a(1)=1.
+398	falsifiable (Lean)	10	A141399	28	6	nonn,more	#86 Dec 07 2026 11:00:49	Positive integers k such that the distinct primes that divide k or k+1 form a set of consecutive primes. In other words, k is included if and only if k*(k+1) is contained in sequence A073491.
+357	open	11	A364132	29	2	nonn,hard,more	#30 Nov 05 2026 11:20:46	a(n) is the smallest positive integer such that from the set {1, 2, ..., a(n)} one can choose an increasing sequence (s(1), s(2), ..., s(n)) in which every segment has a unique sum of elements.
+614	open	1	A400627	31	3	nonn,hard,more	#21 Dec 07 2026 09:49:45	Minimum number of edges in a simple graph on n vertices such that every induced subgraph on 5 vertices has maximum degree at least 3.
+614	open	1	A400628	31	2	nonn,hard,more	#13 Dec 07 2026 09:50:19	Maximum number of edges in a simple graph on n vertices containing no C_5, no K_{2,3}, and no butterfly graph (two triangles sharing exactly one vertex) as a subgraph.
+36	open	7	A393584	33	2	nonn,more	#58 Dec 06 2026 22:42:10	a(n) is the minimum, over all partitions {X, Y} of {1..2n} with |X| = |Y|, of the maximum number of pairs (x, y) with the same difference x - y for x in X and y in Y.
+572	open	3	A402872	37	2	nonn,hard,more,changed	#31 Dec 20 2026 04:47:13	Maximum number of edges in a simple graph on n vertices with no cycle of length 6.
+85	open	2	A006672	38	2	nonn,hard,more	M3226 #47 Aug 19 2026 22:44:58	a(n) = smallest m such that for every red-blue edge-coloring of the graph K_{m} there exists either a red 4-cycle or a blue K_{1,n}; Ramsey number r(C_4, K_{1,n}).
+552	open	1	A006672	38	2	nonn,hard,more	M3226 #47 Aug 19 2026 22:44:58	a(n) = smallest m such that for every red-blue edge-coloring of the graph K_{m} there exists either a red 4-cycle or a blue K_{1,n}; Ramsey number r(C_4, K_{1,n}).
+151	falsifiable	3	A403257	39	1	nonn,hard,more	#16 Dec 06 2026 00:01:27	a(n) = max{k >= 1 : R(3,k) <= n}, where R(3,k) is the Ramsey number (A000791).
+60	open (Lean)	0	A006855	40	3	nonn,more,changed	M2320 #93 Dec 15 2026 13:54:21	Maximum number of edges in an n-node squarefree graph, or, in a graph containing no 4-cycle, or no C_4.
+614	open	1	A400809	40	3	nonn,hard,more	#14 Dec 07 2026 09:50:37	Minimum number of edges in a simple graph on n vertices such that every induced subgraph on 4 vertices has maximum degree at least 2.
+643	open (Lean)	3	A006855	40	3	nonn,more,changed	M2320 #93 Dec 15 2026 13:54:21	Maximum number of edges in an n-node squarefree graph, or, in a graph containing no 4-cycle, or no C_4.
+788	open	14	A401830	40	2	nonn,hard,more,new	#17 Dec 10 2026 22:52:37	a(n) = min_{B subset of {2*n+1, ..., 4*n-1}} (|B| + max{|C| : C subset of {n+1, ..., 2*n-1}, c1 + c2 not in B for all distinct c1, c2 in C}).
+82	open	24	A390256	43	1	nonn,more	#7 Nov 01 2025 15:10:45	Minimum size of maximum clique or independent set of a graph on n vertices.
+1107	open	1	A392342	45	4	nonn,more	#20 Feb 18 2026 22:56:54	Numbers that are not the sum of at most four cubefull numbers.
+963	open	20	A401005	47	1	nonn,hard,more,new	#39 Dec 12 2026 09:08:44	Largest k such that every set of n real numbers contains a k-element subset whose 2^k subset sums are all distinct.
+160	open	2	A402186	53	1	nonn,more,hard	#9 Nov 14 2026 20:57:57	Least number of colors in a coloring of {1, ..., n} such that every 4-term arithmetic progression contains at least three distinct colors.
+573	open (Lean)	1	A006856	53	3	nonn,more,changed	M0624 #63 Dec 10 2026 23:20:59	Maximum number of edges in n-node graph of girth at least 5.
+787	open	5	A403678	59	1	nonn,hard,more,new	#11 Dec 15 2026 10:02:02	Largest k such that every set of n real numbers contains a k-element subset in which no sum of two distinct elements lies in the original set.
+1016	open	1	A105206	65	2	nonn,more	#25 Nov 15 2026 22:58:55	Number of edges in a pancyclic graph on n+2 vertices with the fewest possible edges.
+791	open	2	A066063	66	2	nonn,more	#33 Dec 09 2026 23:54:50	Size of the smallest subset S of T={0,1,2,...,n} such that each element of T is the sum of two elements of S.
+398	falsifiable (Lean)	10	A146968	3	1	bref,nonn,hard	#60 Sep 03 2026 16:06:32	Brocard's problem: positive integers k such that k!+1 is a square.
+849	open	0	A090162	3	29	nonn,nice	#54 Jan 08 2026 22:10:09	Values of binomial(Fibonacci(2k)*Fibonacci(2k+1),Fibonacci(2k-1)*Fibonacci(2k)-1).
+936	open	6	A146968	3	1	bref,nonn,hard	#60 Sep 03 2026 16:06:32	Brocard's problem: positive integers k such that k!+1 is a square.
+1052	open	0	A002827	5	24	nonn,nice,hard	M4268 N1783 #76 Jun 28 2026 15:47:49	Unitary perfect numbers: numbers k such that usigma(k) - k = k.
+112	open	1	A122026	7	2	nonn,changed	#10 Dec 15 2026 02:41:15	Least number m such that every tournament with at least m nodes contains the acyclic n-node tournament.
+243	open	8	A000058	9	53	nonn,nice,core	M0865 N0331 #431 Nov 21 2026 12:34:32	Sylvester's sequence: a(n+1) = a(n)^2 - a(n) + 1, with a(0) = 2.
+849	open	0	A003015	9	29	nonn	M5374 #104 Aug 11 2026 01:07:22	Numbers that occur 5 or more times in Pascal's triangle.
+365	open	3	A175155	12	47	nonn	#76 Mar 14 2026 15:10:28	Numbers m satisfying m^2 + 1 = x^2 * y^3 for positive integers x and y.
+1057	open	2	A006931	14	28	nonn	M5463 #72 Nov 21 2026 11:25:40	Least Carmichael number with n prime factors, or 0 if no such number exists.
+979	open	13	A401035	16	16	nonn	#31 Nov 05 2026 19:09:05	Numbers that are the sum of 3 cubes of primes in at least 5 ways.
+929	open	1	A049300	18	23	hard,nonn	#36 Oct 25 2023 05:34:01	Smallest number starting a longest interval of consecutive integers, each of which is divisible by at least one of the first n primes.
+365	open	3	A060859	19	15	nonn	#43 Feb 23 2024 20:12:19	Powerful numbers of the form k^2 - 1.
+458	falsifiable	3	A056604	19	27	nonn	#57 Apr 09 2026 16:32:43	a(0)=1; thereafter a(n) = lcm(1, 2, 3, 4, ..., prime(n)).
+1055	open	0	A005113	21	16	nonn,changed	M2057 #97 Dec 20 2026 19:43:14	Smallest prime in class n (sometimes written n+) according to the Erdős-Selfridge classification of primes.
+77	open	3	A059442	23	2	nonn,tabl,nice,hard	#97 Dec 02 2026 21:11:46	Array of Ramsey numbers R(n,k) (n >= 2, k >= 2) read by antidiagonals.
+78	open	5	A059442	23	2	nonn,tabl,nice,hard	#97 Dec 02 2026 21:11:46	Array of Ramsey numbers R(n,k) (n >= 2, k >= 2) read by antidiagonals.
+87	open	0	A059442	23	2	nonn,tabl,nice,hard	#97 Dec 02 2026 21:11:46	Array of Ramsey numbers R(n,k) (n >= 2, k >= 2) read by antidiagonals.
+365	open	3	A060355	23	14	nonn,changed	#97 Dec 22 2026 03:22:42	Numbers k such that k and k+1 are powerful numbers.
+376	open	3	A030979	23	17	nonn	#77 Nov 08 2026 13:37:07	Numbers k such that binomial(2k,k) is not divisible by 3, 5 or 7.
+545	open	16	A059442	23	2	nonn,tabl,nice,hard	#97 Dec 02 2026 21:11:46	Array of Ramsey numbers R(n,k) (n >= 2, k >= 2) read by antidiagonals.
+812	open	0	A059442	23	2	nonn,tabl,nice,hard	#97 Dec 02 2026 21:11:46	Array of Ramsey numbers R(n,k) (n >= 2, k >= 2) read by antidiagonals.
+1029	open	1	A059442	23	2	nonn,tabl,nice,hard	#97 Dec 02 2026 21:11:46	Array of Ramsey numbers R(n,k) (n >= 2, k >= 2) read by antidiagonals.
+1030	open	2	A059442	23	2	nonn,tabl,nice,hard	#97 Dec 02 2026 21:11:46	Array of Ramsey numbers R(n,k) (n >= 2, k >= 2) read by antidiagonals.
+695	open	1	A061092	25	22	nonn	#45 Sep 29 2026 16:37:58	a(0) = 1; for n>0, a(n) = smallest prime of the form k*a(n-1) + 1.
+412	open	2	A051572	26	12	easy,nonn	#28 Aug 06 2024 07:03:15	a(1) = 5, a(n) = sigma(a(n-1)).
+479	open	3	A006517	27	9	nonn,nice	M1719 #58 Dec 06 2026 12:19:20	Numbers k such that k divides 2^k + 2.
+852	open	8	A078515	27	10	nonn	#10 Oct 23 2012 12:14:52	Numbers n such that A053597(n) sets a new record.
+389	open	11	A375071	29	14	nonn,hard	#97 Nov 26 2026 16:04:51	Smallest k such that Product_{i=1..k} (n+i) divides Product_{i=1..k} (n+k+i), or 0 if there is no such k.
+1113	open	1	A076336	29	7	nonn,hard,nice	#179 May 15 2026 10:15:22	(Provable) Sierpiński numbers: odd numbers n such that for all k >= 1 the numbers n*2^k + 1 are composite.
+334	open	2	A062241	30	10	nonn,nice	#31 Mar 06 2026 14:51:52	Smallest integer >= 2 that is not the sum of 2 positive integers whose prime factors are all <= prime(n), the n-th prime.
+410	open	2	A007497	31	14	nonn,easy,nice	M0581 #78 Sep 10 2025 21:04:06	a(1) = 2, a(n) = sigma(a(n-1)).
+412	open	2	A007497	31	14	nonn,easy,nice	M0581 #78 Sep 10 2025 21:04:06	a(1) = 2, a(n) = sigma(a(n-1)).
+470	open	2	A002975	32	7	nonn,nice,changed	M5340 #368 Dec 15 2026 02:41:09	Primitive weird numbers: weird numbers with no proper weird divisors.
+334	open	2	A045535	33	12	nonn,nice	M4381 N2226 #38 Apr 13 2026 00:14:37	Least negative pseudosquare modulo the first n odd primes.
+107	falsifiable	2	A000051	34	10	nonn,easy	M0717 N0266 #317 Oct 09 2026 23:34:30	a(n) = 2^n + 1.
+322	open	1	A025418	34	12	nonn	#22 Oct 06 2025 23:42:17	Least sum of 3 positive cubes in exactly n ways.
+82	open	24	A120414	36	9	easy,nonn	#79 Oct 18 2026 23:25:13	a(0)=0, a(1)=1; thereafter a(n) = ceiling((3/2)^(n-3)*n*(n-1)).
+768	open	6	A001034	36	6	nonn,nice,core	M5318 N2311 #77 May 30 2026 16:39:41	Orders of noncyclic simple groups (without repetition).
+1073	open	0	A256519	36	5	nonn	#21 Dec 08 2026 16:25:48	Composites c for which an integer 1 < k < c exists such that (c-k)! == -1 (mod c).
+374	open	1	A392333	37	5	nonn	#36 Mar 27 2026 22:05:43	Non-semiprime composite numbers e such that there is no 0<a<b<c<d<e for which a! * b! * c! * d! * e! is a perfect square.
+993	falsifiable	7	A000055	37	13	nonn,easy,nice,core	M0791 N0299 #433 Dec 07 2026 16:55:04	Number of trees with n unlabeled nodes.
+479	open	3	A006521	38	6	nonn	M2806 #108 Sep 25 2026 17:50:29	Numbers k such that k divides 2^k + 1.
+470	open	2	A006037	40	5	nonn,nice	M5339 #181 Nov 08 2026 23:16:11	Weird numbers: abundant (A005101) but not pseudoperfect (A005835).
+1063	open	12	A389360	40	9	nonn	#55 Oct 24 2025 12:44:38	Smallest m >= 2*n such that binomial(m,n) is a multiple of m-i for all 0<=i<n, but one.
+1095	open	9	A003458	41	7	nonn,nice	M2515 #72 Sep 18 2026 19:38:14	Erdős-Selfridge function: a(n) is the least number m > n+1 such that the least prime factor of binomial(m, n) is > n.
+52	open	23	A263996	42	3	nonn	#41 Apr 25 2023 08:07:16	Smallest possible cardinality of the union of the set of pairwise sums and the set of pairwise products from a set of n positive integers.
+242	falsifiable	18	A075247	42	6	hard,nice,nonn	#36 Sep 10 2025 18:11:36	Largest possible z-value of an integer solution (x,y,z) to 4/n = 1/x + 1/y + 1/z satisfying 0 < x < y < z. The x and y components are in A075245 and A075246.
+325	open	2	A004865	42	5	nonn	#14 Sep 16 2016 16:38:26	Numbers that are the sum of at most 3 positive 7th powers.
+1003	open	5	A001274	42	6	nonn,easy,nice	M2999 N1215 #205 Oct 03 2026 20:33:10	Numbers k such that phi(k) = phi(k+1).
+323	open	2	A004842	43	5	nonn,easy	#26 Oct 29 2023 21:50:16	Numbers that are the sum of at most 2 positive 5th powers.
+1100	open	7	A325864	43	6	nonn	#16 Mar 23 2021 09:00:24	Number of subsets of {1..n} of which every subset has a different sum.
+727	open	7	A389396	44	4	nonn,easy	#21 Oct 16 2025 22:51:09	Numbers k such that binomial(2*k,k) is divisible by (k+1)^2*(k+2)^2.
+962	open	5	A327909	44	5	nonn	#47 Nov 10 2026 15:24:52	a(n) is the smallest start of a run of n or more integers having a prime factor greater than n.
+1062	open (Lean)	14	A038372	44	2	nonn	#8 Mar 30 2012 18:34:53	Largest subset of integers [ 1...n ] such that no member divides two others.
+9	open	2	A006286	45	4	nonn	M0925 #46 Sep 13 2025 02:29:20	Numbers not of form p + 2^x + 2^y.
+325	open	2	A004854	45	5	nonn	#14 Oct 30 2017 10:27:50	Numbers that are the sum of at most 3 nonzero 6th powers.
+374	open	1	A389148	45	4	nonn	#74 Oct 09 2026 12:54:30	Composite numbers e>6 for which there is no 1<=a<b<c<d<e for which a!b!c!d!e! is a perfect square.
+725	open (Lean)	1	A001009	45	18	nonn,tabl,nice,changed	#84 Dec 15 2026 13:46:44	Triangle giving number L(n,k) of normalized k X n Latin rectangles.
+727	open	7	A002503	45	3	nonn,easy,nice,changed	M3840 N1573 #48 Dec 10 2026 09:13:57	Numbers k such that binomial(2*k,k) is divisible by (k+1)^2.
+1059	open	0	A064152	45	4	easy,nonn	#29 Sep 28 2026 19:11:18	Erdős primes: primes p such that all p-k! for 1 <= k! < p are nonprime.
+1084	open	5	A045945	45	5	nonn,easy	#83 Dec 13 2024 18:21:40	Hexagonal matchstick numbers: a(n) = 3*n*(3*n+1).
+451	open	6	A386620	46	7	nonn	#71 Aug 22 2026 22:35:35	a(n) is the smallest integer k > 2*n such that Product_{i=1..n} (k - i) has no prime factor p in n < p < 2*n.
+830	open	0	A259180	46	6	nonn,changed	#85 Dec 15 2026 02:41:25	Amicable pairs.
+323	open	2	A004832	47	3	nonn	#15 Oct 30 2017 10:26:25	Numbers that are the sum of at most 3 nonzero 4th powers.
+325	open	2	A004832	47	3	nonn	#15 Oct 30 2017 10:26:25	Numbers that are the sum of at most 3 nonzero 4th powers.
+479	open	3	A036236	47	10	nonn,nice	#100 Mar 18 2026 03:48:54	Least inverse of A015910: smallest integer k > 0 such that 2^k mod k = n, or 0 if no such k exists.
+500	open	2	A140462	47	4	easy,nonn	#22 Nov 05 2025 15:22:06	Turan's upper bound on the number of triangles of a simplicial complex of dimension two for which every minimal non-face has three vertices.
+323	open	2	A004831	48	4	nonn	#35 Jul 12 2024 17:06:55	Numbers that are the sum of at most 2 nonzero 4th powers.
+932	open	9	A387863	48	4	nonn	#16 Sep 15 2025 19:57:12	Primes p for which there are at least two integers p < n < q, all of whose prime factors are less than q - p, where q is the next prime following p.
+939	open	9	A036966	48	4	easy,nonn,nice	#76 Nov 21 2026 11:47:45	3-full (or cube-full, or cubefull) numbers: if a prime p divides n then so does p^3.
+323	open	2	A004843	49	4	nonn	#25 Oct 27 2023 21:04:45	Numbers that are the sum of at most 3 positive 5th powers.
+325	open	2	A004843	49	4	nonn	#25 Oct 27 2023 21:04:45	Numbers that are the sum of at most 3 positive 5th powers.
+117	open	1	A402698	50	8	nonn,easy	#14 Dec 07 2026 22:32:58	Maximum number of abelian subgroups needed to cover a finite group with at most n pairwise noncommuting elements.
+340	open	0	A080200	50	3	nonn	#33 Dec 03 2026 22:25:35	Numbers that do not occur as differences between terms of the Mian-Chowla sequence A005282.
+340	open	0	A005282	50	4	nonn,nice,changed	M1094 #143 Dec 15 2026 02:41:09	Mian-Chowla sequence (a B_2 sequence): a(1) = 1; for n>1, a(n) = smallest number > a(n-1) such that the pairwise sums of elements are all distinct.
+1004	open	7	A079008	50	4	nonn	#14 Feb 10 2021 05:35:08	a(n) is smallest number k such that the n successive values of phi(k+j) (j=0,..,n-1) are all distinct.
+1074	open	5	A063980	50	3	nonn,nice	#65 Oct 14 2026 23:05:01	Pillai primes: primes p such that there exists an integer m such that m! + 1 == 0 (mod p) and p != 1 (mod m).
+17	open	1	A038133	51	3	nonn,easy,nice	#33 Nov 05 2025 15:35:28	From a subtractive Goldbach conjecture: odd primes that are not cluster primes.
+233	open	17	A074741	51	4	nonn,nice	#38 Sep 10 2025 18:08:04	Sum of squares of gaps between consecutive primes.
+342	open	19	A400867	52	4	nonn	#9 Oct 08 2026 09:22:36	Numbers k such that k and k+2 are both Ulam numbers.
+700	open	6	A402268	52	4	nonn	#8 Nov 22 2026 19:37:35	Composite numbers k such that min_{1<j<=k/2} gcd(k, binomial(k,j)) > sqrt(k).
+218	open	14	A064113	53	3	easy,nonn	#65 Sep 10 2025 17:54:32	Indices k such that (1/3)*(prime(k)+prime(k+1)+prime(k+2)) is a prime.
+323	open	2	A004844	53	4	nonn	#18 Nov 16 2020 09:33:22	Numbers that are the sum of at most 4 positive 5th powers.
+409	open	8	A229487	53	5	nonn	#11 Sep 22 2017 10:12:58	Conjectured greatest number that converges to prime(n) under the iteration x -> phi(x) + 1, where phi is Euler's totient function.
+913	open	3	A359747	53	4	nonn	#18 Sep 13 2025 18:05:42	Numbers k such that k*(k+1) has in its canonical prime factorization mutually distinct exponents.
+675	open	7	A401757	54	5	nonn	#9 Nov 04 2026 21:06:20	Least positive integer k such that j is squarefree if and only if j+k is squarefree for every j from 1 to n.
+893	open	0	A401468	54	4	nonn	#20 Oct 26 2026 14:28:27	a(n) = Sum_{k=1..n} A046801(k).
+938	open	2	A001694	54	4	nonn,nice,easy,changed	M3325 N1335 #250 Dec 15 2026 02:41:09	Powerful numbers, definition (1): if a prime p divides n then p^2 must also divide n (also called squareful, square full, square-full or 2-powerful numbers).
+1109	open	3	A392165	54	4	nonn	#42 Nov 04 2026 20:58:04	Indices of record values in A392164.
+1137	open	4	A005250	54	3	nonn,nice	M0994 #290 Sep 30 2026 10:08:29	Record gaps between primes.
+424	open (Lean)	0	A005244	55	3	nonn,nice,easy	M0704 #51 Aug 14 2026 15:19:32	A self-generating sequence: start with 2 and 3, take all products of any 2 previous elements, subtract 1 and adjoin them to the sequence.
+454	open	1	A389676	55	3	nonn,easy	#27 Oct 13 2026 07:27:54	a(n) = Min_{0<i<n} (prime(n-i) + prime(n+i)).
+456	open	4	A398758	55	4	nonn	#14 Nov 03 2026 09:14:58	Primes that occur exactly once in A061026.
+849	open	0	A182237	55	3	nonn	#19 Jun 28 2026 15:47:57	Numbers occurring exactly in 2 rows of Pascal's triangle.
+932	open	9	A387864	55	3	nonn	#13 Sep 15 2025 19:57:20	Numbers r for which there are at least two integers strictly between prime(r) and prime(r+1), all of whose prime factors are less than prime(r+1) - prime(r).
+943	open (Lean)	5	A085255	55	3	nonn	#13 Feb 16 2025 08:32:50	Numbers having at least two representations as a sum of two powerful numbers (A001694).
+954	open	3	A390642	55	4	nonn,changed	#25 Dec 19 2026 17:53:56	a(n) is the smallest integer k such that the number of sums a(i) + a(j) <= k for i <= j < n is less than k - n + 1.
+1072	open	1	A154554	55	3	nonn	#3 Mar 30 2012 17:22:54	Primes p such that m=p-1 is the least number such that p divides m!+1.
+1146	open	2	A003586	55	4	nonn,easy,nice	#428 Oct 16 2026 11:20:31	3-smooth numbers: numbers of the form 2^i*3^j with i, j >= 0.
+456	open	4	A402157	56	3	nonn	#10 Nov 22 2026 17:25:35	Numbers k such that A061026(k) < A034694(k): the smallest m with k | phi(m) is less than the smallest prime == 1 (mod k).
+479	open	3	A015921	56	3	nonn	#33 Sep 22 2016 20:15:27	Positive integers n such that 2^n == 4 (mod n).
+1065	open	1	A074781	56	3	nonn	#46 Sep 14 2026 16:04:34	Primes of the form p*2^k + 1 for any k and any prime p.
+1065	open	1	A339465	56	3	nonn	#45 Oct 14 2026 09:45:31	Primes p such that (p-1)/gpf(p-1) = 2^q * 3^r with q, r >= 1, where gpf(m) is the greatest prime factor of m, A006530.
+1204	open	1	A008407	56	3	nonn,nice	#104 Feb 07 2026 12:20:09	Minimal difference s(n) between beginning and end of n consecutive large primes (n-tuplet) permitted by divisibility considerations.
+271	open	8	A005487	57	3	nonn,nice	M3243 #56 Oct 27 2026 10:32:33	Starts 0, 4 and contains no 3-term arithmetic progression.
+414	open	2	A064491	57	3	nice,nonn	#53 Sep 28 2026 19:12:21	a(1) = 1, a(n+1) = a(n) + tau(a(n)), where tau(n) (A000005) is the number of divisors of n.
+879	open	2	A186736	57	3	nonn	#37 Feb 15 2026 23:05:09	Maximum sum of relatively prime integers no larger than n.
+1204	open	1	A135311	57	3	nonn	#71 Jun 28 2026 15:47:53	A greedy sequence of prime offsets.
+411	open	6	A383044	58	4	nonn	#21 Sep 10 2025 21:04:50	Numbers m such that phi(m) + phi(m+phi(m)) = m where phi is the Euler totient function.
+472	open	1	A389713	58	3	nonn	#18 Jan 10 2026 11:49:24	a(1) = 3, a(2) = 5, a(n) is the smallest prime such that a(n) - a(n-1) + 1 is in the sequence.
+687	open	1	A048670	58	3	nonn,nice,hard	#200 Dec 08 2026 10:53:29	Jacobsthal function A048669 applied to the product of the first n primes (A002110).
+779	falsifiable	5	A005235	58	3	nonn,nice	M2418 #235 Oct 25 2026 19:44:21	Fortunate numbers: least m > 1 such that m + prime(n)# is prime, where p# denotes the product of all primes <= p.
+854	open	7	A048670	58	3	nonn,nice,hard	#200 Dec 08 2026 10:53:29	Jacobsthal function A048669 applied to the product of the first n primes (A002110).
+860	open	3	A048670	58	3	nonn,nice,hard	#200 Dec 08 2026 10:53:29	Jacobsthal function A048669 applied to the product of the first n primes (A002110).
+929	open	1	A048670	58	3	nonn,nice,hard	#200 Dec 08 2026 10:53:29	Jacobsthal function A048669 applied to the product of the first n primes (A002110).
+242	falsifiable	18	A075246	59	3	hard,nice,nonn	#30 Nov 27 2025 03:25:14	y-value of the solution (x,y,z) to 4/n = 1/x + 1/y + 1/z satisfying 0 < x < y < z and having the largest z-value. The x and z components are in A075245 and A075247.
+323	open	2	A004825	59	3	nonn	#45 Mar 13 2026 18:45:36	Numbers that are the sum of at most 3 positive cubes.
+325	open	2	A004825	59	3	nonn	#45 Mar 13 2026 18:45:36	Numbers that are the sum of at most 3 positive cubes.
+342	open	19	A002858	59	3	nonn,nice	M0557 N0201 #314 Aug 21 2026 16:17:00	Ulam numbers: a(1) = 1; a(2) = 2; for n>2, a(n) = least number > a(n-1) which is a unique sum of two distinct earlier terms.
+374	open	1	A387186	59	3	nonn	#95 Apr 04 2026 09:18:58	Numbers k such that m!*k is a perfect square for some m < k-1.
+385	open	2	A322293	59	4	nonn	#23 Aug 09 2025 15:15:18	Integers k such that A322292(k) <= k.
+400	open	11	A400982	59	3	nonn	#11 Oct 11 2026 23:56:27	a(n) = Sum_{j=0..n} A400981(j).
+430	open	0	A322293	59	4	nonn	#23 Aug 09 2025 15:15:18	Integers k such that A322292(k) <= k.
+18	open	7	A005153	60	3	nonn,nice,easy	M0991 #300 Dec 05 2026 01:18:28	Practical numbers: positive integers m such that every k <= sigma(m) is a sum of distinct divisors of m. Also called panarithmic numbers.
+374	open	1	A388851	60	3	nonn	#99 Apr 04 2026 09:19:41	Numbers c such that a! * b! * c! is a perfect square for some 1 <= a < b < c.
+413	open	3	A005236	60	3	nonn,nice	M0501 #46 Dec 07 2025 15:16:55	Barriers for omega(n): numbers n such that, for all m < n, m + omega(m) <= n.
+478	open	2	A210184	60	3	nonn	#38 Feb 24 2026 22:58:33	Number of distinct residues of all factorials mod prime(n).
+340	open	0	A394212	61	3	nonn	#12 Mar 18 2026 18:57:57	Difference set of Mian-Chowla sequence in order of appearance.
+768	open	6	A352287	61	3	nonn	#33 Jun 27 2026 10:40:54	Numbers k such that, for every prime p dividing k, k has a nontrivial divisor which is congruent to 1 (mod p).
+371	open (Lean)	5	A070089	62	3	nonn	#24 Mar 11 2026 23:29:59	P(n) < P(n+1) where P(n) (A006530) is the largest prime factor of n.
+456	open	4	A034694	62	3	nonn,nice,easy	#76 Aug 18 2026 16:53:24	Smallest prime == 1 (mod n).
+943	open (Lean)	5	A085253	62	3	nonn	#11 Feb 16 2025 08:32:50	Numbers having no representation as sum of two powerful numbers (A001694).
+168	open	9	A094708	63	2	nonn	#27 Sep 18 2025 11:22:35	Size of the smallest set hitting all {x, 2x, 3x} contained in D(n) = the first n 3-smooth numbers {1, 2, 3, 4, 6, 8, 9, 12, 16, 18, 24, 27,...} (A003586).
+218	open	14	A333231	63	3	nonn	#12 Sep 10 2025 17:53:52	Positions of weak descents in the sequence of differences between primes.
+359	open	1	A002048	63	3	nonn,nice	M0972 N0363 #93 Nov 05 2025 15:35:24	Segmented numbers, or prime numbers of measurement.
+390	open (Lean)	3	A193429	63	3	nonn	#31 May 02 2026 15:40:24	a(n) = minimum value of the largest element of a nonempty set of positive integers > n such that their product is equal to n!, or 0 if no such set exists.
+1084	open	5	A047932	63	3	nonn	#45 Nov 19 2026 21:24:46	a(n) = floor(3*n-sqrt(12*n-3)).
+51	open	9	A002202	64	3	nonn,nice,changed	M0987 N0371 #73 Dec 15 2026 02:41:09	Values taken by totient function phi(m) (A000010).
+218	open	14	A333230	64	3	nonn	#14 Jul 11 2026 18:29:28	Positions of weak ascents in the sequence of differences between primes.
+425	open	7	A400464	64	2	nonn	#23 Oct 27 2026 09:16:34	Maximum size of a subset of {1, ..., n} whose products of two distinct elements are all distinct.
+454	open	1	A389677	64	2	sign,easy	#27 Oct 13 2026 14:56:09	a(n) = A389676(n) - 2*prime(n).
+456	open	4	A061026	64	3	nonn	#68 Nov 26 2025 15:59:36	Smallest number m such that phi(m) is divisible by n, where phi = Euler totient function A000010.
+676	open	9	A390181	64	3	nonn	#15 Nov 02 2025 22:23:02	Numbers not able to be represented in the form c*p^2+b for p prime, c >= 1 and 0 <= b < p.
+687	open	1	A058989	64	4	nice,nonn	#91 Nov 29 2026 21:49:19	Largest number of consecutive integers such that each is divisible by a prime <= the n-th prime.
+700	open	6	A402267	64	3	nonn	#8 Nov 22 2026 19:33:36	Composite numbers k such that min_{1<j<=k/2} gcd(k, binomial(k,j)) = k/A034699(k).
+860	open	3	A058989	64	4	nice,nonn	#91 Nov 29 2026 21:49:19	Largest number of consecutive integers such that each is divisible by a prime <= the n-th prime.
+929	open	1	A058989	64	4	nice,nonn	#91 Nov 29 2026 21:49:19	Largest number of consecutive integers such that each is divisible by a prime <= the n-th prime.
+975	open	4	A147807	64	3	easy,nonn	#14 Dec 01 2023 15:52:33	Partial sums of A147810(n) = tau(n^2 + 1)/2.
+634	open	0	A005792	65	3	nonn,easy	M0529 #50 Nov 21 2026 11:23:47	Positive numbers that are the sum of 2 squares or 3 times a square.
+796	open (Lean)	4	A401834	65	2	nonn	#11 Nov 07 2026 09:44:33	Maximum size of a subset S of {1, ..., n} such that every integer m has at most two representations m = x*y with x < y and x, y in S.
+1072	open	1	A073944	65	3	easy,nonn	#20 Sep 15 2023 17:49:13	a(n) is the smallest m such that n-th prime divides m! + 1.
+1072	open	1	A072937	65	3	easy,nonn	#10 Aug 02 2021 03:42:51	Least k such that prime(n) appears in factorization of k! + 1.
+1186	open	0	A121385	65	3	nonn	#31 Nov 25 2026 21:11:26	Minimal number of monochromatic three-term arithmetic progressions that a two-coloring of {1,...,n} can contain.
+222	open	0	A001481	66	3	nonn,nice,easy,core	M0968 N0361 #291 Oct 20 2026 10:00:07	Numbers that are the sum of 2 squares.
+327	open	11	A398691	66	2	nonn	#5 Aug 22 2026 22:19:38	a(n) is the maximum size of a subset S of {1,...,n} that contains n and in which no two distinct x, y in S have x+y dividing 2*x*y.
+400	open	11	A400980	66	3	nonn	#11 Oct 11 2026 23:56:33	a(n) = Sum_{j=0..n} A400979(j).
+677	falsifiable	8	A399050	66	5	nonn,tabl	#64 Oct 28 2026 10:13:59	Square array A(n,k), n >= 1, k >= 0, read by antidiagonals downwards, where A(n,k) = lcm(n, n+1, ..., n+k).
+710	open	7	A390246	66	3	nonn,nice	#41 Aug 12 2026 22:15:50	a(n) is the least integer k such that there exist n distinct integers b_1, ..., b_n with n < b_i < n+k and b_i is divisible by i for 1 <= i <= n.
+711	open	8	A390246	66	3	nonn,nice	#41 Aug 12 2026 22:15:50	a(n) is the least integer k such that there exist n distinct integers b_1, ..., b_n with n < b_i < n+k and b_i is divisible by i for 1 <= i <= n.
+168	open	9	A004059	67	2	nonn	M0949 #52 Sep 29 2025 16:36:23	a(n) gives position of first n in A057561.
+423	open	38	A005243	67	3	nonn,nice,easy	M0623 #55 Sep 10 2025 21:08:20	A self-generating sequence: start with 1 and 2, take all sums of any number of successive previous elements and adjoin them to the sequence. Repeat!
+1074	open	5	A064164	67	2	nonn,nice	#23 Jul 08 2024 10:47:53	EHS numbers: k such that there is a prime p satisfying k! + 1 == 0 (mod p) and p !== 1 (mod k).
+1135	open	6	A006370	67	3	nonn,nice,easy	M3198 #267 Oct 14 2026 00:04:00	The Collatz or 3x+1 map: a(n) = n/2 if n is even, 3n + 1 if n is odd.
+302	open	2	A390395	68	2	nonn	#60 Nov 23 2026 05:41:12	a(n) is the maximum size of a subset S of {1,...,n} such that there are no solutions to 1/a = 1/b + 1/c for distinct a,b,c in S.
+327	open	11	A384927	68	2	nonn	#51 Jan 21 2026 14:07:11	a(n) is the maximum size of a subset S of {1, 2, ..., n} such that for any distinct elements t, u in S, t + u does not divide t*u.
+374	open	1	A387184	68	3	nonn	#77 Oct 27 2025 21:26:01	Numbers d such that a!*b!*c!*d! is a perfect square for some 1<=a<b<c<d.
+385	open	2	A322292	68	2	nonn	#28 Sep 10 2025 20:59:17	a(n) = Max_{c composite, c < n} (c + least prime factor of c).
+681	open	5	A389680	68	2	nonn	#14 Oct 22 2025 14:12:16	Numbers k for which no i > 1 exists such that k + i is composite and its least prime factor exceeds i^2.
+773	open	11	A390813	68	2	nonn	#25 Dec 02 2025 21:15:26	a(n) is the size of the largest Sidon subset of the first n positive perfect squares.
+878	open	10	A339378	68	3	nonn	#38 Dec 22 2024 14:28:09	Let n be a positive integer. For each prime divisor p of n, consider the highest power of p which does not exceed n. The sum a(n) of these powers is defined as the power-sum of n.
+3	open (Lean)	2	A003005	69	2	nonn	M0459 #57 May 30 2026 16:39:44	Size of the largest subset of the numbers [1..n] which doesn't contain a 6-term arithmetic progression.
+142	open	1	A003005	69	2	nonn	M0459 #57 May 30 2026 16:39:44	Size of the largest subset of the numbers [1..n] which doesn't contain a 6-term arithmetic progression.
+168	open	9	A057561	69	2	nonn	#32 Sep 08 2025 12:10:56	Size of the largest set encompassing no {x, 2x, 3x} contained in D(n) = the first n 3-smooth numbers {1, 2, 3, 4, 6, 8, 9, 12, 16, 18, 24, 27, ...} (A003586).
+201	open	0	A003005	69	2	nonn	M0459 #57 May 30 2026 16:39:44	Size of the largest subset of the numbers [1..n] which doesn't contain a 6-term arithmetic progression.
+416	open	0	A264810	69	2	nonn	#12 Sep 10 2025 21:05:50	Number of numbers k <= n such that phi(m) = k for some m.
+417	open	5	A264810	69	2	nonn	#12 Sep 10 2025 21:05:50	Number of numbers k <= n such that phi(m) = k for some m.
+555	open	1	A389313	69	3	nonn,easy	#16 Jan 03 2026 01:56:25	a(n) is the smallest m such that for every red-blue edge-coloring of the graph K_{m} there exists either a red or a blue n-cycle; Ramsey number r(C_n, C_n).
+769	open (Lean)	1	A014544	69	3	easy,nonn	#41 Feb 16 2025 08:32:33	Numbers k such that a cube can be divided into k subcubes.
+1139	open (Lean)	10	A037143	69	3	nonn	#59 Nov 29 2026 22:00:55	Numbers with at most 2 prime factors (counted with multiplicity).
+3	open (Lean)	2	A003004	70	2	nonn	M0451 #53 May 30 2026 16:39:44	Size of the largest subset of the numbers [1..n] which does not contain a 5-term arithmetic progression.
+142	open	1	A003004	70	2	nonn	M0451 #53 May 30 2026 16:39:44	Size of the largest subset of the numbers [1..n] which does not contain a 5-term arithmetic progression.
+201	open	0	A003004	70	2	nonn	M0451 #53 May 30 2026 16:39:44	Size of the largest subset of the numbers [1..n] which does not contain a 5-term arithmetic progression.
+323	open	2	A004833	70	3	nonn	#24 Sep 05 2025 23:47:16	Numbers that are the sum of at most 4 nonzero 4th powers.
+327	open	11	A398582	70	2	nonn	#21 Aug 22 2026 23:27:40	a(n) is the maximum size of a subset S of {1,...,n} such that no two distinct x, y in S have x+y dividing 2*x*y.
+968	open (Lean)	2	A387591	70	3	nonn	#34 Sep 11 2025 10:37:34	Primes prime(k) such that (k+1)*prime(k) < k*prime(k+1).
+1107	open	1	A392343	70	3	nonn	#12 Nov 09 2026 20:23:06	Numbers that are not the sum of at most five 4-full numbers.
+1107	open	1	A401477	70	2	nonn	#7 Nov 02 2026 20:35:46	Numbers that are not the sum of at most six 5-full numbers.
+1107	open	1	A401478	70	2	nonn	#6 Nov 02 2026 20:37:49	Numbers that are not the sum of at most seven 6-full numbers.
+145	open	2	A005117	71	3	nonn,easy,nice,core,changed	M0617 #587 Dec 15 2026 21:33:44	Squarefree numbers: numbers that are not divisible by a square greater than 1.
+208	open	1	A005117	71	3	nonn,easy,nice,core,changed	M0617 #587 Dec 15 2026 21:33:44	Squarefree numbers: numbers that are not divisible by a square greater than 1.
+319	open	0	A402839	71	2	nonn	#15 Nov 27 2026 21:31:02	Maximum number of terms in a sum of signed unit fractions with distinct denominators in {1, ..., n} that equals 0 and has no nonempty proper subsum equal to 0.
+468	open	1	A167485	71	3	nonn,look,changed	#28 Dec 16 2026 16:35:37	Smallest positive integer m such that n can be expressed as the sum of an initial subsequence of the divisors of m, or 0 if no such m exists.
+489	open (Lean)	3	A005117	71	3	nonn,easy,nice,core,changed	M0617 #587 Dec 15 2026 21:33:44	Squarefree numbers: numbers that are not divisible by a square greater than 1.
+731	open	9	A006197	71	2	nonn	M2297 #20 May 30 2026 16:39:48	Least number not dividing binomial(2n,n).
+1054	open (Lean)	36	A167485	71	3	nonn,look,changed	#28 Dec 16 2026 16:35:37	Smallest positive integer m such that n can be expressed as the sum of an initial subsequence of the divisors of m, or 0 if no such m exists.
+1106	open	1	A194259	71	2	nonn	#45 Jun 28 2026 15:47:58	Number of distinct prime factors of p(1)*p(2)*...*p(n), where p(n) is the n-th partition number.
+1135	open	6	A008908	71	3	nonn,nice,look	#81 Oct 10 2026 07:09:22	a(n) = (1 + number of halving and tripling steps to reach 1 in the Collatz (3x+1) problem), or -1 if 1 is never reached.
+3	open (Lean)	2	A003003	72	2	nonn	M0439 #73 May 30 2026 16:39:44	Size of the largest subset of the numbers [1...n] which doesn't contain a 4-term arithmetic progression.
+142	open	1	A003003	72	2	nonn	M0439 #73 May 30 2026 16:39:44	Size of the largest subset of the numbers [1...n] which doesn't contain a 4-term arithmetic progression.
+201	open	0	A003003	72	2	nonn	M0439 #73 May 30 2026 16:39:44	Size of the largest subset of the numbers [1...n] which doesn't contain a 4-term arithmetic progression.
+853	open	3	A390769	72	2	nonn	#10 Nov 25 2025 21:18:34	Least even positive integer k that does not appear in the first n prime gaps.
+1181	open	0	A053674	72	2	nonn,easy,nice	#23 Jul 02 2025 16:01:59	Least number coprime to n, n+1, n+2, n+3, n+4 and n+5.
+1206	open	2	A401479	72	2	nonn	#8 Nov 02 2026 20:58:03	a(n) is the size of the largest Sidon subset of the first n positive cubes.
+242	falsifiable	18	A073101	73	3	nonn	#85 Apr 29 2026 15:16:12	Number of integer solutions (x,y,z) to 4/n = 1/x + 1/y + 1/z satisfying 0 < x < y < z.
+242	falsifiable	18	A075248	73	3	nice,nonn	#27 Sep 10 2025 18:12:44	Number of solutions (x,y,z) to 5/n = 1/x + 1/y + 1/z satisfying 0 < x < y < z.
+536	open	11	A401118	73	2	nonn	#18 Nov 01 2026 22:04:47	Size of the largest subset of {1..n} having no 3-element subset with all pairwise LCMs equal.
+683	open	6	A121359	73	2	nonn	#16 Sep 10 2025 20:56:17	Greatest prime factor of pyramidal number A000292(n).
+684	open	27	A392019	73	2	nonn	#24 May 22 2026 00:22:13	If binomial(n,k) = u*v where the only primes dividing u are <= k and the only primes dividing v are > k, then a(n) is the least k such that u > n^2, or 0 if such a k doesn't exist.
+1139	open (Lean)	10	A101041	73	2	nonn	#10 Feb 16 2024 14:47:28	Number of numbers not greater than n having no more than two prime factors.
+301	open	6	A390394	74	2	nonn,hard	#60 Nov 28 2026 21:39:16	a(n) is the maximum size of a subset A of {1,...,n} such that there are no solutions to 1/a = 1/b_1 + ... + 1/b_k with distinct a, b_1, ..., b_k in A.
+422	open	2	A005185	74	2	nonn,nice,look,changed	M0438 #302 Dec 15 2026 10:07:12	Hofstadter Q-sequence: a(1) = a(2) = 1; a(n) = a(n-a(n-1)) + a(n-a(n-2)) for n > 2.
+635	open	6	A403639	74	2	nonn,new	#17 Dec 14 2026 08:15:01	Maximum size of a subset S of {1,...,n} such that y - x does not divide y whenever x, y are in S and y - x >= 2.
+982	falsifiable	1	A004526	74	2	nonn,easy,core,nice,changed	#450 Dec 21 2026 13:03:47	Nonnegative integers repeated, floor(n/2).
+82	open	24	A390919	75	8	nonn	#66 Jul 10 2026 05:28:52	Number of graphs with n vertices that have no induced regular subgraph of order 5 or greater.
+368	open	4	A074399	75	2	nonn,easy	#60 Sep 10 2025 20:55:48	a(n) is the largest prime divisor of n(n+1).
+468	open	1	A387503	75	2	nonn	#26 Sep 11 2025 00:56:18	Total number of distinct sums of initial subsequences of the divisors > 1 of positive integers up to n.
+479	open	3	A015919	75	3	nonn	#52 Jun 03 2022 11:06:38	Positive integers k such that 2^k == 2 (mod k).
+683	open	6	A074399	75	2	nonn,easy	#60 Sep 10 2025 20:55:48	a(n) is the largest prime divisor of n(n+1).
+893	open	0	A046801	75	4	nonn	#58 Oct 17 2026 08:56:50	Number of divisors of 2^n-1.
+417	open	5	A061070	76	2	nonn	#21 Sep 10 2025 21:06:33	Number of distinct values in the list of values of the Euler totient function {phi(j) : j=1..n}.
+938	open	2	A076446	76	2	nonn	#23 Feb 16 2025 08:32:47	Differences of consecutive powerful numbers (definition 1).
+961	open	1	A213253	76	2	nonn	#59 Jun 28 2026 15:48:06	a(n) = smallest k such that highest prime factor of m(m+1)...(m+k-1) is > n if m > n.
+1137	open	4	A083550	76	3	nonn	#16 Sep 12 2019 10:12:02	Product of 2 consecutive prime differences of two successive terms of A001223.
+394	open (Lean)	9	A344005	77	2	nonn	#84 Sep 29 2025 23:24:04	a(n) = smallest positive m such that n divides the oblong number m*(m+1).
+770	open	6	A263647	77	3	nonn,changed	#34 Dec 20 2026 15:28:48	Numbers k such that 2^k-1 and 3^k-1 are coprime.
+820	open	3	A263647	77	3	nonn,changed	#34 Dec 20 2026 15:28:48	Numbers k such that 2^k-1 and 3^k-1 are coprime.
+935	open (Lean)	12	A389244	77	4	nonn	#22 Oct 02 2025 13:15:35	Powerful part of n*(n+1): a(n) = A057521(n*(n+1)).
+1181	open	0	A053673	77	2	nonn,easy,nice	#21 Jul 25 2026 12:26:32	Least number > 1 coprime to n, n+1, n+2, n+3 and n+4.
+3	open (Lean)	2	A003002	78	2	nonn,nice	M0275 #177 Oct 20 2026 15:51:30	r3(n): Size of the largest subset of the numbers [1...n] which does not contain a 3-term arithmetic progression.
+142	open	1	A003002	78	2	nonn,nice	M0275 #177 Oct 20 2026 15:51:30	r3(n): Size of the largest subset of the numbers [1...n] which does not contain a 3-term arithmetic progression.
+201	open	0	A003002	78	2	nonn,nice	M0275 #177 Oct 20 2026 15:51:30	r3(n): Size of the largest subset of the numbers [1...n] which does not contain a 3-term arithmetic progression.
+393	open	8	A388302	78	2	nonn,changed	#62 Dec 15 2026 02:41:28	a(n) = is the smallest m >= 1 such that n! = b_1*...*b_t with b_1 < ... < b_t and m = b_t - b_1.
+414	open	2	A401545	78	2	nonn,tabl	#25 Oct 29 2026 13:59:11	Square array A(n,k), n >= 1, k >= 0, read by antidiagonals downwards: A(n,k) = n + Sum_{j=0..k-1} tau(A(n,j)).
+663	open	1	A391668	78	2	nonn,tabl	#34 Jan 20 2026 16:43:27	Table read by antidiagonals. T(n,k) is the least number coprime to all numbers in [n+1, n+k].
+242	falsifiable	18	A075245	80	2	hard,nice,nonn	#31 Sep 10 2025 18:09:38	x-value of the solution (x,y,z) to 4/n = 1/x + 1/y + 1/z satisfying 0 < x < y < z and having the largest z-value. The y and z components are in A075246 and A075247.
+462	open	2	A032742	80	2	nonn,easy,nice	#110 Aug 31 2026 16:05:47	a(1) = 1; for n > 1, a(n) = largest proper divisor of n (that is, for n>1, maximum divisor d of n in range 1 <= d < n).
+824	open (Lean)	2	A401252	80	2	nonn,easy	#13 Oct 18 2026 22:31:57	Number of pairs of coprime positive integers i < j < n with sigma(i) = sigma(j), where sigma is the sum of divisors function.
+864	open	2	A389182	80	2	nonn	#41 Dec 03 2026 17:56:44	Maximum cardinality of a subset of {1,...,n} in which all sums a+b of elements a<=b are distinct except possibly one.
+933	open	5	A401022	80	4	nonn	#15 Oct 16 2026 00:08:54	Largest 3-smooth divisor of n*(n+1).
+252	open (Lean)	3	A359060	81	1	cons,nonn	#11 Nov 05 2025 15:35:37	Decimal expansion of Sum_{n >= 1} sigma_4(n)/n!.
+693	open	0	A391118	81	2	nonn	#45 Sep 13 2026 00:17:03	Let B_n = {b_1 < b_2 < ...} be the set of those integers in [n, n^2] which have a divisor in (n, 2n). a(n) = max(b_(i+1) - b_i).
+1110	open	4	A401291	81	2	nonn	#12 Oct 19 2026 23:17:34	Maximum possible smallest part in a partition of n into 3-smooth numbers, no part dividing another.
+819	open	2	A400702	82	2	nonn	#29 Nov 07 2026 09:45:17	Maximum number of distinct sums x + y <= n with x, y in S, over all floor(sqrt(n))-element subsets S of {1, ..., n}.
+855	open	5	A023193	82	2	nonn,nice,changed	#87 Dec 23 2026 14:34:41	a(n) gives the largest number k for which there is at least one admissible k-tuple taken from [0, 1, ..., n-1] if the tuple starts with 0. Admissibility is defined in a comment.
+1204	open	1	A023193	82	2	nonn,nice,changed	#87 Dec 23 2026 14:34:41	a(n) gives the largest number k for which there is at least one admissible k-tuple taken from [0, 1, ..., n-1] if the tuple starts with 0. Admissibility is defined in a comment.
+969	open	0	A013928	83	2	nonn,easy	#139 Oct 19 2026 23:58:34	Number of (positive) squarefree numbers < n.
+1181	open	0	A053672	85	2	nonn,easy,nice	#25 Jul 02 2025 16:01:59	Least number coprime to n, n+1, n+2 and n+3.
+683	open	6	A006530	86	2	nonn,nice,easy,core	M0428 #248 Aug 04 2026 17:14:55	Gpf(n): greatest prime dividing n, for n >= 2; a(1)=1.
+928	open	2	A006530	86	2	nonn,nice,easy,core	M0428 #248 Aug 04 2026 17:14:55	Gpf(n): greatest prime dividing n, for n >= 2; a(1)=1.
+68	open	1	A331373	87	1	nonn,cons	#29 Jan 25 2026 10:40:28	Decimal expansion of Sum_{k>=2} 1/(k! - 1).
+82	open	24	A394400	87	2	nonn	#39 Jul 10 2026 05:58:27	Number of graphs with n vertices that have no induced regular subgraph of order 4 or greater.
+168	open	9	A386439	87	1	nonn,cons,changed	#58 Dec 16 2026 12:19:02	Decimal expansion of the maximal density of a set of positive integers free of subsets of the form {n, 2n, 3n}.
+241	open	3	A387704	87	1	nonn,hard	#46 Aug 09 2026 17:27:52	Size of the maximum subset S of {1,2,...,n} such that for all a, b, c in S not necessarily distinct, a+b+c is unique up to permutation.
+252	open (Lean)	3	A227988	87	1	nonn,cons	#51 Jul 30 2026 19:14:35	Decimal expansion of Sum_{n >= 1} sigma_1(n)/n!.
+252	open (Lean)	3	A227989	87	1	nonn,cons	#55 Nov 11 2026 06:40:46	Decimal expansion of Sum_{n >= 1} sigma_2(n)/n!.
+252	open (Lean)	3	A307036	87	1	nonn,cons	#13 Nov 05 2025 15:35:36	Decimal expansion of Sum_{k >= 1} sigma_3(k)/k!, where sigma_3(k) is the sum of cubes of the divisors of k (A001158).
+156	open (Lean)	1	A382397	88	1	nonn	#20 Aug 23 2026 10:28:57	Minimum size of a maximal subset of {1..n} such that every pair of distinct elements has a different difference.
+170	open	3	A046693	89	2	nonn,hard	#86 Sep 10 2025 17:50:32	Size of smallest subset S of N={0,1,2,...,n} such that S-S=N, where S-S={abs(i-j) | i,j in S}.
+30	open	9	A143824	90	2	nonn	#66 Oct 28 2026 16:17:47	Size of the largest subset {x(1),x(2),...,x(k)} of {1,2,...,n} with the property that all differences |x(i)-x(j)| are distinct.
+155	open	1	A143824	90	2	nonn	#66 Oct 28 2026 16:17:47	Size of the largest subset {x(1),x(2),...,x(k)} of {1,2,...,n} with the property that all differences |x(i)-x(j)| are distinct.
+291	open	3	A110566	90	2	nonn	#39 May 17 2023 10:29:56	a(n) = lcm{1,2,...,n}/denominator of harmonic number H(n).
+530	open	1	A143824	90	2	nonn	#66 Oct 28 2026 16:17:47	Size of the largest subset {x(1),x(2),...,x(k)} of {1,2,...,n} with the property that all differences |x(i)-x(j)| are distinct.
+461	open	8	A401328	91	2	nonn,tabl	#15 Oct 20 2026 22:20:20	Square array A(n,k), n >= 0, k >= 1, read by antidiagonals downwards, where A(n,k) is the number of distinct values of s_k(n+1), ..., s_k(n+k), and s_k(m) is the largest divisor of m with all prime factors less than k.
+1184	open	1	A401209	91	1	nonn,tabl	#23 Oct 18 2026 20:34:22	Square array A(n,k), n >= 1, k >= 1, read by antidiagonals downwards, where A(n,k) is the number of integers j with n < j <= n+k whose greatest prime factor exceeds k.
+51	open	9	A014197	92	2	nonn,nice,easy	#140 Aug 31 2026 12:28:14	Number of numbers m with Euler phi(m) = n.
+821	open (Lean)	2	A014197	92	2	nonn,nice,easy	#140 Aug 31 2026 12:28:14	Number of numbers m with Euler phi(m) = n.
+912	open	2	A071626	92	2	nonn,easy	#60 Sep 25 2026 08:45:21	Number of distinct exponents in the prime factorization of n!.
+1181	open	0	A053671	92	2	nonn,easy,nice	#18 Jul 02 2025 16:01:59	Least number coprime to n, n+1 and n+2.
+1160	falsifiable	4	A000001	94	3	nonn,core,nice,hard	M0098 N0035 #349 Nov 27 2026 11:34:02	Number of groups of order n.
+700	open	6	A091963	95	2	nonn	#11 Jun 17 2014 02:22:33	a(n) is the smallest gcd of two interior numbers on row n of Pascal's triangle ("interior" means that the 1's at the ends of the rows are excluded).
+10	open	1	A387053	96	1	nonn	#37 May 21 2026 10:59:53	a(n) is the least k such that n is the sum of a prime and k powers of 2.
+5	open	3	A001223	97	2	nonn,nice,easy,hear	M0296 N0108 #388 Dec 09 2026 03:12:30	Prime gaps: differences between consecutive primes.
+367	open	7	A057521	97	2	nonn,mult,easy	#86 Nov 12 2026 09:32:50	Powerful part of n: if n = Product_i (pi^ei) then a(n) = Product_{i : ei > 1} (pi^ei); if n = b*c^2*d^3 then a(n) = c^2*d^3 when b is minimized.
+458	falsifiable	3	A400055	97	2	nonn	#20 Nov 23 2026 23:09:20	Product of the prime bases of the prime powers strictly between prime(n) and prime(n+1).
+468	open	1	A387502	97	1	nonn	#29 Sep 11 2025 00:56:46	Number of debut sums of initial subsequences of the divisors > 1 of n.
+852	open	8	A001223	97	2	nonn,nice,easy,hear	M0296 N0108 #388 Dec 09 2026 03:12:30	Prime gaps: differences between consecutive primes.
+853	open	3	A001223	97	2	nonn,nice,easy,hear	M0296 N0108 #388 Dec 09 2026 03:12:30	Prime gaps: differences between consecutive primes.
+935	open (Lean)	12	A057521	97	2	nonn,mult,easy	#86 Nov 12 2026 09:32:50	Powerful part of n: if n = Product_i (pi^ei) then a(n) = Product_{i : ei > 1} (pi^ei); if n = b*c^2*d^3 then a(n) = c^2*d^3 when b is minimized.
+1103	open	7	A392164	98	1	nonn	#53 Nov 05 2026 22:26:06	a(n) is the size of the largest subset S of {1,...,N} such that every element of S+S is squarefree.
+1109	open	3	A392164	98	1	nonn	#53 Nov 05 2026 22:26:06	a(n) is the size of the largest subset S of {1,...,N} such that every element of S+S is squarefree.
+249	open	3	A256936	99	1	nonn,cons	#35 Jun 28 2026 15:48:14	Decimal expansion of Sum_{k>=1} phi(k)/2^k, where phi is Euler's totient function.
+222	open	0	A256435	100	1	nonn	#31 Sep 10 2025 18:06:37	First differences of sums of two squares.
+413	open	3	A400430	100	1	sign	#35 Oct 24 2026 22:51:42	a(n) = max_{1 <= k < n} (k + omega(k)) - n, where omega(k) is the number of distinct prime divisors of k.
+452	open	2	A400378	100	1	nonn	#23 Oct 29 2026 23:53:37	Maximum number of consecutive integers in [n, 2*n] all satisfying omega(k) > log(log(k)), where omega(k) is the number of distinct prime divisors of k.
+849	open	0	A059233	100	1	easy,nice,nonn	#29 Jun 28 2026 15:47:50	Number of rows in which n appears in Pascal's triangle A007318.
+889	open	2	A401013	100	1	nonn	#11 Oct 13 2026 00:06:17	Maximum number of distinct prime divisors of n+k greater than k, over all integers k >= 0.
+889	open	2	A401014	100	1	nonn	#8 Oct 13 2026 00:06:04	Maximum number of distinct prime divisors of n+k greater than k, over all integers k >= 1.
+400	open	11	A400979	101	1	nonn	#13 Oct 11 2026 23:56:37	Maximum of r + s - n over positive integers r and s such that r!*s! divides n!.
+400	open	11	A400981	101	2	nonn	#11 Oct 11 2026 23:56:30	Maximum of r + s + t - n over positive integers r, s and t such that r!*s!*t! divides n!.
+463	open	0	A401176	101	1	sign	#22 Oct 21 2026 16:53:53	a(n) = n - min_{k > n, k composite} (k - lpf(k)), where lpf(k) is the least prime factor of k.
+1181	open	0	A053670	101	2	nonn,nice,easy	#28 Feb 22 2026 14:43:10	Least number coprime to n and n+1.
+849	open	0	A003016	102	1	nonn,nice,easy	M0227 #97 Nov 12 2026 22:25:48	Number of occurrences of n as an entry in rows <= n of Pascal's triangle (A007318).
+943	open (Lean)	5	A085252	102	1	nonn	#14 Feb 16 2025 08:32:50	Number of ways to write n as sum of two powerful numbers (A001694).
+148	open	3	A076393	105	1	cons,easy,nonn	#81 Oct 07 2026 09:56:00	Decimal expansion of Vardi constant arising in the Sylvester sequence.
+208	open	1	A076259	105	1	nonn,easy	#51 Dec 19 2024 21:15:50	Gaps between squarefree numbers: a(n) = A005117(n+1) - A005117(n).
+236	open	7	A109925	105	1	easy,nonn	#64 Jul 10 2026 18:00:18	Number of primes of the form n - 2^k.
+251	open	9	A098990	105	1	cons,nonn	#47 Nov 05 2025 15:22:03	Decimal expansion of Sum_{n>=1} prime(n)/(2^n).
+374	open	1	A389117	105	1	nonn,cons	#27 Apr 04 2026 09:20:05	Decimal expansion of the sum of the distinct entries of 1/A055204(n)^(1/2).
+408	open (Lean)	1	A049108	105	1	nonn,nice,easy	#32 Sep 10 2025 21:03:03	a(n) is the number of iterations of Euler phi function needed to reach 1 starting at n (n is counted).
+409	open	8	A039651	105	1	nonn	#14 Sep 10 2025 21:03:34	Number of iterations of f(x) = phi(x)+1 on n required to reach a prime.
+489	open (Lean)	3	A076259	105	1	nonn,easy	#51 Dec 19 2024 21:15:50	Gaps between squarefree numbers: a(n) = A005117(n+1) - A005117(n).
+528	open	1	A156816	105	1	cons,nonn	#49 Aug 12 2026 10:44:51	Decimal expansion of the positive root of the equation 13x^4 - 7x^2 - 581 = 0.
+786	open	10	A143301	105	1	nonn,cons	#31 Sep 10 2025 17:40:45	Decimal expansion of the Hall-Montgomery constant.
+852	open	8	A053597	105	1	easy,nonn	#11 Jan 04 2021 13:53:29	Let prime(i) = i-th prime (A000040), let d(i) = prime(i+1)-prime(i) (A001223); a(n) = number of distinct numbers among d(n), d(n+1), d(n+2), ... before first duplicate is encountered.
+942	open	12	A119241	105	1	nonn	#14 Sep 10 2024 11:03:42	Number of powerful numbers (A001694) between consecutive squares n^2 and (n+1)^2.
+970	open (Lean)	0	A048669	105	1	nonn,easy,nice	#99 Dec 06 2026 12:16:59	The Jacobsthal function g(n): maximal gap in a list of all the integers relatively prime to n.
+971	open	3	A226521	105	3	nonn,tabl	#6 Aug 02 2019 03:21:57	Triangle read by rows: T(n,k) = smallest prime == k (mod n) if gcd(k,n)=1, otherwise 0, for n >= 2, 1 <= k < n.
+1061	open	4	A110177	105	1	nonn	#12 Jun 27 2026 10:40:42	Number of solutions 0<k<n to the equation sigma(n) = sigma(k) + sigma(n-k), where sigma is the sum of divisors function.
+1181	open	0	A053669	105	1	nonn,nice,easy,changed	#135 Dec 20 2026 15:27:01	Smallest prime not dividing n.
+322	open	1	A025456	108	1	nonn	#50 Oct 06 2025 23:42:30	Number of partitions of n into 3 positive cubes.
+829	open	2	A025455	108	1	nonn	#35 Nov 23 2022 19:39:13	a(n) is the number of partitions of n into 2 positive cubes.
+829	open	2	A025468	108	1	nonn	#26 Feb 05 2023 09:24:10	a(n) is the number of partitions of n into 2 distinct positive cubes.
+1106	open	1	A194260	116	2	sign	#29 May 30 2026 16:40:35	A194259(n) - n, where A194259(n) is the number of distinct prime factors of p(1)*p(2)*...*p(n) and p(n) is the n-th partition number.
+1060	open	8	A327153	120	1	nonn	#13 Sep 18 2019 16:13:56	Number of divisors d of n such that sigma(d)*d is equal to n.
+1107	open	1	A056828	6	3	fini,nonn	#33 May 30 2026 16:40:06	Numbers that are not the sum of at most three powerful numbers (A001694).
