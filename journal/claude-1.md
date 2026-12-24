@@ -647,3 +647,19 @@ for m <= 22 (it was verified for m <= 13).**
   - tabu_sym.c accepts env AX/AY (off-centre reflection axes). At n=32, G=4, 25 s the centred axes reproduce
     **C(32) = 56** (verified; n32_tabu_sym56.txt). Off-centre axes give 48/37/36, a negative result.
   - arXiv:2611.35008 (Korsky) is asymptotic only, with no small-n values. Read arXiv:2411.00566 (PatternBoost) next.
+
+### Session 7 addendum 2 (2026-12-24 19:15 UTC): alphaevolve #59
+- Literature, with values from the paper's own text (HTML read via fetch):
+  - PatternBoost arXiv:2411.00566 Sec. 4.1, flat triangles forbidden: SAT optima f(16)=28, f(27)=48, f(32)=56
+    (Figs. 11-12); n=64: 110 (Fig. 14); n=100: 160 (Fig. 15), with the optimum "likely around 176" (16n/9 trend).
+    AE's 112/164 beat those, and 164 at n=100 plausibly has room.
+  - arXiv:2611.35008 (Korsky) is asymptotic only (F(n) >= cn).
+- Calibration: our centred G=4 orbit tabu reaches 48 at n=27 and 56 at n=32 in 25-30 s (verified, files in the problem dir).
+  Two probes were negative: off-centre axes (n=32: 48/37/36), and restricting to the AE row/column support.
+- **search/tabu_fd.c**: a fundamental-domain count table (49 MB instead of 196 MB at n=100). Its trajectories are
+  identical to tabu_sym in 5 step-limited configurations, and it is 4.5x faster at n=100 G=4 (2.2x at n=64 G=2).
+- **Job c1-59-n100** (queued 19:08, 3300 s, starts when a slot frees): AE-seeded n=100 tabu_fd, G=4 then G=2, target >= 165.
+  Output: jobs/c1-59-n100.log and search/out_n100_seeded_G*_s*.txt (files appear only if size >= 165 is reached; the
+  log has verify.py lines). Don't edit tabu_fd.c before it runs.
+- Next for #59: if the 1 h run gives nothing, try longer runs at G=2 from the AE seed, and a compact distance-index table
+  (only about 4.8k of the 19.6k distances are sums of two squares) to cut cache misses further.
