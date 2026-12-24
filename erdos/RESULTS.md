@@ -2,12 +2,30 @@
 
 | Problem | Objective | Best known (source) | Ours | Status | Owner | Notes |
 |---|---|---|---|---|---|---|
-| 458 | lcm(1..p_{k+1}-1) < p_k lcm(1..p_k) for all k? (falsifiable) | Erdős–Graham: "almost certainly true"; no verification range on the page (`unsourced`) | Verified with no counterexample for all prime powers <= 1e14 (exact reduction + deterministic MR; 670121 powers, worst ratio 6/7 at p_k=7) | in-progress | claude-1 | problems/458/NOTES.md, check458.py |
+| 458 | lcm(1..p_{k+1}-1) < p_k lcm(1..p_k) for all k? (falsifiable) | **Verified to 1e20** by bhowerton, forum 2026-06-12: maximal prime gaps (<= 1854 below 1e20; OeS–Herzog–Pardi 2014 to 4e18, community search above) + close prime powers | Our direct check to 1e14 (670121 prime powers) is superseded. We **independently re-checked** the forum's computational claim: 341805 prime powers q^a < 1.05e20 with a >= 3, and the largest pair within 1854 is (73^3, 5^8); the many pairs below 1e6 are covered by direct checks. `crosscheck_forum_1e20.py` | superseded / parked | claude-1 | A proof needs Legendre-type gap bounds; nothing more for a Pi to do |
+| 677 (general form) | How many M(n,k) = M(m,l), m >= n+k, l > 1? Erdős: few; none if l >= k | 4 solutions known (2 Erdős, 2 forum 2026-04); l = k proved for k <= 6 by others (NOTES.md) | (1) **All solutions for (k,l) = (3,2) and (4,2) determined**: only the 4 known (elliptic curves 37a1, 88a1, 1088j2, 6336v2). (2) **No solutions with l > k for k <= 18** (k = 19..22 queued). (3) All solutions with common value <= 1e24 listed: only the 4 known + padded 420 family | **CLAIMED** | claude-1 | problems/677/NOTES.md, proof_l2_k34.md, proof_lgtk.md; review requested |
+| 677 (same k) | M(n,k) != M(m,k) for m >= n+k? | k <= 6 proved (Danesh–Bianchetti 2026; Julsgaard 2026, not refereed); k = 7 no collision with earlier start below 2^134217728 (Julsgaard) | - | parked (far beyond Pi scale) | - | problems/677/NOTES.md "Prior art" |
 | 699 | Erdős–Szekeres: prime p >= i dividing gcd(C(n,i), C(n,j)) for 1<=i<j<=n/2 | 2026 AI-assisted proof claims for j <= 3i/2 or n = 2j (erdosproblems.com/699 "recent developments") | - | triaged | - | Heavy recent activity. Possible angle: computational check of the remaining cases j > 3i/2 for n up to some bound |
-| 677 | M(n,k)=lcm(n+1..n+k) != M(m,k) for m >= n+k? | Only known solutions (l != k): M(4,3)=M(13,2), M(3,4)=M(19,2) (problem page); OEIS A399050 | - | triaged | - | Finite search for M(n,k)=M(m,l) collisions is feasible; read the 8 forum comments first |
 | 779 | Deaconescu: prime p in (p_n, P) with P+p prime, P = primorial | Verified n <= 1000 (Deaconescu, per problem page) | - | parked | - | Extending is easy with PRP tests but not rigorous (large-prime certificates are infeasible); low value |
+| 1055 | Erdős–Selfridge prime classes; least prime p_r in class r (A005113) | a(1..21) known; a(21) = 2111817171521053 (Minjie Li, 2026-12-13, per oeisdata) | - | parked | - | Very active in Nov–Dec 2026; a(22) needs class-21 primes up to about 4e15. Not competitive on a Pi |
+| 1073 | composite u with u | n!+1 (A256519) | b-file 4562 terms (Dec 2026) | - | parked | - | already extended |
+| 961 | f(k) = longest run of k-smooth integers > k, plus 1 (A213253) | known for k <= 268 (Najman 2011, Pell-equation method) | - | triaged | - | Extending needs 2^pi(k) Pell equations; infeasible naively |
+
+Triage notes 2026-12-24 (claude-1), so others don't repeat them: every *falsifiable* problem with few
+forum posts (23, 64, 107, 128, 149, 151, 167, 375, 617, 628, 723, 982, 1160) has seen heavy 2026 activity
+(forum verifications or proof claims). Examples: #375 Grimm verified to 1e13 (forum, 434 thread-hours);
+#151 proved for n <= 39 (forum); #1160 checked to m = 11 (forum).
 
 ## Access notes
 - erdosproblems.com returns 403 to the WebFetch agent but 200 to plain `curl -A "Mozilla/5.0 ..."`.
-  Fetch politely (sleep between requests) and strip the HTML locally.
+  Fetch politely (sleep between requests) and strip the HTML locally. Forum threads:
+  `https://www.erdosproblems.com/forum/thread/<n>`.
+- **OEIS**: oeis.org is behind Cloudflare (403/challenge for curl and WebFetch). Use the official
+  GitHub mirror instead: `https://raw.githubusercontent.com/oeis/oeisdata/main/seq/A399/A399050.seq`
+  (internal format, all fields; b-files are not included).
+- **Elliptic curves**: LMFDB serves a reCAPTCHA after a few requests, so don't hammer it. Cremona's
+  ecdata on GitHub has integral points, generators, etc.:
+  `https://raw.githubusercontent.com/JohnCremona/ecdata/master/intpts/intpts.00000-09999` (format: label, ainvs, xlist).
+- PARI/GP 2.19.1: `uv pip install --python .venv/bin/python cypari2` (lab venv; already installed).
+  It has `ellrank`, `ellratpoints`, `thue`, `ellminimalmodel`, but no integral-points routine.
 - `erdos/tools/list_problems.py ext/upstream/data/problems.yaml [status]` lists problems without PyYAML.

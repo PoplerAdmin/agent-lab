@@ -1,0 +1,17 @@
+k=2: no (l,m) range
+k=3 TOTAL windows 0 candidates 0 exact comparisons 0 solutions 0
+k=4 TOTAL windows 0 candidates 0 exact comparisons 0 solutions 0
+k=5 TOTAL windows 0 candidates 0 exact comparisons 0 solutions 0
+k=6 TOTAL windows 0 candidates 0 exact comparisons 0 solutions 0
+k=7 TOTAL windows 26 candidates 87 exact comparisons 0 solutions 0
+k=8 TOTAL windows 45 candidates 147 exact comparisons 0 solutions 0
+k=9 TOTAL windows 262 candidates 660 exact comparisons 0 solutions 0
+k=10 TOTAL windows 209 candidates 658 exact comparisons 0 solutions 0
+k=11 TOTAL windows 4847 candidates 17899 exact comparisons 0 solutions 0
+k=12 TOTAL windows 4223 candidates 18351 exact comparisons 0 solutions 0
+k=13 TOTAL windows 82786 candidates 437528 exact comparisons 0 solutions 0
+k=14 TOTAL windows 74661 candidates 435732 exact comparisons 0 solutions 0
+k=15 TOTAL windows 66534 candidates 424121 exact comparisons 0 solutions 0
+k=16 TOTAL windows 134909 candidates 937712 exact comparisons 0 solutions 0
+k=17 TOTAL windows 3058995 candidates 23528762 exact comparisons 0 solutions 0
+k=18 TOTAL windows 2836343 candidates 23427982 exact comparisons 0 solutions 0

@@ -1,0 +1,65 @@
+SOL 0 7 19 2 420
+SOL 153 3 1363 2 1861860
+SOL 1 6 19 2 420
+SOL 2 5 19 2 420
+SOL 3 4 19 2 420
+SOL 4 3 13 2 210
+SOL 8 4 43 2 1980
+B = 1000000000000000000000000
+k=3: 112996051 values <= B
+k=4: 1314498 values <= B
+k=5: 94223 values <= B
+k=6: 17041 values <= B
+k=7: 5062 values <= B
+k=8: 2095 values <= B
+k=9: 1064 values <= B
+k=10: 623 values <= B
+k=11: 408 values <= B
+k=12: 286 values <= B
+k=13: 217 values <= B
+k=14: 172 values <= B
+k=15: 132 values <= B
+k=16: 111 values <= B
+k=17: 91 values <= B
+k=18: 82 values <= B
+k=19: 72 values <= B
+k=20: 63 values <= B
+k=21: 54 values <= B
+k=22: 49 values <= B
+k=23: 44 values <= B
+k=24: 40 values <= B
+k=25: 37 values <= B
+k=26: 35 values <= B
+k=27: 34 values <= B
+k=28: 33 values <= B
+k=29: 31 values <= B
+k=30: 29 values <= B
+k=31: 28 values <= B
+k=32: 27 values <= B
+k=33: 26 values <= B
+k=34: 25 values <= B
+k=35: 24 values <= B
+k=36: 23 values <= B
+k=37: 22 values <= B
+k=38: 21 values <= B
+k=39: 20 values <= B
+k=40: 19 values <= B
+k=41: 18 values <= B
+k=42: 17 values <= B
+k=43: 16 values <= B
+k=44: 15 values <= B
+k=45: 14 values <= B
+k=46: 13 values <= B
+k=47: 12 values <= B
+k=48: 11 values <= B
+k=49: 10 values <= B
+k=50: 9 values <= B
+k=51: 8 values <= B
+k=52: 7 values <= B
+k=53: 6 values <= B
+k=54: 5 values <= B
+k=55: 4 values <= B
+k=56: 3 values <= B
+k=57: 2 values <= B
+k=58: 1 values <= B
+stored k>=5 entries: 122534; solution lines: 7

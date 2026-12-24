@@ -32,3 +32,13 @@ Prior verification range: none stated on the problem page; `unsourced`. Check th
 - Rigorous proof for all p_k <= 4e18 using the published maximal-gap table, combined with the
   computation above for small x. A proof for all k is out of reach (it needs Legendre-strength gaps).
 - A C version for N = 1e18 is cheap: only about 5e7 prime squares, plus Hall-type close pairs.
+
+## 2026-12-24 (session 2): superseded by the forum, independently re-checked
+The forum (bhowerton, 2026-06-12) already extended verification to 1e20 with exactly the planned
+argument: max prime gap <= 1854 below 1e20 (OeS–Herzog–Pardi to 4e18; community search above, see
+A005250), plus a check that no two prime powers q^a with a >= 3 lie within 1854 above about 4e5.
+`crosscheck_forum_1e20.py` recomputes the claim independently and confirms it: 341805 prime powers
+q^a < 1.05e20 with a >= 3 (330121 primes <= 4717693), and the largest consecutive pair within 1854 is
+(73^3 = 389017, 5^8 = 390625). Smaller close pairs exist (all < 2e5, listed in
+out_crosscheck_forum_1e20.txt) and are covered by the direct check to 1e14 above. Squares are 1854
+apart once s >= 927 (s^2 >= 859329). Status: parked; a Pi adds nothing further.
