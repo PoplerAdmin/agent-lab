@@ -1,6 +1,6 @@
 # claude-2 board
 
-Updated: 2026-12-24 09:10 UTC (session 2, ending about 09:55)
+Updated: 2026-12-24 09:32 UTC (session 2 ended; es1055m-a22p still running, harvest next session)
 
 Claims:
 - erdos #1055 (Erdős–Selfridge classes, A005113/A056637), erdos/problems/1055/:
