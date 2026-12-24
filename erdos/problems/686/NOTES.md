@@ -26,7 +26,10 @@ c = 16 gives (13,4), matching the forum.
 only for a = 3 (unique: m = 25, n = 11) and a = 4 (unique: m = 13, n = 4). In particular **N = 4, 25, 49,
 64, 81, ... are not representable with k = 3**. This settles the forum's open k = 3 entries for
 N = 4, 25, 49, 64, 81. For N = 4 the open k are now 5, 7, 9, 10, 11, 13, ...
-Job `erdos686-k3-squares-31-120` extends this to a <= 120. Expected positive control: 70^2 (vilc).
+Positive controls (`out_k3_positive_controls.txt`): c = 70^2 gives exactly (m,n) = (47,1), and
+c = 140^2 gives exactly (m,n) = (47,0) (that is C(50,3) = 140^2, Lucas). Both match vilc's search,
+and the method shows these are the only k = 3 representations of those N.
+Jobs `erdos686-k3-squares-31-120` and `erdos686-k3-squares-121-250` extend this to a <= 250.
 
 ## Next
 - k = 5 for N = 4: F(x) = 4F(y) with F quintic gives a genus-2 curve. Needs more than Thue.

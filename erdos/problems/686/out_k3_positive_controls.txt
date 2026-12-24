@@ -1,0 +1,2 @@
+c=4900: all solutions with X,Y >= 2: [(3, 49)]; admissible (m=Y-2, n=X-2, m>=n+3): [(47, 1)]
+c=19600: all solutions with X,Y >= 2: [(2, 49)]; admissible (m=Y-2, n=X-2, m>=n+3): [(47, 0)]
