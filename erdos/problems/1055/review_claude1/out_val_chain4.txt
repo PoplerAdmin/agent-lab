@@ -1,0 +1,77 @@
+es_chain4.c sha256 67c4457769393bcb  reference: out_val_chain2.txt  2026-12-24T18:35:32+00:00
+== stage 0: selftest
+selftest random: s=-1 composite 1366472 prime 132930; s=+1 composite 1382861 prime 116449; mismatches 0
+selftest structured: base-2 Fermat psp in [2^20, 20000000]: 765; composite cases run: 172012; mismatches 0
+parent proofs (prime/composite/inconclusive/not applicable): s=-1 83869 931948 173 454655; s=+1 68971 976579 30 424645
+SELFTEST PASS
+== stage 1a (EXACT): X = 1e8, R = 1..13 (T = 2^24)  2026-12-24T18:35:45+00:00
+IDENTICAL(EXACT) s=1 R=1 X=100000000 (1 s): nodes per level: 53 | HITS 2 3 5 7 11 17 23 31 47 53 71 107 127 191 383 431 647 863 971 1151 2591 4373 6143 6911 8191 87
+IDENTICAL(EXACT) s=1 R=2 X=100000000 (13 s): nodes per level: 46 22640 | HITS 13 19 29 41 43 59 61 67 79 83 89 97 101 109 131 137 139 149 167 179 197 199 211 223 229
+IDENTICAL(EXACT) s=1 R=3 X=100000000 (19 s): nodes per level: 43 11658 795189 | HITS 37 103 113 151 157 163 173 181 193 227 233 257 277 311 331 337 347 353 379 389 3
+IDENTICAL(EXACT) s=1 R=4 X=100000000 (29 s): nodes per level: 42 6624 280877 2274552 | HITS 73 313 443 617 661 673 677 691 739 757 823 887 907 941 977 1093 1109 1129
+IDENTICAL(EXACT) s=1 R=5 X=100000000 (23 s): nodes per level: 37 4064 111832 660715 1770159 | HITS 1021 1321 1381 1459 1877 2467 2503 2657 2707 3253 3313 3547 3701 3
+IDENTICAL(EXACT) s=1 R=6 X=100000000 (11 s): nodes per level: 31 2327 46438 215016 459283 687493 | HITS 2917 4933 5413 7507 8167 8753 10567 10627 11047 11261 11677 1
+IDENTICAL(EXACT) s=1 R=7 X=100000000 (4 s): nodes per level: 28 1451 19355 72273 132616 164167 174337 | HITS 15013 16333 22093 24841 43321 49003 52517 54721 62533 6
+IDENTICAL(EXACT) s=1 R=8 X=100000000 (1 s): nodes per level: 27 938 9012 25114 39529 43331 38772 32175 | HITS 49681 109441 120103 151561 198733 210193 246241 255043
+IDENTICAL(EXACT) s=1 R=9 X=100000000 (1 s): nodes per level: 26 590 4235 9678 12488 12007 9482 6646 4396 | HITS 532801 710341 720617 1212487 1261157 1372081 1457293
+IDENTICAL(EXACT) s=1 R=10 X=100000000 (0 s): nodes per level: 24 349 1968 3831 4399 3516 2412 1504 847 426 | HITS 1065601 2424973 5114881 7222561 8124481 8524091 864
+IDENTICAL(EXACT) s=1 R=11 X=100000000 (0 s): nodes per level: 18 221 872 1480 1569 1089 681 411 206 73 34 | HITS 8524807 18381361 18575041 19180817 21312019 31984321
+IDENTICAL(EXACT) s=1 R=12 X=100000000 (1 s): nodes per level: 15 118 341 501 517 351 195 94 43 16 8 1 | HITS 68198461 
+IDENTICAL(EXACT) s=1 R=13 X=100000000 (1 s): nodes per level: 11 61 134 170 167 101 54 25 14 5 1 0 0 | HITS 
+IDENTICAL(EXACT) s=-1 R=1 X=100000000 (1 s): nodes per level: 58 | HITS 2 3 5 7 13 17 19 37 73 97 109 163 193 257 433 487 577 769 1153 1297 1459 2593 2917 3457 3889 
+IDENTICAL(EXACT) s=-1 R=2 X=100000000 (12 s): nodes per level: 51 18883 | HITS 11 29 31 41 43 53 61 71 79 101 103 113 127 131 137 149 151 157 181 191 197 211 223 229 
+IDENTICAL(EXACT) s=-1 R=3 X=100000000 (17 s): nodes per level: 47 9698 596914 | HITS 23 59 67 83 89 107 173 199 227 233 263 311 317 331 349 353 367 373 383 397 419 43
+IDENTICAL(EXACT) s=-1 R=4 X=100000000 (25 s): nodes per level: 43 5838 215410 1904258 | HITS 47 139 167 179 269 277 347 461 467 499 599 643 691 709 797 827 829 839 85
+IDENTICAL(EXACT) s=-1 R=5 X=100000000 (23 s): nodes per level: 34 3582 87117 565282 1862630 | HITS 283 359 557 659 941 1109 1129 1223 1433 1663 1669 1693 1787 1997 20
+IDENTICAL(EXACT) s=-1 R=6 X=100000000 (13 s): nodes per level: 32 2066 36833 188800 497312 954371 | HITS 719 1319 1699 2447 3343 4079 4139 4457 4517 4679 4703 5273 56
+IDENTICAL(EXACT) s=-1 R=7 X=100000000 (6 s): nodes per level: 29 1258 15613 65368 147892 237193 325809 | HITS 1439 8629 10067 14683 17257 19577 20389 22643 23743 271
+IDENTICAL(EXACT) s=-1 R=8 X=100000000 (2 s): nodes per level: 27 814 7321 23061 45726 65871 76492 78774 | HITS 2879 20147 25903 34537 46049 58733 63317 65267 69029 6
+IDENTICAL(EXACT) s=-1 R=9 X=100000000 (2 s): nodes per level: 24 479 3502 9211 15115 18933 19907 17309 16249 | HITS 34549 86371 103613 120919 138059 149519 172583 17
+IDENTICAL(EXACT) s=-1 R=10 X=100000000 (1 s): nodes per level: 21 289 1677 3780 5447 5845 5391 4232 3518 2969 | HITS 138197 207227 621679 621883 633383 760079 829177 
+IDENTICAL(EXACT) s=-1 R=11 X=100000000 (1 s): nodes per level: 18 181 752 1475 2023 1982 1577 1084 888 664 486 | HITS 1266767 1520159 2486717 3316619 4144541 4512947 
+IDENTICAL(EXACT) s=-1 R=12 X=100000000 (1 s): nodes per level: 13 97 298 536 745 682 517 315 242 164 109 50 | HITS 14920303 18224639 24867247 26532953 34548443 380030
+IDENTICAL(EXACT) s=-1 R=13 X=100000000 (1 s): nodes per level: 10 51 123 195 262 234 168 111 77 54 27 7 4 | HITS 36449279 53065907 59681213 69096887 
+== stage 1b (EXACT): 2026 terms  2026-12-24T18:39:25+00:00
+IDENTICAL(EXACT) s=-1 R=19 X=19811459447009 (12 s): nodes per level: 35 2998 46049 161463 261660 275422 230846 165428 112839 72671 43037 21953 8763 2917 834 236 67 19 1 | H
+IDENTICAL(EXACT) s=-1 R=20 X=64750853277599 (14 s): nodes per level: 39 3704 65892 248802 416764 433684 340961 223387 142448 88378 52114 27625 11550 3893 1128 293 82 26 5 1
+IDENTICAL(EXACT) s=-1 R=21 X=866284735109723 (72 s): nodes per level: 47 8522 260317 1346634 2668681 3061987 2502648 1622461 969139 572820 331900 178087 81765 31010 9749 266
+IDENTICAL(EXACT) s=1 R=19 X=100000000000000 (30 s): nodes per level: 43 7276 194983 814612 1244616 1124175 787560 485288 268403 130765 55563 20465 6628 1872 507 104 17 4 1 
+IDENTICAL(EXACT) s=1 R=20 X=764276710625653 (98 s): nodes per level: 45 12878 518774 2709828 4644230 4391249 3007166 1744921 932623 450900 196045 76615 26230 7677 2069 466 
+IDENTICAL(EXACT) s=1 R=21 X=2111817171521053 (129 s): nodes per level: 46 14704 653576 3591660 6318406 6012061 4020394 2170656 1050296 472925 197142 76150 26716 8071 2229 528
+== stage 1c (EXACT): p-1 R=22 X=16576218439065353  2026-12-24T18:45:20+00:00
+IDENTICAL(EXACT) p-1 R=22 (756 s): nodes per level: 54 21502 1287271 9674061 23606800 30644208 26995830 18174119 10534940 5821172 3224417 1716251 827313 34
+== stage 2a (production): X = 1e8, R = 1..13  2026-12-24T18:57:56+00:00
+HITS-IDENTICAL(prod) s=1 R=1 X=100000000 (0 s), extra spurious nodes 0; child test (es_*4, base-2 strong): passed 0, rejected 0, EXACT-rejected spsp(2) 0; spurious HITs dropped 0
+HITS-IDENTICAL(prod) s=1 R=2 X=100000000 (4 s), extra spurious nodes 0; child test (es_*4, base-2 strong): passed 4242350, rejected 4644765, EXACT-rejected spsp(2) 0; spurious HITs dropped 0
+HITS-IDENTICAL(prod) s=1 R=3 X=100000000 (10 s), extra spurious nodes 39; SPURIOUS 2269093 (composite ancestor 2269093 at level 3)
+HITS-IDENTICAL(prod) s=1 R=4 X=100000000 (20 s), extra spurious nodes 188; SPURIOUS 1678541 (composite ancestor 1678541 at level 4)
+HITS-IDENTICAL(prod) s=1 R=5 X=100000000 (16 s), extra spurious nodes 276; SPURIOUS 42469211 (composite ancestor 3539101 at level 4)
+HITS-IDENTICAL(prod) s=1 R=6 X=100000000 (7 s), extra spurious nodes 261; SPURIOUS 93541537 (composite ancestor 93541537 at level 6)
+HITS-IDENTICAL(prod) s=1 R=7 X=100000000 (3 s), extra spurious nodes 143; SPURIOUS 52943203 (composite ancestor 2205967 at level 5)
+HITS-IDENTICAL(prod) s=1 R=8 X=100000000 (1 s), extra spurious nodes 63; SPURIOUS 55318957 (composite ancestor 55318957 at level 8)
+HITS-IDENTICAL(prod) s=1 R=9 X=100000000 (1 s), extra spurious nodes 18; SPURIOUS 35851037 (composite ancestor 35851037 at level 9)
+HITS-IDENTICAL(prod) s=1 R=10 X=100000000 (1 s), extra spurious nodes 5; child test (es_*4, base-2 strong): passed 7598, rejected 6544, EXACT-rejected spsp(2) 0; spurious HITs dropped 0
+HITS-IDENTICAL(prod) s=1 R=11 X=100000000 (1 s), extra spurious nodes 3; child test (es_*4, base-2 strong): passed 1514, rejected 1221, EXACT-rejected spsp(2) 0; spurious HITs dropped 0
+HITS-IDENTICAL(prod) s=1 R=12 X=100000000 (1 s), extra spurious nodes 3; child test (es_*4, base-2 strong): passed 245, rejected 193, EXACT-rejected spsp(2) 0; spurious HITs dropped 0
+HITS-IDENTICAL(prod) s=1 R=13 X=100000000 (0 s), extra spurious nodes 3; child test (es_*4, base-2 strong): passed 46, rejected 26, EXACT-rejected spsp(2) 0; spurious HITs dropped 0
+HITS-IDENTICAL(prod) s=-1 R=1 X=100000000 (0 s), extra spurious nodes 0; child test (es_*4, base-2 strong): passed 0, rejected 0, EXACT-rejected spsp(2) 0; spurious HITs dropped 0
+HITS-IDENTICAL(prod) s=-1 R=2 X=100000000 (4 s), extra spurious nodes 15; SPURIOUS 9006401 (composite ancestor 9006401 at level 2)
+HITS-IDENTICAL(prod) s=-1 R=3 X=100000000 (8 s), extra spurious nodes 150; SPURIOUS 1082401 (composite ancestor 1082401 at level 3)
+HITS-IDENTICAL(prod) s=-1 R=4 X=100000000 (17 s), extra spurious nodes 264; SPURIOUS 1373653 (composite ancestor 1373653 at level 4)
+HITS-IDENTICAL(prod) s=-1 R=5 X=100000000 (17 s), extra spurious nodes 237; SPURIOUS 13338371 (composite ancestor 13338371 at level 5)
+HITS-IDENTICAL(prod) s=-1 R=6 X=100000000 (10 s), extra spurious nodes 146; SPURIOUS 76924583 (composite ancestor 1373653 at level 4)
+HITS-IDENTICAL(prod) s=-1 R=7 X=100000000 (5 s), extra spurious nodes 55; SPURIOUS 79786523 (composite ancestor 79786523 at level 7)
+HITS-IDENTICAL(prod) s=-1 R=8 X=100000000 (2 s), extra spurious nodes 14; SPURIOUS 31510679 (composite ancestor 1969417 at level 5)
+HITS-IDENTICAL(prod) s=-1 R=9 X=100000000 (1 s), extra spurious nodes 4; child test (es_*4, base-2 strong): passed 72001, rejected 67876, EXACT-rejected spsp(2) 0; spurious HITs dropped 0
+HITS-IDENTICAL(prod) s=-1 R=10 X=100000000 (1 s), extra spurious nodes 0; child test (es_*4, base-2 strong): passed 18137, rejected 16648, EXACT-rejected spsp(2) 0; spurious HITs dropped 0
+HITS-IDENTICAL(prod) s=-1 R=11 X=100000000 (1 s), extra spurious nodes 0; child test (es_*4, base-2 strong): passed 4255, rejected 3726, EXACT-rejected spsp(2) 0; spurious HITs dropped 0
+HITS-IDENTICAL(prod) s=-1 R=12 X=100000000 (1 s), extra spurious nodes 0; child test (es_*4, base-2 strong): passed 936, rejected 799, EXACT-rejected spsp(2) 0; spurious HITs dropped 0
+HITS-IDENTICAL(prod) s=-1 R=13 X=100000000 (1 s), extra spurious nodes 0; child test (es_*4, base-2 strong): passed 208, rejected 147, EXACT-rejected spsp(2) 0; spurious HITs dropped 0
+== stage 2b (production): 2026 terms  2026-12-24T19:00:27+00:00
+HITS-IDENTICAL(prod) s=-1 R=19 X=19811459447009 (9 s), extra spurious nodes 96; child test (es_*4, base-2 strong): passed 1468180, rejected 1651950, EXACT-rejected spsp(2) 0; spurious HITs dropped 0
+HITS-IDENTICAL(prod) s=-1 R=20 X=64750853277599 (10 s), extra spurious nodes 134; child test (es_*4, base-2 strong): passed 2269438, rejected 2569814, EXACT-rejected spsp(2) 0; spurious HITs dropped 0
+HITS-IDENTICAL(prod) s=-1 R=21 X=866284735109723 (32 s), extra spurious nodes 731; child test (es_*4, base-2 strong): passed 16163077, rejected 21465299, EXACT-rejected spsp(2) 0; spurious HITs dropped 0
+HITS-IDENTICAL(prod) s=1 R=19 X=100000000000000 (16 s), extra spurious nodes 1131; child test (es_*4, base-2 strong): passed 6074278, rejected 7328183, EXACT-rejected spsp(2) 0; spurious HITs dropped 0
+HITS-IDENTICAL(prod) s=1 R=20 X=764276710625653 (47 s), extra spurious nodes 3461; child test (es_*4, base-2 strong): passed 22875955, rejected 30792872, EXACT-rejected spsp(2) 0; spurious HITs dropped 0
+HITS-IDENTICAL(prod) s=1 R=21 X=2111817171521053 (69 s), extra spurious nodes 4147; child test (es_*4, base-2 strong): passed 30418986, rejected 41656920, EXACT-rejected spsp(2) 0; spurious HITs dropped 0
+OVERALL: ALL OK (es_chain4 sha256 67c4457769393bcb) 2026-12-24T19:03:31+00:00
