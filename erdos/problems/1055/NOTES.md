@@ -108,8 +108,47 @@ Pi 5 core. Extrapolation to 1e16/R=22: about 8 h (p+1) and 11 h (p-1). es_dfs me
     class-22 p+1 prime well below 1.06e17, so that an exhaustive `es_dfs 1 22 <bound>` (about 15 h at 3e16 with the
     new code) can determine A005113(22) after es1055m-a22 finishes.
 
+### es_prune.cpp: rigorous chain-budget pruning (about 10x; level R stays exhaustive)
+**Lemma.** Fix s, R, X. Let p <= X be a class-R prime with canonical chain c_1, ..., c_R = p (as found by es_dfs).
+Let c = c_j' be a member with j' < R and c > 97, and put L = R - j'. Write c_{i+1} + s = k_{i+1} c_i with
+k_i = 2 m_i, m_i >= 1. Then:
+- (a) every c_i (i >= 0) is a prime > 97, so c_i != 0 mod each odd prime l <= 97;
+- (b) prod m_i <= P(c), where P(c) = floor((X-1)/((c-1) 2^L)) for s = +1, because
+  c_{i+1} - 1 = k c_i - 2 >= k (c_i - 1); and P(c) = floor(X/(c 2^L)) for s = -1, because c_{i+1} > k c_i;
+- (c) for M a product of odd primes <= 97, r_i = c_i mod M satisfies r_{i+1} = (2 m_{i+1} r_i - s) mod M.
+By induction on L (the tail tuple has product <= floor(P/m_1)), c mod M lies in A_M[L][P(c)], where
+A[0][P] = nz and A[i][P] = {r : nz(r) and some m <= P has (2 m r - s) mod M in A[i-1][floor(P/m)]}.
+So if c mod M is not in A_M[L][P(c)] for some M, then c lies on no canonical chain of a class-R prime <= X, and
+skipping c with its whole subtree loses nothing at level R. P(c) = 0 means even k = 2 throughout overshoots X.
+The rule is applied only for P(c) < 16, with M in {3*5*7*11*13, 17*19*23, 29*31*37}. Levels j < R then contain
+only the "live" primes. Their counts and minima are NOT complete, so minimality of a(j) for j < R needs its own
+run with R = j.
+**Validation.** Every one of the following gives class-R prime lists identical to unpruned es_dfs (count and md5):
+- (s,R,X) = (+1,15,1e11): 10 primes;
+- (-1,16,2e11): 54;
+- (+1,13,5e9): 43;
+- (-1,12,3e9): 4435;
+- (+1,10,2e8): 1133;
+- (-1,9,5e7): 7085;
+- (+1,16,1e11): 0, consistent.
+Also, (-1,18,1e12) finds exactly the 2 class-18 primes <= 1e12 of the unpruned run, the least being
+A056637(18). Speed: 14.9 s -> 1.5 s at (+1,15,1e11), 25 s -> 2.3 s at (-1,18,1e12), and 10.3 s at
+(+1,19,1e13). Growth is about 5.7x per decade, so (-1,22,1.66e16) should take about 1 h instead of 16 h.
+- Memory is unchanged: the class table and the allowed-k bitmaps are sized by K_2 = Y_2/5. That caps X at
+  about 2.5e16 per 2 GB slot, so the certified p+1 bound 1.06e17 is NOT feasible. A smaller p+1 bound
+  (es_sched) is still needed.
+- es_sched.cpp is now es_prune.cpp plus the custom schedule. At (+1, R=20, X=1.5e15, RATIO=4, J0=14) it
+  finds the same 4 class-20 primes as before in 54 s (77 s without pruning).
+- Full-scale cross-check, still open: the unpruned job es1055m-a22 was cancelled after 33 min in favour of
+  es1055m-a22p. Its checkpoint ck_m_a22.bin (scratch/claude-2) still exists, and rerunning
+  jobs/es1055m-a22.cmd under the same job name resumes it (about 15 h left). Its level-22 minimum must equal
+  es1055m-a22p's.
+
 ## Jobs
-- `es1055m-a22` (LONG, about 16 h estimated): `es_dfs -1 22 16576218439065353` (p-1 version, R=22, X = the
+- **Current (session 2):** `es1055m-a22p` = `es_prune -1 22 16576218439065353` (binary scratch/claude-2/es_prune_job_m22,
+  es_prune.cpp sha256 04bfb939...; checkpoint ck_m_a22p.bin; started 08:33 UTC, timeout 4 h). `c2-min1055` = run_minimality.sh.
+  `c2-sched-p22` = run_sched_p22.sh (now with the pruned es_sched). `c2-ptest-s2` = ptest on the sped-up is_prime.
+- (cancelled 08:33) `es1055m-a22` (LONG, about 16 h estimated): `es_dfs -1 22 16576218439065353` (p-1 version, R=22, X = the
   certified upper bound above). It is **guaranteed to determine A056637(22)**: level 22 covers [1, X] and
   contains at least the bound prime, and its minimum is a(22). It also gives exhaustive minimality of
   A056637(1..21). Queued 2026-12-24 ~04:55 UTC, timeout 48 h. Log: jobs/es1055m-a22.log. Checkpoint:

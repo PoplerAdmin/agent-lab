@@ -1,15 +1,29 @@
-// es_sched.cpp -- TARGETED (non-exhaustive) variant of es_dfs.cpp for UPPER BOUNDS on the least class-R prime.
-// Identical tree/class logic, but the level heights use a custom schedule instead of Y_{j-1} = (Y_j+1)/2:
+// es_sched.cpp -- TARGETED (non-exhaustive) variant of es_prune.cpp for UPPER BOUNDS on the least class-R prime.
+// Identical tree/class logic (incl. the rigorous chain-budget pruning of es_prune.cpp), but the level heights use
+// a custom schedule instead of Y_{j-1} = (Y_j+1)/2:
 //   Y_R = X;  Y_{j-1} = floor((Y_j+1)/2) for j > J0;  Y_{j-1} = floor(Y_j / RATIO) for j <= J0.
 // Only chains whose class-j member is <= Y_j at every level are explored, so a class-R prime it prints is a
 // genuine class-R prime (re-certify with verify_class.py), but its minimum is NOT proved minimal.
 // The class table bound T is derived from user-supplied lower bounds MINQ on the least class-j primes
 // (j = 1..R-1, comma separated); any visited prime below its bound triggers the "k beyond K" error, so a wrong
 // bound cannot silently drop cases. Table minima <= T are checked against MINQ.
-// Env: RATIO (double >= 2), J0 (int), MINQ (list), optional KCAP (cap on the multiplier k at every level).
+// Env: RATIO (double >= 2), J0 (int), MINQ (list), optional KCAP (cap on the multiplier k at every level), PRUNE.
 // Usage: RATIO=4 J0=12 MINQ=2,13,... es_sched SIGN R X [CKPT_FILE]
 // Build: g++ -O3 -march=native -o es_sched es_sched.cpp
-// ---- original header of es_dfs.cpp follows ----
+// ---- original header of es_prune.cpp follows ----
+// es_prune.cpp -- es_dfs.cpp plus a RIGOROUS chain-budget pruning (claude-2, 2026-12-24, session 2).
+// Goal: the complete list of class-R primes <= X (exactly as es_dfs), faster. Levels j < R are no longer complete:
+// a candidate c at level j' = j+1 < R is skipped when it provably cannot be an ancestor of a class-R prime <= X.
+// Necessary condition for c to have a descendant chain c = c_0 -> c_1 -> ... -> c_L (L = R - j') with c_L <= X:
+//   c_{i+1} = 2 m_{i+1} c_i - s (m_i >= 1), every c_i prime > 97 (so c_i != 0 mod every odd prime l <= 97), and
+//   prod m_i <= P(c) := floor((X-1) / ((c-1) 2^L)) (s = +1: c_{i+1}-1 >= k (c_i-1)), or floor(X / (c 2^L)) (s = -1).
+// For each modulus M in {3*5*7*11*13, 17*19*23, 29*31*37} a DP gives the residues r = c mod M for which SOME
+// m-tuple with prod <= P avoids 0 mod every prime factor of M along the whole chain (necessary condition, so
+// pruning when it fails for any M is rigorous):
+//   A[0][P][r] = nz(r);  A[i][P][r] = nz(r) && OR_{m=1..P} A[i-1][P/m][(2 m r - s) mod M].
+// Applied only when P(c) < PMAX. The canonical chain of every class-R prime <= X is its own witness, so every
+// class-R prime <= X is still found, via the same canonical parents. Set PRUNE=0 to disable (then identical to es_dfs).
+// Level statistics for j < R count only the explored ("live") primes.
 // es_dfs.cpp -- memory-light exhaustive enumeration of Erdős–Selfridge prime classes (Erdős #1055).
 //
 // Same mathematics and output levels as es_class.cpp (BFS), but depth-first with canonical parents,
@@ -95,16 +109,16 @@ static bool strong_lucas(u64 n) {
   auto add = [&](u64 a, u64 b) { u64 c = a + b; return c >= n ? c - n : c; };
   auto sub = [&](u64 a, u64 b) { return a >= b ? a - b : a + n - b; };
   auto half = [&](u64 a) { return (a & 1) ? (u64)(((u128)a + n) >> 1) : a >> 1; };
-  u64 mD = tom(D), mQ = tom(Q), mP = M.one;
+  u64 mD = tom(D), mQ = tom(Q);  // P = 1: Montgomery products with P (= M.one) are the identity and are omitted
   u64 d = n + 1; int s = __builtin_ctzll(d); d >>= s;
   // left-to-right: start with k=1: U_1 = 1, V_1 = P, Q^1 = Q
-  u64 U = M.one, V = mP, Qk = mQ;
+  u64 U = M.one, V = M.one, Qk = mQ;
   int top = 63 - __builtin_clzll(d);
   for (int i = top - 1; i >= 0; i--) {
     // double: k -> 2k
     U = M.mul(U, V); V = sub(M.mul(V, V), add(Qk, Qk)); Qk = M.mul(Qk, Qk);
     if ((d >> i) & 1) {  // k -> k+1
-      u64 U2 = half(add(M.mul(mP, U), V)); u64 V2 = half(add(M.mul(mD, U), M.mul(mP, V)));
+      u64 U2 = half(add(U, V)); u64 V2 = half(add(M.mul(mD, U), V));
       U = U2; V = V2; Qk = M.mul(Qk, mQ);
     }
   }
@@ -112,13 +126,24 @@ static bool strong_lucas(u64 n) {
   for (int i = 1; i < s; i++) { V = sub(M.mul(V, V), add(Qk, Qk)); if (V == 0) return true; Qk = M.mul(Qk, Qk); }
   return false;
 }
+// 2026-12-24 08:45 (session 2): trial division via modular inverses, and the P = 1 multiplications dropped from
+// strong_lucas. Both are exact rewrites (same boolean results); re-validated with ptest.cpp and lucas_eq.cpp.
 // Deterministic for n < 2^64: trial division, base-2 strong test, strong Lucas test (BPSW; no BPSW
 // pseudoprime exists below 2^64). Cross-validated against 7-base Miller-Rabin in ptest.cpp.
+// Trial division by odd p <= 97 without hardware division: for odd p, p | n <=> n * p^-1 (mod 2^64) <= floor((2^64-1)/p).
+struct TDiv { u64 inv, lim, p; };
+static const std::vector<TDiv> TDT = [] {
+  std::vector<TDiv> t;
+  for (u64 p : {3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97}) {
+    u64 x = p; for (int i = 0; i < 6; i++) x *= 2 - p * x;  // p^-1 mod 2^64
+    t.push_back({x, ~0ULL / p, p});
+  }
+  return t;
+}();
 static bool is_prime(u64 n) {
-  static const u32 SP[] = {3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97};
   if (n < 2) return false;
   if (!(n & 1)) return n == 2;
-  for (u32 p : SP) if (n % p == 0) return n == p;
+  for (const TDiv& d : TDT) if (n * d.inv <= d.lim) return n == d.p;
   if (n < 97 * 97) return true;
   if (!sprp2_fast(n)) return false;
   return strong_lucas(n);
@@ -225,6 +250,47 @@ static bool has_bigger_same_class_factor(u64 k, u64 p, int j) {
   return false;
 }
 
+// ---------- chain-budget pruning tables ----------
+static const int PMAX = 16;
+struct PruneMod { u32 M; std::vector<uint8_t> A; };   // A[(i*PMAX + P)*M + r]
+static std::vector<PruneMod> PM;
+static bool PRUNE = true;
+static u64 pruned = 0;
+static void build_prune(int Lmax) {
+  for (std::vector<u32> ls : {std::vector<u32>{3, 5, 7, 11, 13}, std::vector<u32>{17, 19, 23}, std::vector<u32>{29, 31, 37}}) {
+    PruneMod pm; pm.M = 1; for (u32 l : ls) pm.M *= l;
+    const u32 M = pm.M; pm.A.assign((size_t)(Lmax + 1) * PMAX * M, 0);
+    std::vector<uint8_t> nz(M); for (u32 r = 0; r < M; r++) { nz[r] = 1; for (u32 l : ls) if (r % l == 0) nz[r] = 0; }
+    auto at = [&](int i, int P) { return &pm.A[((size_t)i * PMAX + P) * M]; };
+    for (int P = 1; P < PMAX; P++) memcpy(at(0, P), nz.data(), M);
+    for (int i = 1; i <= Lmax; i++)
+      for (int P = 1; P < PMAX; P++) {
+        uint8_t* dst = at(i, P);
+        for (u32 r = 0; r < M; r++) {
+          if (!nz[r]) continue;
+          uint8_t ok = 0;
+          for (int m = 1; m <= P && !ok; m++) {
+            u64 nr = ((u64)2 * m * r + (u64)M * 4 - (u64)(SIGN > 0 ? 1 : M - 1)) % M;  // 2 m r - s mod M
+            ok = at(i - 1, P / m)[nr];
+          }
+          dst[r] = ok;
+        }
+      }
+    PM.push_back(std::move(pm));
+  }
+}
+// true if candidate c at level jj (L = R - jj steps remain) provably has no class-R descendant <= X
+static inline bool prune_c(u64 c, int jj) {
+  int L = R - jj; if (L <= 0) return false;
+  if (c <= 97) return false;  // the DP assumes every chain member exceeds the small primes (true for c > 97)
+  u64 den = SIGN > 0 ? (c - 1) << L : c << L;
+  u64 P = (SIGN > 0 ? X - 1 : X) / den;
+  if (P >= (u64)PMAX) return false;
+  if (P == 0) return true;   // even all k = 2 overshoots X
+  for (const PruneMod& pm : PM) if (!pm.A[((size_t)L * PMAX + P) * pm.M + c % pm.M]) return true;
+  return false;
+}
+
 // ---------- DFS with statistics ----------
 struct Stats { u64 cnt[64], mn[64], mx[64]; u64 bits[64][64]; };  // bits[j][b]: class-j primes with bit length b+1
 // Iterative DFS with an explicit stack; the checkpoint stores the exact stack, so resume is exact.
@@ -297,13 +363,15 @@ int main(int argc, char** argv) {
     if (K[j] > T) { fprintf(stderr, "K_%d=%llu exceeds T=%llu\n", j, (unsigned long long)K[j], (unsigned long long)T); return 1; }
   }
   build_ok();
+  if (getenv("PRUNE") && atoi(getenv("PRUNE")) == 0) PRUNE = false;
+  if (PRUNE) build_prune(R);
   if (getenv("SETUP_ONLY")) {  // test hook: report peak memory after setup and exit
     FILE* f = fopen("/proc/self/status", "r"); char line[256];
     while (f && fgets(line, sizeof line, f)) if (!strncmp(line, "VmHWM", 5) || !strncmp(line, "VmRSS", 5)) fputs(line, stdout);
     if (f) fclose(f);
     printf("T=%llu setup %.1fs\n", (unsigned long long)T, now() - t0); return 0;
   }
-  printf("# es_sched sign=%+d R=%d X=%llu T=%llu RATIO=%g J0=%d KCAP=%llu setup=%.1fs\n", SIGN, R, (unsigned long long)X, (unsigned long long)T, RATIO, J0, (unsigned long long)KCAP, now() - t0);
+  printf("# es_sched sign=%+d R=%d X=%llu T=%llu RATIO=%g J0=%d KCAP=%llu PRUNE=%d setup=%.1fs\n", SIGN, R, (unsigned long long)X, (unsigned long long)T, RATIO, J0, (unsigned long long)KCAP, (int)PRUNE, now() - t0);
   fflush(stdout);
   memset(&S, 0, sizeof S);
   std::vector<Frame> st; st.reserve(64); u64 ri = 0;
@@ -343,6 +411,7 @@ int main(int argc, char** argv) {
     }
     int t = __builtin_ctzll(f.b); f.b &= f.b - 1;
     u64 k = 2 * ((f.w << 6) + t), p = f.p, c = k * p - SIGN; int j = (int)f.j; tests_run++;
+    if (PRUNE && prune_c(c, j + 1)) { pruned++; continue; }
     if (!is_prime(c)) continue;
     if (k > p && has_bigger_same_class_factor(k, p, j)) continue;  // not the canonical parent
     record(j + 1, c);
@@ -356,6 +425,6 @@ int main(int argc, char** argv) {
   for (int j = 1; j <= R; j++) { printf("bits %2d:", j); for (int b = 0; b < 64 && (1ULL << b) <= Y[j]; b++) printf(" %llu", (unsigned long long)S.bits[j][b]); printf("\n"); }
   std::sort(topfound.begin(), topfound.end());
   for (u64 v : topfound) printf("class %d prime %llu\n", (int)(v >> 58), (unsigned long long)(v & ((1ULL << 58) - 1)));
-  printf("# tests=%llu total %.1fs (this process)\n", (unsigned long long)tests_run, now() - t0);
+  printf("# tests=%llu pruned=%llu total %.1fs (this process)\n", (unsigned long long)tests_run, (unsigned long long)pruned, now() - t0);
   return 0;
 }
