@@ -314,3 +314,6 @@ erdos686-cf-N4-odd31-101 (3 h) and erdos686-runge-squares-a2-100-k30 (6 h) and r
   - Job erdos686-k4-classify-E150 (3500 s) runs 10^150; harvest its last line from jobs/erdos686-k4-classify-E150.log.
   - Remark: the Runge bound in k4_classify is weaker than the trivial a >= 2s, which gives n < sqrt(A/2). This is
     noted in the proof doc; the results are unaffected.
+- 09:27: negative result, recorded in NOTES. A congruence sieve cannot close the open k = 4 branches, because
+  s = 1 (n = -1 or -4) solves both conditions for every r (no modulus M < 3000 works for any q < 60). Any proof must
+  use n >= 0 (archimedean).

@@ -139,6 +139,11 @@ k = 2 is solved exactly (factorisations of a^2 - 1). k = 3..6 use cf_search to h
   - **a <= 10^120:** combining the solved branches with an exact scan of the open ones (a = U_{r-1}(s) <= A
     bounds s): the only 4-representable square with a <= 10^120 is 2378^2 (k4_classify_big.py,
     out_k4_classify_big_E120.txt). Full write-up: proof_k4_squares.md.
+  - Negative result (09:27): a congruence sieve cannot close the open branches. For r = 2q, w^2 = 8T_q(s)^2+1 forces
+    T_q(s) = d_j, with w_j + d_j sqrt(8) = (3+sqrt 8)^j. Requiring T_q(s) mod M to avoid {d_j mod M} for every
+    s = n^2+5n+5 mod M fails for all M < 3000 and all q < 60. The reason: s = 1 (n = -1 or -4) is a genuine integer
+    solution of both conditions for every r (Y^2 = 9 and T_r(1) = 1). Any proof must use n >= 0, i.e. an
+    archimedean or height argument such as Runge, Baker or Chabauty. Not a local one.
   - **Open:** r = 2 mod 4 with 3 not dividing r and r >= 10 (10, 14, 22, 26, ...), and odd r >= 25 with 3 not
     dividing r (job erdos686-k4-branches-r31 runs odd r <= 31). All of these have a > 1e14, by the classification above.
     - r = 8: w^2 = 4T_8(s)+5 is a quartic in z with the rational point z = 0, so it has genus 1. Its
