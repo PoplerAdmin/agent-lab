@@ -47,7 +47,7 @@ with open(os.path.join(HERE, "data", "cremona_intpts_excerpt.txt")) as f:
     for line in f:
         lab, ai, xs = line.split()
         CREMONA[lab] = (eval(ai), eval(xs))
-assert set(CREMONA) == {"37a1", "88a1", "1088j2", "6336v2"}
+assert {"37a1", "88a1", "1088j2", "6336v2"} <= set(CREMONA)
 
 def check_closed_forms(N=10**5):
     for n in range(N):

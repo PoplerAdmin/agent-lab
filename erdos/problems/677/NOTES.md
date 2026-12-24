@@ -19,6 +19,10 @@ So a Pi search on l = k adds nothing. **Our angle: the general form with l != k*
 sources treats systematically (as far as their READMEs show).
 
 ## Our results (all CLAIMED, review requested)
+0. `proof_small_kl.md` + `verify_small_kl.py`: **complete answer for all block lengths k, l <= 4**. The
+   pairs (4,3) and (4,4) also reduce to elliptic curves (92b1, 324c1, 8424b1, 88a1; 6192d2 via the
+   product trick). Only the 4 known disjoint solutions exist. (3,3) is cited (Chan); (4,4) independently
+   re-proves the k = 4 same-length case.
 1. `proof_l2_k34.md` + `verify_l2_k34.py`: **complete solution of M(n,3) = M(m,2) and M(n,4) = M(m,2).**
    This reduces to integral points on the elliptic curves 37a1, 88a1, 1088j2 and 6336v2 (Cremona tables,
    rigorous). The only admissible solutions are the four known ones.
