@@ -1,0 +1,9 @@
+# 2026-12-24T20:30:37+00:00 gap854.c sha256 8e4ce5f3fefb6bba n=4 GMAX=12
+GAP 4 2 YES 209 nodes 1
+GAP 4 4 YES 139 nodes 2
+GAP 4 6 YES 181 nodes 3
+GAP 4 8 YES 113 nodes 4
+GAP 4 10 YES 1 nodes 4
+GAP 4 12 NO nodes 1
+A389839 n=4 p_n=7 a(n)=12
+# 2026-12-24T20:30:37+00:00 rc=0

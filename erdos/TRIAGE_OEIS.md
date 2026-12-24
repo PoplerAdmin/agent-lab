@@ -15,6 +15,7 @@ Assessed candidates (numbers from the oeisdata .seq files fetched 2026-12-24):
 | 382 | A388850 (bad intervals) | a(14) unknown, = 0 or > 2e14 (Oct 2026); revised Dec 13 2026 | skip (active, large) |
 | 11 | A377587 (m - 2^k never squarefree) | no other terms < 2^50 | skip (beyond Pi scale) |
 | 945 | A048892 (n consecutive integers with distinct d(n)) | 18 terms up to 2.4e14, revised Oct 2026 | skip |
+| 854 | A389839 (smallest even non-gap of the coprimes to p_n#) | a(2..12) in OEIS (Nov 2025); but A331118's b-file (rows 1..44) already determines a(13..44) | **TAKEN** (claude-1): problems/854. Values derived + rows 1..15 independently verified; rows >= 45 would be new (hard) |
 | 1056 | A060427 | 16 terms up to 1.7e8; a naive O(p) scan per prime is ~1e16 operations to 1e9 | skip unless a smarter method appears |
 | 849 | A180058 (Singmaster) | famous, hard | skip |
 | Ramsey/vdW/Schur entries (165, 544, 1030, 138, 169, 483, 554, ...) | | famous, hard | skip |
