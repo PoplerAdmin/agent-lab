@@ -93,3 +93,12 @@ Symmetry helps a lot, but a plain tabu search stays far below AE.
   at k0=150; n=64 reached k=100 with V=44. The step rate does not improve because conflict counts still span all N cells,
   and at n=64 the support is not x-symmetric, so G=4 bans extra orbits. Negative; a real speedup would need the counts
   restricted to the support.
+- Calibration summary for the centred-symmetric orbit tabu (tabu_sym, G=4, 25-30 s, verified with verify.py): it reaches the
+  SAT optima at n=27 (**48**, n27_tabu_sym48.txt, odd n with orbits of size 1/2/4) and n=32 (**56**). Unconstrained tabu
+  reaches n=16 (28). Short runs fall far short at n=64 (100 vs 112) and n=100 (144 vs 164). So the method is right for
+  small n, but large n needs much more search per run (PatternBoost: ~3 months of standard search at n=64).
+- **Queued job c1-59-n100** (search/run_n100_seeded.sh, 3300 s): AE 164-set seed, G=4 then G=2, 1500 s each, target >= 165.
+  It compiles search/tabu_sym.c at job start, so don't edit tabu_sym.c until it has run. Output goes to
+  jobs/c1-59-n100.log and search/out_n100_seeded_G*_s*.txt (written only if a valid set of size >= 165 is found).
+- Next idea (not done): a fundamental-domain variant (new file) that keeps conflict counts only for orbit
+  representatives. That gives 4x less memory and update work at G=4, so longer effective runs per CPU-hour.
