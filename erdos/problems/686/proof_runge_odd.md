@@ -77,6 +77,10 @@ not made rigorous here.
   k3_thue also gives no solutions for N = 1024.
 - k = p, N = b^p (j = 1): G = Z and R = S Z^(p-2) + ..., which gives Y1 ~ S(b^2-1)/(pb) ~ p^2 b/6. The
   observed Y1 ~ 0.63 p^2 for b = 4 matches 15p^2/24.
+- Beyond the bound: a plain exact search with no Runge (pow4p_brute.py, out_pow4p_brute_n20000.txt) finds no
+  solution of P(m,p) = 4^p P(n,p), m >= n+p, for n <= 20000 and p = 3, 5, 7, 11, 13 (Y up to about 4e4, far above
+  Y1 <= 107). The same code recovers the known (11,25), (4,13) and (32,1679) as positive controls. This is only a
+  consistency check of Lemma R, not part of the proof.
 
 ## Reproduce
     .venv/bin/python erdos/problems/686/runge_general.py 1024 5 5 25
