@@ -5,7 +5,7 @@
 # a048670.txt). This driver repeatedly runs wit854 (tabu search seeded from the extremal witness, window aligned at
 # the left or at the right end of the extremal run, new RNG seed every round) for each g still without a witness, and
 # appends YES lines to out_wit854_n<n>.txt. Seeds cycle over u(m)-1 for m = n..n+3 (Gerbicz table; session 10: u(47)
-# gave n=45 g=626). check_wit854.py re-verifies every witness with gcds.
+# gave n=45 g=626) and A049300(m)-1; the tabu tenure cycles 3, 6, 9 over the rounds. check_wit854.py re-verifies every witness with gcds.
 # Phase 0 also produces witnesses for all even g < GLO (greedy), so the round loop covers every even g in [2, GHI].
 # Usage (from lab root): erdos/problems/854/run_wit.sh n GLO GHI [ITERS=2000000]   (runs until killed by the timeout)
 set -u
@@ -22,6 +22,15 @@ grep -q "^GAP $n $J YES" $OUT || echo "GAP $n $J YES $X source Gerbicz u(n)-1 (O
 # "all even g <= j(p_n#) are gaps" rests on this file alone and not on the A331118 b-file for row n-1.
 for ((g=2; g<GLO; g+=2)); do grep -q "^GAP $n $g YES" $OUT || $SC/wit854 $n $g $g 3000 $g 1 | grep YES >> $OUT; done
 echo "# $(date -Is) phase 0 done: $(grep -c "^GAP $n .* YES" $OUT) witnesses so far" >> $OUT
+# seed list: extremal witnesses u(m)-1 for m = n..n+3 from Gerbicz's table and A049300(m)-1 (smallest u; b-file in
+# erdos/ext/oeis_a049300/b049300.txt if present), each restricted to the first n primes
+SEEDJ=(); SEEDX_=()
+for m in $n $((n+1)) $((n+2)) $((n+3)); do
+  rowm=$(awk -v m=$m '$1==m{print $2, $3}' erdos/ext/oeis_a048670/a048670.txt); [ -n "$rowm" ] || continue
+  SEEDJ+=(${rowm% *}); SEEDX_+=($(python3 -I -c "print(${rowm#* } - 1)"))
+  um=$(awk -v m=$m '$1==m{print $2}' erdos/ext/oeis_a049300/b049300.txt 2>/dev/null)
+  [ -n "$um" ] && { SEEDJ+=(${rowm% *}); SEEDX_+=($(python3 -I -c "print($um - 1)")); }
+done
 for ((r=1; ; r++)); do
   left=0
   for ((g=2; g<=GHI; g+=2)); do
@@ -29,11 +38,10 @@ for ((r=1; ; r++)); do
     left=$((left+1))
     # seeds: extremal witnesses u(m)-1 for m = n..n+3 (restricted to the first n primes), window aligned at the left
     # end of the extremal run or at its right end
-    for m in $n $((n+1)) $((n+2)) $((n+3)); do
-      rowm=$(awk -v m=$m '$1==m{print $2, $3}' erdos/ext/oeis_a048670/a048670.txt); [ -n "$rowm" ] || continue
-      Jm=${rowm% *}; Xm=$(python3 -I -c "print(${rowm#* } - 1)")
+    for si in "${!SEEDJ[@]}"; do
+      Jm=${SEEDJ[$si]}; Xm=${SEEDX_[$si]}
       for off in 0 $(( (Jm - g) / 2 )); do
-        SEEDOFF=$off SEEDX=$Xm $SC/wit854 $n $g $g 1 $((r * 100003 + g * 7 + off + 1000 * m)) 1 $ITERS 5 | grep "YES" >> $OUT
+        SEEDOFF=$off SEEDX=$Xm $SC/wit854 $n $g $g 1 $((r * 100003 + g * 7 + off + 1000 * si)) 1 $ITERS $((3 + (r % 3) * 3)) | grep "YES" >> $OUT
         grep -q "^GAP $n $g YES" $OUT && break 2
       done
     done

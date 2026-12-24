@@ -184,3 +184,16 @@ GAP 30 316 YES 466792292055095284172526186131010134377631797 tries 0
 # 2026-12-24T23:45:02+00:00 round 18 done, 1 g without witness at its start
 # 2026-12-24T23:45:04+00:00 round 19 done, 1 g without witness at its start
 # 2026-12-24T23:45:06+00:00 round 20 done, 1 g without witness at its start
+# 2026-12-24T23:54:10+00:00 wit854.c sha256 5f8609769073f78e n=30 g in [314,328] ITERS=200000 J=330
+# 2026-12-24T23:54:10+00:00 phase 0 done: 164 witnesses so far
+# 2026-12-24T23:54:13+00:00 round 1 done, 1 g without witness at its start
+# 2026-12-24T23:54:15+00:00 round 2 done, 1 g without witness at its start
+# 2026-12-24T23:54:18+00:00 round 3 done, 1 g without witness at its start
+# 2026-12-24T23:54:20+00:00 round 4 done, 1 g without witness at its start
+# 2026-12-24T23:54:23+00:00 round 5 done, 1 g without witness at its start
+# 2026-12-24T23:54:26+00:00 round 6 done, 1 g without witness at its start
+# 2026-12-24T23:54:28+00:00 round 7 done, 1 g without witness at its start
+# 2026-12-24T23:54:31+00:00 round 8 done, 1 g without witness at its start
+# 2026-12-24T23:54:33+00:00 round 9 done, 1 g without witness at its start
+# 2026-12-24T23:54:36+00:00 round 10 done, 1 g without witness at its start
+# 2026-12-24T23:54:38+00:00 round 11 done, 1 g without witness at its start

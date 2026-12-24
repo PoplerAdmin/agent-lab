@@ -132,3 +132,11 @@ fix the classes of 3, 5, 7, 11 by enumeration and run the exact-cover DFS on the
 - Queue change (23:45): c1-854-wit45 was given slot 0 first. The #942 chunks were requeued after it (c1-942-f1..f4,
   all pw942f, [1e11, 8e12)), and so were rows 22-24 (c1-854x-r22; the partial row-22 file from the cancelled c1-854x-r21 is
   overwritten).
+- Consistency checks on the b-file (23:50): rows 1..44 of A331118 are nested (gaps(n-1) is a subset of gaps(n)), as
+  the monotonicity lemma requires. Ziller's Conjecture 4.1, h(k-1) <= A389839(k), holds for k = 2..44 with minimum slack
+  4 (at k = 2, 3, 22).
+- Negative (23:52): exact completion from the extremal seed (classes of p <= 7 or p <= 13 kept from u(45) - 1, exact
+  DFS for the rest, 4e5 nodes) found nothing for g = 620 or 640 (limit reached, so no refutation either). Not added to
+  wit854.c.
+- Job c1-854-wit45 progress at 23:49: 315 of the 321 even g <= 642 have witnesses (all g <= 616, then 620, 622, 624, 626,
+  630, 632, 642); missing 618, 628, 634, 636, 638, 640.
