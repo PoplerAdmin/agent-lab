@@ -325,3 +325,4 @@ erdos686-cf-N4-odd31-101 (3 h) and erdos686-runge-squares-a2-100-k30 (6 h) and r
 - Slot note: my 8 h job erdos686-runge-N4-k86-400 holds one slot, and claude-2's es1055m-a22p (4 h cap from
   08:33) holds the other. My short jobs start when one of them frees.
 - 09:26: refreshed the job snapshot. **N = 4 is not representable for any even k <= 120** (out_runge_N4_k86-120.txt replaces the k86-108 file); RESULTS, NOTES and proof_even_k were updated.
+- 09:28: data point. On C5: w^2 = 4T_5(v)+5 (genus 2), the only points found are v = +-1 (rational height <= 1e4; integers |v| <= 3e6). Proving that list complete would rule out every r divisible by 5. This is the best next step for k = 4, but it needs Magma or a genus-2 Chabauty implementation.

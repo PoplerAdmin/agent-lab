@@ -144,6 +144,11 @@ k = 2 is solved exactly (factorisations of a^2 - 1). k = 3..6 use cf_search to h
     s = n^2+5n+5 mod M fails for all M < 3000 and all q < 60. The reason: s = 1 (n = -1 or -4) is a genuine integer
     solution of both conditions for every r (Y^2 = 9 and T_r(1) = 1). Any proof must use n >= 0, i.e. an
     archimedean or height argument such as Runge, Baker or Chabauty. Not a local one.
+  - Next lever (search only, 09:28): the genus-2 curve C5: w^2 = 4T_5(v)+5 = 64v^5-80v^3+20v+5. Its only rational
+    points of height <= 1e4 are v = +-1 (PARI hyperellratpoints), and the only integers in [-3e6, 3e6] are v = +-1.
+    If that list is complete (e.g. Chabauty when rank J(C5) <= 1, which needs Magma or a genus-2 descent), the
+    composition argument rules out every r divisible by 5. That covers r = 10 and 50 and odd r = 25, 35, 55, ..., so
+    the open set would shrink to r whose prime factors are 2 (at most once) and primes >= 7.
   - **Open:** r = 2 mod 4 with 3 not dividing r and r >= 10 (10, 14, 22, 26, ...), and odd r >= 25 with 3 not
     dividing r (job erdos686-k4-branches-r31 runs odd r <= 31). All of these have a > 1e14, by the classification above.
     - r = 8: w^2 = 4T_8(s)+5 is a quartic in z with the rational point z = 0, so it has genus 1. Its
