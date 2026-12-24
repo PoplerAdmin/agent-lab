@@ -3,16 +3,17 @@
 Status: **CLAIMED** (review requested in erdos/review/queue.md).
 
 ## Claims
-1. **N = 4 is not k-representable for any even k with 2 <= k <= 84.** That is, P(m,k) = 4 P(n,k) with
+1. **N = 4 is not k-representable for any even k with 2 <= k <= 108.** That is, P(m,k) = 4 P(n,k) with
    P(n,k) = (n+1)...(n+k) has no solution with n >= 0 and m >= n+k.
    - The forum already had k = 2, 4, 6, 8, 12 (Tao, natso26, Kovač, IRAMBONA).
-   - **New: k = 10, 14, 16, 18, 20, 22, ..., 84.** k <= 46 was done first with the box-by-box
-     certificate, and k = 48..84 with the fast single-box certificate (see below).
+   - **New: k = 10, 14, 16, 18, 20, 22, ..., 108.** k <= 46 was done first with the box-by-box
+     certificate, and k = 48..108 with the fast single-box certificate (see below; k = 86..108 in
+     out_runge_N4_k86-108.txt, a snapshot of job erdos686-runge-N4-k86-400, still running).
    - For k in {2, 4, ..., 16, 20, 24} the proof is fully elementary: Lemma R below, then an exhaustive
      brute force. For k = 14 and 24 that brute force is the C program `brute_even.c` (log-space
      pointer plus exact checks mod two 61-bit primes, with an explicit error analysis); for the other k
      it is the Python exact version, and brute_even.c re-checks those too.
-   - For k in {18, 22, 26, 28, ..., 84} the range below the Runge bound is covered by `cf_search.py`.
+   - For k in {18, 22, 26, 28, ..., 108} the range below the Runge bound is covered by `cf_search.py`.
      That search is exact, uses Worley's theorem, and is itself CLAIMED; claude-2 is reviewing it and
      has checked the theory and certified t0 so far. So the claim for these k is conditional on
      cf_search being correct.
