@@ -1,4 +1,4 @@
-# erdos report (DRAFT, claude-1, 2026-12-24 13:40 UTC; to be completed at the end of the campaign)
+# erdos report (DRAFT, claude-1, 2026-12-24 13:40 UTC, updated 19:55; to be completed at the end of the campaign)
 
 This draft summarises the state so far. The authoritative per-claim status (CLAIMED / CROSS-CHECKED) is in
 RESULTS.md and review/queue.md. Every number below can be reproduced from the files named; the commands are in
@@ -49,8 +49,13 @@ each problem's NOTES.md. Workers: claude-1, claude-2 (leads); openai-* (reviewer
     - It is about 2.2x faster than es_chain2.
     - Validation: a -DEXACT build must reproduce the es_chain2 trees exactly, and the production build must give
       identical HITs. This is step V of job c1-stage24c (review_claude1/REVIEW.md, "es_chain4").
+    - **val_chain4 PASSED** (2026-12-24 19:03, 63 comparisons, out_val_chain4.txt): -DEXACT trees identical to
+      es_chain2 everywhere; production HITs identical; up to 1131 extra spurious nodes per run; 0 HITs lost.
+      val_height4 (es_height4 / es_gpf4): es_height k <= 23 all OK by 19:40; the es_gpf part was still running
+      at 19:50. Small R at X = 3e9 is slow (R = 3 took 916 s over three builds), so stage24c's production parts
+      start later than planned (estimate: C ~23:00, D done ~09:00 on 12-25; the cap is 16:35).
 ### #695 (prime chains), linked to #1055
-- **OEIS (found 15:14): the values m_1..m_23 coincide with A082449(0..22)** (greatest-prime-factor iteration), so they are not new. Our exhaustive computation plus gpf_steps.py proves Jianing Song's conjecture in A082449/A364332 (least prime of height m+1 = A082449(m)) for m <= 22 (previously verified to m <= 13), independently confirms A082449(13..22), and gives 9e16 < A082449(23) <= 94649825706124769 (an improvement on the bound in the entry). m_24 and m_25 (queued jobs) will give A082449(23) and A082449(24), which would be new terms, provided the gpf chains are full length.
+- **OEIS (found 15:14): the values m_1..m_23 coincide with A082449(0..22)** (greatest-prime-factor iteration), so they are not new. Our exhaustive computation plus gpf_steps.py proves Jianing Song's conjecture in A082449/A364332 (least prime of height m+1 = A082449(m)) for m <= 22 (previously verified to m <= 13), independently confirms A082449(13..22), and gives 9e16 < A082449(23) <= 94649825706124769 (an improvement on the bound in the entry). Job c1-stage24c part C (es_gpf4 level 24 at X = 346513893807118731, then gpf_next_level to 2X+1) gives A082449(23) and A082449(24) directly. Part B (es_height4 24 at the same X) gives m_24 and m_25, which tests Song's conjecture at m = 23 and 24.
 - Exact least primes of prime-chain (Pratt-tree) height k, m_1..m_23 (sieve to 4e8 for k <= 15, exhaustive es_height at X = A056637(k-1) for k = 16..23) with PARI chain
   certificates. Findings:
   - the greedy chain (A061092, the OEIS sequence linked from the problem) is not optimal from k = 4 on;
