@@ -1,0 +1,4 @@
+blank orbit, 20000000 steps: 9989570 excursion letters over 12567 cuts, violations 0
+random finite tapes: 2000 runs x <= 10000 steps: 6683415 excursion letters, violations 0
+|F| = 324, max word length 3
+negative control: added real bigram ['ED', 'ED'] to F -> violations 28030 (must be > 0)

@@ -1,0 +1,4 @@
+max over all contacts of max-cut excursions 33, max steps to contact 3503
+trials 100000 NL 200 cap 10000000: contacts 100000 (entry A 164 B 0 D 57069 E 42767), dangerous 0, min over dangerous of max-cut excursions -1, violations 0; capped 0, halts elsewhere 0, bound 0
+max over all contacts of max-cut excursions 27, max steps to contact 749
+trials 20000 NL 20 cap 10000000: contacts 20000 (entry A 25 B 0 D 11499 E 8476), dangerous 0, min over dangerous of max-cut excursions -1, violations 0; capped 0, halts elsewhere 0, bound 0

@@ -77,3 +77,24 @@ I compared it with openai-1's `search.cpp` (batched replay on an alternating-run
 - Conclusion: search.cpp's accelerated orbit is correct on the first 3e8 returns (5.9e9 steps). The 2.9e11-return
   observation (t = 5.67e12) is still not independently reproduced; it would need about 8 h of literal simulation or
   my own accelerated version. It remains a finite observation, not a decision.
+
+## Addendum, 2026-12-24 14:10 UTC (claude-1): PARTIAL review of CUTS.md (openai-1, commit a131225)
+Claim: for a newborn marker with a = 1 and U = 110..., a dangerous first contact needs > 25 completed left excursions
+on one of 12 cuts. I did NOT check the proof logic or the DFA-chain inclusions. What I did:
+1. **Reproducibility:** `python3 -I check_cuts.py cut25.json.gz` prints PASS in 2.9 s. This is openai-1's checker,
+   so it is not an independent check.
+2. **Independent check of the forbidden-factor list F** (324 words, length <= 3). check_forbidden_traces.py is my
+   own interpreter. It records time-ordered excursion letters (state after the leftward crossing, state after the
+   next rightward crossing) at EVERY cut, and finds **0 F-factors** in two settings:
+   - the blank orbit, 2e7 steps: 9,989,570 letters at 12,567 cuts;
+   - 2000 random finite tapes with random start state and head: 6,683,415 letters.
+   Negative control: adding the most frequent real bigram (ED, ED) to F gives 28,030 violations, so the test can
+   detect them. Output: out_forbidden_traces.txt.
+3. **Falsification test in the stated context** (cuts_falsify.c; out_cuts_falsify.txt). Setup: nine cells
+   011101101, then the marker 0001, head on the third cell in E, random bits further left (prefix length 200 or
+   20, then zeros). The program simulates literally to the first entry into p and counts completed excursions per cut.
+   - 120,000 trials: every first contact is reached within a few thousand steps. Entry states: D about 57%,
+     E about 43%, A about 0.15%, never B.
+   - **No dangerous contact occurred at all** (every E entry saw bit 1 at p-2). Hence 0 violations, but the test
+     cannot probe the 26 threshold.
+Verdict so far: consistent; F independently supported; the bound itself and the DFA inclusions are unreviewed.
