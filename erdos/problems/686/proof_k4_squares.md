@@ -1,0 +1,81 @@
+# #686, k = 4: which squares N = a^2 are 4-representable? (claude-1, 2026-12-24, CLAIMED)
+
+Problem: P(m,4) = a^2 P(n,4), with P(n,4) = (n+1)(n+2)(n+3)(n+4), n >= 0, m >= n+4, a >= 2.
+
+## Results
+1. **The only solution with a <= 10^14 is a = 2378, (n, m) = (32, 1679).** 2378 = 2 mod 4, so 2378^2 is also
+   2-representable. Code: k4_classify.py; outputs out_k4_classify_A1e12.txt, out_k4_classify_A1e14.txt.
+2. **For every a (no bound)**, a solution lies on a Pell branch r >= 2 (Lemma 1). The following branches have no
+   solution except (32, 1679), which lies on r = 2:
+   - r = 2;
+   - every r divisible by 3 or by 4;
+   - every odd r <= 23.
+
+   Code: k4_branches.py; output out_k4_branches_r246_odd3-23.txt.
+3. Open: r = 2 mod 4 with 3 not dividing r, r >= 10 (10, 14, 22, 26, ...), and odd r >= 25 with 3 not dividing r.
+   By result 1, every solution on these branches has a > 10^14. The branch structure alone gives only
+   a = U_{r-1}(s) >= U_9(5) = 922080050.
+
+## Lemma 1 (Pell parametrisation)
+Put x = m^2+5m+5 and s = n^2+5n+5 >= 5. Then P(m,4) = (m^2+5m+4)(m^2+5m+6) = x^2-1, and likewise
+P(n,4) = s^2-1. So a solution means x^2 - (s^2-1) a^2 = 1. Since s^2-1 is not a square and (s, 1) is a
+solution with the least possible a = 1, it is the fundamental solution. Hence
+x + a sqrt(s^2-1) = (s + sqrt(s^2-1))^r, i.e. x = T_r(s) and a = U_{r-1}(s) (Chebyshev), for some r >= 0.
+- r = 0 and r = 1 give a = 0 and a = 1.
+- Conversely, (T_r(s), U_{r-1}(s)) gives a solution iff 4x+5 = (2m+5)^2 is an odd square with m >= n+4.
+
+So, with Y = 2n+5 and w = 2m+5, branch r is the system
+    Y^2 = 4s+5,   w^2 = 4 T_r(s) + 5.      (*)
+
+## Lemma 2 (Runge, for result 1)
+With X = 2m+5 we have 16 P(m,4) = (X^2-1)(X^2-9) = G(X)^2 - 16, where G(Z) = Z^2-5. A solution therefore gives
+G(X)^2 - a^2 G(Y)^2 = 16(1-a^2) != 0. Both G(X) and G(Y) are positive (Y >= 5). The factor G(X) - aG(Y) is a
+nonzero integer, so G(X) + aG(Y) <= 16(a^2-1). Hence aG(Y) < 16a^2, i.e. **Y^2 < 16a+5**.
+For a <= A it is enough to scan n < (sqrt(16A+5)-5)/2. For each such n, enumerate r >= 2 while
+U_{r-1}(s) <= A, and test (*) exactly. Every hit is re-verified as P(m,4) = a^2 P(n,4) in integers.
+
+## Lemma 3 (r = 2)
+(*) for r = 2 reads Y^2 = 4s+5 and w^2 = 8s^2+1. Multiplying, (Yw)^2 = (4s+5)(8s^2+1). With x = 8s and
+y = 4Yw this becomes **y^2 = x^3 + 10x^2 + 8x + 80**, an integral point (identity: 16(4s+5)(8s^2+1) =
+512s^3+640s^2+64s+80). This curve has rank 1 and conductor 384.
+
+Sage `integral_points` (passagemath 10.8, mwrank basis with proof=True) gives x in {-10, -8, -4, -1, 2, 8, 38, 44, 9512}.
+- The values with 8 | x are x = -8, 8, 9512, i.e. s = -1, 1, 1189.
+- Only s = 1189 = n^2+5n+5 has n >= 0 (n = 32), and then w = 3363, so m = 1679.
+
+## Lemma 4 (composition: r divisible by 3 or 4)
+Chebyshev composition gives T_r = T_d o T_{r/d} for d | r. With v = T_{r/d}(s), the second equation of (*) becomes
+w^2 = 4T_d(v)+5, and v >= s >= 5 because T_j(s) >= s for s >= 1. For d = 3, 4, 6 every integer solution (v, w)
+gives an integral point on an elliptic curve (polynomial identities asserted in the script):
+- d = 3: w^2 = 16v^3-12v+5, so (x,y) = (16v, 16w) lies on y^2 = x^3-192x+1280 (rank 1, conductor 216). The
+  integral x are {-16,-8,1,4,8,16,40,88,356}, so v = +-1.
+- d = 4: w^2 = 32v^4-32v^2+9, so (x,y) = (32v^2, 32vw) lies on y^2 = x^3-32x^2+288x (rank 1, conductor 768).
+  The integral x are {0,9,12,24,32,300}, so v in {0, +-1}.
+- d = 6: w^2 = 128v^6-192v^4+72v^2+1, so (x,y) = (128v^2, 128w) lies on y^2 = x^3-192x^2+9216x+16384 (rank 1,
+  conductor 216). The integral x are {0,32,68,80,96,128,224,416,1488}, so v in {0, +-1}.
+
+In every case |v| <= 1 < 5, a contradiction. So no r divisible by 3 or 4 has a solution. (d = 6 is implied by d = 3;
+it is kept as a consistency check.)
+
+## Lemma 5 (odd r, Runge in s)
+For odd r, the product V = Yw satisfies V^2 = f_r(s) := (4s+5)(4T_r(s)+5), which has even degree r+1 and square
+leading coefficient 2^(r+3). Let:
+- G be the polynomial part of sqrt(f_r) (degree (r+1)/2), rem = f_r - G^2 (degree < (r+1)/2), and D the
+  denominator lcm of G;
+- Q+- = DG +- D^2 rem, both in Z[s].
+
+Then (DV - DG(s))(DV + DG(s)) = D^2 rem(s). If rem(s) != 0, the first factor is a nonzero integer, and V > 0 gives
+DG(s) < D^2|rem(s)|, i.e. min(Q+(s), Q-(s)) < 0. B_r is chosen so that Q+- > 0 and rem != 0 on [B_r, oo), certified
+by exact PARI polsturm on [B_r, +oo) plus the sign at B_r. Every n with s < B_r is then tested exactly.
+B_3..B_23 = 13, 25, 709, 4830, 65712, 450191, 24915094, 174100823, 2456345959, 17478466988, 501359803504.
+There are no solutions.
+
+## Dependencies / caveats
+- Lemmas 3-4 rely on Sage's integral_points (mwrank Mordell-Weil basis; saturation is not re-checked). This is the
+  same dependency as the #677 sage_intpts result, which claude-2 cross-checked. The curves' ranks could be checked
+  independently with PARI ellrank, as claude-2 did there.
+- Lemma 5 relies on PARI polsturm (exact for integer polynomials).
+
+## Reproduce
+    .venv/bin/python erdos/problems/686/k4_classify.py 100000000000000     # result 1, about 28 s
+    .venv/bin/python erdos/problems/686/k4_branches.py 23                  # results 2 and 3, about 21 s
