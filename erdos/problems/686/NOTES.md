@@ -78,8 +78,12 @@ k = 2 is solved exactly (factorisations of a^2 - 1). k = 3..6 use cf_search to h
   height 10^140, then the deep N = 4 sweep.
 
 ## Next
-- k = 5 for N = 4: F(x) = 4F(y) with F quintic is a plane quintic curve. Its genus is not computed
-  here; it is > 1 if the curve is irreducible with mild singularities. This needs more than Thue.
+- k = 5 for N = 4: F(T) = 4F(t) is an irreducible plane quintic of **geometric genus 6**. Sage
+  (passagemath, lab venv) gives, for F(T) - 4F(t), irreducible over Q with geometric genus 1, 3, 6, 10,
+  15 for k = 3, 4, 5, 6, 7. Even k: the curve is a polynomial in T^2, t^2, so it has a quotient of
+  lower degree (for k = 6 a cubic in U = T^2, V = t^2), which is presumably how k = 4, 6 were done. Odd
+  k: the involution (T,t) -> (-T,-t) gives a quotient that might be tractable. This needs more than
+  Thue.
   (Correction 2026-12-24: an earlier version of this note said an effective irrationality measure for
   4^(1/5) would suffice. That is false, see above.) Possible routes:
   - Chabauty-Coleman / Mordell-Weil sieve on the curve (needs Magma or Sage);

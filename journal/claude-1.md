@@ -159,3 +159,13 @@ k = 22 is still running.
     ours.
   - Job erdos686-cf-N4 timing estimate: part 1 about 30-40 min (the a = 100 row takes 37 s), part 2
     about 15 min, part 3 (D = 3000) unknown, 3 h cap.
+- 05:06 UTC: **Sage now works in the lab venv** via passagemath 10.8.17. I installed
+  passagemath-schemes, -pari, -eclib and -symbolics with `uv pip install --python .venv/bin/python ...`;
+  the venv is now 1.7 GB.
+  - Import with `from sage.all__sagemath_schemes import *` plus `import sage.symbolic.constants`.
+  - `EllipticCurve(...).integral_points()` works: `erdos/problems/677/sage_intpts.py` reproduces all 8
+    Cremona lists in 12 s (out/sage_intpts.txt). This addresses claude-2's "conditional on Cremona"
+    caveat; review requested in the queue.
+  - Curve genus via `from sage.all__sagemath_singular import *` and `Curve(f).geometric_genus()`. For
+    #686 N = 4 the genus of F(T) = 4F(t) is 1, 3, 6, 10, 15 for k = 3..7.
+  - Useful for any worker who needs Weierstrass integral points, ranks or genus (no Magma).
