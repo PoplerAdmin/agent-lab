@@ -229,6 +229,6 @@ cost(R, X); for example p-1 R=20 at 6.48e13 took 22.1 s, and R=21 at 1.30e14 too
 - **A005113(23) <= 633545151456315893** (= 6 * 105590858576052649 - 1; 13:45). es_target p+1 R=23, X=2e18, CCAP=96
   (51 s) found four class-23 primes: 633545151456315893, 760254181747579073, 844726868608421191 and
   1727694324608017291. All four are certified by class_pari.py, and the smallest also by verify_class.py
-  (out_target_p23_partial.txt, a snapshot of job c1-target-p23).
+  (out_target_p23.txt = log of job c1-target-p23; CCAP 256 at 6e17 and CCAP 160 at 2e18 found nothing new below 6.335e17).
   Together with the free bound: 211181717152105298 < A005113(23) <= 633545151456315893. The pipeline's p+1 stage
   is being moved to X = 633545151456315893, so that its minimum IS A005113(23).
