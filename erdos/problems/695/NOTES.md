@@ -190,3 +190,20 @@ Empirical check: check_lemma.c computes both quantities by exact tables for all 
   - Validation: val_height4.sh. The -DEXACT build must reproduce the original trees exactly; the production build must
     give identical HITs with node counts >=.
   - Job c1-stage24c (run_stage24c.sh) parts C and B use them. Details: 1055/review_claude1/REVIEW.md "es_chain4".
+
+**Stage-24 part C result (harvested 2026-12-25 00:00 UTC, claude-1 session 10): A082449(23) and A082449(24), NEW terms (CLAIMED).**
+- Job c1-stage24c part C: es_gpf4 (es_gpf with the single-base spsp(2) child test of the es_chain4 method claim; every
+  HIT re-verified with 7-base MR on all ancestors) at R = 24, X = 346513893807118731 = 3 * 115504631269039577.
+  Output: out_gpf_R24_X346513893807118731.txt (23:03 -> ~23:50 UTC, plus the 21:45 start before a resume).
+  Before part C, the same job re-ran val_height4.sh (ALL OK, 40 comparisons, es_gpf4 R = 1..4 included) and
+  val_chain4.sh (ALL OK, 65).
+- Level 24 (g = 23) holds exactly 27 primes <= X; 0 spsp(2) rejections, 0 spurious HITs. The minimum is
+  **A082449(23) = 94649825706124769** (= A056637(23) = the old upper bound).
+- gpf_next_level.py: every prime with g = 24 and p <= 2X + 1 is c*q + 1 with q one of the 27 (36 candidates). The only
+  one is **A082449(24) = 693027787614237463** = 6 * 115504631269039577 + 1 (X was chosen so that this candidate is
+  covered).
+- gpf_steps.py (PARI isprime with proof, factorint), run again 2026-12-25 00:00: g(693027787614237463) = 24 and
+  g(94649825706124769) = 23, both EQUAL to b(p). Chain: 693027787614237463 > 115504631269039577 > 14438078908629947
+  > ... > 5 > 2.
+- Consequence for Song's conjecture at m = 23 and 24: it holds iff m_24 = 94649825706124769 and
+  m_25 = 693027787614237463. Part B of c1-stage24c (es_height4 24 at the same X) decides both.

@@ -1,0 +1,15 @@
+PASS [0,500000000) HMIN=9 NS=4 lg=19 Y2F=8 YAF=0.5 fchk: BIG=93 (03b709c3522d5f19 vs 03b709c3522d5f19) candidates 49314 / candidates 49314 fixed-fallbacks 0 CHECKA mismatches 0
+PASS [0,500000000) HMIN=9 NS=6 lg=16 Y2F=1 YAF=0.05 f: BIG=93 (03b709c3522d5f19 vs 03b709c3522d5f19) candidates 3350187 / candidates 3350187 fixed-fallbacks 0 
+PASS [78000000000,78150000000) HMIN=12 NS=10 lg=19 Y2F=8 YAF=0.5 f: BIG=1 (d2c65bd75c71c9e9 vs d2c65bd75c71c9e9) candidates 5458224 / candidates 5458224 fixed-fallbacks 0 
+PASS [78000000000,78150000000) HMIN=10 NS=5 lg=14 Y2F=30 YAF=2 fchk: BIG=3 (a2843cf01b873f3e vs a2843cf01b873f3e) candidates 8992 / candidates 8992 fixed-fallbacks 0 CHECKA mismatches 0
+PASS [1000000000000,1000200000000) HMIN=8 NS=6 lg=19 Y2F=8 YAF=0.5 f: BIG=511 (f6289a53afea9478 vs f6289a53afea9478) candidates 11339575 / candidates 11339575 fixed-fallbacks 0 
+PASS [1000000000000,1000200000000) HMIN=9 NS=4 lg=17 Y2F=2 YAF=4 fchk: BIG=28 (0dd123f9838ac46a vs 0dd123f9838ac46a) candidates 19699 / candidates 19699 fixed-fallbacks 0 CHECKA mismatches 0
+PASS [1000000000000,1000100000000) HMIN=9 NS=4 lg=19 Y2F=8 YAF=0.01 f: BIG=15 (17e260071afb8685 vs 17e260071afb8685) candidates 9966 / candidates 9966 fixed-fallbacks 0 
+PASS [300000000000,300080000000) HMIN=9 NS=4 lg=16 Y2F=8 YAF=0.5 f: BIG=16 (676d6268a186bc9c vs 676d6268a186bc9c) candidates 8073 / candidates 8073 fixed-fallbacks 0 
+PASS [2000000000,2600000000) HMIN=9 NS=7 lg=19 Y2F=0.5 YAF=0.5 fchk: BIG=121 (c2556b0c82c39d1f vs c2556b0c82c39d1f) candidates 29790579 / candidates 29790579 fixed-fallbacks 0 CHECKA mismatches 0
+PASS [5000000000000,5000100000000) HMIN=8 NS=5 lg=19 Y2F=8 YAF=0.5 fchk: BIG=305 (3209b7ab7e0783e5 vs 3209b7ab7e0783e5) candidates 836219 / candidates 836219 fixed-fallbacks 0 CHECKA mismatches 0
+PASS [1000000000000,1004000000000) HMIN=10 NS=8 lg=18 Y2F=8 YAF=2 f: BIG=40 (a32e3c92fe21f7ef vs a32e3c92fe21f7ef) candidates 178667977 / candidates 178667977 fixed-fallbacks 1 
+PASS [3000000000000,3001000000000) HMIN=9 NS=6 lg=18 Y2F=8 YAF=2 fchk: BIG=178 (8ede105cd80f3859 vs 8ede105cd80f3859) candidates 6785530 / candidates 6785530 fixed-fallbacks 2 CHECKA mismatches 0
+PASS [12000000000000,12000300000000) HMIN=9 NS=6 lg=18 Y2F=8 YAF=2 fchk: BIG=55 (5bd0e5aa306c6f6e vs 5bd0e5aa306c6f6e) candidates 2036727 / candidates 2036727 fixed-fallbacks 2 CHECKA mismatches 0
+PASS [100000000000,100400000000) HMIN=9 NS=8 lg=18 Y2F=8 YAF=2 f: BIG=71 (788048c0effe54be vs 788048c0effe54be) candidates 114176689 / candidates 114176689 fixed-fallbacks 0 
+OVERALL: ALL PASS
