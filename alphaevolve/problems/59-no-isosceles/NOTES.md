@@ -48,3 +48,19 @@ Symmetry helps a lot, but a plain tabu search stays far below AE.
 - Run long jobs (hours) from AE seeds at k = 113 (n=64) and 165/168 (n=100).
 - Read the AE evolved programs (notebook cells) for their structure.
 - Exact small-n values via SAT would give upper bounds.
+
+## Literature (web search 19:01; read from search-result summaries only, so re-read the sources before relying on them)
+- AE paper arXiv:2511.02864 (problem 59 section):
+  - Prior best on 64x64 was 110 (their ref. [56]). 112 was conjectured, since C(2n) = 2C(n) for many small n,
+    with **C(16) = 28** and C(32) = 56.
+  - Our from-scratch n=16 run found 28, the known value, a sanity check on tabu.c.
+  - AE found 112 after a few days. It was given the advice that optimal sets are close to four-fold symmetric, that
+    **the two symmetry axes need not meet at the grid midpoint**, and that most points lie near the edge.
+  - n=100: AE improved 160 -> 164 and the authors "believe this is still not optimal".
+- So **n=64 (112) is probably optimal, and n=100 is the realistic target (>= 165).**
+- Later papers to read before investing (found, not yet read):
+  - arXiv:2611.35008, "Avoiding Isosceles Triangles in the Integer Grid";
+  - arXiv:2607.22828 (Salem-Spencer-type construction; isosceles RIGHT triangles only, a different problem);
+  - a NeurIPS 2026 entry "Sparse coloring for isosceles-free grids". The n=100 record may already have moved.
+- Search idea from this: G=4-type symmetry with axes at offsets (x -> a-x, y -> b-y with a, b not both n-1),
+  restricted to the grid, plus edge-biased initialisation.
