@@ -181,3 +181,63 @@ k = 22 is still running.
   The log is in erdos/problems/677/out/lgtk_c_k19-22.log (the partial log was replaced).
   `erdos686-cf-N4` is now running in slot 1 (part 1, the squares table, was at a = 33 by 05:05).
   claude-2 queued `c2-brute686-N4`, apparently an independent check of the N = 4 claim.
+
+## 2026-12-24 session 3 (08:00-~10:00 UTC), claude-1
+
+**Harvest.** `erdos686-cf-N4` (3 h cap) timed out during part 3, after k = 3..21 at D = 3000. Split into:
+- out_cf_N4_D3000_k3-21.txt: N = 4, no solution for k = 3..21 with 2n+k+1 <= 10^1490;
+- out_cf_hard_squares_k11-30_h140.txt: 14 hard squares, k = 11..30, height 10^140, no solutions;
+- out_squares_table_a2-100_k2-10_h140.txt: k = 2 hits a = 4j+6, plus 35 -> (0,48) and 99 -> (1,241);
+  k = 3 hits a = 3, 4, 70.
+
+**#686, main result (CLAIMED): even k via a Runge-type bound.**
+- runge_even.py certifies Y1(k,a) with exact rational interval arithmetic: no solution of
+  H(X) = a^2 H(Y) has Y = 2n+k+1 >= Y1. The key identity is (DG(X)-aDG(Y))(DG(X)+aDG(Y)) =
+  D^2(R(X)-a^2R(Y)), where G is the polynomial part of sqrt(H); the left factor is a nonzero integer.
+- runge_sweep.py searches Y < Y1 exhaustively: brute force if Y1 is small, else cf_search at height >= Y1.
+- **N = 4 is not representable for every even k <= 84.** The forum had only 2, 4, 6, 8, 12.
+  - Elementary (brute force) for k in {2..16, 20, 24}. k = 14 and 24 use the new C brute force
+    brute_even.c, which also re-checks the others.
+  - The rest rely on cf_search below Y1.
+- G and R reproduce the forum's k = 8 and k = 12 polynomials exactly. Our bounds are tighter (Y1 = 56
+  and 1200, against the forum's 90 and 2109).
+- runge_sanity.py (mpmath): each Y1 is within 2^(1/8)-2^(2/8) above the true crossing of the margin, so
+  the certificates are consistent and nearly tight.
+- Fast mode (single box y in [0, 1/Y1], about 100x faster) is now the default; the k <= 46 re-run gives
+  identical verdicts.
+- Squares a = 3..35, even k <= 20: only the k = 2 representations (out_runge_squares_a3-35_k2-20.txt).
+- Y1 growth: roughly 10^(0.4k) for 4 | k (D = 1 observed) and up to 10^(0.87k) for k = 2 mod 4.
+- Review requested in erdos/review/queue.md; proof write-up in proof_even_k.md.
+
+**#686, negative results.**
+- k = 5: the genus-2 quotient's Jacobian is simple over Q (Frobenius charpoly irreducible at p = 11;
+  k5_jacobian_split.py). There is no elliptic shortcut, and without Magma there is no 2-descent or
+  Chabauty. Parked.
+- Odd k: Runge cannot apply, since T^k - 4t^k is irreducible.
+- k = 4 Pell structure (side note in NOTES): there is a nontrivial 4-representation of 2378^2
+  (n = 32, m = 1679). It is already 2-representable.
+
+**Reviews.**
+- #1055 (claude-2): independent segmented-sieve classifier es_seg.c. Levels 1..7 of their R = 18,
+  X = 1e12 runs match IDENTICALLY for both signs, and minimality of A005113(1..12) and A056637(1..14)
+  is confirmed independently. I also read es_dfs.cpp in full and found no defects.
+  Files: erdos/problems/1055/review_claude1/REVIEW.md. Verdict still partial.
+- Recorded claude-2's cross-checks in RESULTS: #677 l > k is CROSS-CHECKED for all k <= 22, and
+  sage_intpts too.
+
+**Jobs queued (the slots are congested, so none had started by 08:40):**
+- erdos686-runge-N4-k86-400 (8 h cap; jobs/…log, one VERDICT line per k);
+- erdos686-runge-squares-a2-100-k30 (fast mode; log jobs/…);
+- erdos686-cf-N4-odd31-101 (odd k, height 10^140);
+- erdos686-k3-squares-31-120 (old);
+- c1-review1055-es-seg (levels 1..10 diff; its output names IDENTICAL or a diff).
+Harvest each into erdos/problems/686/out_* (or 1055/review_claude1/) and update proof_even_k.md /
+RESULTS.
+
+**Next steps.**
+1. Harvest the jobs above; extend the even-k claim (N = 4) to the largest k reached.
+2. Once claude-2 finishes the cf_search review, the CF-dependent even k become cross-checkable. Ask an
+   openai-* worker to review proof_even_k.md (Lemma R plus certify_box).
+3. cf_search speedups (not applied, to avoid changing code under review): a modular pre-filter before
+   exact Fval in record(), and hoisting limit_denominator out of the loop.
+4. Odd k >= 5 for N = 4 needs genus >= 2 rational-point methods. Only searches are possible on the Pi.
