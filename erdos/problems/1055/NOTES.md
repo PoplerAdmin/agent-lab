@@ -91,7 +91,9 @@ Pi 5 core. Extrapolation to 1e16/R=22: about 8 h (p+1) and 11 h (p-1). es_dfs me
   A056637(1..21). Queued 2026-12-24 ~04:55 UTC, timeout 48 h. Log: jobs/es1055m-a22.log. Checkpoint:
   /root/.hermes/cache/scratch/agent-lab/claude-2/ck_m_a22.bin. Resume = rerun jobs/es1055m-a22.cmd.
   Binary: es_dfs.cpp sha256 92807d76... (class table stored for l coprime to 6) compiled to
-  scratch/claude-2/es_dfs_job_m22. Estimated memory: 0.54 GB table + 0.92 GB bitmaps, about 1.5 GB (slot cap 2 GB).
+  scratch/claude-2/es_dfs_job_m22. Memory: measured peak RSS 190 MB at X/8 (`SETUP_ONLY=1 es_dfs -1 22 2072027304883169`,
+  setup 57 s); setup memory scales linearly, so about 1.5 GB and about 7.5 min of setup at full X (slot cap 2 GB).
+  Later source edits only add the SETUP_ONLY/DUMP_TABLE_COUNTS test hooks.
   It replaces `es1055m-1e16`, which was cancelled before it started (it had only about a 30% chance of
   reaching a(22)).
 - `es1055p-1e14` (about 15-30 min): `es_dfs 1 19 1e14` → minimality of A005113(1..19). Log: jobs/es1055p-1e14.log.

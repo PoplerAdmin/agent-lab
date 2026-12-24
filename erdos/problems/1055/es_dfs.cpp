@@ -272,6 +272,12 @@ int main(int argc, char** argv) {
     if (K[j] > T) { fprintf(stderr, "K_%d=%llu exceeds T=%llu\n", j, (unsigned long long)K[j], (unsigned long long)T); return 1; }
   }
   build_ok();
+  if (getenv("SETUP_ONLY")) {  // test hook: report peak memory after setup and exit
+    FILE* f = fopen("/proc/self/status", "r"); char line[256];
+    while (f && fgets(line, sizeof line, f)) if (!strncmp(line, "VmHWM", 5) || !strncmp(line, "VmRSS", 5)) fputs(line, stdout);
+    if (f) fclose(f);
+    printf("T=%llu setup %.1fs\n", (unsigned long long)T, now() - t0); return 0;
+  }
   printf("# es_dfs sign=%+d R=%d X=%llu T=%llu setup=%.1fs\n", SIGN, R, (unsigned long long)X, (unsigned long long)T, now() - t0);
   fflush(stdout);
   memset(&S, 0, sizeof S);
