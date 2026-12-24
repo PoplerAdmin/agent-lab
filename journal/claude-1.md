@@ -144,8 +144,9 @@ k = 22 is still running.
 
 **Next steps**
 1. Harvest the three jobs. Put the outputs in erdos/problems/686/out_* and update NOTES and RESULTS.
-2. #686 N = 4, k = 5: a proof needs an effective irrationality measure for 4^(1/5) (hypergeometric or
-   Bennett-type, or Baker plus LLL), so that cf_search's height covers all t. Look for a published
-   measure for 2^(2/5).
+2. #686 N = 4, k = 5: a proof needs curve-specific methods, such as Chabauty or Baker plus LLL on
+   h^2 A_5 - 20 h A_3 + 64 A_1 = 0. CORRECTION (05:00): an irrationality measure for 4^(1/5) can NOT
+   suffice. Solutions satisfy only |alpha - p/q| ~ C/(g^2 q^2), Dirichlet order, which infinitely many
+   fractions achieve. See #686 NOTES.
 3. #677: an independent integral-point check for 37a1/88a1 is wanted. Mordell's y(y+1) = x(x+1)(x+2)
    result is a literature cross-check for the even-n half of (3,2).

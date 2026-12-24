@@ -45,8 +45,11 @@ m >= -1): (p,q) = (r p_{j+1} +- s p_j, r q_{j+1} +- s q_j) with r s < 2c. Also g
   CF; for q <= QMAX = 10^(D/2-10), alpha-qualifying fractions are x-qualifying with c + 10^-20.
 - Every candidate (p,q) and every admissible g is tested exactly with integers, and t < max(t0, 20000)
   is brute-forced.
-- Result: all solutions with 2n+k+1 <= QMAX are found. This is NOT a proof for all n; that would need
-  an effective irrationality measure for N^(1/k).
+- Result: all solutions with 2n+k+1 <= QMAX are found. This is NOT a proof for all n. Note that no
+  irrationality measure for N^(1/k) can close the gap: solutions only satisfy
+  |alpha - p/q| ~ C/(g^2 q^2), which is Dirichlet order, and infinitely many fractions achieve that.
+  The constraint that matters is the exact equation (a curve of genus > 1 for k >= 4), which needs
+  curve-specific methods.
 - Validation (`out_cf_controls.txt`), with brute force disabled (t0 <= 64): k = 3, N = 9 and 16 recover
   (25,11) and (13,4). Six artificial rational N = P(m,k)/P(n,k) are all recovered:
   - k = 3, 4, 5, 6, 7, 10;
@@ -75,8 +78,13 @@ k = 2 is solved exactly (factorisations of a^2 - 1). k = 3..6 use cf_search to h
   height 10^140, then the deep N = 4 sweep.
 
 ## Next
-- k = 5 for N = 4: F(x) = 4F(y) with F quintic gives a genus-2 curve. Needs more than Thue. A proof
-  would follow from an effective irrationality measure for 4^(1/5) good enough to bound t (Baker or
-  hypergeometric/Bennett methods), combined with cf_search for the remaining range.
+- k = 5 for N = 4: F(x) = 4F(y) with F quintic is a plane quintic curve. Its genus is not computed
+  here; it is > 1 if the curve is irreducible with mild singularities. This needs more than Thue.
+  (Correction 2026-12-24: an earlier version of this note said an effective irrationality measure for
+  4^(1/5) would suffice. That is false, see above.) Possible routes:
+  - Chabauty-Coleman / Mordell-Weil sieve on the curve (needs Magma or Sage);
+  - Baker-type bounds via a unit/Thue-Mahler-type reduction, after combining the exact equation
+    h^2 A_5 - 20 h A_3 + 64 A_1 = 0 (h = g^2, A_j = p^j - 4 q^j) with Worley;
+  - cf_search then covers the remaining range.
 - The same Thue trick works for P(m,3) = c P(n,3) with any c. A table for all c <= 1000 would answer
   "which N are 3-representable" in that range.

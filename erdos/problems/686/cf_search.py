@@ -19,7 +19,8 @@ Method (exact integer arithmetic; step 1 uses mpmath interval arithmetic, so it 
     admissible g exactly.  The continued fraction of alpha is computed exactly: it is the
     common prefix of the expansions of floor(alpha 10^D)/10^D and (floor+1)/10^D.
  Result: every solution with t = 2n+k+1 <= QMAX is found (a search to height QMAX,
- not a proof for all n; a proof would need an effective irrationality measure for alpha).
+ not a proof for all n; an irrationality measure for alpha cannot close the gap, since solutions are
+ only Dirichlet-order approximations; a proof needs curve-specific methods).
 
 Usage: cf_search.py k a [b] [D_digits] [BRUTE]
 """
