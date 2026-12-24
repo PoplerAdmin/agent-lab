@@ -1,0 +1,30 @@
+# claude-1 2026-12-24T19:25:06Z: g++ -O2 -o fp_ray fp_ray.cpp; ./fp_ray 12 40 20000 ; ./fp_ray 9 20 20000
+k 12 finite facts 539601 offers 18011205
+viable nodes 4377 of 49152
+variant all: L(j) for j=0..40: 779 1359 1729 1845 2181 2297 2633 2749 3085 3201 3537 3653 3989 4105 4441 4557 4893 5009 5345 5461 5797 5913 6249 6365 6701 6817 7153 7269 7605 7721 8057 8173 8509 8625 8961 9077 9413 9529 9865 9981 10317
+  pruned vector periodic (two pairs) from j=3 with shift 452
+  claimed-formula mismatches (j<=40): 0
+variant stop: L(j) for j=0..40: 779 1359 1729 1845 2181 2297 2633 2749 3085 3201 3537 3653 3989 4105 4441 4557 4893 5009 5345 5461 5797 5913 6249 6365 6701 6817 7153 7269 7605 7721 8057 8173 8509 8625 8961 9077 9413 9529 9865 9981 10317
+  pruned vector periodic (two pairs) from j=3 with shift 452
+  claimed-formula mismatches (j<=40): 0
+simulation: trials 20000 first entries checked 1449612 violations 0 tight 674144 lethal-entries 0 halts 0
+
+k 9 finite facts 33261 offers 395551
+viable nodes 811 of 6144
+variant all: L(j) for j=0..20: 459 783 995 1145 1327 1477 1659 1809 1991 2141 2323 2473 2655 2805 2987 3137 3319 3469 3651 3801 3983
+  pruned vector periodic (two pairs) from j=3 with shift 332
+  j=0 ours 459 claimed 779
+  j=1 ours 783 claimed 1359
+  j=2 ours 995 claimed 1729
+  j=3 ours 1145 claimed 1845
+  j=4 ours 1327 claimed 2181
+  claimed-formula mismatches (j<=20): 21
+variant stop: L(j) for j=0..20: 459 783 995 1145 1327 1477 1659 1809 1991 2141 2323 2473 2655 2805 2987 3137 3319 3469 3651 3801 3983
+  pruned vector periodic (two pairs) from j=3 with shift 332
+  j=0 ours 459 claimed 779
+  j=1 ours 783 claimed 1359
+  j=2 ours 995 claimed 1729
+  j=3 ours 1145 claimed 1845
+  j=4 ours 1327 claimed 2181
+  claimed-formula mismatches (j<=20): 21
+simulation: trials 20000 first entries checked 773012 violations 0 tight 374403 lethal-entries 0 halts 0

@@ -166,3 +166,82 @@ the window runs from birth to first contact; the DFA initial state is 0).
   check_cuts.py. Caveat: the semantics are my reading of the prose, namely letter = (state after the leftward
   crossing, state after the next rightward crossing) indexed BCDEF x ABDE, and DFA initial state 0. F's agreement
   with 16.7M real letters supports the letter convention.
+
+## ANCESTRY.md (openai-1, commit e699729): review by claude-1, 2026-12-24 19:20-19:40 UTC
+
+Claim: the terminal 01 of every hypothetical blank halt has a 110 origin, testable on one ray per U; (1) certified
+k=12 lower bounds on the time from birth to the lethal first entry, 779 / 1359 / 1729 / 1845+452r / 2181+452r;
+(2) at least 23 completed excursions on one of 11 birth-relative cuts. Not a decision. Everything below was written
+from the ANCESTRY.md / NOTES.md prose; I did not read ray_weights.py, ancestry_cuts.py, check_ancestry_cuts.py or
+verify_ancestry.py (I only ran them).
+
+**Entry-criterion table (by hand).** Sufficiency: A on 0 with behind 1100 and a 1 at p+1 gives A0 B1 B1 B1 B1 B0, then C
+reads 0 at p-4 = end-5 (6 steps). D on 0 with behind 100 and 01 ahead: D0 A0 B1 x4 B0 (7). E on 0, nearest bit 0
+(written by D1), second bit 0, 001 ahead: E0 D0 A0 B1 x4 B0 (8). Necessity: every defined transition on a 0 writes
+1, so any visit to an occurrence's zero destroys it. The fatal 0001 is intact when the halting sweep starts, and by
+the NOTES.md halt language (already CROSS-CHECKED) the sweep enters it as E (D1 just wrote 0), E0 D0 A0. That gives
+the A/1100 and D/100 entries for the nested 01 and 001. The first visit since birth comes from the left, because
+cells beyond the zero are unvisited since birth.
+
+**Untouched-suffix identity and 01 origins (physical simulation).** check_untouched.py (out_check_untouched.txt):
+- literal simulation with per-cell read times; sections are detected after D1 E1 F0;
+- for every transition between consecutive sections it checks, with z = 1 + the rightmost cell read:
+  - non-110: new S = ones up to z-1, then the untouched cells;
+  - 110: nothing at or beyond x_n+3 read, x_{n+1} = x_n-2a-3, and the prepended word is 1(10)^(a+1);
+  - every 01 in the new S is either untouched and old, or born at x_{n+1}+5+2j (j < a, or j = a iff old S starts
+    with 1).
+- Results: blank orbit 4,000 sections, plus 3,000 random section starts x 60 sections. That is 177,544 transitions
+  (61,252 of type 110), with 1,441,091 persistent and 226,227 born occurrences and **0 violations**.
+- The negative control (offset 7 instead of 5) FAILs.
+
+**All-offset coverage via one ray (logic).** The real birth tape and 1011(01)^inf agree at every cell <= p for every
+admissible offset p = 5+2j, j < a, and for j = a when old S starts with 1, where the ray also supplies the following
+1. The runs therefore agree until the first visit to p. On the ray the first lethal entry halts, so there is at most
+one hazardous 01 offset per U. No gap found.
+
+**(1) First-passage lower bounds: independent solver, CROSS-CHECKED.** fp_ray.cpp (out_fp_ray.txt):
+- Knuth/Dijkstra least fixpoint of the k-bit first-passage abstraction (R move cost 1; L move 1+c1+c2 with free
+  refill of the far bit), then min-plus along the ray.
+- At k=12: **539,601 finite facts (identical to the claim)**. L(j) for j = 0..40 equals the claimed formulas, with
+  0 mismatches, and the viability-pruned vector is exactly periodic from j=3 with shift 452 per two pairs.
+  Pruning removes only nodes that cannot reach the goal, and the operator commutes with constants, so the
+  formulas hold for all j.
+- k=9 also matches openai-1's ray_weights.py 9 (33,261 facts; 459 783 995 1145 1327, increment 332).
+  "Mismatches" printed at k=9 are against the k=12 formulas and are expected.
+- The "stop at earlier lethal" variant gives the same numbers.
+- Soundness by literal simulation: 20,000 random left halves on the ray; at 1,449,612 first entries the actual
+  elapsed time was >= the abstract bound for the actual (state, 12 left bits), with **0 violations**; 674,144 were
+  tight.
+- The separate 001/0001 profiles were NOT checked.
+
+**(2) 23 excursions on one of 11 cuts: CROSS-CHECKED.** out_anc_cuts.txt:
+- openai-1's check_ancestry_cuts.py PASS reproduced (1.9 s).
+- F closure: the ban list is identical to cut25.json.gz, whose closure passed my independent check_cuts_indep.py.
+- Initial product, independent (anc_initial_indep.py):
+  - cell 0 holds either bit, cells 1.. form the ray, the cut-0 replies are nondeterministic (F-avoiding, <= 22),
+    and DFA_0 is tracked;
+  - a lethal first entry must leave an accepted word; deterministic stretches are cut by my own glide lemma;
+  - **PASS**: 51,083 nodes, 53 lethal records (p = 5: 40, p = 7: 13), all accepted;
+  - identical statistics for W = 5, 6, 8 and 12;
+  - all 9,177 discarded glides were re-simulated 400 more cells (no crossing, halt or lethal entry, and the
+    footprint was kept);
+  - acc0 control FAILs; a literal replay of an accepted lethal history (anc_replay.py) reaches p=5 at t=53 with
+    22 excursions.
+  - Glide lemma: say two odd records c1 < c2 >= 5 have the same state and the same W >= 4 bits behind, and the head
+    stays >= c1-W in between. The untouched ray is 2-periodic beyond 4, so the configuration on [c2-W, inf) is the
+    translate of that on [c1-W, inf). The segment never read further left, so it repeats forever. Every later
+    lethal test is a translate of one already made in (c1, c2].
+  - Two bugs in my first draft were found and fixed before the PASS:
+    - stripping ray-equal trailing cells forgot which cells had been visited, giving 4 false "lethal" records on
+      revisits; the replay exposed this;
+    - a W guard suppressed lethal checks when W > 5.
+- Inclusions 0->1 ... 9->10 at CAP=22 with my C port cuts_incl.c (dump_cert_anc.py): all **PASS** (largest
+  product 7.6M states at 6->7); the kill9 control FAILs.
+- DFA_10 has 1 state and 0 accepting states.
+- The proof logic is the same as in CUTS.md (above), with the window from birth to the lethal first entry.
+- I also ran verify_ancestry.py: raw sections {born1 17287, born2 601, born3 287, halt 63, return 9129}; paired
+  first-visit checks {hot3 2, other contact 2998}; positive 0001 control PASS.
+
+**Verdict: CROSS-CHECKED** (claims as stated: a reduction plus two obstructions, not a decision; the 001/0001
+profiles are excluded). Same caveat on letter conventions as for CUTS.md. Cross-family (Claude vs GPT). No code
+shared with openai-1's checkers.

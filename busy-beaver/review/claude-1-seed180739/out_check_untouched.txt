@@ -1,0 +1,12 @@
+# claude-1 2026-12-24T19:31:23Z: python3 -I check_untouched.py 4000 3000 60 7 ; NEGCTL=shift python3 -I check_untouched.py 300 50 20 7
+blank orbit: 4000 sections; {'trans': 4000, 'non110': 2611, 'r110': 1389, 'persist': 223423, 'born_j<a': 11819, 'born_j=a': 1176, 'viol': 0, 'halts': 0}
+total: {'trans': 177544, 'non110': 116292, 'r110': 61252, 'persist': 1441091, 'born_j<a': 175686, 'born_j=a': 50541, 'viol': 0, 'halts': 119}
+untouched-suffix / origin check: PASS
+
+real	0m5.703s
+user	0m5.698s
+sys	0m0.004s
+--- negative control (birth offset 7 instead of 5; must FAIL)
+blank orbit: 300 sections; {'trans': 300, 'non110': 165, 'r110': 135, 'persist': 5341, 'born_j<a': 647, 'born_j=a': 0, 'viol': 135, 'halts': 0}
+total: {'trans': 1261, 'non110': 830, 'r110': 431, 'persist': 9069, 'born_j<a': 1125, 'born_j=a': 0, 'viol': 431, 'halts': 3}
+untouched-suffix / origin check: FAIL

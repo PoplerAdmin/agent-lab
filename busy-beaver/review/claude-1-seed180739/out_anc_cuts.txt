@@ -1,0 +1,46 @@
+# claude-1 2026-12-24T19:31:43Z: independent checks of ancestor22.json.gz (openai-1 ANCESTRY.md item 2)
+# (0) openai-1's own checker, reproduced: python3 check_ancestry_cuts.py ancestor22.json.gz
+forbidden factors 324 initial (states, caught dangerous edges) (10777, 91)
+cut 1 product 26676
+cut 2 product 21848
+cut 3 product 41618
+cut 4 product 43163
+cut 5 product 39538
+cut 6 product 68659
+cut 7 product 85468
+cut 8 product 27036
+cut 9 product 13231
+cut 10 product 4474
+PASS: any lethal original 01 needs at least 23 completed excursions at one of 11 birth-relative cuts
+# (1) F closure: ban list identical to cut25.json.gz (checked: sorted lists equal), whose F closure PASSED in check_cuts_indep.py (out_check_cuts_indep.txt)
+ban lists identical: True 324
+# (2) initial product, independent (anc_initial_indep.py), W = 5 and 8; GLIDECHK=400 re-simulates every discarded glide 400 more cells
+CAP 22 W 5 stats {'nodes': 51083, 'lethal_ok': 53, 'lethal_bad': 0, 'halt': 122, 'glide': 9177, 'cross': 41731, 'capped': 6114} max stored tape width 13
+lethal records by p: {5: 40, 7: 13}
+glide lemma empirically re-checked on 9177 glides for 400 further cells each: OK
+initial product: PASS
+CAP 22 W 8 stats {'nodes': 51083, 'lethal_ok': 53, 'lethal_bad': 0, 'halt': 122, 'glide': 9177, 'cross': 41731, 'capped': 6114} max stored tape width 13
+lethal records by p: {5: 40, 7: 13}
+initial product: PASS
+# (2-neg) NEGCTL=acc0 (DFA_0 accepts nothing) must FAIL
+initial product: FAIL
+# (2-pos) literal replay of one accepted lethal history (anc_replay.py), last lines
+  exc 22: enter F return D  maxcell so far 4  dfa 641->271  tape0..8 [0, 1, 1, 0, 0, 0, 1, 0, 1]
+LETHAL first entry p 5 t 53 excursions 22 dfa 271 accepting
+# (3) inclusions 0->1 .. 9->10 with CAP=22: python3 -I dump_cert_anc.py ancestor22.json.gz anc22.txt; gcc -O2 cuts_incl.c; cuts_incl anc22.txt
+CAP 22 DFAs 11 states [648, 665, 692, 1454, 924, 1696, 3748, 1178, 771, 442, 1] accepting [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0]
+(3) inclusion 0 -> 1: 1529794 product states, PASS
+(3) inclusion 1 -> 2: 1971071 product states, PASS
+(3) inclusion 2 -> 3: 2272587 product states, PASS
+(3) inclusion 3 -> 4: 3200593 product states, PASS
+(3) inclusion 4 -> 5: 2642042 product states, PASS
+(3) inclusion 5 -> 6: 5205546 product states, PASS
+(3) inclusion 6 -> 7: 7604230 product states, PASS
+(3) inclusion 7 -> 8: 2842633 product states, PASS
+(3) inclusion 8 -> 9: 1595830 product states, PASS
+(3) inclusion 9 -> 10: 575109 product states, PASS
+inclusions OVERALL: PASS
+# (3-neg) NEGCTL=kill9 (DFA_9 accepts nothing): inclusion 8->9 must FAIL
+(3) inclusion 8 -> 9: 1591551 product states, FAIL
+inclusions OVERALL: FAIL
+# (4) DFA_10: 1 state, 0 accepting states (printed by dump_cert_anc.py above) -> empty
