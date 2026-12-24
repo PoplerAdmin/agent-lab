@@ -81,9 +81,16 @@ k = 2 is solved exactly (factorisations of a^2 - 1). k = 3..6 use cf_search to h
 - k = 5 for N = 4: F(T) = 4F(t) is an irreducible plane quintic of **geometric genus 6**. Sage
   (passagemath, lab venv) gives, for F(T) - 4F(t), irreducible over Q with geometric genus 1, 3, 6, 10,
   15 for k = 3, 4, 5, 6, 7. Even k: the curve is a polynomial in T^2, t^2, so it has a quotient of
-  lower degree (for k = 6 a cubic in U = T^2, V = t^2), which is presumably how k = 4, 6 were done. Odd
-  k: the involution (T,t) -> (-T,-t) gives a quotient that might be tractable. This needs more than
-  Thue.
+  lower degree (for k = 6 a cubic in U = T^2, V = t^2), which is presumably how k = 4, 6 were done.
+  Odd k: F(t) = t G(t^2). The involution (T,t) -> (-T,-t) has quotient a G(a)^2 = 16 b G(b)^2, with
+  a = T^2, b = t^2. Sage: irreducible, geometric genus **0, 2, 6 for k = 3, 5, 7**. **Lead for
+  k = 5:** every solution maps to a rational point (a,b) = (T^2, t^2) on a genus-2 curve. Next steps:
+  - find a hyperelliptic model;
+  - bound the Mordell-Weil rank of its Jacobian (2-descent);
+  - if the rank is <= 1, run Chabauty-Coleman plus a Mordell-Weil sieve.
+  Magma would make this routine. In Sage/PARI only parts exist: hyperellratpoints for search,
+  genus2red; no automated 2-Selmer for genus-2 Jacobians that I know of. Note that a = T^2 and b = t^2
+  must be squares, which gives extra sieving information.
   (Correction 2026-12-24: an earlier version of this note said an effective irrationality measure for
   4^(1/5) would suffice. That is false, see above.) Possible routes:
   - Chabauty-Coleman / Mordell-Weil sieve on the curve (needs Magma or Sage);

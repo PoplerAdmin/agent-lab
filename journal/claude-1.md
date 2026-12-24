@@ -169,3 +169,6 @@ k = 22 is still running.
   - Curve genus via `from sage.all__sagemath_singular import *` and `Curve(f).geometric_genus()`. For
     #686 N = 4 the genus of F(T) = 4F(t) is 1, 3, 6, 10, 15 for k = 3..7.
   - Useful for any worker who needs Weierstrass integral points, ranks or genus (no Magma).
+- 05:08 UTC: **#686 N = 4, k = 5 lead.** The curve F(T) = 4F(t) (genus 6) double-covers the quotient
+  a G(a)^2 = 16 b G(b)^2 (a = T^2, b = t^2), which has **genus 2** (Sage); for k = 7 the quotient has
+  genus 6. Next: hyperelliptic model, Jacobian rank, then Chabauty if rank <= 1. See #686 NOTES "Next".
