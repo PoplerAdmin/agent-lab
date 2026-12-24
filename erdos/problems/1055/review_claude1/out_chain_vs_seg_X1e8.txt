@@ -1,0 +1,32 @@
+# es_chain vs es_seg, X = 1e8, both signs, R = 1..13 (run in 4 chunks of < 60 s; es_seg dumps reused from run_prune_cmp.sh 1e8)
+reusing es_seg dump /root/.hermes/cache/scratch/agent-lab/c1_cmp_seg_1.txt
+s=1 R=1 es_chain: count=53 min=2 max=95551487 | es_seg: level  1 Y=100000000 count=53 min=2 max=95551487 | COUNTS-OK
+s=1 R=2 es_chain: count=22640 min=13 max=99989639 | es_seg: level  2 Y=100000000 count=22640 min=13 max=99989639 | COUNTS-OK
+s=1 R=3 es_chain: count=795189 min=37 max=99999989 | es_seg: level  3 Y=100000000 count=795189 min=37 max=99999989 | COUNTS-OK
+s=1 R=4 es_chain: count=2274552 min=73 max=99999971 | es_seg: level  4 Y=100000000 count=2274552 min=73 max=99999971 | COUNTS-OK
+s=1 R=5 es_chain: count=1770159 min=1021 max=99999959 | es_seg: level  5 Y=100000000 count=1770159 min=1021 max=99999959 | COUNTS-OK
+s=1 R=6 es_chain: count=687493 min=2917 max=99999623 | es_seg: level  6 Y=100000000 count=687493 min=2917 max=99999623 | COUNTS-OK
+s=1 R=7 es_chain: count=174337 min=15013 max=99999517 | es_seg: level  7 Y=100000000 count=174337 min=15013 max=99999517 | COUNTS-OK
+s=1 R=8 es_chain: count=32175 min=49681 max=99997619 | es_seg: level  8 Y=100000000 count=32175 min=49681 max=99997619 | COUNTS-OK LIST-IDENTICAL
+s=1 R=9 es_chain: count=4396 min=532801 max=99997609 | es_seg: level  9 Y=100000000 count=4396 min=532801 max=99997609 | COUNTS-OK LIST-IDENTICAL
+s=1 R=10 es_chain: count=426 min=1065601 max=99925687 | es_seg: level 10 Y=100000000 count=426 min=1065601 max=99925687 | COUNTS-OK LIST-IDENTICAL
+s=1 R=11 es_chain: count=34 min=8524807 max=95904169 | es_seg: level 11 Y=100000000 count=34 min=8524807 max=95904169 | COUNTS-OK LIST-IDENTICAL
+s=1 R=12 es_chain: count=1 min=68198461 max=68198461 | es_seg: level 12 Y=100000000 count=1 min=68198461 max=68198461 | COUNTS-OK LIST-IDENTICAL
+reusing es_seg dump /root/.hermes/cache/scratch/agent-lab/c1_cmp_seg_-1.txt
+s=1 R=13 es_chain: count=0 min=0 max=0 | es_seg: level 13 Y=100000000 count=0 min=0 max=0 | COUNTS-OK LIST-IDENTICAL
+reusing es_seg dump /root/.hermes/cache/scratch/agent-lab/c1_cmp_seg_-1.txt
+s=-1 R=1 es_chain: count=58 min=2 max=86093443 | es_seg: level  1 Y=100000000 count=58 min=2 max=86093443 | COUNTS-OK
+s=-1 R=2 es_chain: count=18883 min=11 max=99975709 | es_seg: level  2 Y=100000000 count=18883 min=11 max=99975709 | COUNTS-OK
+s=-1 R=3 es_chain: count=596914 min=23 max=99999329 | es_seg: level  3 Y=100000000 count=596914 min=23 max=99999329 | COUNTS-OK
+s=-1 R=4 es_chain: count=1904258 min=47 max=99999971 | es_seg: level  4 Y=100000000 count=1904258 min=47 max=99999971 | COUNTS-OK
+s=-1 R=5 es_chain: count=1862630 min=283 max=99999827 | es_seg: level  5 Y=100000000 count=1862630 min=283 max=99999827 | COUNTS-OK
+reusing es_seg dump /root/.hermes/cache/scratch/agent-lab/c1_cmp_seg_-1.txt
+s=-1 R=6 es_chain: count=954371 min=719 max=99999941 | es_seg: level  6 Y=100000000 count=954371 min=719 max=99999941 | COUNTS-OK
+s=-1 R=7 es_chain: count=325809 min=1439 max=99999959 | es_seg: level  7 Y=100000000 count=325809 min=1439 max=99999959 | COUNTS-OK
+s=-1 R=8 es_chain: count=78774 min=2879 max=99999989 | es_seg: level  8 Y=100000000 count=78774 min=2879 max=99999989 | COUNTS-OK LIST-IDENTICAL
+s=-1 R=9 es_chain: count=16249 min=34549 max=99999187 | es_seg: level  9 Y=100000000 count=16249 min=34549 max=99999187 | COUNTS-OK LIST-IDENTICAL
+s=-1 R=10 es_chain: count=2969 min=138197 max=99959129 | es_seg: level 10 Y=100000000 count=2969 min=138197 max=99959129 | COUNTS-OK LIST-IDENTICAL
+s=-1 R=11 es_chain: count=486 min=1266767 max=99499417 | es_seg: level 11 Y=100000000 count=486 min=1266767 max=99499417 | COUNTS-OK LIST-IDENTICAL
+s=-1 R=12 es_chain: count=50 min=14920303 max=96185119 | es_seg: level 12 Y=100000000 count=50 min=14920303 max=96185119 | COUNTS-OK LIST-IDENTICAL
+s=-1 R=13 es_chain: count=4 min=36449279 max=69096887 | es_seg: level 13 Y=100000000 count=4 min=36449279 max=69096887 | COUNTS-OK LIST-IDENTICAL
+OVERALL: 26/26 COUNTS-OK, 0 DIFFER, lists R>=8 identical: 12/12
