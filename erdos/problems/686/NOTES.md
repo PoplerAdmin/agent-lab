@@ -117,8 +117,18 @@ k = 2 is solved exactly (factorisations of a^2 - 1). k = 3..6 use cf_search to h
   **Complete classification for a <= 10^14** (k4_classify.py): Runge with G = Z^2 - 5, D = 1 gives
   (2n+5)^2 < 16a + 5, so only n < 2e7 is needed, and each n is a finite Pell scan. The only 4-representable
   square a^2 with a <= 10^14 is a = 2378 (n = 32, m = 1679, r = 2). Outputs: out_k4_classify_A1e12.txt
-  (2.8 s) and out_k4_classify_A1e14.txt (28 s). The r = 2 branch is a genus-1 curve
-  (2w^2 = Y^4 - 10Y^2 + 27, with Y = 2n+5), so it is finite but not yet fully solved; r >= 3 is genus >= 2.
+  (2.8 s) and out_k4_classify_A1e14.txt (28 s).
+  **Individual branches solved for ALL a** (k4_branches.py, out_k4_branches_r2_odd3-23.txt, about 40 s). The
+  conditions are Y^2 = 4s+5 and w^2 = 4T_r(s)+5, with s = n^2+5n+5. Product trick: V = Yw satisfies
+  V^2 = f_r(s) = (4s+5)(4T_r(s)+5), of degree r+1 with leading coefficient 2^(r+3).
+  - r = 2: 16 f_2(s) = x^3+10x^2+8x+80 with x = 8s. This is an integral model with rank 1 and conductor 384.
+    Sage integral_points (mwrank basis) gives x in {-10,-8,-4,-1,2,8,38,44,9512}, so the only solution is n = 32.
+  - odd r: deg f_r is even and the leading coefficient is a square, so Runge in s applies. The bound B_r is
+    certified by exact PARI polsturm, and every n with s < B_r is checked exactly. B_r grows about 3^r:
+    13, 25, 709, 4830, 65712, 450191, 2.5e7, 1.7e8, 2.5e9, 1.7e10, 5.0e11 for r = 3..23. There are no
+    solutions for any odd r <= 23 (r = 25 timed out in the interactive run).
+  - Open: even r >= 4 (the quotient f_r has odd degree, genus >= 2) and odd r >= 25. Both have a > 1e14, by
+    the classification above.
 - **N = a^2, 3 <= a <= 35, even k <= 20:** only the k = 2 representations (a = 4j+6, plus 35^2 -> (0,48)).
   Output: out_runge_squares_a3-35_k2-20.txt.
 - Jobs: erdos686-runge-N4-k48-400 and erdos686-runge-squares-a2-100-k30.
