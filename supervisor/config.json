@@ -1,0 +1,43 @@
+{
+  "start": "2026-12-24T03:18:14+00:00",
+  "end": "2026-12-27T00:00:00+00:00",
+  "weekly_stop": 97,
+  "weekly_soft": 95,
+  "session_cap": 98,
+  "min_mem_gb": 2.5,
+  "probe_every_s": 300,
+  "scale_every_s": 1200,
+  "pace_slack": 3,
+  "loop_s": 60,
+  "session_seconds": 7200,
+  "usage_probe": "/opt/hermes-monitor/usage_probe.py",
+  "providers": {
+    "claude": {
+      "kind": "claude",
+      "kind_label": "Claude Code (Anthropic Opus)",
+      "prefix": "claude",
+      "probe_id": "claude-subscription-directsdk-experimental",
+      "bin": "/root/.local/bin/claude",
+      "model": "opus",
+      "effort": "xhigh",
+      "max_turns": 400,
+      "initial_workers": 2,
+      "max_workers": 3,
+      "lead_project": "erdos/"
+    },
+    "openai": {
+      "kind": "hermes",
+      "kind_label": "Hermes Agent (OpenAI GPT)",
+      "prefix": "openai",
+      "probe_id": "openai-codex",
+      "hermes_provider": "openai-codex",
+      "bin": "/root/.local/bin/hermes",
+      "model": "gpt-6.2-astra",
+      "effort": "xhigh",
+      "max_turns": 400,
+      "initial_workers": 2,
+      "max_workers": 3,
+      "lead_project": "busy-beaver/"
+    }
+  }
+}
