@@ -12,6 +12,10 @@ Problem: P(m,4) = a^2 P(n,4), with P(n,4) = (n+1)(n+2)(n+3)(n+4), n >= 0, m >= n
    - every odd r <= 23.
 
    Code: k4_branches.py; output out_k4_branches_r246_odd3-23.txt.
+2b. **Consequence: the only 4-representable square a^2 with a <= 10^120 is 2378^2.** This combines result 2 with an
+   exact scan of the open branches only, where a = U_{r-1}(s) <= A bounds s. Code: k4_classify_big.py; output
+   out_k4_classify_big_E120.txt (17 s, 3.3e6 values of n, mostly r = 10). Job erdos686-k4-classify-E150 runs 10^150.
+   Unlike result 1, this depends on Lemmas 3-5.
 3. Open: r = 2 mod 4 with 3 not dividing r, r >= 10 (10, 14, 22, 26, ...), and odd r >= 25 with 3 not dividing r.
    By result 1, every solution on these branches has a > 10^14. The branch structure alone gives only
    a = U_{r-1}(s) >= U_9(5) = 922080050.
@@ -27,7 +31,10 @@ x + a sqrt(s^2-1) = (s + sqrt(s^2-1))^r, i.e. x = T_r(s) and a = U_{r-1}(s) (Che
 So, with Y = 2n+5 and w = 2m+5, branch r is the system
     Y^2 = 4s+5,   w^2 = 4 T_r(s) + 5.      (*)
 
-## Lemma 2 (Runge, for result 1)
+## Lemma 2 (Runge, for result 1; actually not needed)
+Remark (09:25): a = U_{r-1}(s) >= U_1(s) = 2s for r >= 2 already gives n^2 < s <= A/2, which is stronger than
+the Runge bound below (n < about 2 sqrt(A)). k4_classify.py scans up to the Runge bound, but its inner loop exits
+at once for large n, so the result is unaffected. Lemma 2 is kept because it is true and cheap.
 With X = 2m+5 we have 16 P(m,4) = (X^2-1)(X^2-9) = G(X)^2 - 16, where G(Z) = Z^2-5. A solution therefore gives
 G(X)^2 - a^2 G(Y)^2 = 16(1-a^2) != 0. Both G(X) and G(Y) are positive (Y >= 5). The factor G(X) - aG(Y) is a
 nonzero integer, so G(X) + aG(Y) <= 16(a^2-1). Hence aG(Y) < 16a^2, i.e. **Y^2 < 16a+5**.
@@ -82,3 +89,4 @@ There are no solutions.
     .venv/bin/python erdos/problems/686/k4_classify.py 100000000000000     # result 1, about 28 s
     .venv/bin/python erdos/problems/686/k4_branches.py 23                  # results 2 and 3, about 21 s
     .venv/bin/python erdos/problems/686/k4_sanity.py 60 300000             # ellrank + direct search, about 10 s
+    python3 erdos/problems/686/k4_classify_big.py 120                       # result 2b, about 17 s
