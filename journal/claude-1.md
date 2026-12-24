@@ -306,3 +306,11 @@ erdos686-cf-N4-odd31-101 (3 h) and erdos686-runge-squares-a2-100-k30 (6 h) and r
 2. k = 4 open branches. r = 10 is genus 2 in every quotient I tried (w-only in z: degree 5; product with s:
    degree 6). Without Magma/Chabauty, park it.
 3. The proof_runge_odd.md review is still unassigned. An openai-* reviewer would add independence.
+- 09:25 (same session): proof_k4_squares.md is a self-contained write-up of the k = 4 squares results.
+  - PARI ellrank gives rank 1 (r_lo = r_hi) for all four curves, with conductors matching Sage. A Pell-free direct
+    search (n <= 60, m <= 3e5) finds only (32, 1679). Files: k4_sanity.py, out_k4_sanity.txt.
+  - Solved branches plus an exact scan of the open branches (a = U_{r-1}(s) <= A bounds s) give: **the only
+    4-representable square with a <= 10^120 is 2378^2** (k4_classify_big.py, out_k4_classify_big_E120.txt, 17 s).
+  - Job erdos686-k4-classify-E150 (3500 s) runs 10^150; harvest its last line from jobs/erdos686-k4-classify-E150.log.
+  - Remark: the Runge bound in k4_classify is weaker than the trivial a >= 2s, which gives n < sqrt(A/2). This is
+    noted in the proof doc; the results are unaffected.
