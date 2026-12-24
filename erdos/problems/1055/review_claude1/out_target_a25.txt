@@ -1,0 +1,12 @@
+# claude-1, 2026-12-24 18:42 UTC: es_target (NON-exhaustive; every chain multiplier <= CCAP) looking for a class-25
+# p-1 prime below 2^62 (the X limit of es_chain*/es_target, all u64). Binary built from es_target.c sha256 92ade74c5c153a24.
+#   CCAP=<C> es_target -1 25 4611686018427387903 16777216        (interactive runs, each < 60 s)
+p-1 R=25 X=2^62-1 CCAP=16: NONE (0.8 s)
+p-1 R=25 X=2^62-1 CCAP=32: NONE (1.0 s)
+p-1 R=25 X=2^62-1 CCAP=48: NONE (3.1 s)
+p-1 R=25 X=2^62-1 CCAP=64: NONE (8.9 s)
+p-1 R=25 X=2^62-1 CCAP=80: NONE (20.3 s)
+p-1 R=25 X=2^62-1 CCAP=96: NONE (36.9 s)
+# Also: c*B+1 for the class-24 prime B = 693027787614237463 and c = 2, 4, 6 (all <= 2^62) is composite (PARI).
+# Meaning: no upper bound for A056637(25) below 2^62 is known. This is NOT a lower bound. An exhaustive A056637(25)
+# search would need a certified bound first, and probably 128-bit arithmetic (X > 2^62).
