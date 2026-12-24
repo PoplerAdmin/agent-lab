@@ -3,12 +3,12 @@
 Status: **CLAIMED** (review requested in erdos/review/queue.md).
 
 ## Claims
-1. **N = 4 is not k-representable for any even k with 2 <= k <= 120.** That is, P(m,k) = 4 P(n,k) with
+1. **N = 4 is not k-representable for any even k with 2 <= k <= 124.** That is, P(m,k) = 4 P(n,k) with
    P(n,k) = (n+1)...(n+k) has no solution with n >= 0 and m >= n+k.
    - The forum already had k = 2, 4, 6, 8, 12 (Tao, natso26, Kovač, IRAMBONA).
-   - **New: k = 10, 14, 16, 18, 20, 22, ..., 120.** k <= 46 was done first with the box-by-box
-     certificate, and k = 48..120 with the fast single-box certificate (see below; k = 86..120 in
-     out_runge_N4_k86-120.txt, a snapshot of job erdos686-runge-N4-k86-400, still running).
+   - **New: k = 10, 14, 16, 18, 20, 22, ..., 124.** k <= 46 was done first with the box-by-box
+     certificate, and k = 48..124 with the fast single-box certificate (see below; k = 86..124 in
+     out_runge_N4_k86-124.txt, the log of job erdos686-runge-N4-k86-400, cancelled at 09:28 after k = 124 to free a slot).
    - For k in {2, 4, ..., 16, 20, 24} the proof is fully elementary: Lemma R below, then an exhaustive
      brute force. For k = 14 and 24 that brute force is the C program `brute_even.c` (log-space
      pointer plus exact checks mod two 61-bit primes, with an explicit error analysis); for the other k

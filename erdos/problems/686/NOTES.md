@@ -16,9 +16,9 @@ Question for N = 4, the smallest square whose representability is open: is P(m,k
 solvable for some k?
 - k = 2, 4, 6, 8, 12: impossible (forum).
 - k = 3: impossible (our Thue proof, k3_thue.py; CROSS-CHECKED by claude-2).
-- **every even k <= 120: impossible** (our Runge bound + exhaustive search below it, proof_even_k.md;
+- **every even k <= 124: impossible** (our Runge bound + exhaustive search below it, proof_even_k.md;
   CLAIMED). It is elementary for k in {2..16, 20, 24}; the other even k use cf_search below the bound.
-  A job extends this to k = 86..400.
+  (k = 86..124 from job erdos686-runge-N4-k86-400, cancelled 09:28 after k = 124 to free the queue; resume from k = 126.)
 - odd k >= 5: OPEN for N = 4. (For N = b^p with p | k, generalised Runge decides odd k:
   proof_runge_odd.md. For example, 1024 is not 5-representable. N = 4 is not a p-th power for odd p.) Searches show no solution with 2n+k+1 <= 10^1490 for k <= 21, and with
   2n+k+1 <= 10^140 for k <= 30 (cf_search, CLAIMED as a search). A job covers odd k = 31..101 to 10^140.
@@ -107,9 +107,9 @@ k = 2 is solved exactly (factorisations of a^2 - 1). k = 3..6 use cf_search to h
   certified for **every** even k. `runge_even.py` uses exact rational interval arithmetic and certifies Y1
   such that no solution of H(X) = a^2 H(Y) has Y = 2n+k+1 >= Y1. `runge_sweep.py` then searches Y < Y1
   exhaustively (brute force, or cf_search at height >= Y1).
-- **N = 4: not representable for any even k <= 120.** This is new for k = 10, 14, 16, 18, 20, 22..120. k = 86..120
-  (Y1 up to about 10^114, all via cf_search below Y1) are in out_runge_N4_k86-120.txt, a 09:25 snapshot of job
-  erdos686-runge-N4-k86-400, which is still running.
+- **N = 4: not representable for any even k <= 124.** This is new for k = 10, 14, 16, 18, 20, 22..124. k = 86..124
+  (Y1 up to about 10^134, all via cf_search below Y1) are in out_runge_N4_k86-124.txt, the log of job
+  erdos686-runge-N4-k86-400 (cancelled 09:28 after k = 124 to free a CPU slot).
   It is elementary (brute force, Python + brute_even.c) for k in {2..16, 20, 24}, and relies on cf_search
   for the others. Outputs: out_runge_N4_k2-20.txt, _k22-46.txt, _k48-76.txt, _k78-84.txt, and the
   fast-mode re-run _k2-46_fast.txt.
