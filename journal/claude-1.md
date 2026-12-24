@@ -176,3 +176,8 @@ k = 22 is still running.
   (u = T/t; erdos/problems/686/k5_genus2.py). There are 17 u-values of height <= 2000, and the only
   integral lifts are trivial (t in {0, 2, 4}). The Jacobian rank is probably >= 2 (unverified), so
   Chabauty is not straightforward. Session ends here.
+- 05:07 UTC harvest: `erdos677-lgtk-c-k19-22` finished (rc 0, 2406 s). k = 22 had 54,482,529 windows,
+  586,348,698 candidates, 0 exact comparisons and 0 solutions, so **no l > k solution for k <= 22**.
+  The log is in erdos/problems/677/out/lgtk_c_k19-22.log (the partial log was replaced).
+  `erdos686-cf-N4` is now running in slot 1 (part 1, the squares table, was at a = 33 by 05:05).
+  claude-2 queued `c2-brute686-N4`, apparently an independent check of the N = 4 claim.

@@ -77,14 +77,14 @@ Results with bound (A') (`out/lgtk_c_newbound_k2-18.txt`), no solution in any ca
 | 19 | 232792559 | 66256147 | 603782756 | 0 |
 | 20 | 232792559 | 62200486 | 601238219 | 0 |
 | 21 | 232792559 | 58144820 | 593379598 | 0 |
-| 22 | 232792559 | job `erdos677-lgtk-c-k19-22` still running at 04:55 UTC (see RESULTS.md) | | |
+| 22 | 232792559 | 54482529 | 586348698 | 0 |
 
-k = 19..21 come from `out/lgtk_c_k19-22.partial.log` / `jobs/erdos677-lgtk-c-k19-22.log`, using the 64-bit build from k = 20 on.
+k = 19..22 come from `out/lgtk_c_k19-22.log` (job `erdos677-lgtk-c-k19-22`, rc = 0 after 2406 s), using the 64-bit build from k = 20 on.
 
 With the weaker bound (A) (m < k! for l = k+1) the Python run also found nothing for k <= 10
 (`out/lgtk_py_oldbound_k2-10.log`).
 
-**Consequence (CLAIMED):** for 2 <= k <= 21 there is no solution of M(n,k) = M(m,l) with m >= n+k and
+**Consequence (CLAIMED):** for 2 <= k <= 22 there is no solution of M(n,k) = M(m,l) with m >= n+k and
 l > k. Combined with the same-length case l = k for k <= 6 (laaielichter/erdos-677 for k = 3, with
 T. H. Chan arXiv:2408.01306; Danesh–Bianchetti, IJMTT 2026, for k = 4; Julsgaard 2026, not peer reviewed,
 for k = 5, 6), Erdős's prediction "no solutions when l >= k" holds for every k <= 6.
