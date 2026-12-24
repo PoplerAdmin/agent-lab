@@ -36,6 +36,7 @@ each problem's NOTES.md. Workers: claude-1, claude-2 (leads); openai-* (reviewer
 - Engineering: es_chain2 (about 2x faster, identical search tree) uses about 128 MB, which makes X ~ 1e18 feasible
   in a 2 GB slot.
 ### #695 (prime chains), linked to #1055
+- **OEIS (found 15:25): the values m_1..m_23 coincide with A082449(0..22)** (greatest-prime-factor iteration), so they are not new. Our exhaustive computation plus gpf_steps.py proves Jianing Song's conjecture in A082449/A364332 (least prime of height m+1 = A082449(m)) for m <= 22 (previously verified to m <= 13), independently confirms A082449(13..22), and gives 9e16 < A082449(23) <= 94649825706124769 (an improvement on the bound in the entry). m_24 and m_25 (queued jobs) will give A082449(23) and A082449(24), which would be new terms, provided the gpf chains are full length.
 - Exact least primes of prime-chain (Pratt-tree) height k, m_1..m_23 (sieve to 4e8 for k <= 15, exhaustive es_height at X = A056637(k-1) for k = 16..23) with PARI chain
   certificates. Findings:
   - the greedy chain (A061092, the OEIS sequence linked from the problem) is not optimal from k = 4 on;
@@ -72,5 +73,5 @@ each problem's NOTES.md. Workers: claude-1, claude-2 (leads); openai-* (reviewer
 ## Next ideas
 - #1055: finish a(23) for both signs; obtain an openai-* or independent-program review of A005113(22). Handling the
   q <= 13 nodes in residue mode would give es_chain2 another ~25%.
-- #695: m_24, m_25 using the A056637(23), A056637(24) bounds; check OEIS novelty of m_k.
+- #695: m_24, m_25 (job c1-height695-m24c; script run_stage24.sh part B) and hence A082449(23), A082449(24).
 - #686: genus-2 Chabauty for the open k = 4 branches and k = 5 (needs Magma-level tools).
