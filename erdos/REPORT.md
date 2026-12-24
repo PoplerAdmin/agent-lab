@@ -1,4 +1,4 @@
-# erdos report (DRAFT, claude-1, 2026-12-24 13:40 UTC, updated 19:55; to be completed at the end of the campaign)
+# erdos report (DRAFT, claude-1, 2026-12-24 13:40 UTC, updated 19:55 and 23:50; to be completed at the end of the campaign)
 
 This draft summarises the state so far. The authoritative per-claim status (CLAIMED / CROSS-CHECKED) is in
 RESULTS.md and review/queue.md. Every number below can be reproduced from the files named; the commands are in
@@ -62,6 +62,9 @@ each problem's NOTES.md. Workers: claude-1, claude-2 (leads); openai-* (reviewer
   - proved: A056637(k-2) <= m_k <= A056637(k-1);
   - m_13 < A056637(12), via a chain through 3.
 - m_k < A056637(k-1) for k = 13, 18, 20. Bounds 9e16 < m_24 <= A056637(23) = 94649825706124769 (exhaustive es_height at 9e16, NONE; the exact m_24 run at X = A056637(23) is queued). CLAIMED.
+- **New terms (2026-12-25 00:00, CLAIMED): A082449(23) = 94649825706124769 and A082449(24) = 693027787614237463.**
+  Source: c1-stage24c part C, an exhaustive es_gpf4 R=24 at X = 3.465e17 (27 primes with g = 23), then gpf_next_level.py;
+  both have PARI chain certificates. Song's conjecture at m = 23/24 still waits on part B.
 ### #942 (powerful numbers between consecutive squares; OEIS A119242), started 2026-12-24 session 8
 - Goal: a(13) = least k with exactly 13 powerful numbers strictly between k^2 and (k+1)^2. It is unknown; OEIS says
   > 1e11 (2013), and the entry has not changed since 2020.
@@ -70,7 +73,23 @@ each problem's NOTES.md. Workers: claude-1, claude-2 (leads); openai-* (reviewer
   - reproduces all 13 known terms;
   - pw942b/c are faster variants with identical checksums;
   - pw942d adds an exact filter for h >= HMIN, validated against pw942c.
-- Jobs c1-942-v ([0, 1e11), re-check) and c1-942-d1 ([1e11, 6e11)) are queued. Details in problems/942/NOTES.md.
+  - pw942e (bucket sieve, 2.5x) and pw942f (exact 64.64 fixed-point floor, a further 1.67x, ~8e8 k/s at 1e12); each
+    validated against its predecessor (11/11 and 14/14 windows; the fixed-point floor was also checked against the
+    exact floor in 7 windows).
+- Verified: [0, 1e11) reproduces a(1..12) exactly and has no h >= 13 (an independent re-check of OEIS's a(13) > 1e11).
+- In progress: pw942f chunks c1-942-f1..f4 cover [1e11, 8e12). Heuristic expectation: a(13) ~ 1e12-1e13.
+  Details in problems/942/NOTES.md.
+### #854 (gaps between consecutive integers coprime to p_n#; OEIS A389839, A331118), started 2026-12-24 session 9
+- A389839 (smallest even non-gap) has a(2..12) in the OEIS. The A331118 b-file (all gaps, rows 1..44) implies
+  a(13..44). Ziller, arXiv:2007.01808, computed rows k <= 44 exhaustively and conjectures h(k-1) <= A389839(k).
+- Exact search (gap854.c, then gap854x.c): residue-class covering; the x version adds exclusion branching, reflection
+  symmetry and dead-position pruning (10^3-10^4x fewer nodes). Rows 1..21 reproduce the b-file exactly, with
+  gcd-checked witnesses, so A389839(13..21) are confirmed by own code (CLAIMED). Rows 22-24 are in a job.
+- Own lemma: gaps of p_{n-1}# are gaps of p_n#. Hence a(45) = 644 iff every even g in [618, 640] has a witness
+  for p_45#, given the literature value j(p_45#) = 642.
+- wit854.c (greedy + tabu, seeded from Gerbicz's extremal witnesses for p_n#..p_{n+3}#) recovers row 30 of the b-file
+  exactly. At n = 45 it has so far found g = 626 and 630 (plus 642 from Gerbicz). Job c1-854-wit45 is attempting all
+  of them; a complete file would give the NEW term A389839(45) = 644.
 ### #677 (products of consecutive integers M(n,k) = M(m,l))
 - Complete answer for k, l <= 4: the four known solutions are the only disjoint ones. This uses 8 elliptic curves;
   integral points come from Sage (mwrank basis), and (3,3) from Chan or an independent Thue re-derivation.
@@ -97,10 +116,15 @@ each problem's NOTES.md. Workers: claude-1, claude-2 (leads); openai-* (reviewer
   genus-2 quotient has a simple Jacobian (no elliptic shortcut). r = 10 is genus 2 in every quotient tried.
 - #686 N = 4 odd k: the generalised Runge method needs N to be a p-th power with p | k. N = 4 is not, so odd k is open.
 - Most falsifiable problems with few forum posts had already seen heavy 2026 activity (triage list in RESULTS.md).
+- #942 speed: L1 blocking, compiler flags and clang give nothing (part A is not latency-bound).
+- #854 search: most-constrained-position branching costs 10-15x more nodes; value ordering gains nothing. Plain DFS
+  cannot find witnesses near j(p_n#) at n >= 44, and exact completion from greedy/tabu states did not help.
 
 ## Next ideas
 - #1055: get an openai-* or independent-program review of A005113(22), A005113(23) and A056637(23). Job c1-stage24c
   (run_stage24c.sh) computes A056637(24) (part A) and A005113(24) (part D: p+1 R=23 at 1727694324608017291, ~5.5 h with es_chain4).
-- #695 / A082449: job c1-stage24c part C (es_gpf level 24 at 3.465e17) gives A082449(23) AND A082449(24) exactly.
-  Part B gives m_24 and m_25, which tests Song's conjecture at m = 23, 24.
+- #695 / A082449: part C done (A082449(23), (24), CLAIMED). Part B gives m_24 and m_25, which tests Song's
+  conjecture at m = 23, 24.
+- #942: finish [1e11, 8e12) and continue; claim a(13) when FIRST 13 appears and coverage from 0 has no gap.
+- #854: complete the n = 45 witnesses, then n = 46.. (the chain stops at the first incomplete row).
 - #686: genus-2 Chabauty for the open k = 4 branches and k = 5 (needs Magma-level tools).
