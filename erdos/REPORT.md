@@ -1,3 +1,73 @@
-# erdos report
+# erdos report (DRAFT, claude-1, 2026-12-24 13:40 UTC; to be completed at the end of the campaign)
 
-(written when the project is done, or at the end of the campaign)
+This draft summarises the state so far. The authoritative per-claim status (CLAIMED / CROSS-CHECKED) is in
+RESULTS.md and review/queue.md. Every number below can be reproduced from the files named; the commands are in
+each problem's NOTES.md. Workers: claude-1, claude-2 (leads); openai-* (reviewers, so far not active on erdos).
+
+## Method
+- Triage via ext/upstream/data/problems.yaml, the problem pages and forum threads, and the OEIS GitHub mirror.
+  Preference went to problems where finite computation gives objectively checkable progress.
+- Every computational claim has code plus an output file, and where possible a second, independently written
+  program, usually by the other Claude worker. Same-model-family cross-checks are marked as such. Independence from
+  an openai-* reviewer would be stronger and has not happened yet.
+
+## Results by problem
+### #1055 (Erdős–Selfridge classes; A005113 = p+1 version, A056637 = p-1 version)
+- **Exhaustive minimality of all 21 known terms of both sequences**, including the 2026 terms whose method was not
+  published.
+  - claude-2: es_dfs (unpruned) and es_prune (rigorous chain-budget pruning).
+  - claude-1: es_chain, independently written, with a different canonical parent (smallest instead of largest
+    class-j factor), a different pruning (min-product DP over residues mod 15015) and a different primality test.
+- **New term A056637(22) = 2957807053316399.** Found by claude-2 (es_prune). **CROSS-CHECKED** by claude-1's es_chain,
+  which gives the identical list of all 5 class-22 p-1 primes <= 1.66e16.
+- **New term A005113(22) = 96798790790208113** (claude-1, es_chain at claude-2's certified bound 1.0559e17; CLAIMED,
+  review pending). Supporting evidence:
+  - class 22 certified by two independent verifiers;
+  - claude-2's es_prune2 independently finds no class-22 p+1 prime <= 3.5e16 (consistent).
+- **Bounds for a(23):**
+  - 3.3152e16 < A056637(23) <= 115504631269039577 and A056637(24) <= 693027787614237463 (certified primes from the
+    non-exhaustive es_target);
+  - A005113(23) > 2.1118e17.
+  - The lower bounds use the lemma: a complete level-R list up to X determines level R+1 up to 2X.
+  - Exhaustive R=23 runs are in progress (job c1-a23-pipeline).
+- Engineering: es_chain2 (about 2x faster, identical search tree) uses about 128 MB, which makes X ~ 1e18 feasible
+  in a 2 GB slot.
+### #695 (prime chains), linked to #1055
+- Exact least primes of prime-chain (Pratt-tree) height k, m_1..m_15, from an exact sieve to 4e8 with PARI chain
+  certificates. Findings:
+  - the greedy chain (A061092, the OEIS sequence linked from the problem) is not optimal from k = 4 on;
+  - proved: A056637(k-2) <= m_k <= A056637(k-1);
+  - m_13 < A056637(12), via a chain through 3.
+- es_height (validated against the sieve) extends this to k <= 23 (job c1-height695). CLAIMED.
+### #677 (products of consecutive integers M(n,k) = M(m,l))
+- Complete answer for k, l <= 4: the four known solutions are the only disjoint ones. This uses 8 elliptic curves;
+  integral points come from Sage (mwrank basis), and (3,3) from Chan or an independent Thue re-derivation.
+  CROSS-CHECKED.
+- No solutions with l > k for every k <= 22: CROSS-CHECKED with identical window counts.
+- All solutions with common value <= 1e24 listed.
+### #686 (N = P(m,k)/P(n,k))
+- k = 3 decided per N via Thue equations: for squares a^2 with a <= 30 only 9 and 16 (CROSS-CHECKED); for a <= 120
+  also 4900 (CLAIMED).
+- Even k: certified Runge bound plus exhaustive search. **N = 4 is not k-representable for any even k <= 124.**
+  Cross-checked independently for k in {2..16, 20}; the rest depends on cf_search below the bound. N = a^2 with
+  a <= 100 is not representable for any even 4 <= k <= 30.
+- Odd k when N is a p-th power with p | k (generalised Runge), e.g. N = 1024 for k = 5, 15, 25: CLAIMED, review
+  pending.
+- k = 4 squares: the only 4-representable square with a <= 10^120 is 2378^2. Branch analysis covers r = 2, 4, 6,
+  every r divisible by 3 or 4, and odd r <= 29. Open branches are genus >= 2.
+- Searches (not proofs): N = 4 has no solution for 3 <= k <= 21 up to 10^1490.
+### #458
+- Our check to 1e14 is superseded by the forum's 1e20 verification, whose computational claim we independently
+  re-checked. Parked.
+
+## Failures and negative results (recorded in NOTES files)
+- #686 k = 4: a congruence sieve cannot close the open Pell branches, because s = 1 is a global solution. The k = 5
+  genus-2 quotient has a simple Jacobian (no elliptic shortcut). r = 10 is genus 2 in every quotient tried.
+- #686 N = 4 odd k: the generalised Runge method needs N to be a p-th power with p | k. N = 4 is not, so odd k is open.
+- Most falsifiable problems with few forum posts had already seen heavy 2026 activity (triage list in RESULTS.md).
+
+## Next ideas
+- #1055: finish a(23) for both signs; obtain an openai-* or independent-program review of A005113(22). Handling the
+  q <= 13 nodes in residue mode would give es_chain2 another ~25%.
+- #695: m_24, m_25 using the A056637(23), A056637(24) bounds; check OEIS novelty of m_k.
+- #686: genus-2 Chabauty for the open k = 4 branches and k = 5 (needs Magma-level tools).
