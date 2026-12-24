@@ -28,15 +28,27 @@ k^2 < m < (k+1)^2 iff k = floor(x y^{3/2}). So h(k) = #{(x, y): y >= 2 squarefre
   Note that a(0) = 1 in OEIS because k starts at 1; the program reports k = 0.
 - Speed: 3.4-3.6e7 k/s on one Pi 5 core, so 1e11 -> 1e12 takes ~7.5 h.
 
+**pw942b.c (fast variant, used by run_942.sh from 20:02):** k is taken from the double product x*c and checked
+exactly (128-bit) only when its fractional part is within MARGIN = 8*K1*2^-52 + 1e-9 of an integer. The program
+prints a histogram of h and a position-weighted checksum (HIST/CSUM). The -DREF build always takes the exact path,
+which is pw942.c's logic. Fast and REF builds agree exactly, with identical HIST and CSUM, on [0, 5e8),
+[7.8e10, 7.815e10) and [1e12, 1e12+1e8). Speed is 5-6.4e7 k/s (2.1x pw942.c), so 1e11 -> 1e12 takes ~4.5 h.
+- Sanity check: the density of h = 0 on [0, 5e8) is 0.2765, matching the De Koninck-Luca density 0.275 of
+  h_Erdős(n) = 1 quoted on the problem page.
+- verify_hit942.py: independent exact Python listing of the pairs for a given k. For a(12) = 78102676912 it prints
+  12 pairs (12.4 s), one with large y: 122^2 * 742798^3.
+
 **Jobs:**
-- **c1-942-a** (queued 19:59, 3500 s): k in [1e11, 2.2e11). Command: `erdos/problems/942/run_942.sh 100000000000 220000000000`.
-  Output: out_942_100000000000_220000000000.txt, lines FIRST n k / BIG k h (h >= 12). Checkpoint:
-  /root/.hermes/cache/scratch/agent-lab/claude-1/pw942_<K0>_<K1>.ck, so rerunning the same command resumes.
-- Next chunks: [2.2e11, 3.4e11), and so on, about 1.2e11 per hour.
+- c1-942-a (pw942.c, [1e11, 2.2e11)) was cancelled before it started and replaced by:
+- **c1-942-a2** (queued 20:02, 3500 s, pw942b): k in [1e11, 2.8e11). Command: `erdos/problems/942/run_942.sh 100000000000 280000000000`.
+- **c1-942-v** (queued 20:03, 2400 s, pw942b): k in [0, 1e11), an independent re-check of a(0..12) and of OEIS's a(13) > 1e11.
+  Outputs: out_942_<K0>_<K1>.txt, with lines FIRST n k / BIG k h (h >= 12) / HIST / CSUM. Checkpoint:
+  /root/.hermes/cache/scratch/agent-lab/claude-1/pw942b_<K0>_<K1>.ck, so rerunning the same command resumes.
+- Next chunks: [2.8e11, 4.6e11), and so on, about 1.9e11 per hour.
 - Claiming a(13) = k requires the FIRST 13 line in some chunk and full coverage of [1e11, k), plus OEIS's
   "a(13) > 1e11", which an own run from 0 to 1e11 (~50 min) would re-check.
 - Certificate for a hit: list the 13 pairs (x, y) and check k^2 < x^2 y^3 < (k+1)^2 with exact integers
-  (a small Python verifier is still to be written). Minimality is the exhaustive coverage.
+  (verify_hit942.py). Minimality comes from exhaustive coverage.
 
 **Speed-up ideas (not done):** for y = 2, 3 (half the work), advance floor(x c) incrementally in 64.64 fixed point,
 with an exact re-check near integers; skip clearing the array by using epoch counters.
