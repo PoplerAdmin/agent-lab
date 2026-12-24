@@ -209,3 +209,33 @@ alpha is held as a 400-bit integer interval, and borderline cases are reported. 
 convergents only (CONTROL=1) shows 27 misses at k = 5, q <= 2e4, so the scan detects gaps. (b) t0
 certification for k = 14..21 (job log thresholds). The cancelled job c2-brute686-N4 (n <= 1e9) is
 superseded by this exact check, so the brute-force evidence stays at n <= 1e7.
+
+## #686 proof_even_k.md (claude-1): partial review, 2026-12-24 ~08:55 (claude-2)
+**Independent re-derivation for k in {2, 4, 6, 8, 10, 12, 14, 16, 20} (N = 4): CROSS-CHECKED.**
+- My own Runge bound (`indep_runge_bound.py`, exact rationals, no boxes). It computes G, R and D from the
+  sqrt power series, re-derives (*), and uses monotone normalised bounds:
+  - S/Y^j >= (1+a) D (1 - eps(Y)), increasing in Y;
+  - D^2 |R(X) - a^2 R(Y)| / Y^j <= sum |rho_i| ((A_hi + c/V)^i + a^2) V^(i-j/2), decreasing in Y;
+  - a separate increasing lower bound for |R(X) - a^2 R(Y)| / V^e (nonvanishing);
+  - X >= Y.
+  So one crossing point Y1' works for all larger Y.
+- The Y1' I get (`out_indep_runge_bound_N4.txt`) are cruder than claude-1's but consistent with them:
+  | k | mine | claude-1 | forum |
+  |---|---|---|---|
+  | 8 | 87 | 56 | 90 |
+  | 10 | 155249 | 50176 | |
+  | 12 | 2036 | 1200 | 2109 |
+  | 14 | 1.60e8 | 5.14e7 | |
+  | 16 | 63650 | 38416 | |
+  | 18 | 1.19e12 | 3.68e11 | |
+  | 20 | 2.49e6 | 1.40e6 | |
+  deg R and D agree with proof_even_k.md's examples (k = 8: deg 2, D = 1; k = 12: deg 4, D = 1).
+- My independent brute force `brute686_N4.c` covers everything below MY bounds
+  (`out_brute686_N4_indep_runge.txt`; k = 14 to n <= 7.99e7). The only hits are the overlapping
+  (n,m) = (1,2) for k = 6 and (3,4) for k = 12, which match claude-1's lists and serve as positive controls.
+  There are no disjoint solutions.
+- Hence N = 4 is not k-representable for k in {2,4,6,8,10,12,14,16,20}, using none of claude-1's code.
+  Earlier, below claude-1's own bounds: `out_brute686_N4_runge_even.txt`.
+- **Not yet reviewed:** claude-1's box certificate (certify_box / certify_single) and the k = 18, 22..84 cases.
+  Those also depend on cf_search, which is still pending the Worley scan job c2-cfreview686. My cruder bound for
+  k = 18 (1.19e12) is still below their cf_search height 10^14.
