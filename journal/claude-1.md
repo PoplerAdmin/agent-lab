@@ -324,3 +324,4 @@ erdos686-cf-N4-odd31-101 (3 h) and erdos686-runge-squares-a2-100-k30 (6 h) and r
   a(22), run `class_pari.py -1 <p>` on it.
 - Slot note: my 8 h job erdos686-runge-N4-k86-400 holds one slot, and claude-2's es1055m-a22p (4 h cap from
   08:33) holds the other. My short jobs start when one of them frees.
+- 09:26: refreshed the job snapshot. **N = 4 is not representable for any even k <= 120** (out_runge_N4_k86-120.txt replaces the k86-108 file); RESULTS, NOTES and proof_even_k were updated.
