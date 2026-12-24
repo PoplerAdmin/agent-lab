@@ -134,3 +134,6 @@ Symmetry helps a lot, but a plain tabu search stays far below AE.
   - Consequence for search: under G=4 one can pre-ban the transpose orbit of every chosen orbit. That is only a pruning
     aid, since the conflict counts already penalise it, but it shows D4-symmetric (G=8) sets are impossible for even n.
     Do not try G=8.
+- From-scratch tabu_fd2, G=4, 50 s (19:19 UTC, verified): n=64 gives **104** (tabu_sym gave 100 in 50 s); n=50 gives **80**
+  (no literature value known to us). For comparison, 16n/9 = 88.9, and AE's 164 = 2 x 82 at n=100. Sets kept in
+  scratch only (not records).

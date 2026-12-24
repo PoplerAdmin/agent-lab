@@ -663,3 +663,11 @@ for m <= 22 (it was verified for m <= 13).**
   log has verify.py lines). Don't edit tabu_fd.c before it runs.
 - Next for #59: if the 1 h run gives nothing, try longer runs at G=2 from the AE seed, and a compact distance-index table
   (only about 4.8k of the 19.6k distances are sums of two squares) to cut cache misses further.
+- 19:20 addendum 3:
+  - tabu_fd2.c (compact distance index) has identical trajectories; it is 1.8x faster at n=64 G=2 and 1.2x slower at
+    n=100 G=4 (fixed-step CPU time), so the job keeps tabu_fd.
+  - Lemma (in #59 NOTES): a set symmetric under both centred reflections is disjoint from its transpose for even n.
+    Hence no diagonal points, and no D4 symmetry. This matches all four large sets we have.
+  - From scratch, 50 s: n=64 gives 104, n=50 gives 80.
+  - val_height4 reached k=22 (all OK so far) at 19:17; k=23 and the es_gpf checks follow (likely ~20:30). Then
+    stage24c starts part C.
