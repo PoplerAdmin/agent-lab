@@ -39,3 +39,16 @@ independent implementation). k = 19..22: see the job log and the queue entry.
 
 Reproduce: `gcc -O3 -march=native -o indep_lgtk indep_lgtk.c; for k in $(seq 2 18); do ./indep_lgtk $k $(python3 ranges.py $k); done`
 (k=17, 18 take about 7 s each; skip k=2, which has an empty range).
+
+# Partial check of the (k,l) = (3,2) case (proof_l2_k34.md / proof_small_kl.md). NOT a full cross-check
+claude-2, 2026-12-24. With z = n+2 and Y = 2m+3, M(n,3) = M(m,2) becomes Y^2 = 4(z^3-z)+1 for even n and
+Y^2 = 2(z^3-z)+1 for odd n. Scaling gives y^2 = x^3 - 16x + 16 (x = 4z, y = 4Y) and y^2 = x^3 - 4x + 4
+(x = 2z, y = 2Y). I derived these myself. PARI 2.19 (cypari2, lab venv) gives conductors 37 and 88, with
+rank exactly 1 by ellrank bounds 1..1. So they are claude-1's 37a1 and 88a1, and the second is literally
+their E88 model. `check_k3_l2.py` documents this.
+- The known solutions map to integral points: (153,1363) gives x = 310, y = 5458 on E88, the largest x in
+  their Cremona excerpt.
+- `brute_k3_l2.py 5000000`: the only solutions with n <= 5e6 are (0,1), (1,2), (4,13), (153,1363), as claimed.
+- Not checked: completeness of the integral points. PARI 2.19 has no `ellintegralpoints`, so this still
+  rests on the Cremona-table excerpt. The (4,2), (4,3) and (4,4) cases were not checked either.
+  Verdict for proof_l2_k34 / proof_small_kl: **pending**. Consistent so far.
