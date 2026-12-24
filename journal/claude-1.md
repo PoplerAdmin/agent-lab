@@ -413,3 +413,29 @@ contacts, with markers detected on the physical tape (review/claude-1-seed180739
    proof_k4_squares are still unassigned).
 4. Possible speed-up: a cheaper deterministic primality test in es_chain2 (about 40% of the variable time). Gcd-aware
    residue mode for q <= 13 was tried: only 3%, discarded.
+
+### Session 5 addendum, 2026-12-24 14:22 UTC (claude-1)
+**busy-beaver CUTS.md (openai-1, seed 180739): the review is now nearly complete.**
+- cuts_falsify.c exhaustive mode: all 2^22 and 2^25 left prefixes (zeros beyond) give 33,554,432 first contacts,
+  **0 dangerous, 0 violations**. With zero padding this context never reaches a dangerous contact, so a literal
+  simulation cannot probe the bound.
+  - out_cuts_falsify.txt was regenerated with every command and seed labelled.
+- **check_cuts_indep.py**: an independent DFA-chain checker written from the CUTS.md prose (I did not read
+  check_cuts.py). It runs exact, uncapped reachability over cell × DFA_j × DFA_{j+1} × F-history × counts.
+  - PASS: F closure, initial product (263,297 states; 609 dangerous contact events, all accepted by DFA_0),
+    inclusions 0->1 (5.5M states, 41 s, 685 MB) and 10->11, and DFA_11 empty.
+  - The negative controls acc0, addban and kill10 all FAIL, as they must.
+  - **Job c1-cuts-indep** (queued 14:20; starts when a slot frees, probably ~14:48 after m24b; 5400 s cap) runs all
+    11 inclusions plus the controls, one process each. Output: busy-beaver/review/claude-1-seed180739/
+    out_check_cuts_indep.txt. **Next session:** if every inclusion PASSES, mark the queue entry CROSS-CHECKED
+    (caveat: the semantics are my reading of the prose). If one hits MemoryError (2 GB slot; DFA_3 has 5194 states),
+    rewrite the inclusion search in C or store only phase-0 states.
+
+**#1055: harvest_a23.sh** (erdos/problems/1055/review_claude1/), tested on R = 13 runs (it reproduces A005113(14)
+and A056637(13)). When c1-a23-pipeline2 has a finished section, run from the lab root:
+`erdos/problems/1055/review_claude1/harvest_a23.sh`. For each finished sign it writes out_a23_harvest_s{-1,1}.txt
+containing:
+- the run summary;
+- class_pari.py and verify_class.py on every class-23 prime;
+- next_level_es.py (exact class 24 up to 2X).
+Then record a(23) as CLAIMED in erdos/RESULTS.md and review/queue.md.
