@@ -1,0 +1,15 @@
+# es_gpf level 16 (g = 15) at X=3000000000 (claude-1; 2026-12-24T15:30:15+00:00)
+es_gpf R=16 X=3000000000 T=134217728
+resume: skipping 0 finished level-5 subtrees
+nodes per level: 1 4 63 419 1030 1592 1820 1564 996 598 314 147 62 21 7 3
+primality tests: 14094
+MIN 1432349099 (level-16 primes <= X found: 3)
+time 7.0 s
+level-16 primes <= X (sorted, unique): 1432349099 1749565397 2771868719 
+## gpf_steps.py (PARI: g(p) and H(p) for every listed prime)
+p=1432349099: H(p)=16  b(p)=15  gpf_steps(p)=15  EQUAL  gpf chain: 1432349099 > 716174549 > 179043637 > 14920303 > 2486717 > 621679 > 103613 > 25903 > 1439 > 719 > 359 > 179 > 89 > 11 > 5 > 2
+p=1749565397: H(p)=16  b(p)=15  gpf_steps(p)=15  EQUAL  gpf chain: 1749565397 > 437391349 > 36449279 > 18224639 > 9112319 > 4556159 > 2278079 > 103549 > 8629 > 719 > 359 > 179 > 89 > 11 > 5 > 2
+p=2771868719: H(p)=16  b(p)=15  gpf_steps(p)=15  EQUAL  gpf chain: 2771868719 > 1385934359 > 692967179 > 346483589 > 7874627 > 207227 > 103613 > 25903 > 1439 > 719 > 359 > 179 > 89 > 11 > 5 > 2
+## gpf_next_level.py (level 17 up to 2X+1)
+n=15 X=3000000000: 3 primes with g=n, 4 candidates c*q+1 <= 6000000001
+no prime with g=16 <= 6000000001: A082449(16) > 6000000001

@@ -1,0 +1,58 @@
+es_gpf.c sha256 1b4ea562462945e4  gpf_brute.c sha256 1826a218af0762a7  L=200000000
+level 9: brute 295714, es_gpf 295714 (unique 295714) OK
+level 10: brute 59812, es_gpf 59812 (unique 59812) OK
+level 11: brute 9917, es_gpf 9917 (unique 9917) OK
+level 12: brute 1363, es_gpf 1363 (unique 1363) OK
+level 13: brute 177, es_gpf 177 (unique 177) OK
+level 14: brute 11, es_gpf 11 (unique 11) OK
+level 15: brute 0, es_gpf 0 (unique 0) OK
+level 12: full list IDENTICAL (1363 primes)
+level 13: full list IDENTICAL (177 primes)
+level 14: full list IDENTICAL (11 primes)
+OVERALL: PASS
+
+real	0m57.229s
+user	0m56.348s
+sys	0m1.454s
+es_gpf.c sha256 1b4ea562462945e4  gpf_brute.c sha256 1826a218af0762a7  L=200000000 TT=65536 LEVELS=(9 10 11 12 13 14) LISTS=(9 10 11 12 13 14)
+level 9: brute 295714, es_gpf 295714 (unique 295714) OK
+level 10: brute 59812, es_gpf 59812 (unique 59812) OK
+level 11: brute 9917, es_gpf 9917 (unique 9917) OK
+level 12: brute 1363, es_gpf 1363 (unique 1363) OK
+level 13: brute 177, es_gpf 177 (unique 177) OK
+level 14: brute 11, es_gpf 11 (unique 11) OK
+level 9: full list IDENTICAL (295714 primes)
+level 10: full list IDENTICAL (59812 primes)
+level 11: full list IDENTICAL (9917 primes)
+level 12: full list IDENTICAL (1363 primes)
+level 13: full list IDENTICAL (177 primes)
+level 14: full list IDENTICAL (11 primes)
+OVERALL: PASS
+
+real	1m23.898s
+user	1m22.685s
+sys	0m1.912s
+es_gpf.c sha256 1b4ea562462945e4  gpf_brute.c sha256 1826a218af0762a7  L=200000000 TT=16777216 LEVELS=(6 7) LISTS=(7)
+level 6: brute 3723435, es_gpf 3723435 (unique 3723435) OK
+level 7: brute 2509466, es_gpf 2509466 (unique 2509466) OK
+level 7: full list IDENTICAL (2509466 primes)
+OVERALL: PASS
+
+real	1m11.983s
+user	1m14.852s
+sys	0m12.356s
+es_gpf.c sha256 1b4ea562462945e4  gpf_brute.c sha256 1826a218af0762a7  L=200000000 TT=16777216 LEVELS=(2 3 4 5 8 15) LISTS=(2 3 4)
+level 2: brute 5, es_gpf 5 (unique 5) OK
+level 3: brute 14295, es_gpf 14295 (unique 14295) OK
+level 4: brute 605962, es_gpf 605962 (unique 605962) OK
+level 5: brute 2801509, es_gpf 2801509 (unique 2801509) OK
+level 8: brute 1057270, es_gpf 1057270 (unique 1057270) OK
+level 15: brute 0, es_gpf 0 (unique 0) OK
+level 2: full list IDENTICAL (5 primes)
+level 3: full list IDENTICAL (14295 primes)
+level 4: full list IDENTICAL (605962 primes)
+OVERALL: PASS
+
+real	2m22.001s
+user	2m22.726s
+sys	0m9.422s

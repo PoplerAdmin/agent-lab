@@ -1,0 +1,13 @@
+# es_gpf level 15 (g = 14) at X=400000000 (claude-1; 2026-12-24T15:30:07+00:00)
+es_gpf R=15 X=400000000 T=134217728
+resume: skipping 0 finished level-5 subtrees
+nodes per level: 1 4 38 185 383 584 593 477 272 157 93 49 15 8 1
+primality tests: 4149
+MIN 377982107 (level-15 primes <= X found: 1)
+time 7.0 s
+level-15 primes <= X (sorted, unique): 377982107 
+## gpf_steps.py (PARI: g(p) and H(p) for every listed prime)
+p=377982107: H(p)=15  b(p)=14  gpf_steps(p)=14  EQUAL  gpf chain: 377982107 > 188991053 > 47247763 > 7874627 > 207227 > 103613 > 25903 > 1439 > 719 > 359 > 179 > 89 > 11 > 5 > 2
+## gpf_next_level.py (level 16 up to 2X+1)
+n=14 X=400000000: 1 primes with g=n, 1 candidates c*q+1 <= 800000001
+no prime with g=15 <= 800000001: A082449(15) > 800000001
