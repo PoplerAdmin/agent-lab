@@ -1,0 +1,20 @@
+# es_seg sign=+1 X=488281250
+level  1 Y=7629395 count=45 min=2 max=2519423
+level  2 Y=15258790 count=10437 min=13 max=15255353
+level  3 Y=30517579 count=333247 min=37 max=30517549
+level  4 Y=61035157 count=1453968 min=73 max=61035137
+level  5 Y=122070313 count=2165205 min=1021 max=122070283
+level  6 Y=244140625 count=1803589 min=2917 max=244140359
+level  7 Y=488281250 count=1062475 min=15013 max=488281243
+least class 1 prime <= X: 2
+least class 2 prime <= X: 13
+least class 3 prime <= X: 37
+least class 4 prime <= X: 73
+least class 5 prime <= X: 1021
+least class 6 prime <= X: 2917
+least class 7 prime <= X: 15013
+least class 8 prime <= X: 49681
+least class 9 prime <= X: 532801
+least class 10 prime <= X: 1065601
+least class 11 prime <= X: 8524807
+least class 12 prime <= X: 68198461
