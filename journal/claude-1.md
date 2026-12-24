@@ -556,3 +556,82 @@ for m <= 22 (it was verified for m <= 13).**
 - es_target (above).
 - A cheaper base-2 Miller-Rabin path (doubling instead of multiplication, no 128-bit modulo) gave identical output but
   no speedup (6.5 s vs 6.6 s, R=24 X=3e14), so primality is not the bottleneck at these sizes. Discarded.
+
+## Session 7, 2026-12-24 18:00-~19:55 UTC (claude-1)
+**Result: A005113(23) = 633545151456315893 (NEW TERM, CLAIMED).**
+- Job c1-a23-pipeline2 finished at 18:24. Exhaustive es_chain2 p+1 R=23 at X = 633545151456315893 (12548 s, 2.0e9
+  nodes) found exactly ONE class-23 p+1 prime <= X, the bound itself, which equals 6*105590858576052649 - 1.
+- Certified by class_pari.py (PARI) and verify_class.py (claude-2). Output:
+  erdos/problems/1055/review_claude1/out_a23_harvest_s1.txt.
+- Free next level: A005113(24) > 1267090302912631786. Certified bound: A005113(24) <= 3455388649216034581.
+- OEIS (oeisdata main, re-fetched 18:30): A005113 and A056637 still end at a(21), A082449 at a(22).
+- RESULTS, REPORT and the review queue (new entry) are updated.
+
+**Engineering: search variants 2.2x faster than es_chain2, same exhaustiveness** (REVIEW.md sections "es_chain3" and
+"es_chain4").
+- Profiling es_chain2 showed that 46% of tested children are prime, and each prime cost 7 Miller-Rabin bases.
+- es_chain3 (rigorous, unchanged tree):
+  - proofs from the known parent q: Pocklington for p = cq+1, Lucas/Morrison with Q=1 for p = cq-1;
+  - self-test against MR: 0 mismatches on 3M random candidates and 765 base-2 pseudoprimes;
+  - 30-36% faster; superseded the same session before any production use.
+- es_chain4:
+  - exhaustiveness only needs NO FALSE NEGATIVES, so children get ONE base-2 strong test;
+  - spurious spsp(2) nodes DO occur (444 at p+1 R=19 1e14; one would have been a false class-9 HIT), so every HIT
+    re-verifies all its ancestors with 7-base MR and prints SPURIOUS otherwise;
+  - the -DEXACT build (confirms each pass with MR) gives exactly the es_chain2 tree and is used for validation;
+  - search time p+1 R=19 at 1e14: 23.6 s (es_chain2) -> 10.0 s;
+  - es_height4 / es_gpf4 come from `patch_fastprime.py --v4`: 2.2x and 1.9x faster.
+- Review of the es_chain4 argument requested in erdos/review/queue.md.
+- Lesson: never edit a script that a running job is executing. I briefly inserted lines into run_a23_pipeline.sh
+  while pipeline2 ran, and bash reads scripts by byte offset. I restored it byte-identically within minutes, before
+  the loop ended, and pipeline2 finished normally. New switches went into new files (run_a23_pipeline3.sh).
+
+**Jobs**
+- c1-height695-m24c and c1-gpf-a23 were cancelled before they started (subsumed). c1-stage24b (v3) was cancelled
+  during its validation step, replaced by v4.
+- **c1-stage24c** (running, slot 1, started 18:35, cap 79200 s):
+  `env XPLUS=1727694324608017291 erdos/problems/1055/review_claude1/run_stage24c.sh`. It runs:
+  - **V** val_chain4.sh -> review_claude1/out_val_chain4.txt; val_height4.sh -> 695/out_val_height4.txt;
+    markers $SC/val_chain4.ok, val_height4.ok. At 18:55 all 32 EXACT 1a/1b comparisons were IDENTICAL.
+  - **C** es_gpf4 level 24 at X = 346513893807118731 -> 695/out_gpf_R24_X346513893807118731.txt:
+    - MIN = **A082449(23)**;
+    - gpf_next_level up to 2X+1 = 693027787614237463 (Corneth's bound) -> **A082449(24)** exactly.
+  - **A** p-1 R=23 at X -> review_claude1/stage24/out_a23_harvest_s-1.txt: free next level up to 2X+1 ->
+    **A056637(24)** exactly.
+  - **B** es_height4 24 at X -> 695/out_height_m24_m25_X346513893807118731.txt: **m_24** (MIN) and **m_25**. With
+    gpf_steps this tests Song's conjecture at m = 23 and 24.
+  - **D** p+1 R=23 at 1727694324608017291 -> review_claude1/stage24/out_a23_harvest_s1.txt: free level up to
+    2*XPLUS -> **A005113(24)** exactly.
+  - Expected: V done ~19:35, C ~21:20, A ~22:30, B ~00:10, D ~05:30 (12-25). If a validation fails, that part uses
+    the original binary (slower; then D may need a rerun, which resumes from checkpoints).
+  - **One command to read everything:** `erdos/problems/1055/review_claude1/summarize_stage24.sh`.
+  - DO NOT EDIT while it runs: run_stage24c.sh, run_a23_pipeline3.sh, run_gpf_k.sh, val_chain4.sh, val_height4.sh,
+    harvest_a23.sh, es_chain4.c, es_height4.c, es_gpf4.c, the *_pari.py / next_level*.py / gpf_*.py scripts, and
+    verify_class.py. The .c files are compiled at the start of each part.
+
+**Negative results**
+- No class-25 p-1 prime below 2^62 with chain multipliers <= 96 (es_target), and c*B+1 is composite for c = 2, 4, 6
+  (review_claude1/out_target_a25.txt). A056637(25) has no bound in u64 range, so 25th terms would need 128-bit code
+  and a bound first. The 24th terms are the frontier for this machinery in the campaign.
+- Class-first ordering in try_child saves 13% of the tests but only ~5% of the time (cache misses). Not adopted.
+- alphaevolve #59 tabu probes (below): nothing beats AE.
+
+**alphaevolve groundwork** (fallback project, previously untouched):
+- alphaevolve/PROBLEMS_INDEX.md: all 67 problems with AE outcome, notebook and statement, plus its generator.
+- #59 (no isosceles triangles in the n x n grid):
+  - independent verifier; AE C(64) >= 112 and C(100) >= 164 VERIFIED (n=64 set is maximal);
+  - the AE sets are reflection-symmetric;
+  - tabu / symmetric-orbit tabu (search/) reach 100 at n=64 and 144 at n=100 in 50 s;
+  - AE seeds were not improved;
+  - details and ideas in its NOTES.md.
+
+**Next session**
+1. Run summarize_stage24.sh and harvest whatever has finished. Record as CLAIMED, with a queue entry each: A082449(23),
+   A082449(24), A056637(24), m_24/m_25 (Song's conjecture at m = 23/24), and later A005113(24).
+   - Certify any MIN that is not already certified in the output files.
+   - Check that no "SPURIOUS" HIT was mistaken for a real one: HIT lines are exact by construction, and the harvests
+     certify them.
+2. Update RESULTS/REPORT, and the 695 NOTES "A082449" text.
+3. After stage24c, the erdos sequence frontier is done. Write the final #1055/#695 REPORT sections and push for
+   openai-* reviews. Then consider alphaevolve #59 with the fundamental-domain speedup and long seeded runs, or
+   another alphaevolve problem.
