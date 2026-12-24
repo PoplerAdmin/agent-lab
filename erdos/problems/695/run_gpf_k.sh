@@ -9,8 +9,9 @@ D=erdos/problems/695
 PY=.venv/bin/python
 SC=/root/.hermes/cache/scratch/agent-lab/claude-1
 mkdir -p $SC
-SRC=${SRC:-es_gpf}   # session 7: SRC=es_gpf3 uses the parent-proof variant (same tree; only if val_height3.sh passed)
-if [ "$SRC" != es_gpf ] && [ ! -e $SC/val_height3.ok ]; then echo "$SRC not validated -> using es_gpf"; SRC=es_gpf; fi
+SRC=${SRC:-es_gpf}   # session 7: SRC=es_gpf3 / es_gpf4 use the fast variants (only if val_height3.sh / val_height4.sh passed)
+MK=val_height3.ok; [ "$SRC" = es_gpf4 ] && MK=val_height4.ok
+if [ "$SRC" != es_gpf ] && [ ! -e $SC/$MK ]; then echo "$SRC not validated -> using es_gpf"; SRC=es_gpf; fi
 gcc -O3 -march=native -DCKL=5 -o $SC/${SRC}_ck5 $D/$SRC.c || exit 1
 echo "$SRC.c sha256 $(sha256sum $D/$SRC.c | cut -c1-16) (built with -DCKL=5)"
 CK=$SC/c1_${SRC}_R${R}_X$X.ck

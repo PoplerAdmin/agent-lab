@@ -8,7 +8,7 @@
 #       nodes per level and HIT list must match.
 # Stage 2: if all IDENTICAL, use es_chain2, otherwise es_chain (fallback). Run the given R=23 (S, X) pairs via the
 #   same checkpointed logic as run_chain_R.sh (state in $SC/c1_chain{2,}_R23_s$S_X$X.ck*).
-# Usage (from lab root): [USE3=1] erdos/problems/1055/review_claude1/run_a23_pipeline.sh S1 X1 [S2 X2 ...]
+# Usage (from lab root): [USE3=1|USE4=1] erdos/problems/1055/review_claude1/run_a23_pipeline.sh S1 X1 [S2 X2 ...]
 set -u
 D=erdos/problems/1055/review_claude1
 SC=/root/.hermes/cache/scratch/agent-lab/claude-1
@@ -50,6 +50,11 @@ if [ -e $VAL ]; then BIN=p_es_chain2; TAG=chain2; else BIN=p_es_chain; TAG=chain
 if [ "${USE3:-0}" = 1 ] && [ -e $SC/val_chain3.ok ]; then
   gcc -O3 -march=native -o $SC/p_es_chain3 $D/es_chain3.c && { BIN=p_es_chain3; TAG=chain3;
   echo "es_chain3.c sha256 $(sha256sum $D/es_chain3.c | cut -c1-16) (validated: $(cat $SC/val_chain3.ok))"; }
+fi
+# USE4=1 switches to es_chain4.c (base-2 strong child test, HITs re-verified) if val_chain4.sh passed
+if [ "${USE4:-0}" = 1 ] && [ -e $SC/val_chain4.ok ]; then
+  gcc -O3 -march=native -o $SC/p_es_chain4 $D/es_chain4.c && { BIN=p_es_chain4; TAG=chain4;
+  echo "es_chain4.c sha256 $(sha256sum $D/es_chain4.c | cut -c1-16) (validated: $(cat $SC/val_chain4.ok))"; }
 fi
 echo "== stage 2 with $BIN"
 while [ $# -ge 2 ]; do
