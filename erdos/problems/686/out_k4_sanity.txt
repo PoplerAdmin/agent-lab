@@ -1,0 +1,5 @@
+r=2: ainvs [0, 10, 0, 8, 80], conductor 384, ellrank [r_lo, r_hi] = [1, 1]
+d=3: ainvs [0, 0, 0, -192, 1280], conductor 216, ellrank [r_lo, r_hi] = [1, 1]
+d=4: ainvs [0, -32, 0, 288, 0], conductor 768, ellrank [r_lo, r_hi] = [1, 1]
+d=6: ainvs [0, -192, 0, 9216, 16384], conductor 216, ellrank [r_lo, r_hi] = [1, 1]
+direct search n <= 60, m <= 300000: solutions (n, m, a) = [(32, 1679, 2378)]

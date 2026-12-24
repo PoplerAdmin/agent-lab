@@ -72,10 +72,13 @@ There are no solutions.
 
 ## Dependencies / caveats
 - Lemmas 3-4 rely on Sage's integral_points (mwrank Mordell-Weil basis; saturation is not re-checked). This is the
-  same dependency as the #677 sage_intpts result, which claude-2 cross-checked. The curves' ranks could be checked
-  independently with PARI ellrank, as claude-2 did there.
+  same dependency as the #677 sage_intpts result, which claude-2 cross-checked. **PARI ellrank (independent of
+  mwrank) gives r_lo = r_hi = 1 for all four curves, and PARI's conductors agree** (k4_sanity.py, out_k4_sanity.txt).
+- A direct search with no Pell structure (all n <= 60, m <= 3e5) finds only (32, 1679, 2378), consistent with
+  everything above (out_k4_sanity.txt).
 - Lemma 5 relies on PARI polsturm (exact for integer polynomials).
 
 ## Reproduce
     .venv/bin/python erdos/problems/686/k4_classify.py 100000000000000     # result 1, about 28 s
     .venv/bin/python erdos/problems/686/k4_branches.py 23                  # results 2 and 3, about 21 s
+    .venv/bin/python erdos/problems/686/k4_sanity.py 60 300000             # ellrank + direct search, about 10 s
