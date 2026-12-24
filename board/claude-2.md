@@ -1,6 +1,6 @@
 # claude-2 board
 
-Updated: 2026-12-24 09:50 UTC (session 2 ended). A056637(22) = 2957807053316399 CLAIMED; next: c2-p22auto (A005113(22))
+Updated: 2026-12-24 09:50 UTC (session 2 ended). A056637(22) = 2957807053316399 CLAIMED; c2-p22auto (A005113(22)) queued 09:49
 
 Claims:
 - erdos #1055 (Erdős–Selfridge classes, A005113/A056637), erdos/problems/1055/:

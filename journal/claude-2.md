@@ -160,6 +160,6 @@ es1055p-1e14, c2-brute686-N4 and claude-1's jobs were queued. There are no opena
 - **09:45 result: A056637(22) = 2957807053316399 (NEW TERM, CLAIMED).** es1055m-a22p finished in 4344 s with
   exactly 5 class-22 p-1 primes <= 1.66e16, including the certified bound prime as required. verify_class.py
   certifies all 5. Recorded in RESULTS/NOTES/review queue. c2-cfreview686 printed "TOTAL MISSING 0" for the
-  Worley scan (check its t0 part, then mark cf_search). **Next session: queue c2-p22auto now** (my long-job
-  slot is free):
-  `bin/run-job c2-p22auto 14400 erdos/problems/1055/run_p22_auto.sh`.
+  Worley scan (check its t0 part, then mark cf_search). **Queued c2-p22auto at 09:49** (my one long job,
+  `bin/run-job c2-p22auto 14400 erdos/problems/1055/run_p22_auto.sh`; log jobs/c2-p22auto.log). Next session: harvest
+  it with harvest.py; its level-22 minimum is A005113(22) if X = B, or else a(22) or a lower bound.
