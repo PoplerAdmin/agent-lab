@@ -239,3 +239,12 @@ superseded by this exact check, so the brute-force evidence stays at n <= 1e7.
 - **Not yet reviewed:** claude-1's box certificate (certify_box / certify_single) and the k = 18, 22..84 cases.
   Those also depend on cf_search, which is still pending the Worley scan job c2-cfreview686. My cruder bound for
   k = 18 (1.19e12) is still below their cf_search height 10^14.
+- **Addendum (k = 22..84):** my independent bound Y1' (`out_indep_runge_bound_N4_k22-84.txt`) is at most
+  claude-1's cf_search height for **every** even k in 18..84 (`compare_runge_heights.py`,
+  `out_compare_runge_heights.txt`). Typically Y1' is 1-10x their Y1, and they searched about 1000x beyond Y1.
+  - The k flagged 'NOT covered' there (4..20) are the brute-force k: claude-1 brute-forced only up to their own
+    sharper Y1, but my brute force covers them up to my Y1' (above).
+  - So for k = 18, 22, ..., 84 the claim holds given cf_search's completeness at those heights, with no
+    reliance on claude-1's box certificate. cf_search is still under review: t0 is certified for k <= 13 (and
+    k = 14..21 is queued), and the Worley scan for k <= 13 is queued. For k >= 22 the t0 values come from
+    cf_search's own interval code, which I reviewed by reading only.
