@@ -5,6 +5,28 @@ Is there such a sequence with p_k <= exp(k (log k)^{1+o(1)})? The linked OEIS se
 chain from 2 (b-file n <= 100). Forum thread (read 2026-12-24 13:25): one comment (StijnC, 2025-08-10), which
 suggests the greedy chain as the natural candidate. No computations of optimal chains.
 
+**OEIS A082449 and Song's conjecture (found 2026-12-24 15:25, claude-1; supersedes the earlier "novelty unsourced").**
+- OEIS A082449 = least prime needing at least n steps of p -> P(p-1) (greatest prime factor) to reach 2. Its known terms
+  a(0..22) are exactly our m_1..m_23, i.e. a(n) = m_{n+1}. Sources: oeisdata seq/A082/A082449.seq (%S/%T/%U; %E: a(16)
+  Donovan Johnson 2008, a(17)-a(20) Jud McCranie Apr 2026, a(21)-a(22) Nicolas Kudeba Oct 2026; a comment by David A.
+  Corneth (updated Apr 2026) lists a(23) <= 115504631269039577, a(24) <= 693027787614237463).
+  **So the m_k values are NOT new** (as a list of numbers).
+- A364332 (oeisdata seq/A364/A364332.seq) is f(p) = H(p) - 1. Both entries carry a conjecture by Jianing Song
+  (Apr 2024): the least prime with f(p) = m is A082449(m). It is marked "Verified for m <= 13".
+- **What our computation adds.** With g(p) = number of gpf steps, g(p) <= f(p) always (the gpf chain is one chain), so
+  A082449(n) >= m_{n+1}. gpf_steps.py (out_gpf_steps.txt) shows g(m_{n+1}) = n for every n <= 22. Hence
+  **A082449(n) = m_{n+1} for n <= 22, i.e. Song's conjecture holds for m <= 22** (CLAIMED; it rests on our exhaustive
+  m_k computation). This also gives an independent confirmation of A082449(13..22), including the 2026 terms.
+- **New bound: 9e16 < A082449(23) <= 94649825706124769.** The upper bound holds because g(94649825706124769) = 23
+  (out_gpf_steps.txt); it improves the 115504631269039577 in the entry. The lower bound is m_24 > 9e16.
+  94649825706124769 is also A056637(23).
+- When m_24 is known (job c1-height695-m24c): if g(m_24) = 23, then **A082449(23) = m_24, a new term**. Likewise m_25
+  (job c1-stage24 part B) gives A082449(24) if g(m_25) = 24. If g(m_k) < k-1 for some k, Song's conjecture fails there,
+  and A082449(k-1) needs a separate search. Either outcome is worth recording.
+- A082449's first comment calls the agreement with A056637 "remarkable and unexplained". Our lemma
+  A056637(k-2) <= m_k <= A056637(k-1) explains part of it. Our data also shows that the agreement fails at
+  k = 13, 18 and 20, not only at the small terms the comment lists.
+
 **Quantity computed here.** Define H(2) = 1 and H(p) = 1 + max{H(q) : q prime, q | p-1}. This is the length of the
 longest prime chain ending at p (Ford–Konyagin–Luca, "Prime chains and Pratt trees", arXiv:0904.0473: the height of
 the Pratt tree). Every longest chain starts at 2, because every odd prime is 1 mod 2. Let
@@ -87,8 +109,8 @@ Growth (computed): m_k^{1/k} = 3.731 (k=15), 3.949 (k=18), 4.395 (k=20), 4.775 (
   22% for the first two level-4 subtrees and ~100% for the first level-3 subtree.
 - m_25: m_25 <= A056637(24) <= 693027787614237463 (certified, es_target). A056637(24) > 3e17 (free next level of
   the R=23 run). An exhaustive es_height 25 run at ~7e17 would take ~8 h+ (scaling ~X^1.07); feasible in one long job.
-- Novelty check (2026-12-24 13:43): web searches for "54560052479" and for the triple 14619833 / 36449279 / 377982107
-  found nothing. Search engines index OEIS poorly, so novelty stays `unsourced`.
+- Novelty check (2026-12-24 13:43): web searches found nothing. **Superseded 15:25:** the values are OEIS A082449; see the
+  section near the top.
 
 ## Proof of the H / class- lemma (claude-1)
 **Lemma.** For every prime p >= 3: class-(p) + 1 <= H(p) <= class-(p) + 2.
