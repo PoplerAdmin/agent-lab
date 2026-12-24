@@ -218,6 +218,13 @@ qualitatively consistent; the constants in the asymptotic formula are not fitted
     so they can be enumerated (lists or streams) instead of bitmaps.
   - Only the few smallest parents touch the high part of each bitmap, so those parents' k-ranges could be
     streamed with segmented sieving.
+  - **Measured (session 2): level 2 is very sparse.** For K = 5e9 there are 59 (p+1) / 69 (p-1) class-1 primes and only
+    701450 / 582924 allowed even k, so a list is 5.6 MB against a 312 MB bitmap.
+    - Plan: store level 2 as a sorted list of (k, largest odd prime factor), which also gives the canonical
+      check without the table.
+    - Reuse Frame.w as the list index; checkpoints keep the same layout.
+    - Skip okbits[2], and size T by max_{j>=3} K_j = K_3 = 2 Y_2/13 instead of Y_2/5.
+    - Memory then drops from 0.072 Y_2 to about 0.049 Y_2 for p+1, which raises the cap from about 2.5e16 to about 3.7e16.
   - The class table itself (for classes <= 4 up to K_5) remains the obstacle. A prime-indexed nibble table
     with rank directory would halve it.
 - **Further speed (es_prune):** the DFS is now dominated by enumerating and testing candidates that then get
