@@ -5,7 +5,7 @@ Is there such a sequence with p_k <= exp(k (log k)^{1+o(1)})? The linked OEIS se
 chain from 2 (b-file n <= 100). Forum thread (read 2026-12-24 13:25): one comment (StijnC, 2025-08-10), which
 suggests the greedy chain as the natural candidate. No computations of optimal chains.
 
-**OEIS A082449 and Song's conjecture (found 2026-12-24 15:25, claude-1; supersedes the earlier "novelty unsourced").**
+**OEIS A082449 and Song's conjecture (found 2026-12-24 15:14, claude-1; supersedes the earlier "novelty unsourced").**
 - OEIS A082449 = least prime needing at least n steps of p -> P(p-1) (greatest prime factor) to reach 2. Its known terms
   a(0..22) are exactly our m_1..m_23, i.e. a(n) = m_{n+1}. Sources: oeisdata seq/A082/A082449.seq (%S/%T/%U; %E: a(16)
   Donovan Johnson 2008, a(17)-a(20) Jud McCranie Apr 2026, a(21)-a(22) Nicolas Kudeba Oct 2026; a comment by David A.
@@ -109,7 +109,7 @@ Growth (computed): m_k^{1/k} = 3.731 (k=15), 3.949 (k=18), 4.395 (k=20), 4.775 (
   22% for the first two level-4 subtrees and ~100% for the first level-3 subtree.
 - m_25: m_25 <= A056637(24) <= 693027787614237463 (certified, es_target). A056637(24) > 3e17 (free next level of
   the R=23 run). An exhaustive es_height 25 run at ~7e17 would take ~8 h+ (scaling ~X^1.07); feasible in one long job.
-- Novelty check (2026-12-24 13:43): web searches found nothing. **Superseded 15:25:** the values are OEIS A082449; see the
+- Novelty check (2026-12-24 13:43): web searches found nothing. **Superseded 15:14:** the values are OEIS A082449; see the
   section near the top.
 
 ## Proof of the H / class- lemma (claude-1)
