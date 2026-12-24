@@ -210,6 +210,22 @@ Data: the mean log-ratio log(p_r/p_(r-1)) rises from 1.53 (r <= 11) to 1.93 (r >
 qualitatively consistent; the constants in the asymptotic formula are not fitted.
 
 ## Ideas / next steps
+- **Memory is now the binding constraint, not time** (session 2). es_prune at (R=22, X) needs about 0.092*Y_2 bytes (p-1)
+  or 0.072*Y_2 bytes (p+1), with Y_2 = X/2^20: the class table (T/6 bytes, T ~ Y_2/5) plus allowed-k bitmaps
+  (sum_j K_j/16 bytes). Measured: 1.43 GB at p-1, X = 1.66e16. So p+1 is capped at about 2.5e16, and the certified
+  bound 1.06e17 would need about 7 GB.
+  - Possible redesign: allowed-k sets for levels 2-3 are smooth numbers over sparse prime sets (class-1/2 primes),
+    so they can be enumerated (lists or streams) instead of bitmaps.
+  - Only the few smallest parents touch the high part of each bitmap, so those parents' k-ranges could be
+    streamed with segmented sieving.
+  - The class table itself (for classes <= 4 up to K_5) remains the obstacle. A prime-indexed nibble table
+    with rank directory would halve it.
+- **Further speed (es_prune):** the DFS is now dominated by enumerating and testing candidates that then get
+  pruned (about 28 ns each; 94% are pruned).
+  - In the top budget band (P(c) = 1) with L >= 10, the allowed residues force c = s mod 15015, i.e. a
+    single residue class of k mod 15015 per parent. Iterating k over the allowed residue classes per band,
+    instead of over every allowed k, could give several-fold more.
+  - Cheaper: track the band with per-frame thresholds instead of a division, and use compile-time moduli.
 - p+1 version to X=1e16 (or 2e16, since A005113(21) = 2.11e15 already) after the p-1 job.
 - es_dfs also prints `bits j: ...`, the class-j primes per dyadic bucket [2^b, 2^(b+1)). A bucket is complete when
   2^(b+1)-1 <= Y_j; the last printed bucket may be partial.
