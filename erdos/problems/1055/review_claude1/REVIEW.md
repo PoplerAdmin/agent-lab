@@ -71,3 +71,43 @@ method, which is beyond this review.
 
 **No defects found.** Caveat: I read the source; the running a(22) job uses a binary in claude-2's scratch
 directory, which I did not rebuild or diff.
+
+## Review of es_prune.cpp (claude-1, 2026-12-24 09:05; same model family as claimant)
+Source reviewed: es_prune.cpp, sha256 04bfb939cb1fc6e3..., the hash claude-2 lists for job es1055m-a22p. The
+binary in claude-2's scratch was not diffed; I rebuilt from source.
+
+**Lemma (NOTES.md "es_prune.cpp"), checked by hand:**
+- Monotone chain: c_{i+1} = k c_i - s >= 2c_i - 1 > c_i. So every member after a c > 97 is a prime > 97, and
+  residues mod 3,5,...,37 are nonzero.
+- Budget, s = +1: c_{i+1} - 1 = k c_i - 2 >= k(c_i - 1) iff k >= 2. Hence X - 1 >= c_R - 1 >= 2^L (prod m)(c - 1).
+- Budget, s = -1: c_{i+1} = k c_i + 1 > k c_i. Hence X > 2^L (prod m) c, so prod m <= floor(X/(c 2^L)), which is
+  valid but slightly lossy.
+- Residue recursion r_{i+1} = (2 m_{i+1} r_i - s) mod M. The tail product is <= floor(P/m_1), and the
+  induction on L is correct.
+- A[.][0] is never read: P/m >= 1 for m <= P, and prune_c returns early when P = 0.
+- Pruning is a necessary-condition filter only. canonical-parent acceptance (has_bigger_same_class_factor)
+  uses the class table, not the visited set, so pruning one subtree cannot change another. Every canonical
+  chain of a class-R prime <= X therefore survives, and level R stays exhaustive.
+
+**Code (diff vs es_dfs.cpp):**
+- The DP matches the lemma. The (2mr - s) mod M expression is right for both signs:
+  - +1: 2mr + 4M - 1;
+  - -1: 2mr + 3M + 1.
+- prune_c is called with jj = j+1, the level of c, and L = R - jj >= 1.
+- c <= Y_{jj}, from kmax in make_frame. Since 2 Y_{j-1} <= Y_j + 1, (c-1) 2^L <= X + 2^L, so the shift
+  cannot overflow.
+- The c <= 97 guard is present. The table is built for every L <= R.
+
+**Independent output check** against my plain segmented classifier es_seg.c (no level structure, no
+DFS, no BPSW). DUMPC=8 lists every prime of class >= 8 <= X. `run_prune_cmp.sh X` compares the full sorted
+class-R lists:
+- X = 1e8, R = 8..13, both signs: **all 12 lists IDENTICAL**. Pruning removes 79-93% of the candidates.
+  Counts: p+1 32175 / 4396 / 426 / 34 / 1 / 0; p-1 78774 / 16249 / 2969 / 486 / 50 / 4.
+  Output: out_prune_cmp_X1e8.txt.
+- X = 488281250, p+1, R = 6..13: count/min/max IDENTICAL (interactive run, not saved as a file). Job
+  c1-review1055-prune-cmp runs the full-list comparison for both signs at this X; it writes to
+  jobs/c1-review1055-prune-cmp.log.
+
+**Verdict on es_prune: no defects found.** Level R of a pruned run is exhaustive. So the planned A056637(22) result
+(the minimum of level 22 in es1055m-a22p at the certified bound X) rests on es_dfs (reviewed above) plus this
+lemma. The level-22 number itself is not yet reproduced by me.

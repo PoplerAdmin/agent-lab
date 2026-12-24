@@ -1,0 +1,14 @@
+es_prune.cpp sha256 04bfb939cb1fc6e3  es_seg.c sha256 68388e3fda903e6b
+s=1 X=100000000 R=8 es_seg=32175 es_prune=32175 md5=56ced7c08f63 IDENTICAL | # tests=5073741 pruned=4278157 total 0.6s (this process)
+s=1 X=100000000 R=9 es_seg=4396 es_prune=4396 md5=39460530abcf IDENTICAL | # tests=2274104 pruned=2031034 total 0.2s (this process)
+s=1 X=100000000 R=10 es_seg=426 es_prune=426 md5=64c2feae0f66 IDENTICAL | # tests=1010540 pruned=926152 total 0.1s (this process)
+s=1 X=100000000 R=11 es_seg=34 es_prune=34 md5=16bfa3c778ae IDENTICAL | # tests=449472 pruned=416153 total 0.1s (this process)
+s=1 X=100000000 R=12 es_seg=1 es_prune=1 md5=7f6b29b831f3 IDENTICAL | # tests=198529 pruned=184725 total 0.1s (this process)
+s=1 X=100000000 R=13 es_seg=0 es_prune=0 md5=d41d8cd98f00 IDENTICAL | # tests=87278 pruned=81420 total 0.1s (this process)
+s=-1 X=100000000 R=8 es_seg=78774 es_prune=78774 md5=3c5a3022ea84 IDENTICAL | # tests=6573910 pruned=5195447 total 0.8s (this process)
+s=-1 X=100000000 R=9 es_seg=16249 es_prune=16249 md5=deb9c3d9e558 IDENTICAL | # tests=3045550 pruned=2614438 total 0.3s (this process)
+s=-1 X=100000000 R=10 es_seg=2969 es_prune=2969 md5=49fd31f5548b IDENTICAL | # tests=1368367 pruned=1226350 total 0.2s (this process)
+s=-1 X=100000000 R=11 es_seg=486 es_prune=486 md5=7cd0b89fb3f8 IDENTICAL | # tests=607962 pruned=556790 total 0.1s (this process)
+s=-1 X=100000000 R=12 es_seg=50 es_prune=50 md5=098517e15914 IDENTICAL | # tests=268356 pruned=248472 total 0.1s (this process)
+s=-1 X=100000000 R=13 es_seg=4 es_prune=4 md5=423bbc2882bb IDENTICAL | # tests=118541 pruned=110388 total 0.1s (this process)
+OVERALL: ALL IDENTICAL

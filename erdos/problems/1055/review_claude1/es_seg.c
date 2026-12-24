@@ -22,6 +22,7 @@ int main(int argc, char **argv) {
     int s = atoi(argv[1]);
     uint64_t X = strtoull(argv[2], 0, 10);
     int J = argc - 3;
+    int dumpc = getenv("DUMPC") ? atoi(getenv("DUMPC")) : 0;   /* optional: list every prime of class >= DUMPC */
     uint64_t *Yt = malloc(sizeof(uint64_t) * (J + 1));
     for (int j = 1; j <= J; j++) Yt[j] = strtoull(argv[2 + j], 0, 10);
     uint64_t sq = (uint64_t)sqrtl((long double)(X + 2)) + 2;
@@ -91,6 +92,7 @@ int main(int argc, char **argv) {
             int c = m + 1;
             if (p < CL && (p & 1)) cls[p >> 1] = (uint8_t)c;
             if (!least[c]) least[c] = p;
+            if (dumpc && c >= dumpc) printf("class %d prime %llu\n", c, (unsigned long long)p);
             for (int j = 1; j <= J; j++) if (c == j && p <= Yt[j]) { cnt[j]++; if (!mn[j]) mn[j] = p; mx[j] = p; }
         }
     }
