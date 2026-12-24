@@ -1,0 +1,3 @@
+carry lemma, odd d = 1..401: exit state, exit at p-1, cost 14u+7 / 14u+11 and output tails all match
+carry lemma, even d (3000 random right parts, incl. exterior zero): exit E at p-1, cost 2d+1, only the first 0 flipped
+blank orbit after 256 returns: step 803159, head -769, data bits 642, e=0  (NOTES: 803,159 / -769 / 642 / 0) -> AGREE

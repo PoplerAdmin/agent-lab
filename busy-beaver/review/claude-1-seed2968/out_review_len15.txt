@@ -1,0 +1,3 @@
+exhaustive: all words of length 0..15, e in {0,1}: {'section': 123028, 'undef': 8042}  (simulator == procedure)
+random: 2000 words of length 16..300: {'section': 1779, 'undef': 221}
+blank orbit: reaches A(01,0) at step 10 head -4; 200 returns via procedure (first 40 also simulated): step 491379, head -595, data bits 499, e=0
