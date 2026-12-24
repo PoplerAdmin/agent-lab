@@ -1,0 +1,5 @@
+nodes per level: 1 5 282 15181 135507 354052 494526 500440 408739 281272 169428 89228 41332 16175 5473 1749 524 176 61
+MIN 619108107719 (class-19 primes <= X found: 61)
+test 2 PASS: fresh CKL=5 ckpt run identical to the CKL=2 build
+interrupted after 5 s: 26726 level-5 subtrees finished, 25 HIT lines in ckpt
+test 3 PASS: resumed HIT set identical (61 primes)

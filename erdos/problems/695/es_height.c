@@ -51,6 +51,9 @@
 #include <stdint.h>
 #include <string.h>
 #include <time.h>
+#ifndef CKL
+#define CKL 2   // checkpoint granularity: finished level-CKL subtrees (2 = original behaviour; 3 for long runs,
+#endif          // since es_height has only 5 level-2 nodes, the Fermat primes). Added 2026-12-24 15:05, claude-1.
 
 typedef uint64_t u64;
 typedef unsigned __int128 u128;
@@ -244,7 +247,7 @@ static inline void try_child(u64 q, int j, u64 c, u64 p) {   // p = c*q - s, alr
       if (has_smaller_classj_factor(c, q, j)) return;
     }
     dfs(p, j + 1);
-    if (j + 1 == 2 && ckname && l2_seen > l2_skip) {
+    if (j + 1 == CKL && ckname && l2_seen > l2_skip) {
       l2_done = l2_seen;
       time_t now = time(NULL);
       if (now - last_ck >= 60) { save_ck(); last_ck = now;
@@ -254,7 +257,7 @@ static inline void try_child(u64 q, int j, u64 c, u64 p) {   // p = c*q - s, alr
 }
 static void dfs(u64 q, int j) {     // q is a canonical class-j prime (j >= 1, q >= 5) passing the budget
   nodes[j]++;
-  if (j == 2 && ckname) {
+  if (j == CKL && ckname) {
     l2_seen++;
     if (l2_seen <= l2_skip) return;      // finished in an earlier run
   }
@@ -337,7 +340,7 @@ int main(int argc, char **argv) {
         printf("HIT %llu (from checkpoint)\n", v); }
       fclose(g); }
     ckf = fopen(ckname, "a");
-    printf("resume: skipping %llu finished level-2 subtrees\n", (unsigned long long)l2_skip);
+    printf("resume: skipping %llu finished level-%d subtrees\n", (unsigned long long)l2_skip, CKL);
   } else ckname = NULL;
   last_ck = time(NULL);
   // level 1: {2}; level 2: Fermat primes (p - 1 a power of 2)

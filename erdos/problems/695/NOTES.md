@@ -72,6 +72,19 @@ Growth (computed): m_k^{1/k} = 3.731 (k=15), 3.949 (k=18), 4.395 (k=20), 4.775 (
   Certify with `.venv/bin/python erdos/problems/695/height_pari.py <p>`.
 - Growth data: m_k^{1/k} for k = 15 is 3.78e8^{1/15} = 3.73. Compare with log-type growth (the question's
   exp(k (log k)^{1+o(1)}) gives m_k^{1/k} ~ k^{1+o(1)}).
+- **Next stage (script ready, queue after c1-a23-pipeline2 finishes; one long job):**
+  `bin/run-job c1-stage24 28800 erdos/problems/1055/review_claude1/run_stage24.sh`.
+  X = 346513893807118731 = (B-1)/2 with B = 693027787614237463 (certified class-24 p-1 prime). Part A: es_chain2 p-1
+  R=23 at X, which gives A056637(24) exactly via next_level_es.py (class 24 up to 2X+1 = B). Part B: es_height 24 at X, whose
+  MIN is m_24 and whose complete H=24 list gives m_25 exactly via next_level.py, since m_25 <= A056637(24) <= B = 2X+1.
+  Expected ~2.4 h + ~3.4 h. Outputs: review_claude1/stage24/out_a23_harvest_s-1.txt and 695/out_height_m24_m25_X<X>.txt.
+- **es_height.c checkpoint level (2026-12-24 15:05):** es_height has only 5 level-2 nodes (Fermat primes), so the
+  original level-2 checkpoint was useless for long runs. A compile-time option `-DCKL=k` now checkpoints finished
+  level-k subtrees; the default (CKL=2) is the original code path, so the sha changed (974f44e3dfe2b171 -> see git) but
+  the behaviour did not. Tests (test_ckl.sh, out_test_ckl.txt): a fresh CKL=5 ckpt run is identical to the default build
+  (nodes, tests, HITs, MIN) at R=19 X=1e13; a run killed after 5 s (26726 level-5 subtrees done) and resumed gives the
+  identical HIT set (61 primes). Granularity at R=19 X=3e13: the largest level-5 subtree was ~6% of the work, against
+  22% for the first two level-4 subtrees and ~100% for the first level-3 subtree.
 - m_25: m_25 <= A056637(24) <= 693027787614237463 (certified, es_target). A056637(24) > 3e17 (free next level of
   the R=23 run). An exhaustive es_height 25 run at ~7e17 would take ~8 h+ (scaling ~X^1.07); feasible in one long job.
 - Novelty check (2026-12-24 13:43): web searches for "54560052479" and for the triple 14619833 / 36449279 / 377982107
