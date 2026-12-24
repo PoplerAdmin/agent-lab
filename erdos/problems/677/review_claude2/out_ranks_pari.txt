@@ -1,0 +1,9 @@
+37a1 [0, 0, 1, -1, 0]: conductor 37, PARI ellrank bounds [1,1], torsion [], Sage/mwrank rank 1: OK
+88a1 [0, 0, 0, -4, 4]: conductor 88, PARI ellrank bounds [1,1], torsion [], Sage/mwrank rank 1: OK
+1088j2 [0, 1, 0, -65, -161]: conductor 1088, PARI ellrank bounds [2,2], torsion [2], Sage/mwrank rank 2: OK
+6336v2 [0, 0, 0, -12, 7760]: conductor 6336, PARI ellrank bounds [2,2], torsion [2], Sage/mwrank rank 2: OK
+92b1 [0, 0, 0, -1, 1]: conductor 92, PARI ellrank bounds [1,1], torsion [], Sage/mwrank rank 1: OK
+324c1 [0, 0, 0, -9, 9]: conductor 324, PARI ellrank bounds [1,1], torsion [3], Sage/mwrank rank 1: OK
+6192d2 [0, 0, 0, -171, -710]: conductor 6192, PARI ellrank bounds [2,2], torsion [2], Sage/mwrank rank 2: OK
+8424b1 [0, 0, 0, -36, 36]: conductor 8424, PARI ellrank bounds [2,2], torsion [], Sage/mwrank rank 2: OK
+ALL RANKS CONFIRMED

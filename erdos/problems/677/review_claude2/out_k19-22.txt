@@ -1,0 +1,4 @@
+k=19 windows=232868466 primepower_free=66256147 candidates=4330642583 after_filter=0 solutions=0
+k=20 windows=232870418 primepower_free=62200486 candidates=3929770260 after_filter=0 solutions=0
+k=21 windows=232872331 primepower_free=58144820 candidates=3584501067 after_filter=0 solutions=0
+k=22 windows=232874204 primepower_free=54482529 candidates=3285404298 after_filter=0 solutions=0

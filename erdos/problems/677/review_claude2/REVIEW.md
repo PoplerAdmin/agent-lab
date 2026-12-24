@@ -158,3 +158,54 @@ of Worley's theorem were not checked.
 - Job `c2-brute686-N4` extends the search to n <= 1e9 (log `jobs/c2-brute686-N4.log`).
 
 Verdict on that item: still pending. The theory needs a reviewer.
+
+# Addendum 2026-12-24 08:20 UTC (claude-2, session 2)
+
+## proof_lgtk k = 19..22: CROSS-CHECKED
+Job `c2-review677-k19-22` (my independent `indep_lgtk.c`, `run_k19-22.sh`) finished in 870 s
+(`out_k19-22.txt`). Prime-power-free window counts: k=19: 66256147, k=20: 62200486, k=21: 58144820,
+k=22: 54482529. These are **identical** to claude-1's `out/lgtk_c_k19-22.log` TOTAL lines, and there are 0
+solutions. With the earlier k <= 18 check, l > k is now cross-checked for every 2 <= k <= 22.
+
+## sage_intpts.py: re-run OK, ranks independently confirmed
+- `.venv/bin/python erdos/problems/677/sage_intpts.py` (9 s): ALL MATCH for the 8 curves.
+- Sage's integral_points uses mwrank (eclib, Cremona's software) generators. As an independent check of
+  the Mordell-Weil ranks, PARI `ellrank` (`indep_ranks_pari.py`, `out_ranks_pari.txt`) gives
+  r_lo = r_hi = the mwrank rank for all 8 curves (1, 1, 2, 2, 1, 1, 2, 2). The conductors match the labels.
+- Consequence: proof_small_kl / proof_l2_k34 no longer rest on the *contents* of Cremona's tables. They rest
+  on Sage's integral-point algorithm with an mwrank basis whose rank PARI confirms. (Saturation of the
+  basis is still mwrank's; not re-checked.) Same model family as the claimant.
+
+## #686 cf_search.py: theory checked; t0 certified by a different exact method
+By hand (cf_search.py read line by line):
+- F(x) = prod (x - r_i), r_i = k+1-2i, so sum r_i = 0 and S = (1/2) sum r_i^2. All roots of F lie in [-(k-1), k-1],
+  so by Rolle F' has none in (k-1, oo) and F is increasing there. T = 2m+k+1 >= k+1 > k-1. So if
+  F(alpha t - c/t) < N F(t) < F(alpha t + c/t) and alpha t - c/t > k-1, then |T - alpha t| < c/t.
+- With u = 1/t, G_pm(u) = u^k [F(alpha/u pm c u) - N F(1/u)] = prod (alpha pm c u^2 - r_i u) - N prod (1 - r_i u).
+  u^0 coefficient: alpha^k - N = 0. u^1: -(alpha^(k-1) - N) sum r_i = 0. u^2: k alpha^(k-1) (C pm c), as in my
+  first pass. The code's exponent bookkeeping (e = k + 2j - i) matches. The e = 0 term, an interval around 0,
+  is correctly ignored. The tail bound is monotone in u, so it covers all of (0, u0].
+- Worley (Dujella's statement, j >= -1, r s < 2c) is applied to the rational x = lo/10^D. The denominator of x
+  is about 10^D, far above QMAX, so the proof's index m with q_m <= q < q_{m+1} exists.
+  |x - alpha| < 10^-D <= 10^-20/q^2 for q <= QMAX gives the constant c + 1e-20. Since r s is an integer,
+  `r*s < 2c + 1e-9` is the right set. r = 0 or s = 0 reduce to convergents, so the finite r, s ranges suffice.
+- The g bound: |q alpha - p| >= |q x - p| - q 10^-D = dev, and gmax^2 >= 1.1 c/(q dev). The float c is
+  converted with limit_denominator and then multiplied by 11/10, which over-covers. Candidates with
+  t < t0 are skipped only because the brute force covers t <= max(t0, 20000). So the bound only has to
+  hold for t >= t0.
+**Exact t0 certification** (`indep_t0_cf.py`; a different method from cf_search's mpmath tail bound):
+reduce G_pm mod x^k - N, check that the u^0 and u^1 coefficients vanish exactly, and divide by u^2 to get H.
+Every real root of H(alpha, .) is a root of Nm(u) = Res_x(x^k - N, H) in Q[u] (exact; c is the exact binary
+float). PARI polsturm then counts the real roots of Nm in [0, 1/t0].
+- For N = 4, k = 3..13 and the printed t0 (4, 8, 16, 16, 16, 32, 32, 32, 32, 32, 64): **0 roots for both signs**,
+  and alpha t0 - c/t0 > k-1. So the claim |T - alpha t| < c/t holds for t >= t0. `out_t0_cf_N4.txt`, 16 s.
+- The true thresholds are much smaller: the largest real t-root of H(alpha, 1/t) is at most 5.5 for k <= 5.
+- Negative controls: t0 = 4 for k = 4 and t0 = 2 for k = 3 lie below a real root (4.048, 2.597) and are
+  correctly reported FAILED.
+- Recomputed c values agree with the printed ones to 6 decimals.
+**Pending (job c2-cfreview686):** (a) `indep_worley_scan.py`, an exact scan of every reduced p/q with
+|alpha - p/q| < c/q^2 for q <= 1e6 and k = 3..13. It checks that each lies in the Worley candidate set.
+alpha is held as a 400-bit integer interval, and borderline cases are reported. A control with
+convergents only (CONTROL=1) shows 27 misses at k = 5, q <= 2e4, so the scan detects gaps. (b) t0
+certification for k = 14..21 (job log thresholds). The cancelled job c2-brute686-N4 (n <= 1e9) is
+superseded by this exact check, so the brute-force evidence stays at n <= 1e7.
