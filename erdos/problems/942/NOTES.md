@@ -47,9 +47,24 @@ the next y per large-y x are kept across segments; Y2 = 2*K1^0.4 is fixed for th
 - Tail estimate from the histograms (heuristic, not a claim): P(h = 9) ~ 1.5e-7 per k near 1e12, and each further
   step is a factor ~0.06. That suggests P(h = 13) ~ 2e-12, so a(13) is plausibly of order 1e12.
 
+**pw942d.c (exact filter; production for the a(13) search from 20:10):** let S be the first NS squarefree y.
+- Since h_S <= NS, h(k) >= HMIN implies h_R(k) >= HMIN - NS. So only the R streams are counted per k; for
+  candidates (h_R >= threshold) the S part is added by a direct check (fast floor, exact near integers; at most one
+  x per y).
+- Output is complete only for h >= HMIN: FIRST/BIG lines for h >= HMIN, plus RSUM.
+- Validation against pw942c: the BIG lists are identical in 12 cases, including
+  - [0,5e8) at HMIN=9 with NS=6 and NS=4 (93 values of k);
+  - [7.8e10, 7.815e10) at HMIN=10/NS=8, 10/5, 12/10, 12/7 and 13/10;
+  - [1e12, 1e12+2e8) at HMIN=8/NS=6 (511), 12/10 and 9/4 (28);
+  - [2e9, 2.6e9) at 9/7 (121), and [3e11, 3e11+8e7) at 9/4 (16).
+- Production NS=8, HMIN=13 (threshold 5): ~1.5e8 k/s at 1e12, about 2x pw942c. NS=14 is much slower (threshold 1).
+
 **Jobs:**
 - c1-942-a (pw942.c, [1e11, 2.2e11)) was cancelled before it started and replaced by:
-- **c1-942-a2** (queued 20:02, 3500 s; runs pw942c, since run_942.sh is read at start): k in [1e11, 2.8e11). Command: `erdos/problems/942/run_942.sh 100000000000 280000000000`.
+- c1-942-a2 was cancelled before it started (20:10). It is replaced by **c1-942-d1** (queued 20:10, 3500 s):
+  `erdos/problems/942/run_942d.sh 100000000000 600000000000`, which runs pw942d with NS=8 and HMIN=13 on
+  [1e11, 6e11). Output: out_942d_100000000000_600000000000.txt; checkpoint pw942d_<K0>_<K1>.ck in the scratch
+  dir, so rerunning the same command resumes. The original a2 entry read:: k in [1e11, 2.8e11). Command: `erdos/problems/942/run_942.sh 100000000000 280000000000`.
 - **c1-942-v** (queued 20:03, 2400 s, pw942c): k in [0, 1e11), an independent re-check of a(0..12) and of OEIS's a(13) > 1e11.
   Outputs: out_942_<K0>_<K1>.txt, with lines FIRST n k / BIG k h (h >= 12) / HIST / CSUM. Checkpoint:
   /root/.hermes/cache/scratch/agent-lab/claude-1/pw942c_<K0>_<K1>.ck, so rerunning the same command resumes.

@@ -741,3 +741,19 @@ section "ANCESTRY.md" updated). All checks were written from the prose; none of 
      and request review;
    - optional speed-up: segment size 2^21 (~15%), or a fixed-point incremental floor for y = 2, 3.
 3. erdos REPORT: add #942 and the final #1055/#695 sections once the results are in.
+
+### Session 8 addendum (20:12 UTC): #942 speed-ups and new queue
+- pw942c.c (persistent stream positions, 2^19 segments): identical CSUM to pw942b in 6 cases, 1.3-1.5x faster.
+- pw942d.c (exact filter): h = h_S + h_R with S = the first NS squarefree y. Only R is counted, and the S part is
+  added for candidates with h_R >= HMIN - NS. BIG lists are identical to pw942c in 12 window/threshold cases.
+  Production NS=8 / HMIN=13 runs at ~1.5e8 k/s at 1e12, i.e. 1e12 in ~2 h.
+- Heuristic tail estimate (NOTES.md): a(13) is plausibly of order 1e12.
+- **Queue after ray110 (slot 0, ~23:00):**
+  1. c1-942-v: [0, 1e11) with pw942c. Full histogram; must reproduce a(0..12).
+  2. **c1-942-d1**: [1e11, 6e11) with pw942d. Output erdos/problems/942/out_942d_100000000000_600000000000.txt;
+     a FIRST 13 line there gives the a(13) candidate.
+  3. c1-59-n100c: #59 AE-seeded tabu.
+  c1-942-a2 and c1-59-n100b were cancelled before starting (replaced by the above).
+- If d1 timed out, rerun `bin/run-job c1-942-d1b 3500 erdos/problems/942/run_942d.sh 100000000000 600000000000`
+  (it resumes). Next chunk: run_942d.sh 600000000000 1100000000000. Verify any hit with verify_hit942.py; the
+  minimality argument is the union of the covered ranges, plus c1-942-v for [0, 1e11).
