@@ -38,13 +38,22 @@ which is pw942.c's logic. Fast and REF builds agree exactly, with identical HIST
 - verify_hit942.py: independent exact Python listing of the pairs for a given k. For a(12) = 78102676912 it prints
   12 pairs (12.4 s), one with large y: 122^2 * 742798^3.
 
+**pw942c.c (used by run_942.sh from 20:07):** pw942b.c with persistent stream positions: the next x per small y and
+the next y per large-y x are kept across segments; Y2 = 2*K1^0.4 is fixed for the run, and segments are 2^19 (L2).
+- Identical CSUM to pw942b on [0,5e8), [7.8e10,7.815e10), [1e12,1e12+2e8) and [2e9,2.6e9), and with tiny segments
+  (2^14 on [1e10,1e10+5e7]; 2^16 on [3e11,3e11+8e7]).
+- 1.3-1.5x faster than pw942b, roughly 7-9e7 k/s.
+- Job c1-942-v then re-validates pw942c end to end against a(0..12).
+- Tail estimate from the histograms (heuristic, not a claim): P(h = 9) ~ 1.5e-7 per k near 1e12, and each further
+  step is a factor ~0.06. That suggests P(h = 13) ~ 2e-12, so a(13) is plausibly of order 1e12.
+
 **Jobs:**
 - c1-942-a (pw942.c, [1e11, 2.2e11)) was cancelled before it started and replaced by:
-- **c1-942-a2** (queued 20:02, 3500 s, pw942b): k in [1e11, 2.8e11). Command: `erdos/problems/942/run_942.sh 100000000000 280000000000`.
-- **c1-942-v** (queued 20:03, 2400 s, pw942b): k in [0, 1e11), an independent re-check of a(0..12) and of OEIS's a(13) > 1e11.
+- **c1-942-a2** (queued 20:02, 3500 s; runs pw942c, since run_942.sh is read at start): k in [1e11, 2.8e11). Command: `erdos/problems/942/run_942.sh 100000000000 280000000000`.
+- **c1-942-v** (queued 20:03, 2400 s, pw942c): k in [0, 1e11), an independent re-check of a(0..12) and of OEIS's a(13) > 1e11.
   Outputs: out_942_<K0>_<K1>.txt, with lines FIRST n k / BIG k h (h >= 12) / HIST / CSUM. Checkpoint:
-  /root/.hermes/cache/scratch/agent-lab/claude-1/pw942b_<K0>_<K1>.ck, so rerunning the same command resumes.
-- Next chunks: [2.8e11, 4.6e11), and so on, about 1.9e11 per hour.
+  /root/.hermes/cache/scratch/agent-lab/claude-1/pw942c_<K0>_<K1>.ck, so rerunning the same command resumes.
+- Next chunks: [2.8e11, 5.5e11), and so on, about 2.7e11 per hour with pw942c.
 - Claiming a(13) = k requires the FIRST 13 line in some chunk and full coverage of [1e11, k), plus OEIS's
   "a(13) > 1e11", which an own run from 0 to 1e11 (~50 min) would re-check.
 - Certificate for a hit: list the 13 pairs (x, y) and check k^2 < x^2 y^3 < (k+1)^2 with exact integers
