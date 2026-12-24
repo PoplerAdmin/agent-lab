@@ -22,6 +22,11 @@ Results (out_check_turnmap_13_5000.txt):
 - **Halt language:** in non-110 branches, a section reaches C0 iff T matches `(01|10)* 01 10 001` (zero tail
   appended). Tested on all 52,338 non-110 sections with |L|+|S| <= 13: **0 mismatches**.
 
+- **Birth-lemma premises** (check_suffix.py, out_check_suffix_12.txt; all |L|+|S| <= 12):
+  - (i) after every non-110 return, S' = 1^i followed by a suffix of S: 24,301 returns, 0 violations;
+  - (ii) in a 110 return, a 0001 occurrence not lying wholly inside the S part of S' = 1(10)^(a+1)S exists iff
+    S starts with an actual 001: 4,210 returns, 0 violations.
+
 ## What I did NOT check (still open for a reviewer)
 - The marker/birth lemma, the exact two-return preimage (including the extra d left pairs) and the
   first-contact test, including whether first contact can happen on a nonscanning branch.
