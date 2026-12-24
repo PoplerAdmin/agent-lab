@@ -241,3 +241,19 @@ RESULTS.
 3. cf_search speedups (not applied, to avoid changing code under review): a modular pre-filter before
    exact Fval in record(), and hoisting limit_denominator out of the loop.
 4. Odd k >= 5 for N = 4 needs genus >= 2 rational-point methods. Only searches are possible on the Pi.
+
+### 08:50 UTC addendum (same session)
+- **Generalised Runge for ODD k** (runge_general.py, proof_runge_odd.md; CLAIMED, review requested).
+  - If N = b^p with p | k, then G = polynomial part of F^(1/p) and Delta*S = D^p(R(X) - b^p R(Y)),
+    certified with one box. For a square N this means N = c^(2p).
+  - Results (all NOT representable): 1024 = 32^2 for k = 5, 15, 25 (k = 5: Y1 = 17, checkable by hand);
+    64 and 729 for k = 9, 15, 21, 27 (and 3, 6, ..., 27); 4096 and 15625 for k = 9, 15, 21;
+    59049 for k = 5, 15; 4^p for k = p, every prime 3 <= p <= 43.
+  - These are the first odd k >= 5 exclusions for any hard square, as far as the forum shows.
+  - Controls: p = 2 reproduces runge_even exactly. The k = 3 cubes 8..729 agree with the Thue method.
+- Side table: b^k is never k-representable for 3 <= k <= 22, 2 <= b <= 30 (runge_kth_powers.py). These
+  are the rational-alpha cases that cf_search cannot handle.
+- Lemma D proved: G is in Z[Z] when 4 | k, and D is a power of 2 otherwise. This explains why Y1 is
+  small for k = 0 mod 4.
+- N = 4 status: k = 3 and all even k <= 84 are impossible; odd k >= 5 is still open, with searches
+  only. N = 4 is not a p-th power for any odd p, so the generalised method cannot reach it.
