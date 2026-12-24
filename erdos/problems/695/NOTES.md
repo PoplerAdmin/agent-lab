@@ -34,7 +34,7 @@ suggests the greedy chain as the natural candidate. No computations of optimal c
     Levels 9..14 were also run with table size T = 65536, so the trial-division branch of smooth_le is exercised.
   - Smoke tests through run_gpf_k.sh: R=15 at 4e8 gives MIN 377982107 = A082449(14); R=16 at 3e9 gives 1432349099 =
     A082449(15).
-  - **Job c1-gpf-a23** (queued 15:31, 5400 s cap, ~52 min expected): `run_gpf_k.sh 24 94649825706124769`. Its MIN is
+  - **Job c1-gpf-a23** (queued 15:29, 5400 s cap, ~52 min expected): `run_gpf_k.sh 24 94649825706124769`. Its MIN is
     A082449(23) EXACTLY (94649825706124769 has g = 23). Output: out_gpf_R24_X94649825706124769.txt, with gpf_steps
     certificates and gpf_next_level (level 25 up to 1.89e17). This is an independent route to the m24c result, although
     it shares the enumeration and pruning code.
