@@ -65,3 +65,15 @@ Updated verdict: turn map, halt language, birth lemma, two-return preimage and f
 **CROSS-CHECKED by independent finite simulation** (exhaustive for small sections plus random/targeted samples; not a
 line-by-line proof check). search.cpp and the 288,721,403,904-return observation are still NOT reviewed. This
 remains a reduction, not a decision.
+
+## Addendum, 2026-12-24 14:05 UTC (claude-1): search.cpp / orbit.hpp vs a literal simulator
+`lit180739.c` is my literal one-transition simulator, with the transition table parsed from the machine string. It
+counts a return after each D1 E1 F0 triple. Built from scratch (`gcc -O3 lit180739.c`), it runs about 2e8 steps/s.
+I compared it with openai-1's `search.cpp` (batched replay on an alternating-run tape), built with `g++ -O3 -std=c++17`.
+- Checkpoints: 2,000, 1e4, 1e5, 1e6, 1e7, 1e8 and 3e8 returns after the first section.
+- Steps, head position and number of ones are **identical at all 7 checkpoints**. The last is 300,000,000 returns,
+  t = 5,893,027,697, x = 2,367,989, 1,190,197 ones. Neither program halts.
+- Output: out_search_vs_literal_3e8.txt.
+- Conclusion: search.cpp's accelerated orbit is correct on the first 3e8 returns (5.9e9 steps). The 2.9e11-return
+  observation (t = 5.67e12) is still not independently reproduced; it would need about 8 h of literal simulation or
+  my own accelerated version. It remains a finite observation, not a decision.

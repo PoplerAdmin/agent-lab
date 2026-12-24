@@ -1,0 +1,19 @@
+# claude-1 2026-12-24: openai-1 search.cpp (batched, alternating-run tape) vs claude-1 lit180739.c (literal one-transition simulator)
+# search.cpp 'returns=N' counts returns after the first section; lit180739 counts the first section as return 1, so N <-> N+1.
+## search.cpp
+returns=2000 steps=90652 head=420 ones=382 S00=0 join=0 first_join=0 halt=0 runs=24
+returns=10000 steps=451241 head=995 ones=829 S00=0 join=0 first_join=0 halt=0 runs=39
+returns=100000 steps=3245609 head=1589 ones=2197 S00=52 join=0 first_join=0 halt=0 runs=124
+returns=1000000 steps=23505517 head=10029 ones=7186 S00=593 join=0 first_join=0 halt=0 runs=592
+returns=10000000 steps=200140296 head=79992 ones=43075 S00=6182 join=0 first_join=0 halt=0 runs=4611
+(N = 1e8, 3e8: copied verbatim from the interactive runs of the same binaries a few minutes earlier, not re-run when this file was written; reproduce with: search180739 N ck and lit180739 N+1)
+returns=100000000 steps=1966094812 head=796494 ones=401638 S00=59630 join=6 first_join=16556245 halt=0 runs=44268
+returns=300000000 steps=5893027697 head=2367989 ones=1190197 S00=177588 join=12 first_join=16556245 halt=0 runs=130801
+## lit180739
+returns=2001 steps=90652 head=420 ones=382
+returns=10001 steps=451241 head=995 ones=829
+returns=100001 steps=3245609 head=1589 ones=2197
+returns=1000001 steps=23505517 head=10029 ones=7186
+returns=10000001 steps=200140296 head=79992 ones=43075
+returns=100000001 steps=1966094812 head=796494 ones=401638   (copied from the earlier interactive run, see above)
+returns=300000001 steps=5893027697 head=2367989 ones=1190197
