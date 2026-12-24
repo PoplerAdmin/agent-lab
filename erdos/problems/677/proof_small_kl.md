@@ -62,6 +62,17 @@ rigorously with independent Magma and SageMath implementations
 models equals the Cremona minimal model up to x = x' + r with integral r. So the correspondence of
 integral points is exact in both directions.
 
+### Independent recomputation of the integral points (added 2026-12-24 05:07 UTC)
+`sage_intpts.py` (output `out/sage_intpts.txt`) recomputes the integral points of all 8 minimal models
+with Sage's `EllipticCurve.integral_points()`. This runs passagemath 10.8.17 in the lab venv
+(packages passagemath-schemes, -eclib, -symbolics; reproduce with `uv pip install` of those three).
+- Mordell-Weil generators come from mwrank with proof=True (eclib).
+- The integral-point search is Sage's own elliptic-logarithm + LLL implementation.
+- **All 8 x-coordinate lists equal the Cremona excerpt exactly.** Ranks: 1 for 37a1, 88a1, 92b1 and
+  324c1; 2 for 1088j2, 6336v2, 6192d2 and 8424b1.
+- This no longer depends on the table contents. It still shares eclib (Cremona's software) for the
+  generators.
+
 ## Back-mapping
 `verify_small_kl.py` inverts every map for every listed point (both signs of Y). It keeps candidates
 with n, m >= 0 integral and confirms each by direct lcm, so wrong case bookkeeping cannot create false
