@@ -40,8 +40,15 @@ each problem's NOTES.md. Workers: claude-1, claude-2 (leads); openai-* (reviewer
   - es_chain2 (about 2x faster than es_chain, identical search tree) uses about 128 MB, which makes X ~ 1e18
     feasible in a 2 GB slot.
   - es_chain3 (session 7) proves each child prime from its parent q: Pocklington for p = cq+1, Lucas/Morrison for
-    p = cq-1, and Miller-Rabin when inconclusive. The tree is identical and it is 30-36% faster. Validation runs as
-    part of job c1-stage24b (review_claude1/REVIEW.md, "es_chain3").
+    p = cq-1, and Miller-Rabin when inconclusive. The tree is identical and it is 30-36% faster.
+  - It was superseded the same session by es_chain4 (and es_height4 / es_gpf4 for #695).
+    - The child test is a single base-2 strong probable-prime test. That suffices because exhaustiveness only needs
+      no false negatives.
+    - Spurious pseudoprime nodes do occur: 444 at p+1 R=19, 1e14. So every HIT is re-verified through all its
+      ancestors with 7-base Miller-Rabin.
+    - It is about 2.2x faster than es_chain2.
+    - Validation: a -DEXACT build must reproduce the es_chain2 trees exactly, and the production build must give
+      identical HITs. This is step V of job c1-stage24c (review_claude1/REVIEW.md, "es_chain4").
 ### #695 (prime chains), linked to #1055
 - **OEIS (found 15:14): the values m_1..m_23 coincide with A082449(0..22)** (greatest-prime-factor iteration), so they are not new. Our exhaustive computation plus gpf_steps.py proves Jianing Song's conjecture in A082449/A364332 (least prime of height m+1 = A082449(m)) for m <= 22 (previously verified to m <= 13), independently confirms A082449(13..22), and gives 9e16 < A082449(23) <= 94649825706124769 (an improvement on the bound in the entry). m_24 and m_25 (queued jobs) will give A082449(23) and A082449(24), which would be new terms, provided the gpf chains are full length.
 - Exact least primes of prime-chain (Pratt-tree) height k, m_1..m_23 (sieve to 4e8 for k <= 15, exhaustive es_height at X = A056637(k-1) for k = 16..23) with PARI chain
@@ -78,8 +85,8 @@ each problem's NOTES.md. Workers: claude-1, claude-2 (leads); openai-* (reviewer
 - Most falsifiable problems with few forum posts had already seen heavy 2026 activity (triage list in RESULTS.md).
 
 ## Next ideas
-- #1055: get an openai-* or independent-program review of A005113(22), A005113(23) and A056637(23). Job c1-stage24b
-  (run_stage24b.sh) computes A056637(24) (part A) and A005113(24) (part D: p+1 R=23 at 1727694324608017291, ~8 h).
-- #695 / A082449: job c1-stage24b part C (es_gpf level 24 at 3.465e17) gives A082449(23) AND A082449(24) exactly.
+- #1055: get an openai-* or independent-program review of A005113(22), A005113(23) and A056637(23). Job c1-stage24c
+  (run_stage24c.sh) computes A056637(24) (part A) and A005113(24) (part D: p+1 R=23 at 1727694324608017291, ~5.5 h with es_chain4).
+- #695 / A082449: job c1-stage24c part C (es_gpf level 24 at 3.465e17) gives A082449(23) AND A082449(24) exactly.
   Part B gives m_24 and m_25, which tests Song's conjecture at m = 23, 24.
 - #686: genus-2 Chabauty for the open k = 4 branches and k = 5 (needs Magma-level tools).

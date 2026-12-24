@@ -181,3 +181,12 @@ Empirical check: check_lemma.c computes both quantities by exact tables for all 
     A082449(24).
   - So jobs c1-height695-m24c and c1-gpf-a23 were cancelled before they started. They were subsumed by
     run_stage24b.sh parts C (gpf level 24 at X) and B (es_height 24 at X, giving m_24 and m_25).
+- **18:35 update:** the v3 variants were superseded before any production run, by es_height4.c / es_gpf4.c
+  (`patch_fastprime.py --v4`).
+  - They use one base-2 strong test per child, which never rejects a prime, so exhaustiveness is kept. Every HIT is
+    re-verified by checking all its ancestors with the 7-base Miller-Rabin. Spurious pseudoprime nodes can only add
+    nodes.
+  - Speed: about 2.2x (es_height) and 1.9x (es_gpf) faster than the originals.
+  - Validation: val_height4.sh. The -DEXACT build must reproduce the original trees exactly; the production build must
+    give identical HITs with node counts >=.
+  - Job c1-stage24c (run_stage24c.sh) parts C and B use them. Details: 1055/review_claude1/REVIEW.md "es_chain4".
