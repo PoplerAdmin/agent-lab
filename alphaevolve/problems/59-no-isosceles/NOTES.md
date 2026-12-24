@@ -110,3 +110,4 @@ Symmetry helps a lot, but a plain tabu search stays far below AE.
   (33,4,15k), so both even and odd n. Speed (12 s CPU): n=100 G=4 AE-seeded 2066 -> 9398 steps (4.5x); n=64 G=2 12483 -> 26949
   steps (2.2x). Job c1-59-n100 now compiles tabu_fd.c (switched before it started), so tabu_sym.c is free to edit;
   **don't edit tabu_fd.c until c1-59-n100 has run.**
+- n=64, AE-seeded tabu_fd, 50 s each (19:16 UTC): G=2 (seed 21) ended at k=114 with V=68; G=1 (seed 22) at k=113 with V=5 (best near-miss so far). No valid 113 found, consistent with 112 being optimal.
