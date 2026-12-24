@@ -240,3 +240,6 @@ cost(R, X); for example p-1 R=20 at 6.48e13 took 22.1 s, and R=21 at 1.30e14 too
 - 13:55: c1-a23-pipeline was cancelled at the start of stage 2 and requeued as **c1-a23-pipeline2**
   (`run_a23_pipeline.sh -1 150000000000000000 1 633545151456315893`). This puts the p+1 stage at the certified bound.
   Validation is skipped (it passed, val_chain2.ok), and p-1 R=23 restarted at 13:55:45.
+- **A005113(24) <= 3455388649216034581** (= 2 * 1727694324608017291 - 1; 13:58). The smallest prime c*q - 1 with
+  even c < 40, over the four class-23 p+1 primes found by es_target. class_pari.py and verify_class.py certify
+  class 24. It is < 2^62, so it is in range for es_chain2; an exhaustive R=24 run there would take ~10 h.
