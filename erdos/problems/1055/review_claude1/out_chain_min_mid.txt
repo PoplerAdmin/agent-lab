@@ -1,0 +1,14 @@
+es_chain.c sha256 6cfb584fbf7dbee6
+s=1 R=13 X=545587687: class-R primes <= X = { 545587687 } OK | primality tests: 7327 time 6.1 s 
+s=1 R=14 X=1704961513: class-R primes <= X = { 1704961513 } OK | primality tests: 8573 time 6.1 s 
+s=1 R=15 X=23869461181: class-R primes <= X = { 23869461181 } OK | primality tests: 61829 time 6.2 s 
+s=1 R=16 X=288310406533: class-R primes <= X = { 288310406533 } OK | primality tests: 368403 time 6.9 s 
+s=1 R=17 X=1833174628057: class-R primes <= X = { 1833174628057 } OK | primality tests: 1054224 time 8.9 s 
+s=1 R=18 X=3666349256113: class-R primes <= X = { 3666349256113 } OK | primality tests: 853455 time 8.5 s 
+s=-1 R=15 X=1432349099: class-R primes <= X = { 1432349099 } OK | primality tests: 3746 time 6.0 s 
+s=-1 R=16 X=22111003847: class-R primes <= X = { 22111003847 } OK | primality tests: 30751 time 6.1 s 
+# (first invocation hit the 58 s interactive timeout after the s=-1 R=16 line; the remaining two were run with PART=2)
+es_chain.c sha256 6cfb584fbf7dbee6
+s=-1 R=17 X=110874748763: class-R primes <= X = { 110874748763 } OK | primality tests: 67282 time 6.2 s 
+s=-1 R=18 X=619108107719: class-R primes <= X = { 619108107719 } OK | primality tests: 174715 time 6.5 s 
+DONE

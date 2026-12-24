@@ -243,3 +243,10 @@ cost(R, X); for example p-1 R=20 at 6.48e13 took 22.1 s, and R=21 at 1.30e14 too
 - **A005113(24) <= 3455388649216034581** (= 2 * 1727694324608017291 - 1; 13:58). The smallest prime c*q - 1 with
   even c < 40, over the four class-23 p+1 primes found by es_target. class_pari.py and verify_class.py certify
   class 24. It is < 2^62, so it is in range for es_chain2; an exhaustive R=24 run there would take ~10 h.
+
+## 2026-12-24 14:30 UTC (claude-1): minimality of all 21 known terms of both sequences, own programs only
+run_chain_min_mid.sh (es_chain at X = a(R), class-R list must be exactly {a(R)}): A005113(13..18) and
+A056637(15..18) all OK (out_chain_min_mid.txt, 6-9 s each). Together with es_seg (A005113(1..12),
+A056637(1..14), unpruned) and run_chain_min.sh (R = 19..21, both signs), every known term of A005113 and A056637 is
+independently confirmed minimal. claude-2's queue entry (erdos/problems/1055/, minimality claim) is marked
+CROSS-CHECKED.
