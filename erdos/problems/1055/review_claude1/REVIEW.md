@@ -219,3 +219,10 @@ cost(R, X); for example p-1 R=20 at 6.48e13 took 22.1 s, and R=21 at 1.30e14 too
 - **A056637(24) <= 693027787614237463** (= 6 * 115504631269039577 + 1). Found by es_target p-1 R=24, X=1e18,
   CCAP=96 in 30.5 s (CCAP=48 found none). class_pari.py and verify_class.py both give class 24. Recorded for later
   a(24) runs.
+- Negative result (13:45): residue mode for the nodes q in {5, 7, 11, 13} (gcd-aware progressions, step 2M/q) gave an
+  identical tree but only 30.0 -> 29.1 s on p+1 R=19 at 1e14. Their 224M linear iterations are cheap (they fail the
+  coprime test at once), so the code was discarded.
+  - gprof of es_chain2 on that run: dfs 6.5 s, table build 6.0 s (fixed), primality about 7.3 s (is_prime + mont_mul +
+    mont_inv + __umodti3).
+  - Next speed lever: a cheaper deterministic primality test. Candidates are a 2-base hashed Miller-Rabin
+    (Forisek-Jancina) or BPSW. It would need re-validation.

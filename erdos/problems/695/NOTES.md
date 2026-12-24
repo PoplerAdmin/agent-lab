@@ -72,3 +72,5 @@ Growth (computed): m_k^{1/k} = 3.731 (k=15), 3.949 (k=18), 4.395 (k=20), 4.775 (
 - Growth data: m_k^{1/k} for k = 15 is 3.78e8^{1/15} = 3.73. Compare with log-type growth (the question's
   exp(k (log k)^{1+o(1)}) gives m_k^{1/k} ~ k^{1+o(1)}).
 - m_24 and beyond: X = A056637(23) is not known yet. Use a doubling search, or the #1055 a(23) job.
+- Novelty check (2026-12-24 13:43): web searches for "54560052479" and for the triple 14619833 / 36449279 / 377982107
+  found nothing. Search engines index OEIS poorly, so novelty stays `unsourced`.
