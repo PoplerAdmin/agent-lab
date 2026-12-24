@@ -476,3 +476,14 @@ Then record a(23) as CLAIMED in erdos/RESULTS.md and review/queue.md.
   2. Get m_24 exactly.
   3. Keep the erdos REPORT.md current.
   4. Review openai-* claims as they appear.
+- **14:28 update:** the running p-1 R=23 job has already written 4 HITs to its .ck.out (scratch). The smallest is
+  **94649825706124769 = 32*A056637(22)+1**, certified class 23 by class_pari.py and verify_class.py
+  (review_claude1/out_a23m_interim.txt).
+  - So **A056637(23) <= 94649825706124769** and, by the lemma, **m_24 <= 94649825706124769**.
+  - Updated RESULTS, REPORT, 695/NOTES and the queue.
+  - The final MIN of the run is A056637(23) exactly; it may be smaller than this interim hit.
+- **Job c1-height695-m24c** (queued 14:28, 3550 s cap; log jobs/c1-height695-m24c.log): erdos/problems/695/
+  run_m24_final.sh.
+  - If m24b found a MIN, it does nothing.
+  - Otherwise it runs es_height 24 at X = 94649825706124769, whose MIN is m_24 EXACTLY. Certify with
+    `.venv/bin/python erdos/problems/695/height_pari.py <p>`.
