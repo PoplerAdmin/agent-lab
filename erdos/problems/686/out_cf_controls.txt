@@ -1,5 +1,5 @@
 # Positive controls for cf_search.py with BRUTE=0 (brute force only for t < t0 <= 64): solutions must come from the CF/Worley path
-# artificial rational N = P(m,k)/P(n,k) for chosen (m,n), plus k=3 N=9, 16 (known)
+# artificial rational N = P(m,k)/P(n,k) for chosen (m,n), plus k=3 N=9, 16 (known). t0 via interval arithmetic.
 k=3 N=9/1 alpha=2.0800838230519041145 S=4 C=2.1324453 c=2.715557 t0=4
 SOLUTION m=25 n=11 (cf j=0 r=1 s=1 sign=1 g=2)
 DONE k=3 N=9/1: solutions with m>=n+k, 2n+k+1 <= ~10^290: [(25, 11)]

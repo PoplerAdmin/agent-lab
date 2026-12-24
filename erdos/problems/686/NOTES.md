@@ -36,8 +36,8 @@ Job `erdos686-k3-squares-31-120` extends this to a <= 120. (The 121-250 job was 
 With t = 2n+k+1, T = 2m+k+1 and F(t) = prod_{i=1..k}(t-(k+1)+2i) = 2^k P(n,k), the equation is
 F(T) = N F(t). F(t) = t^k - S t^(k-2) + ... (F is even or odd), and for alpha = N^(1/k) one gets
 T - alpha t = -C/t + O(t^-3) with C = S(alpha^2-1)/(k alpha). So for c > C and t >= t0 (t0 is computed
-from a sign check of F(alpha t -/+ c/t) - N F(t) in u = 1/t, done in 50-digit mpmath with a factor-2
-margin), every solution has |T - alpha t| < c/t. Write T = gp, t = gq with gcd(p,q) = 1. Then
+from a sign check of F(alpha t -/+ c/t) - N F(t) in u = 1/t, done in mpmath interval arithmetic
+(50 digits), so it is rigorous; F is increasing on (k-1, oo)), every solution has |T - alpha t| < c/t. Write T = gp, t = gq with gcd(p,q) = 1. Then
 |alpha - p/q| < c/(g^2 q^2). By Worley's theorem (R. T. Worley, J. Austral. Math. Soc. A 31 (1981)
 202-206; as stated in A. Dujella, arXiv:cs/0402052, Thm 1, and in Dujella-Ibrahimpasic with
 m >= -1): (p,q) = (r p_{j+1} +- s p_j, r q_{j+1} +- s q_j) with r s < 2c. Also g^2 < c/(q |q alpha - p|).

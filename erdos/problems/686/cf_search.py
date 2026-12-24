@@ -5,9 +5,8 @@ P(n,k) = (n+1)...(n+k).  Put t = 2n+k+1, T = 2m+k+1 (integers, both = k+1 mod 2)
 F(t) = prod_{i=1..k} (t - (k+1) + 2i) = 2^k P(n,k), so the equation is F(T) = N F(t).
 N may be a rational a/b (used only for positive controls): b F(T) = a F(t).
 
-Method (all exact integer arithmetic except the two places marked [num], where a
-50-digit mpmath computation with a factor-2 safety margin is used):
- 1. [num] For alpha = N^(1/k) and a constant c > C := S(alpha^2-1)/(k alpha) (S = -coeff of
+Method (exact integer arithmetic; step 1 uses mpmath interval arithmetic, so it is rigorous too):
+ 1. For alpha = N^(1/k) and a constant c > C := S(alpha^2-1)/(k alpha) (S = -coeff of
     t^(k-2) in F), find t0 such that for every t >= t0 and every integer T > k-1 with
     F(T) = N F(t):  |T - alpha t| < c/t.   (sign check of F(alpha t -/+ c/t) - N F(t),
     expanded in u = 1/t; F is increasing on (k-1, oo)).
@@ -72,10 +71,15 @@ def cf_of_fraction(num, den):
     return out
 
 def threshold(c_F, k, a, b, c):
-    """[num] smallest power-of-2 t0 with |T - alpha t| < c/t for all t >= t0 (see doc)."""
-    mpmath.mp.dps = 50
-    N = mpmath.mpf(a) / b
-    al = N ** (mpmath.mpf(1) / k)
+    """Smallest power-of-2 t0 with |T - alpha t| < c/t for all t >= t0 (see doc).
+    Rigorous: mpmath interval arithmetic (iv, 50 digits). The u^0 and u^1 coefficients vanish
+    identically (alpha^k = N; F has no t^(k-1) term), so G(u) = u^2 (lead + sum_{e>2} coef_e u^(e-2))."""
+    from mpmath import iv
+    iv.dps = 50
+    assert c_F[k - 1] == 0
+    N = iv.mpf(a) / b
+    al = iv.exp(iv.log(N) / k)
+    cc = iv.mpf(c)
     res = {}
     for eps in (+1, -1):
         poly = {}
@@ -84,23 +88,27 @@ def threshold(c_F, k, a, b, c):
                 continue
             for j in range(i + 1):
                 e = k + 2 * j - i
-                poly[e] = poly.get(e, 0) + fi * comb(i, j) * al ** (i - j) * (eps * c) ** j
+                poly[e] = poly.get(e, 0) + fi * comb(i, j) * al ** (i - j) * (eps * cc) ** j
             poly[k - i] = poly.get(k - i, 0) - N * fi
-        assert abs(poly.get(0, 0)) < mpmath.mpf(10) ** -40 and abs(poly.get(1, 0)) < mpmath.mpf(10) ** -40
         lead = poly.get(2, 0)
-        assert (lead > 0) if eps > 0 else (lead < 0), ("c too small", eps, lead)
-        u0 = mpmath.mpf(1)
+        if eps > 0:
+            assert lead.a > 0, ("lead not provably > 0", lead)
+        else:
+            assert lead.b < 0, ("c too small / lead not provably < 0", lead)
+        lead_lo = min(abs(lead.a), abs(lead.b))
+        u0 = iv.mpf(1)
         while True:
             tail = sum(abs(v) * u0 ** (e - 2) for e, v in poly.items() if e > 2)
-            if tail < abs(lead) / 2:
+            if tail.b < lead_lo / 2:
                 break
-            u0 /= 2
+            u0 = u0 / 2
         res[eps] = u0
-    u0 = min(res.values())
-    t0 = int(mpmath.ceil(1 / u0))
-    while al * t0 - c / t0 <= k - 1:
+    u0 = min(res.values(), key=lambda x: x.a)
+    t0 = int(mpmath.ceil(1 / u0.a))
+    while (al * t0 - cc / t0).a <= k - 1:
         t0 *= 2
-    return t0, al
+    mpmath.mp.dps = 50
+    return t0, (mpmath.mpf(a) / b) ** (mpmath.mpf(1) / k)
 
 def main():
     k = int(sys.argv[1]); a = int(sys.argv[2])
