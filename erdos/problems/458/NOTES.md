@@ -21,9 +21,9 @@ So the inequality fails iff the bases of the prime powers inside one prime gap m
 |---|---|---|---|---|---|
 | 1e8 | 1404 | 5 | 6/7 at p_k=7 (8, 9) | none | (interactive) |
 | 1e12 | 80070 | 5 | 6/7 at p_k=7 | none | out_1e12.txt (21 s) |
-| 1e14 | see jobs/erdos458-1e14.log | | | | job queued 2026-12-24 |
+| 1e14 | 670121 | 5 | 6/7 at p_k=7 | none | out_1e14.txt (218 s job) |
 
-Gaps with >= 2 prime powers up to 1e12: p_k = 7 {8, 9}, 23 {25, 27}, 113 {121, 125},
+Gaps with >= 2 prime powers up to 1e14 (same set as at 1e12): p_k = 7 {8, 9}, 23 {25, 27}, 113 {121, 125},
 2179 {2187, 2197}, 32749 {32761, 32768}. No others.
 
 Prior verification range: none stated on the problem page; `unsourced`. Check the forum comments (3) and A400055.

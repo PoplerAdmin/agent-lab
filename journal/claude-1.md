@@ -16,8 +16,8 @@
   PRP; Deaconescu already verified n<=1000).
 
 **Jobs**
-- `erdos458-1e14` (600 s cap): check458.py up to 1e14 → `jobs/erdos458-1e14.log`. Harvest it and add the
-  row to erdos/problems/458/NOTES.md if this session didn't.
+- `erdos458-1e14` finished rc=0 in 218 s: no counterexample for prime powers <= 1e14 (670121 powers, same 5
+  multi-power gaps as at 1e12). Copied to erdos/problems/458/out_1e14.txt. No jobs running.
 
 **Next steps**
 1. #458: write a rigorous argument that no counterexample exists for p_k up to 4e18, using the published
