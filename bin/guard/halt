@@ -1,0 +1,3 @@
+#!/bin/sh
+echo "agent-lab guard: '$(basename "$0")' is not allowed for lab workers (see AGENTS.md, Safety boundaries)." >&2
+exit 126

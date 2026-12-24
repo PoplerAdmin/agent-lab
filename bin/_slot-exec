@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# internal helper for run-job: wait for a free slot, run the command confined, record exit code.
+ROOT=$1; name=$2; secs=$3; slots=$4; shift 4
+J=$ROOT/jobs
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMBA_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 JULIA_NUM_THREADS=1 RAYON_NUM_THREADS=1
+echo "[$(date -Is)] queued: $*"
+while :; do
+  for ((s=0; s<slots; s++)); do
+    exec {fd}>"$J/.slot$s.lock"
+    if flock -n "$fd"; then
+      echo "[$(date -Is)] slot $s start (timeout ${secs}s)"
+      echo "$s" > "$J/$name.slot"
+      start=$(date +%s)
+      /usr/bin/systemd-run --scope --quiet --unit="labjob-${name//./-}-$$" \
+        -p MemoryMax=2G -p MemorySwapMax=0 -p CPUQuota=100% -- \
+        nice -n 10 timeout --kill-after=30 "$secs" "$@"
+      rc=$?
+      echo "[$(date -Is)] finished rc=$rc after $(( $(date +%s) - start ))s"
+      echo "$rc" > "$J/$name.exit"
+      rm -f "$J/$name.slot"
+      exit "$rc"
+    fi
+    exec {fd}>&-
+  done
+  sleep 15
+done

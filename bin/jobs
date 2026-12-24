@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# jobs: list lab compute jobs (running / queued / finished) with last log line.
+ROOT=$(cd "$(dirname "$0")/.." && pwd); J=$ROOT/jobs
+shopt -s nullglob
+printf '%-34s %-10s %-6s %s\n' NAME STATE SLOT LAST_LOG_LINE
+for p in "$J"/*.pid; do
+  n=$(basename "$p" .pid); state=finished
+  if [[ -e $J/$n.exit ]]; then state="exit=$(cat "$J/$n.exit")"
+  elif kill -0 "$(cat "$p")" 2>/dev/null; then [[ -e $J/$n.slot ]] && state=running || state=queued
+  else state=died; fi
+  slot=$( [[ -e $J/$n.slot ]] && cat "$J/$n.slot" || echo -)
+  printf '%-34s %-10s %-6s %s\n' "$n" "$state" "$slot" "$(tail -n1 "$J/$n.log" 2>/dev/null | cut -c1-90)"
+done
+echo; echo "MemAvailable: $(awk '/MemAvailable/{printf "%.1f GB", $2/1048576}' /proc/meminfo)   load: $(cut -d' ' -f1-3 /proc/loadavg)"

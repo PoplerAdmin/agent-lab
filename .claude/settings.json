@@ -1,0 +1,35 @@
+{
+  "permissions": {
+    "deny": [
+      "Bash(sudo:*)",
+      "Bash(su:*)",
+      "Bash(systemctl:*)",
+      "Bash(reboot:*)",
+      "Bash(shutdown:*)",
+      "Bash(poweroff:*)",
+      "Bash(apt:*)",
+      "Bash(apt-get:*)",
+      "Bash(dpkg:*)",
+      "Bash(adb:*)",
+      "Bash(docker:*)",
+      "Bash(gradle:*)",
+      "Bash(crontab:*)",
+      "Bash(pkill:*)",
+      "Bash(killall:*)",
+      "Bash(git push:*)",
+      "Bash(git reset --hard:*)",
+      "Bash(git filter-branch:*)",
+      "Bash(rm -rf /:*)",
+      "Read(/root/.hermes/**)",
+      "Edit(/root/.hermes/**)",
+      "Write(/root/.hermes/**)",
+      "Read(/root/.claude/**)",
+      "Edit(/root/.claude/**)",
+      "Write(/root/.claude/**)",
+      "Read(/root/.ssh/**)",
+      "Edit(/root/.ssh/**)",
+      "Write(/root/.ssh/**)",
+      "Read(/root/.codex/**)"
+    ]
+  }
+}

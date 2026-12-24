@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# run-job NAME MAX_SECONDS CMD [ARGS...]
+#
+# Launch a compute job in the background in one of the lab's shared CPU slots.
+# Returns immediately. The job waits for a free slot, then runs with:
+#   1 CPU core (CPUQuota=100%), MemoryMax=2G, nice 10, hard timeout MAX_SECONDS.
+# Output:  jobs/NAME.log      exit code: jobs/NAME.exit     pid: jobs/NAME.pid
+# Jobs live in their own systemd scope, so they survive the agent session ending.
+# Check with: bin/jobs        Cancel with: bin/cancel-job NAME
+set -euo pipefail
+ROOT=$(cd "$(dirname "$0")/.." && pwd)
+SLOTS=${LAB_SLOTS:-2}
+if [[ $# -lt 3 ]]; then sed -n '2,11p' "$0"; exit 2; fi
+name=$1; secs=$2; shift 2
+[[ $name =~ ^[A-Za-z0-9._-]+$ ]] || { echo "run-job: NAME must match [A-Za-z0-9._-]+" >&2; exit 2; }
+[[ $secs =~ ^[0-9]+$ ]] && (( secs > 0 && secs <= 172800 )) || { echo "run-job: MAX_SECONDS must be 1..172800" >&2; exit 2; }
+J=$ROOT/jobs; mkdir -p "$J"
+if [[ -s $J/$name.pid ]] && kill -0 "$(cat "$J/$name.pid")" 2>/dev/null; then
+  echo "run-job: job '$name' is already running (pid $(cat "$J/$name.pid"))" >&2; exit 3
+fi
+rm -f "$J/$name.exit"
+printf '%s\n' "$PWD" > "$J/$name.cwd"
+printf '%q ' "$@" > "$J/$name.cmd"; echo >> "$J/$name.cmd"
+setsid nohup "$ROOT/bin/_slot-exec" "$ROOT" "$name" "$secs" "$SLOTS" "$@" > "$J/$name.log" 2>&1 < /dev/null &
+echo $! > "$J/$name.pid"
+echo "run-job: queued '$name' (pid $!, timeout ${secs}s). Log: $J/$name.log"

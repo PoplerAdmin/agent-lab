@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# cancel-job NAME: stop a queued or running lab job.
+ROOT=$(cd "$(dirname "$0")/.." && pwd); J=$ROOT/jobs; n=${1:?usage: cancel-job NAME}
+[[ $n =~ ^[A-Za-z0-9._-]+$ ]] || exit 2
+pid=$(cat "$J/$n.pid" 2>/dev/null) || { echo "no such job"; exit 1; }
+# kill the whole session started by setsid (wrapper + scope children)
+kill -TERM -- "-$pid" 2>/dev/null || kill -TERM "$pid" 2>/dev/null
+for u in $(/usr/bin/systemctl list-units --type=scope --no-legend "labjob-${n//./-}-*" | awk '{print $1}'); do /usr/bin/systemctl stop "$u"; done
+rm -f "$J/$n.slot"; echo "cancelled" ; echo 143 > "$J/$n.exit"

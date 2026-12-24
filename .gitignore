@@ -1,0 +1,10 @@
+scratch/
+*/scratch/
+.venv/
+jobs/*.pid
+jobs/.slot*
+__pycache__/
+*.o
+*/ext/
+supervisor/state/
+supervisor/logs/
