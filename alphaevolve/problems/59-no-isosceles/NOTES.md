@@ -163,3 +163,13 @@ Interactive results, each run <= 50 s; all negative for records:
   Outputs: search/out_n100_lns_*.txt (written only above the seed size) and jobs/c1-59-lns.log.
 - Structural hint worth testing next: the 16n/9 trend fits the SAT optima at n=27 and 32 and AE's n=64
   (112 vs 113.8), but not n=100 (164 vs 177.8). n=100 probably has room, but not near the AE set.
+- **Frame restriction** (all three good sets lie almost entirely within boundary distance <= 8; n=100 AE has only
+  8 interior points at distances 22 and 26):
+  - search/tabu_frame.c (tabu_sym.c + env FRAME=w) at n=100, G=4, 18 s: best 144 for w = 6, 10 and 14 (stuck at
+    k=148), the same as unrestricted;
+  - lns_cpsat.py with FRAME=6 or 10, greedy seed, 40 s: 144;
+  - an exact CP-SAT solve on the whole w=3 frame (291 orbits, 58k clauses, 45 s, one worker): only 124.
+  All negative.
+- Literature status, web search 2026-12-24: 164 at n=100 is AE's result in arXiv:2511.02864 (Georgiev, Gómez-Serrano,
+  Tao, Wagner), up from PatternBoost's 160; the authors say they believe 164 is not optimal. No later explicit n=100
+  record was found. The NeurIPS 2026 paper by Yukai Song (neurips.cc/virtual/2026/168452) is asymptotic.

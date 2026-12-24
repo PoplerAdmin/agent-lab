@@ -46,7 +46,10 @@ def main():
     if seedf.startswith('greedy'):
         # random greedy G-invariant seed: add orbits in random order while the set stays valid
         gr = random.Random(int(seedf[6:] or 1)); cand = sorted({orbit((x, y), n, G) for x in range(n) for y in range(n)})
-        cand = [o for o in cand if len(o) == G]; gr.shuffle(cand); S = []; dsets = []
+        cand = [o for o in cand if len(o) == G]
+        FR = int(os.environ.get('FRAME', '0'))
+        if FR: cand = [o for o in cand if min(min(x, y, n - 1 - x, n - 1 - y) for x, y in o) < FR]
+        gr.shuffle(cand); S = []; dsets = []
         d2 = lambda a, b: (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2
         for o in cand:
             T = S + list(o); ok = True; newd = [set() for _ in T]
@@ -77,6 +80,9 @@ def main():
     ALLC = np.array([(x, y) for x in range(n) for y in range(n)], dtype=np.int64)
     ALLORB = sorted({orbit((x, y), n, G) for x in range(n) for y in range(n)} )
     ALLORB = [o for o in ALLORB if len(o) == G]
+    FRAME = int(os.environ.get('FRAME', '0'))   # restrict free orbits to boundary distance < FRAME (0 = no limit)
+    if FRAME: ALLORB = [o for o in ALLORB if min(min(x, y, n - 1 - x, n - 1 - y) for x, y in o) < FRAME]
+    print('candidate orbit universe', len(ALLORB), 'FRAME', FRAME, flush=True)
     t0 = time.time(); it = 0; impr = 0; plateau = 0
     print(f'seed {seedf}: {len(S)} points, {len(orbs)} orbits, G={G}, window {ww}x{wh}, step {st}s', flush=True)
     while time.time() - t0 < secs:
@@ -88,15 +94,15 @@ def main():
             ol = sorted(orbs, key=lambda o: min((c[0]-x0)**2 + (c[1]-y0)**2 for c in o) + rng.random())
             dest = set(ol[:ww])
             fixed_orbs = [o for o in orbs if o not in dest]
-            Pf = np.array([c for o in fixed_orbs for c in o], dtype=np.int64)
+            Pf = np.array([c for o in fixed_orbs for c in o], dtype=np.int64).reshape(-1, 2)
             # vectorised single-conflict filter over all cells
             D = ((ALLC[:, None, :] - Pf[None, :, :]) ** 2).sum(2)          # cells x fixed
             Ds = np.sort(D, axis=1)
-            bad = (np.diff(Ds, axis=1) == 0).any(1) | (D == 0).any(1)        # apex at the cell / occupied
+            bad = ((np.diff(Ds, axis=1) == 0).any(1) | (D == 0).any(1)) if len(Pf) else np.zeros(len(ALLC), dtype=bool)
             DF = ((Pf[:, None, :] - Pf[None, :, :]) ** 2).sum(2)
             lut = np.zeros((len(Pf), 2 * n * n + 1), dtype=bool)
             for j in range(len(Pf)): lut[j, DF[j]] = True; lut[j, 0] = False
-            bad |= lut[np.arange(len(Pf))[None, :], D].any(1)                 # apex at a fixed point
+            if len(Pf): bad |= lut[np.arange(len(Pf))[None, :], D].any(1)     # apex at a fixed point
             badset = {tuple(c) for c in ALLC[bad].tolist()}
             win = {o for o in ALLORB if not any(c in badset for c in o)} | dest
             cur_in = [o for o in orbs if o in dest]
