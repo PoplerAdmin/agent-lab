@@ -111,3 +111,17 @@ Symmetry helps a lot, but a plain tabu search stays far below AE.
   steps (2.2x). Job c1-59-n100 now compiles tabu_fd.c (switched before it started), so tabu_sym.c is free to edit;
   **don't edit tabu_fd.c until c1-59-n100 has run.**
 - n=64, AE-seeded tabu_fd, 50 s each (19:16 UTC): G=2 (seed 21) ended at k=114 with V=68; G=1 (seed 22) at k=113 with V=5 (best near-miss so far). No valid 113 found, consistent with 112 being optimal.
+- **search/tabu_fd2.c** (19:16 UTC): tabu_fd plus a compact distance index (only sums of two squares; n=100 has D2 = 3664
+  instead of D = 19603, so the table is 9.2 MB instead of 49 MB) and precomputed representative coordinates.
+  - Trajectories identical to tabu_fd (same 5 step-limited configurations, plus n=100 AE-seeded for 1500 steps).
+  - Fixed-step CPU time (-DSTEPLIMIT, `time` user seconds, load ~2.9):
+
+    | case | tabu_fd | tabu_fd2 | fd2 vs fd |
+    |---|---|---|---|
+    | n=100, G=4, 4000 steps (twice) | 3.56 / 3.64 s | 4.33 / 4.25 s | 1.2x slower |
+    | n=64, G=2, 20000 steps | 11.7 s | 6.4 s | 1.8x faster |
+
+  - The likely reason: at n=64 the compact table (~3 MB) nearly fits in the 2 MB L3, but at n=100 neither does, and the
+    extra lookup adds latency. Use tabu_fd2 for n <= 64 and tabu_fd at n=100.
+  - Note: step counts from wall-clock-limited runs are too noisy to compare (tabu_fd gave 9398 and 13088 steps in two
+    12 s runs).
