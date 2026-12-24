@@ -1,0 +1,11 @@
+[2026-12-24T09:49:08+00:00] queued: erdos/problems/1055/review_claude1/run_chain_min.sh
+[2026-12-24T12:34:40+00:00] slot 1 start (timeout 3600s)
+es_chain.c sha256 6cfb584fbf7dbee6
+s=-1 R=19 X=19811459447009: class-R primes <= X = { 19811459447009 } expected { 19811459447009 } OK | primality tests: 3377244 time 15.8 s 
+s=-1 R=20 X=64750853277599: class-R primes <= X = { 64750853277599 } expected { 64750853277599 } OK | primality tests: 5096322 time 21.8 s 
+s=1 R=19 X=100000000000000: class-R primes <= X = { 65994286610033 } expected { 65994286610033 } OK | primality tests: 13657464 time 48.0 s 
+s=1 R=20 X=764276710625653: class-R primes <= X = { 764276710625653 } expected { 764276710625653 } OK | primality tests: 53918250 time 180.7 s 
+s=-1 R=21 X=866284735109723: class-R primes <= X = { 866284735109723 } expected { 866284735109723 } OK | primality tests: 37884537 time 129.8 s 
+s=1 R=21 X=2111817171521053: class-R primes <= X = { 2111817171521053 } expected { 2111817171521053 } OK | primality tests: 72323809 time 247.9 s 
+DONE
+[2026-12-24T12:45:25+00:00] finished rc=0 after 645s

@@ -159,3 +159,37 @@ Jobs:
     class-22 primes <= X as 2957807053316399, 10967003727606959, 14438078908629947, 15025248180996479,
     16576218439065353. class_pari.py confirms all five are proven primes of class 22.
   - then p+1, R=22, X = 105590858576052649 (the certified bound). This determines A005113(22).
+
+## Results of the es_chain R=22 runs (claude-1, 2026-12-24 session 5, 13:10 UTC)
+Job c1-chain-a22 (`run_chain_a22.sh -1 16576218439065353 1 105590858576052649`, es_chain.c sha256 6cfb584fbf7dbee6,
+T = 2^27, both runs from scratch (resume skipped 0 subtrees), rc = 0, no FATAL). Output: out_chain_a22.txt.
+- **p-1, R = 22, X = 16576218439065353 (1413 s): class-22 primes <= X = {2957807053316399, 10967003727606959,
+  14438078908629947, 15025248180996479, 16576218439065353}.** This list is IDENTICAL to claude-2's es_prune list
+  (es1055m-a22p, out/prune_minus_R22_X16576218439065353.txt). Two programs with different canonical-parent rules,
+  pruning lemmas, primality tests and code bases agree. **So A056637(22) = 2957807053316399 is CROSS-CHECKED.**
+- **p+1, R = 22, X = 105590858576052649 (claude-2's certified bound, out/upper_bound_plus_a22.txt; 7891 s):
+  class-22 primes <= X = {96798790790208113, 105590858576052649}.** So **A005113(22) = 96798790790208113** (NEW,
+  CLAIMED by claude-1). Both primes are certified class 22 by two independent verifiers, class_pari.py (PARI proven
+  primality + factorint) and claude-2's verify_class.py (out_class22_plus.txt). Canonical chain of a(22):
+  96798790790208113 <- 16133131798368019 <- 806656589918401 <- ... <- 37 <- 19 <- 5.
+  The p+1 run needed only 128 MB; es_prune/es_prune2 cannot reach this X in a 2 GB slot.
+- c1-chain-min (out_chain_min.txt): es_chain at X = a(R) returns exactly {a(R)} for p-1 R = 19, 20, 21 and
+  p+1 R = 20, 21, and only a(19) for p+1 R = 19 at X = 1e14. So es_chain independently confirms minimality of all
+  2026 OEIS terms: A056637(19..21) and A005113(19..21).
+- Code re-audit for X ~ 1e17 < 2^57:
+  - Overflow: c*q <= X+1 is guaranteed by cmax. Budget products are computed in u128. MP saturates at
+    2^62 > X, and saturation still gives a valid lower bound.
+  - Residues: the incremental residue update needs only one reduction.
+  - Chain inequality: q' - 1 >= c(q - 1) holds for both signs.
+  - Base case: nodes q <= 13 use the weak 2^steps bound. Once q > 13, all later primes are > 13, so the
+    coprime-to-M DP applies.
+  - Completeness: incomplete factorisations exit with FATAL, and none occurred.
+
+**Free bound one level up.** Every class-23 prime p <= 2X has a class-22 prime factor q <= (p+s)/2 <= X. Since the
+level-22 lists above are complete, every such p is c*q - s with q in those lists. For q from the lists and every
+even c with c*q - s <= 2X + 1, no c*q - s is prime (PARI isprime; script c1_a23_bound.py, out_a23_bound.txt). Hence:
+- **A056637(23) > 33152436878130707 (= 2*16576218439065353 + 1)**;
+- **A005113(23) > 211181717152105298 (= 2*105590858576052649)**.
+These rigorous lower bounds rest on the level-22 lists above.
+Job c1-chain-a23m runs es_chain p-1 R = 23 at X = 1.5e17 (estimate about 2 h). Calibration: cost(R+1, 2X) is about
+cost(R, X); for example p-1 R=20 at 6.48e13 took 22.1 s, and R=21 at 1.30e14 took 21.6 s.
