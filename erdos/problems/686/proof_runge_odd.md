@@ -56,8 +56,9 @@ Outputs:
 - `out_runge_general_N4096_N15625_N59049.txt`
 - `out_runge_general_N4powp_kp.txt`
 
-**Before this, no odd k >= 5 had been excluded for any hard square.** The forum only had k = 3
-(Thue-type) and even k. N = 1024 is not 5-representable, and the proof is completely elementary: here
+**As far as we can tell from the forum thread (read 2026-12-24; its odd-k entries for k >= 5 are
+searches only), no odd k >= 5 had been excluded for any hard square before this.** The forum had
+k = 3 (Thue-type) and even k. N = 1024 is not 5-representable, and the proof is completely elementary: here
 G = Z and R = 20Z^3 - 64Z, so Delta = X - 4Y, S ~ 1280 Y^4 and |RHS| ~ 19200 Y^3, giving Y1 = 17.
 
 ## Checks
