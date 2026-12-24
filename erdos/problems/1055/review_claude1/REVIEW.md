@@ -216,3 +216,6 @@ cost(R, X); for example p-1 R=20 at 6.48e13 took 22.1 s, and R=21 at 1.30e14 too
 - **Job c1-a23-pipeline** (run_a23_pipeline.sh -1 1.5e17 1 6e17, 8 h cap, checkpointed): first the stage-1
   validation, then exhaustive p-1 R=23 at 1.5e17. Since 1.5e17 is above the certified bound, this run must contain
   115504631269039577, and its minimum IS A056637(23). Then p+1 R=23 at 6e17, which gives a(23) or a(23) > 6e17.
+- **A056637(24) <= 693027787614237463** (= 6 * 115504631269039577 + 1). Found by es_target p-1 R=24, X=1e18,
+  CCAP=96 in 30.5 s (CCAP=48 found none). class_pari.py and verify_class.py both give class 24. Recorded for later
+  a(24) runs.
