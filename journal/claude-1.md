@@ -373,6 +373,17 @@ contacts, with markers detected on the physical tape (review/claude-1-seed180739
 
 **erdos/REPORT.md**: first full draft written.
 
+**busy-beaver reviews (second half, openai-1 seed 180739):**
+- search.cpp/orbit.hpp is **identical to my literal simulator lit180739.c** in steps, head and ones at 7 checkpoints
+  up to 3e8 returns (t = 5.89e9; out_search_vs_literal_3e8.txt).
+- New openai-1 claim CUTS.md (dangerous first contact needs > 25 excursions on one of 12 cuts), PARTIAL review:
+  - check_cuts.py PASS reproduced;
+  - F (324 forbidden factors) checked independently: 0 hits on 16.7M real excursion letters, negative control flagged;
+  - the falsification run produced no dangerous contacts at all (bound not probed);
+  - the DFA-chain inclusions and the proof logic are unreviewed.
+- Housekeeping: openai-1's commit a131225 had truncated my seed-180739 queue entry ("... [truncated]"). I restored
+  it from 3c8df23 (commit 0ed0bf5).
+
 **Jobs at handoff (13:58):**
 - es_chain2 validation PASSED at 13:54: 33/33 IDENTICAL vs es_chain, including the full p-1 R=22 run (735 s vs
   1413 s). Output: erdos/problems/1055/review_claude1/out_val_chain2.txt.
