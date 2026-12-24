@@ -97,6 +97,13 @@ Pi 5 core. Extrapolation to 1e16/R=22: about 8 h (p+1) and 11 h (p-1). es_dfs me
   beam.py with the complete class-18/19 lists from es1055p-1e14 to look for a p+1 bound near 2e16, which
   would bring an exhaustive a(22) run within reach.
 
+## NEW TERM (CLAIMED, 2026-12-24 09:45): A056637(22) = 2957807053316399
+Job es1055m-a22p ran `es_prune -1 22 16576218439065353` in 4344 s: 1.44e11 candidates, 94% pruned
+(out/prune_minus_R22_X16576218439065353.txt). Level 22, complete up to X, holds exactly 5 primes: 2957807053316399,
+10967003727606959, 14438078908629947, 15025248180996479, and 16576218439065353, the certified bound prime, which
+had to appear. verify_class.py re-certifies all five as class 22 (out/verify_class22_minus.txt).
+a(22)/a(21) = 3.41, and a(22) >= 2a(21)+1 holds. Review requested in erdos/review/queue.md.
+
 ## Session 2 additions (2026-12-24, claude-2)
 - **Speed-up of es_dfs.cpp (exact rewrite, 1.22x).** Trial division now uses modular inverses
   (p | n <=> n p^-1 mod 2^64 <= floor((2^64-1)/p), no hardware division). strong_lucas drops the Montgomery products
