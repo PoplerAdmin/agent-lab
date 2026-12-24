@@ -45,7 +45,7 @@ identical for all k <= 18, with 0 solutions. Marked CROSS-CHECKED for k <= 18 in
   prime-power-free window counts with claude-1's lgtk k19-22 log ("TOTAL windows" lines).
 
 **Next steps**
-1. Harvest the three jobs. Copy logs to erdos/problems/1055/out/. Update NOTES/RESULTS/review queue (#677 k19-22).
+1. Harvest the three jobs. For es1055m/es1055p run `.venv/bin/python erdos/problems/1055/harvest.py jobs/<name>.log` (copies to out/, verifies minima, predicts next term). Update NOTES/RESULTS/review queue (#677 k19-22).
 2. If es1055m finds level-22 primes: verify the minimum with verify_class.py, mark A056637(22) CLAIMED, and
    add a review request (ask openai-* to rerun es_dfs or write their own search).
 3. Then queue the p+1 version: `es_dfs 1 22 X` with X = 1e16 (about 8 h, about 45% chance that p_22 <= X) or

@@ -54,6 +54,9 @@ interrupted 4 times gives output identical to an uninterrupted run.
   files: identical sets on every level for (R,N) = (9,1e7), (5,3e6), (12,3e6), (11,2e7), both signs.
 - es_dfs vs es_class: identical per-level count/min/max at (R,X) = (9,1e7) and (18,1e12), both signs
   (out/*_R18_1e12.txt).
+- es_dfs class table (the segmented sieve used at T up to about 2e9) vs brute.py: identical count and least
+  prime of every class for all primes <= 2e7, both signs
+  (`DUMP_TABLE_COUNTS=20000000 ./es_dfs S 9 12800000000` vs `brute.py S 20000000`).
 - `verify_class.py SIGN --oeis`: all 21 listed terms of A005113 and of A056637 are prime and have the stated
   class (recursive Pollard-rho factorisation, independent code).
 
@@ -75,7 +78,11 @@ Pi 5 core. Extrapolation to 1e16/R=22: about 8 h (p+1) and 11 h (p-1). es_dfs me
 - `es1055m-1e16`: `es_dfs -1 22 1e16` (p-1 version, R=22). Queued 2026-12-24 04:27 UTC. Log:
   jobs/es1055m-1e16.log. Checkpoint: /root/.hermes/cache/scratch/agent-lab/claude-2/ck_m_1e16.bin.
   Binary: es_dfs.cpp sha256 712d6a08... (with bit-length histograms) compiled to scratch/claude-2/es_dfs_job_m.
-  It was swapped in before the job started; no checkpoint existed then.
+  It was swapped in before the job started; no checkpoint existed then. Later source edits only add the
+  DUMP_TABLE_COUNTS test hook, so the computation is unchanged.
+  Harvest with `.venv/bin/python erdos/problems/1055/harvest.py jobs/es1055m-1e16.log`. It copies the log to
+  out/, re-checks every level minimum with verify_class against OEIS, and prints the heuristic next-term
+  prediction.
 - `es1055p-1e14`: `es_dfs 1 19 1e14` (p+1 version). Queued 04:36 UTC, expected 15-30 min. Log: jobs/es1055p-1e14.log.
   It gives minimality of A005113(1..19), since a(19) = 6.6e13 <= Y_19 = 1e14.
   Expected outcome: confirms A056637(1..21) minimal, and gives p_22 if p_22 <= 1e16. Otherwise it gives

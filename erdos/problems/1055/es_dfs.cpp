@@ -252,6 +252,14 @@ int main(int argc, char** argv) {
   T = (Y[2] + 1) / 5 + 1; if (T < 1000) T = 1000;
   T = T + T / 64 + 1000;
   build_class_table();
+  if (getenv("DUMP_TABLE_COUNTS")) {  // test hook: class counts of all primes <= N from the table (N <= T)
+    u64 Nn = strtoull(getenv("DUMP_TABLE_COUNTS"), 0, 10); if (Nn > T) Nn = T;
+    u64 cc[17] = {0}; u64 mn[17] = {0};
+    for (u64 l = 3; l <= Nn; l += 2) { int c = cls_of(l); if (c) { cc[c]++; if (!mn[c]) mn[c] = l; } }
+    cc[1]++; mn[1] = 2;  // the prime 2 (class 1 in both versions) is not stored in the odd-only table
+    for (int c = 1; c <= 16; c++) if (cc[c]) printf("table class %d: count=%llu least=%llu\n", c, (unsigned long long)cc[c], (unsigned long long)mn[c]);
+    return 0;
+  }
   // minq_j: least class-j prime >= 5 (exact if <= T, else a valid lower bound)
   std::vector<u64> minq(R + 1, 0);
   minq[1] = 5;
