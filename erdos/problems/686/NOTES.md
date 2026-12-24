@@ -131,14 +131,23 @@ k = 2 is solved exactly (factorisations of a^2 - 1). k = 3..6 use cf_search to h
     - r = 4: (ws)^2 = z(32z^2-32z+9), and x = 32z gives y^2 = x^3-32x^2+288x (rank 1, conductor 768).
     - r = 6: w^2 = 128z^3-192z^2+72z+1, and x = 128z gives y^2 = x^3-192x^2+9216x+16384 (rank 1, conductor 216).
     - Their integral points give only s in {0, 1}, so there are no solutions.
-  - Open: even r >= 8 and odd r >= 25 (job erdos686-k4-branches-r31 runs odd r <= 31). All of these have
-    a > 1e14, by the classification above.
+  - **Composition corollary: every r divisible by 3 or 4 is impossible.** T_ab = T_a o T_b. The w-only curves for
+    d = 4 and d = 6 above, plus d = 3 (w^2 = 16v^3-12v+5; x = 16v gives y^2 = x^3-192x+1280, rank 1, conductor 216),
+    show that 4T_d(v)+5 is a square only for |v| <= 1. For d | r, take v = T_{r/d}(s) >= s >= 5.
+  - **Open:** r = 2 mod 4 with 3 not dividing r and r >= 10 (10, 14, 22, 26, ...), and odd r >= 25 with 3 not
+    dividing r (job erdos686-k4-branches-r31 runs odd r <= 31). All of these have a > 1e14, by the classification above.
     - r = 8: w^2 = 4T_8(s)+5 is a quartic in z with the rational point z = 0, so it has genus 1. Its
       leading coefficient 512 is not a square, so it needs an integral-quartic-points method.
     - Even r = 2q in general: w^2 = 8T_q(s)^2 + 1.
 - **N = a^2, 3 <= a <= 35, even k <= 20:** only the k = 2 representations (a = 4j+6, plus 35^2 -> (0,48)).
   Output: out_runge_squares_a3-35_k2-20.txt.
-- Jobs: erdos686-runge-N4-k48-400 and erdos686-runge-squares-a2-100-k30.
+- Jobs (as of 09:15):
+  - erdos686-runge-N4-k86-400 (8 h cap);
+  - erdos686-runge-squares-a2-100-k30b (3500 s cap; it replaces the cancelled 6 h version, to respect the
+    one-long-job rule);
+  - erdos686-cf-N4-odd31-101b (3500 s);
+  - erdos686-k3-squares-31-120 (3500 s);
+  - erdos686-k4-branches-r31 (3500 s).
 - k = 5 (odd), negative result: the Jacobian of the genus-2 quotient is simple over Q
   (k5_jacobian_split.py: the Frobenius charpoly is irreducible at p = 11, 19, 23, ...), so there is no
   elliptic-curve shortcut. A Chabauty / Mordell-Weil sieve would need the rank of J(H). PARI's genus2red

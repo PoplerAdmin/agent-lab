@@ -10,6 +10,8 @@ are Y^2 = 4s+5 (Y = 2n+5) and w^2 = 4 T_r(s) + 5 (w = 2m+5). Product trick: V = 
    then |DV - DG(s)| >= 1 and V > 0 give DG(s) < D^2|rem(s)|, i.e. min(Q+(s), Q-(s)) < 0 with
    Q+- = DG +- D^2 rem in Z[s]. B_r is chosen with Q+- > 0 on [B_r, oo), certified by exact PARI polsturm.
    All n with s < B_r (and the integer roots of rem) are then checked exactly.
+Also r = 4, 6 (elliptic curves in z = s^2), and a COMPOSITION corollary: T_ab = T_a o T_b, and 4T_d(v)+5 = square
+forces |v| <= 1 for d = 3, 4, 6 (integral points). So every r divisible by 3 or 4 has no solution (v = T_{r/d}(s) >= 5).
 Usage: .venv/bin/python erdos/problems/686/k4_branches.py [RMAX_ODD]   (default 13; 23 takes about 40 s)"""
 import sys
 from fractions import Fraction as Fr
@@ -104,6 +106,29 @@ for r, ainv, scale in ((4, [0, -32, 0, 288, 0], 32), (6, [0, -192, 0, 9216, 1638
     for n, m in sols: check_hit(n, m)
     print(f"r={r}: E = {Er.ainvs()}, rank {Er.rank(proof=True)}, conductor {Er.conductor()}, integral x: {xs}; "
           f"solutions (n, m) with n >= 0: {sols}", flush=True)
+
+# ---- composition: T_{ab} = T_a o T_b.  For d in {3, 4, 6}, 4T_d(v)+5 = square (v any integer) forces |v| <= 1. ----
+# Then for d | r: 4T_r(s)+5 = 4T_d(v)+5 with v = T_{r/d}(s) >= s >= 5, so the branch r has no solution.
+#  d = 4: integral (v, w) -> (32v^2, 32wv) on y^2 = x^3-32x^2+288x;  d = 6: (128v^2, 128w) on y^2 = x^3-192x^2+9216x+16384;
+#  d = 3: w^2 = 16v^3-12v+5, (x, y) = (16v, 16w):  y^2 = x^3 - 192x + 1280.
+for d, ainv, xmap in ((4, [0, -32, 0, 288, 0], lambda v: 32 * v * v), (6, [0, -192, 0, 9216, 16384], lambda v: 128 * v * v),
+                      (3, [0, 0, 0, -192, 1280], lambda v: 16 * v)):
+    t = cheb_T(d); a1, a2, a3, a4, a6 = ainv
+    for v in range(-4, 5):   # identity y^2 = x^3 + a2 x^2 + a4 x + a6 with y = scale*w*(v if d == 4 else 1)
+        x = xmap(v); lhs = x**3 + a2 * x * x + a4 * x + a6
+        sc = 32 if d == 4 else (128 if d == 6 else 16)
+        assert lhs == sc**2 * (4 * ev(t, v) + 5) * (v * v if d == 4 else 1), (d, v)
+    xs = [int(P[0]) for P in EllipticCurve(QQ, ainv).integral_points(both_signs=False)]
+    def v_of(X):   # all integers v with xmap(v) = X (exact inversion)
+        if d == 3: return [X // 16] if X % 16 == 0 else []
+        c = 32 if d == 4 else 128
+        if X < 0 or X % c: return []
+        q = isqrt(X // c); return [q, -q] if q * q == X // c else []
+    vs = sorted({v for X in xs for v in v_of(X)})
+    assert all(xmap(v) in xs for v in vs)
+    assert all(abs(v) <= 1 for v in vs), (d, vs)
+    print(f"composition d={d}: integral x {xs} -> integer v with 4T_{d}(v)+5 square: {vs}; "
+          f"hence every r divisible by {d} has no solution with s >= 2", flush=True)
 
 # ---- odd r via Runge ----
 RMAX = int(sys.argv[1]) if len(sys.argv) > 1 else 13

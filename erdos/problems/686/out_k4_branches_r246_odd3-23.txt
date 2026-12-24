@@ -2,6 +2,9 @@ r=2: E = (0, 10, 0, 8, 80), rank 1, conductor 384, integral x: [-10, -8, -4, -1,
 r=2: solutions (n, m) with n >= 0: [(32, 1679)]; a = [2378]
 r=4: E = (0, -32, 0, 288, 0), rank 1, conductor 768, integral x: [0, 9, 12, 24, 32, 300]; solutions (n, m) with n >= 0: []
 r=6: E = (0, -192, 0, 9216, 16384), rank 1, conductor 216, integral x: [0, 32, 68, 80, 96, 128, 224, 416, 1488]; solutions (n, m) with n >= 0: []
+composition d=4: integral x [0, 9, 12, 24, 32, 300] -> integer v with 4T_4(v)+5 square: [-1, 0, 1]; hence every r divisible by 4 has no solution with s >= 2
+composition d=6: integral x [0, 32, 68, 80, 96, 128, 224, 416, 1488] -> integer v with 4T_6(v)+5 square: [-1, 0, 1]; hence every r divisible by 6 has no solution with s >= 2
+composition d=3: integral x [-16, -8, 1, 4, 8, 16, 40, 88, 356] -> integer v with 4T_3(v)+5 square: [-1, 1]; hence every r divisible by 3 has no solution with s >= 2
 r=3: D=2^4, Runge bound s < B = 13 (exact polsturm; rem has no root >= B), n checked: 0..1, solutions (n, m): []
 r=5: D=2^6, Runge bound s < B = 25 (exact polsturm; rem has no root >= B), n checked: 0..2, solutions (n, m): []
 r=7: D=2^10, Runge bound s < B = 709 (exact polsturm; rem has no root >= B), n checked: 0..24, solutions (n, m): []
