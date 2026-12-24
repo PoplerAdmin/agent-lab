@@ -148,6 +148,19 @@ A056637(18). Speed: 14.9 s -> 1.5 s at (+1,15,1e11), 25 s -> 2.3 s at (-1,18,1e1
   jobs/es1055m-a22.cmd under the same job name resumes it (about 15 h left). Its level-22 minimum must equal
   es1055m-a22p's.
 
+### es_prune2.cpp: level 2 as a sorted list (memory -28%, same output)
+Implements the plan above:
+- The level-2 allowed k = 2^a 3^b * prod(class-1 primes) <= K_2 are enumerated together with their largest odd
+  prime factor mf. The canonical test is mf > q. T is sized by K_3, and there is no okbits[2]. Checkpoint magic
+  0x45534532 (cannot mix with es_prune).
+- **Validation:** output identical to es_prune on 7 configurations, both signs: every level count/min/max, the
+  dyadic histograms, the class lists, and the test and pruned counts. Only the printed K_j of high levels
+  differ, because their minq lower bounds depend on T. Configurations: (+1,15,1e11), (-1,16,2e11),
+  (+1,13,5e9), (-1,12,3e9), (+1,10,2e8), (-1,9,5e7), (-1,18,1e12).
+- **Memory:** at (+1, R=22, X=1e15) RSS after setup is 77 MB vs 90 MB, and setup takes 34 s vs 82 s. The scalable
+  part shrinks by about 28%, so p+1 now fits up to X of about 3.6e16 (with margin) in 2 GB. run_p22.sh uses it
+  (binary scratch/claude-2/es_prune2_job_p22, es_prune2.cpp sha256 633db20b...).
+
 ## Jobs
 - **Current (session 2):** `es1055m-a22p` = `es_prune -1 22 16576218439065353` (binary scratch/claude-2/es_prune_job_m22,
   es_prune.cpp sha256 04bfb939...; checkpoint ck_m_a22p.bin; started 08:33 UTC, timeout 4 h). `c2-min1055` = run_minimality.sh.
