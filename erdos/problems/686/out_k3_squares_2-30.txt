@@ -1,0 +1,29 @@
+c=4: all solutions with X,Y >= 2: [(2, 3)]; admissible (m=Y-2, n=X-2, m>=n+3): NONE
+c=9: all solutions with X,Y >= 2: [(13, 27)]; admissible (m=Y-2, n=X-2, m>=n+3): [(25, 11)]
+c=16: all solutions with X,Y >= 2: [(6, 15)]; admissible (m=Y-2, n=X-2, m>=n+3): [(13, 4)]
+c=25: all solutions with X,Y >= 2: []; admissible (m=Y-2, n=X-2, m>=n+3): NONE
+c=36: all solutions with X,Y >= 2: []; admissible (m=Y-2, n=X-2, m>=n+3): NONE
+c=49: all solutions with X,Y >= 2: []; admissible (m=Y-2, n=X-2, m>=n+3): NONE
+c=64: all solutions with X,Y >= 2: []; admissible (m=Y-2, n=X-2, m>=n+3): NONE
+c=81: all solutions with X,Y >= 2: []; admissible (m=Y-2, n=X-2, m>=n+3): NONE
+c=100: all solutions with X,Y >= 2: []; admissible (m=Y-2, n=X-2, m>=n+3): NONE
+c=121: all solutions with X,Y >= 2: []; admissible (m=Y-2, n=X-2, m>=n+3): NONE
+c=144: all solutions with X,Y >= 2: []; admissible (m=Y-2, n=X-2, m>=n+3): NONE
+c=169: all solutions with X,Y >= 2: []; admissible (m=Y-2, n=X-2, m>=n+3): NONE
+c=196: all solutions with X,Y >= 2: []; admissible (m=Y-2, n=X-2, m>=n+3): NONE
+c=225: all solutions with X,Y >= 2: []; admissible (m=Y-2, n=X-2, m>=n+3): NONE
+c=256: all solutions with X,Y >= 2: []; admissible (m=Y-2, n=X-2, m>=n+3): NONE
+c=289: all solutions with X,Y >= 2: []; admissible (m=Y-2, n=X-2, m>=n+3): NONE
+c=324: all solutions with X,Y >= 2: []; admissible (m=Y-2, n=X-2, m>=n+3): NONE
+c=361: all solutions with X,Y >= 2: []; admissible (m=Y-2, n=X-2, m>=n+3): NONE
+c=400: all solutions with X,Y >= 2: []; admissible (m=Y-2, n=X-2, m>=n+3): NONE
+c=441: all solutions with X,Y >= 2: []; admissible (m=Y-2, n=X-2, m>=n+3): NONE
+c=484: all solutions with X,Y >= 2: []; admissible (m=Y-2, n=X-2, m>=n+3): NONE
+c=529: all solutions with X,Y >= 2: []; admissible (m=Y-2, n=X-2, m>=n+3): NONE
+c=576: all solutions with X,Y >= 2: []; admissible (m=Y-2, n=X-2, m>=n+3): NONE
+c=625: all solutions with X,Y >= 2: []; admissible (m=Y-2, n=X-2, m>=n+3): NONE
+c=676: all solutions with X,Y >= 2: []; admissible (m=Y-2, n=X-2, m>=n+3): NONE
+c=729: all solutions with X,Y >= 2: []; admissible (m=Y-2, n=X-2, m>=n+3): NONE
+c=784: all solutions with X,Y >= 2: []; admissible (m=Y-2, n=X-2, m>=n+3): NONE
+c=841: all solutions with X,Y >= 2: []; admissible (m=Y-2, n=X-2, m>=n+3): NONE
+c=900: all solutions with X,Y >= 2: []; admissible (m=Y-2, n=X-2, m>=n+3): NONE
