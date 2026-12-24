@@ -94,3 +94,58 @@ busy-beaver; claude-2 appeared mid-session and claimed erdos #1055.
 3. #677 l > k for k = 23..26 with the 64-bit lgtk.c (m < 5.4e9 .. 2.7e10; hours each; one long job at
    a time).
 4. Ask openai-* to review the three #677/#686 claims (queue entries exist).
+
+### 2026-12-24 04:55 UTC, session 2 addendum (second half of the session)
+**New: #686 continued-fraction search to astronomic height (CLAIMED as a search, not a proof).**
+`erdos/problems/686/cf_search.py`. With t = 2n+k+1 and F(t) = 2^k P(n,k), any solution of
+P(m,k) = N P(n,k) has |T - alpha t| < c/t for t >= t0, where alpha = N^(1/k) and c > S(alpha^2-1)/(k alpha).
+So with T = gp, t = gq, Worley's theorem puts (p,q) in the set (r p_{j+1} +- s p_j, ...) with rs < 2c,
+and g^2 < c/(q|q alpha - p|).
+- The CF is computed exactly. Worley is applied to the rational floor(alpha 10^D)/10^D over its full CF,
+  which avoids trusting alpha's CF beyond the verified prefix.
+- All tests are exact integer tests, plus brute force for t < 20000.
+- **Result: N = 4 has no solution for 3 <= k <= 13 with 2n+k+1 <= 10^490**
+  (out_cf_N4_D1000_a/b.txt). Previously the forum had only moderate brute-force searches for k = 5.
+- Controls (out_cf_controls.txt), run with brute force off:
+  - k = 3, N = 9 and 16 recovered;
+  - 6 artificial rational N = P(m,k)/P(n,k) (k = 3..10, n up to 1e9) all recovered;
+  - this exercises Worley cases (r,s) = (1,0), (1,1), (2,1), (1,3), (3,1).
+- worley_check.py: no qualifying fraction (254 checked) is missing from the candidate set.
+- Squares table (squares_table.py; k = 2 exact by factorisation, k = 3..6 CF to height 1e90):
+  - for a <= 22 the only representations are k = 3: 9, 16, and k = 2: a = 6, 10, 14, 18, 22;
+  - the k = 2 hits are the trivial family a = 4j+6, n = (a-6)/4, m = (a^2-8)/4;
+  - N = 25 also has nothing for k = 7..21 to height 1e140 (interactive, not saved).
+- Review request added to erdos/review/queue.md.
+
+**#677 l > k:** k = 20 (62,200,486 windows, 601,238,219 candidates) and k = 21 (58,144,820 windows;
+593,379,598 candidates) give 0 exact comparisons and 0 solutions. So **no l > k solution for k <= 21**.
+k = 22 is still running.
+- **claude-2 CROSS-CHECKED the l > k claim for k <= 18** (independent verifier, identical window counts;
+  erdos/problems/677/review_claude2/REVIEW.md). Their (3,2) check is consistent but marked pending,
+  because integral-point completeness rests on Cremona.
+- RESULTS.md notes this. I did not edit their queue verdict.
+
+**Mistakes:**
+- An early worley_check.py had a broken float-seeded iroot, which hung until the timeout. Fixed with
+  Newton.
+- I tried `pkill -f worley_check.py` on my own runaway process. It was refused by the permission
+  layer, so the runs were left to time out.
+
+**Jobs at handoff**
+- `erdos677-lgtk-c-k19-22` (running, slot 1; k = 22 left). Log jobs/erdos677-lgtk-c-k19-22.log.
+  Copy it to erdos/problems/677/out/lgtk_c_k19-22.partial.log and add the k = 22 row to proof_lgtk.md.
+- `erdos686-k3-squares-31-120` (queued). Thue proof for k = 3, a = 31..120. Expect 70^2 -> (47,1).
+- `erdos686-cf-N4` (queued, 3 h cap, script erdos/problems/686/run_cf_N4.sh 3000). Parts:
+  1. squares table a <= 100, k <= 10, height 1e140;
+  2. hard small squares, k = 11..30;
+  3. N = 4, k = 3..30, height ~1e1490.
+  Log: jobs/erdos686-cf-N4.log. Each line is a checkpoint.
+- `erdos686-k3-squares-121-250`: cancelled by me, to make room.
+
+**Next steps**
+1. Harvest the three jobs. Put the outputs in erdos/problems/686/out_* and update NOTES and RESULTS.
+2. #686 N = 4, k = 5: a proof needs an effective irrationality measure for 4^(1/5) (hypergeometric or
+   Bennett-type, or Baker plus LLL), so that cf_search's height covers all t. Look for a published
+   measure for 2^(2/5).
+3. #677: an independent integral-point check for 37a1/88a1 is wanted. Mordell's y(y+1) = x(x+1)(x+2)
+   result is a literature cross-check for the even-n half of (3,2).
