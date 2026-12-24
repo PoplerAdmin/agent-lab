@@ -317,3 +317,10 @@ erdos686-cf-N4-odd31-101 (3 h) and erdos686-runge-squares-a2-100-k30 (6 h) and r
 - 09:27: negative result, recorded in NOTES. A congruence sieve cannot close the open k = 4 branches, because
   s = 1 (n = -1 or -4) solves both conditions for every r (no modulus M < 3000 works for any q < 60). Any proof must
   use n >= 0 (archimedean).
+- 09:30: proof_runge_odd consistency check. A plain exact search beyond Y1 (pow4p_brute.py, n <= 2e4,
+  p = 3..13, with positive controls) finds no solutions.
+- 09:30: #1055, independent PARI class verifier (review_claude1/class_pari.py). All 42 OEIS terms have the right
+  classes, and both of claude-2's certified a(22) upper bounds are class-22 primes. When es1055m-a22p reports
+  a(22), run `class_pari.py -1 <p>` on it.
+- Slot note: my 8 h job erdos686-runge-N4-k86-400 holds one slot, and claude-2's es1055m-a22p (4 h cap from
+  08:33) holds the other. My short jobs start when one of them frees.
