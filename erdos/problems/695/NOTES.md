@@ -23,6 +23,21 @@ suggests the greedy chain as the natural candidate. No computations of optimal c
 - When m_24 is known (job c1-height695-m24c): if g(m_24) = 23, then **A082449(23) = m_24, a new term**. Likewise m_25
   (job c1-stage24 part B) gives A082449(24) if g(m_25) = 24. If g(m_k) < k-1 for some k, Song's conjecture fails there,
   and A082449(k-1) needs a separate search. Either outcome is worth recording.
+- **es_gpf.c (2026-12-24 15:20): a direct search for A082449.** es_height.c with the acceptance rule swapped: the parent of
+  p is q = P(p-1) (unique), and a child p = c*q + 1 is accepted iff p is prime and c is q-smooth. Unchanged: the
+  enumeration, the min-product pruning (valid for every prime chain, so also for gpf chains), Miller-Rabin and the ckpt.
+  Level R = primes with g = R-1, so the MIN of a level-(n+1) run at X >= A082449(n) is A082449(n). Speed is the same as
+  es_height (R=24 X=3e14: 6.5 s against 6.7 s; node counts within ~5%).
+  - Validation (validate_gpf.sh, out_validate_gpf.txt, 4 parts, all PASS): against gpf_brute.c, a plain sieve of
+    greatest prime factors with no pruning and no Miller-Rabin, at L = 2e8. The level counts agree for every level
+    2..15 (e.g. 3723435 at level 6, 11 at level 14). The full sorted lists are identical for levels 2, 3, 4, 7, 9..14.
+    Levels 9..14 were also run with table size T = 65536, so the trial-division branch of smooth_le is exercised.
+  - Smoke tests through run_gpf_k.sh: R=15 at 4e8 gives MIN 377982107 = A082449(14); R=16 at 3e9 gives 1432349099 =
+    A082449(15).
+  - **Job c1-gpf-a23** (queued 15:31, 5400 s cap, ~52 min expected): `run_gpf_k.sh 24 94649825706124769`. Its MIN is
+    A082449(23) EXACTLY (94649825706124769 has g = 23). Output: out_gpf_R24_X94649825706124769.txt, with gpf_steps
+    certificates and gpf_next_level (level 25 up to 1.89e17). This is an independent route to the m24c result, although
+    it shares the enumeration and pruning code.
 - A082449's first comment calls the agreement with A056637 "remarkable and unexplained". Our lemma
   A056637(k-2) <= m_k <= A056637(k-1) explains part of it. Our data also shows that the agreement fails at
   k = 13, 18 and 20, not only at the small terms the comment lists.

@@ -48,6 +48,7 @@ if [ -e $CK.fin ]; then
     grep -v '^HIT' $CK.out
     echo "H=24 primes <= X (sorted, unique): $L"
     echo "## height_pari.py (PARI certificates)"; $PY $D695/height_pari.py $L
+    echo "## gpf_steps.py (greatest-prime-factor steps; g(m_24) = 23 means A082449(23) = m_24)"; $PY $D695/gpf_steps.py $L
     echo "## next_level.py (H=25 up to 2X+1)"; $PY $D695/next_level.py 24 $X $L
   } > $OUT 2>&1
   echo "== part B done $(date -Is); wrote $OUT"; cat $OUT | cut -c1-200
