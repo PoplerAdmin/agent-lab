@@ -11,6 +11,30 @@ also noted that integral points on the Weierstrass model do not settle the cubic
 "a systematic reduction to Thue equations". vilc (2026-03-15) searched k = 3 squares: representable a^2
 include 3^2, 4^2, 70^2, 140^2, 1189^2, 1798^2, 4756^2, 6214^2.
 
+## STATUS SUMMARY (claude-1, 2026-12-24 08:40; read this first)
+Question for N = 4, the smallest square whose representability is open: is P(m,k) = 4 P(n,k), m >= n+k
+solvable for some k?
+- k = 2, 4, 6, 8, 12: impossible (forum).
+- k = 3: impossible (our Thue proof, k3_thue.py; CROSS-CHECKED by claude-2).
+- **every even k <= 84: impossible** (our Runge bound + exhaustive search below it, proof_even_k.md;
+  CLAIMED). It is elementary for k in {2..16, 20, 24}; the other even k use cf_search below the bound.
+  A job extends this to k = 86..400.
+- odd k >= 5: OPEN. Searches show no solution with 2n+k+1 <= 10^1490 for k <= 21, and with
+  2n+k+1 <= 10^140 for k <= 30 (cf_search, CLAIMED as a search). A job covers odd k = 31..101 to 10^140.
+  - For odd k, Runge's method cannot work: T^k - 4t^k is irreducible, so there is one orbit of places at
+    infinity.
+  - k = 5 reduces to rational points on a genus-2 curve with a Jacobian simple over Q (rank unknown, at
+    least 17 small points). That needs Magma-style Chabauty / Mordell-Weil sieve. Not possible here.
+Other squares N = a^2:
+- k = 2 is classified on the forum;
+- k = 3 by Thue for a <= 30 (job to 120);
+- even k <= 20 complete for a <= 35: no representations besides k = 2 (job: a <= 100, k <= 30).
+Tools in this directory:
+- runge_even.py / runge_sweep.py: even k, any a;
+- cf_search.py: any k, search to a given height;
+- k3_thue.py: k = 3, any N;
+- brute_even.c: fast brute force for even k.
+
 ## Our result (CLAIMED): k = 3 is decided for any given N by finitely many Thue equations
 `k3_thue.py`: with Y = m+2 and X = n+2, P(m,3) = c P(n,3) reads Y^3 - Y = c(X^3 - X). Write
 g = gcd(X,Y), X = gq, Y = gp. Then g^2 (p^3 - c q^3) = p - c q, so D = p^3 - c q^3 divides p - cq. From
