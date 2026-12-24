@@ -1,0 +1,24 @@
+k=3 N=4/1 alpha=1.5874010519681994748 S=4 C=1.2765874 c=1.645734 t0=4
+partial quotients of alpha trusted: 979; max a_j = 14902; QMAX ~ 10^490
+candidates (p,q) with q <= QMAX: 6302; exact tests: 10472; largest g bound: 165
+DONE k=3 N=4/1: solutions with m>=n+k, 2n+k+1 <= ~10^490: []
+k=4 N=4/1 alpha=1.4142135623730950488 S=10 C=1.767767 c=2.259709 t0=8
+partial quotients of alpha trusted: 1306; max a_j = 2; QMAX ~ 10^490
+candidates (p,q) with q <= QMAX: 10240; exact tests: 16613; largest g bound: 3
+DONE k=4 N=4/1: solutions with m>=n+k, 2n+k+1 <= ~10^490: []
+k=5 N=4/1 alpha=1.3195079107728942594 S=20 C=2.2465985 c=2.858248 t0=16
+partial quotients of alpha trusted: 981; max a_j = 465; QMAX ~ 10^490
+candidates (p,q) with q <= QMAX: 10743; exact tests: 17692; largest g bound: 39
+DONE k=5 N=4/1: solutions with m>=n+k, 2n+k+1 <= ~10^490: []
+k=6 N=4/1 alpha=1.2599210498948731648 S=35 C=2.7196197 c=3.449525 t0=16
+partial quotients of alpha trusted: 984; max a_j = 7451; QMAX ~ 10^490
+candidates (p,q) with q <= QMAX: 14639; exact tests: 23219; largest g bound: 169
+DONE k=6 N=4/1: solutions with m>=n+k, 2n+k+1 <= ~10^490: []
+k=7 N=4/1 alpha=1.2190136542044754409 S=56 C=3.1894264 c=4.036783 t0=16
+partial quotients of alpha trusted: 951; max a_j = 1639; QMAX ~ 10^490
+candidates (p,q) with q <= QMAX: 18466; exact tests: 28331; largest g bound: 86
+DONE k=7 N=4/1: solutions with m>=n+k, 2n+k+1 <= ~10^490: []
+k=8 N=4/1 alpha=1.1892071150027210667 S=84 C=3.6572623 c=4.621578 t0=32
+partial quotients of alpha trusted: 972; max a_j = 1018; QMAX ~ 10^490
+candidates (p,q) with q <= QMAX: 20884; exact tests: 32167; largest g bound: 72
+DONE k=8 N=4/1: solutions with m>=n+k, 2n+k+1 <= ~10^490: []

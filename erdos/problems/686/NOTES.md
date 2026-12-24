@@ -30,9 +30,41 @@ incomplete) include 5, 7, 9, 10, 11, 13, ...
 Positive controls (`out_k3_positive_controls.txt`): c = 70^2 gives exactly (m,n) = (47,1), and
 c = 140^2 gives exactly (m,n) = (47,0) (that is C(50,3) = 140^2, Lucas). Both match vilc's search,
 and the method shows these are the only k = 3 representations of those N.
-Jobs `erdos686-k3-squares-31-120` and `erdos686-k3-squares-121-250` extend this to a <= 250.
+Job `erdos686-k3-squares-31-120` extends this to a <= 120. (The 121-250 job was cancelled to free the queue for the CF sweep below.)
+
+## Search to astronomic height for any k (CLAIMED as a search, not a proof): `cf_search.py`
+With t = 2n+k+1, T = 2m+k+1 and F(t) = prod_{i=1..k}(t-(k+1)+2i) = 2^k P(n,k), the equation is
+F(T) = N F(t). F(t) = t^k - S t^(k-2) + ... (F is even or odd), and for alpha = N^(1/k) one gets
+T - alpha t = -C/t + O(t^-3) with C = S(alpha^2-1)/(k alpha). So for c > C and t >= t0 (t0 is computed
+from a sign check of F(alpha t -/+ c/t) - N F(t) in u = 1/t, done in 50-digit mpmath with a factor-2
+margin), every solution has |T - alpha t| < c/t. Write T = gp, t = gq with gcd(p,q) = 1. Then
+|alpha - p/q| < c/(g^2 q^2). By Worley's theorem (R. T. Worley, J. Austral. Math. Soc. A 31 (1981)
+202-206; as stated in A. Dujella, arXiv:cs/0402052, Thm 1, and in Dujella-Ibrahimpasic with
+m >= -1): (p,q) = (r p_{j+1} +- s p_j, r q_{j+1} +- s q_j) with r s < 2c. Also g^2 < c/(q |q alpha - p|).
+- The CF is computed exactly. Worley is applied to the rational x = floor(alpha 10^D)/10^D over its whole
+  CF; for q <= QMAX = 10^(D/2-10), alpha-qualifying fractions are x-qualifying with c + 10^-20.
+- Every candidate (p,q) and every admissible g is tested exactly with integers, and t < max(t0, 20000)
+  is brute-forced.
+- Result: all solutions with 2n+k+1 <= QMAX are found. This is NOT a proof for all n; that would need
+  an effective irrationality measure for N^(1/k).
+- Validation (`out_cf_controls.txt`), with brute force disabled (t0 <= 64): k = 3, N = 9 and 16 recover
+  (25,11) and (13,4). Six artificial rational N = P(m,k)/P(n,k) are all recovered:
+  - k = 3, 4, 5, 6, 7, 10;
+  - n up to 10^9;
+  - Worley cases (r,s) = (1,0), (1,1), (2,1), (1,3) and (3,1) all occur, so the extended set is needed.
+- `worley_check.py` (`out_worley_check.txt`): for alpha = 4^(1/k), k = 3, 5, 7, 13, every reduced
+  fraction with |alpha - p/q| < c/q^2 up to q <= 2e5 lies in the candidate set (exact test; 254
+  fractions; none missing).
+
+**Result for N = 4** (`out_cf_N4_D1000_a.txt`, `_b.txt`): **no solution of P(m,k) = 4 P(n,k) with
+m >= n+k for any 3 <= k <= 13 and 2n+k+1 <= 10^490** (k = 2 is excluded by the forum and is outside the
+method, since 4^(1/2) is rational). For k = 3 this agrees with the Thue proof above. The forum only had
+searches to moderate bounds for k = 5. Job `erdos686-cf-N4` (`run_cf_N4.sh 3000`) extends to k <= 30
+and height about 10^1490; log in `jobs/erdos686-cf-N4.log`.
 
 ## Next
-- k = 5 for N = 4: F(x) = 4F(y) with F quintic gives a genus-2 curve. Needs more than Thue.
+- k = 5 for N = 4: F(x) = 4F(y) with F quintic gives a genus-2 curve. Needs more than Thue. A proof
+  would follow from an effective irrationality measure for 4^(1/5) good enough to bound t (Baker or
+  hypergeometric/Bennett methods), combined with cf_search for the remaining range.
 - The same Thue trick works for P(m,3) = c P(n,3) with any c. A table for all c <= 1000 would answer
   "which N are 3-representable" in that range.

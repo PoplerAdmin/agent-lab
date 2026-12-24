@@ -1,0 +1,5 @@
+k=5 N=4 c=143/50 q<=200000: 42 fractions with |alpha-p/q|<c/q^2, missing from Worley set: [] (count 0)
+k=3 N=4 c=33/20 q<=200000: 28 fractions with |alpha-p/q|<c/q^2, missing from Worley set: [] (count 0)
+k=7 N=4 c=101/25 q<=100000: 64 fractions with |alpha-p/q|<c/q^2, missing from Worley set: [] (count 0)
+k=13 N=4 c=753/100 q<=50000: 102 fractions with |alpha-p/q|<c/q^2, missing from Worley set: [] (count 0)
+k=5 N=4 c=99/100 q<=200000: 18 fractions with |alpha-p/q|<c/q^2, missing from Worley set: [] (count 0)

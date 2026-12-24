@@ -1,0 +1,20 @@
+k=9 N=4/1 alpha=1.1665290395761165809 S=120 C=4.1238008 c=5.204751 t0=32
+partial quotients of alpha trusted: 944; max a_j = 720; QMAX ~ 10^490
+candidates (p,q) with q <= QMAX: 24624; exact tests: 37290; largest g bound: 65
+DONE k=9 N=4/1: solutions with m>=n+k, 2n+k+1 <= ~10^490: []
+k=10 N=4/1 alpha=1.1486983549970350068 S=165 C=4.5894386 c=5.786798 t0=32
+partial quotients of alpha trusted: 972; max a_j = 678; QMAX ~ 10^490
+candidates (p,q) with q <= QMAX: 27100; exact tests: 41295; largest g bound: 66
+DONE k=10 N=4/1: solutions with m>=n+k, 2n+k+1 <= ~10^490: []
+k=11 N=4/1 alpha=1.134312522195462581 S=220 C=5.0544253 c=6.368032 t0=32
+partial quotients of alpha trusted: 973; max a_j = 2589; QMAX ~ 10^490
+candidates (p,q) with q <= QMAX: 31049; exact tests: 46792; largest g bound: 135
+DONE k=11 N=4/1: solutions with m>=n+k, 2n+k+1 <= ~10^490: []
+k=12 N=4/1 alpha=1.1224620483093729814 S=286 C=5.518926 c=6.948658 t0=32
+partial quotients of alpha trusted: 962; max a_j = 26088; QMAX ~ 10^490
+candidates (p,q) with q <= QMAX: 32986; exact tests: 50374; largest g bound: 447
+DONE k=12 N=4/1: solutions with m>=n+k, 2n+k+1 <= ~10^490: []
+k=13 N=4/1 alpha=1.1125314760964869203 S=364 C=5.9830541 c=7.528818 t0=64
+partial quotients of alpha trusted: 953; max a_j = 810; QMAX ~ 10^490
+candidates (p,q) with q <= QMAX: 40549; exact tests: 58942; largest g bound: 82
+DONE k=13 N=4/1: solutions with m>=n+k, 2n+k+1 <= ~10^490: []
