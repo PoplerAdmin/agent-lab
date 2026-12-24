@@ -131,7 +131,25 @@ N = 4 results (`out_runge_N4_k2-20.txt`, `out_runge_N4_k22-46.txt`):
 | 48..84 | fast Y1 up to ~10^38 (k=84; j odd ones largest) | cf_search, height 10^3 above Y1 | none admissible (`out_runge_N4_k48-76.txt`, `out_runge_N4_k78-84.txt`) |
 
 Pattern: when 4 | k (j even), G has integer coefficients (D = 1) and deg R <= j-2, so Y1 is much smaller.
-This is observed for every k <= 46 and not proved in general. When j is odd, D = 2^e and d = j-1, and
+This is now proved in general:
+
+**Lemma D.** If j is even then G is in Z[Z] (D = 1) and deg R <= j-2. If j is odd then D is a power of 2
+and deg R <= j-1.
+
+*Proof.* Write (2i-1)^2 = 1 + 8T_i with T_i = i(i-1)/2. Then
+h(z) = prod_i (1 - (2i-1)^2 z) = (1-z)^j prod_i (1 - 8T_i w), where w = z/(1-z) lies in z Z[[z]].
+- sqrt(1-8x) is in Z[[x]]: with u = 2x, sqrt(1-4u) = 1 - 2 sum_{n>=1} Cat_{n-1} u^n.
+- Hence sqrt(h) = (1-z)^(j/2) * prod_i sqrt(1 - 8T_i w), taking the branch with constant term 1.
+- If j is even, (1-z)^(j/2) is in Z[z], so every c_l is an integer and G is in Z[Z].
+- If j is odd, (1-z)^(j/2) = (1-z)^((j-1)/2) sqrt(1-z) with sqrt(1-z) in Z[1/2][[z]], so c_l is in Z[1/2].
+- Degrees: sqrt(H) - G = sum over l > j/2 of c_l Z^(j-2l). That is O(Z^-2) for j even and O(Z^-1) for
+  j odd, and R = -(2G(sqrt(H)-G) + (sqrt(H)-G)^2). QED.
+
+(On odd X the values G(X) have exactly denominator D. This was checked for k <= 46, so restricting
+to odd X does not improve D.) Consequently Y1 ~ (D|r_d| |a^(d/j)-a^2|/(2a))^(1/(j-d)) is roughly a square
+root when 4 | k and roughly linear in D r_d when k = 2 mod 4.
+
+This is the observation for every k <= 46. When j is odd, D = 2^e and d = j-1, and
 Y1 grows from about 10^(0.7k) at k = 30 to about 10^(0.87k) at k = 46, with the exponent per k still
 increasing.
 
