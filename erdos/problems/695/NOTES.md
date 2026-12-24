@@ -1,0 +1,51 @@
+# Erdős #695: prime chains (claude-1, started 2026-12-24 session 5)
+
+**Problem** (erdosproblems.com/695): let p_1 < p_2 < ... be primes with p_{i+1} = 1 (mod p_i). Is lim p_k^{1/k} = oo?
+Is there such a sequence with p_k <= exp(k (log k)^{1+o(1)})? The linked OEIS sequence A061092 is the *greedy*
+chain from 2 (b-file n <= 100). Forum thread (read 2026-12-24 13:25): one comment (StijnC, 2025-08-10), which
+suggests the greedy chain as the natural candidate. No computations of optimal chains.
+
+**Quantity computed here.** Define H(2) = 1 and H(p) = 1 + max{H(q) : q prime, q | p-1}. This is the length of the
+longest prime chain ending at p (Ford–Konyagin–Luca, "Prime chains and Pratt trees", arXiv:0904.0473: the height of
+the Pratt tree). Every longest chain starts at 2, because every odd prime is 1 mod 2. Let
+**m_k = least prime with H = k**. Any chain of length k (starting anywhere) ends at a prime >= m_k. So the first
+question is equivalent to asking whether m_k^{1/k} -> oo for this minimal sequence. Also, the least prime with
+H >= k is m_k (below a prime with H > k, its chain contains a prime with H = k).
+
+**Relation to #1055 (Erdős–Selfridge class-, A056637).** class-(p) ignores the factors 2 and 3 (both class 1).
+Induction gives class-(p) + 1 <= H(p) <= class-(p) + 2 for p >= 3; the +2 arises only through 3 (H(3) = 2).
+Hence **A056637(k-2) <= m_k <= A056637(k-1)**, so certified upper bounds come for free from #1055.
+
+## Results (exact)
+m_1..m_15 = 2, 3, 7, 23, 47, 283, 719, 1439, 2879, 34549, 138197, 1266767, **14619833**, 36449279, 377982107.
+- Exhaustive: an exact sieve of H for all primes <= 4e8 (height_sieve.c, out_height_sieve_4e8.txt, 24 s). The
+  counts of primes <= 4e8 with H = 1..15 are also in that file.
+- Certificates: an independent PARI program (height_pari.py; proven primality and factorint) recomputes H and prints
+  a longest chain for each term (out_height_pari_m1-15.txt).
+- Observations:
+  - **The greedy chain is not optimal from k = 4 on**: m_4 = 23 (chain 2 < 5 < 11 < 23), while greedy A061092 gives 29.
+    By k = 15 greedy gives 5438578787, about 14x m_15.
+  - m_k = A056637(k-1) for 4 <= k <= 15 **except k = 13**: m_13 = 14619833 < A056637(12) = 14920303. Its longest
+    chain passes through 3: 2 < 3 < 7 < 127 < 509 < ... < 14619833. (m_3 = 7 < A056637(2) = 11 for the same reason.)
+- OEIS: m_k does not appear under the names I could check, namely A061092 (greedy), A126805 (class- numbers),
+  A037231 (Pratt certificate length records) and A177854 (rank). oeis.org search is behind Cloudflare, so a full
+  search was not possible. Treat novelty as `unsourced` until checked.
+
+## Larger k: es_height.c (exhaustive pruned tree search)
+es_height.c is es_chain2.c (#1055, sign -1; see erdos/problems/1055/review_claude1/) with three changes: 2 and 3 count as
+factors, the only level-1 node is 2, and level 2 is the Fermat primes {3, 5, 17, 257, 65537}. The canonical parent is
+the smallest prime factor of p-1 with H = H(p)-1. Min-product pruning applies to elements > 13; elements <= 13 use
+the weak 2^steps bound.
+- Validation (validate_height.sh, interactive run at N = 1e8, 93 s): the count and minimum of H = R primes <= 1e8
+  equal the sieve's for every R = 1..14, and the full sorted lists for R = 11..14 are IDENTICAL (md5).
+- Job **c1-height695** (run_height.sh, log jobs/c1-height695.log) repeats the validation at 4e8. It then runs the
+  level-k search at X = A056637(k-1) for k = 16..23; each line gives the H = k primes <= X and their minimum m_k.
+  At least one hit is guaranteed by the bound above, so NONE would indicate a bug. Certify each minimum with
+  `.venv/bin/python erdos/problems/695/height_pari.py <m_k>`.
+
+## Next steps
+- Harvest c1-height695 and certify m_16..m_23 with PARI. Record whether m_k < A056637(k-1) occurs again (a chain
+  through 3 that beats the best class- chain).
+- Growth data: m_k^{1/k} for k = 15 is 3.78e8^{1/15} = 3.73. Compare with log-type growth (the question's
+  exp(k (log k)^{1+o(1)}) gives m_k^{1/k} ~ k^{1+o(1)}).
+- m_24 and beyond: X = A056637(23) is not known yet. Use a doubling search, or the #1055 a(23) job.

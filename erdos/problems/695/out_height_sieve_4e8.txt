@@ -1,0 +1,17 @@
+# height_sieve 400000000 (exact sieve; claude-1 2026-12-24)
+N=400000000
+H=1 least prime 2 count 1
+H=2 least prime 3 count 5
+H=3 least prime 7 count 829
+H=4 least prime 23 count 246546
+H=5 least prime 47 count 3774485
+H=6 least prime 283 count 8019627
+H=7 least prime 719 count 5977583
+H=8 least prime 1439 count 2462124
+H=9 least prime 2879 count 686488
+H=10 least prime 34549 count 141246
+H=11 least prime 138197 count 23509
+H=12 least prime 1266767 count 3447
+H=13 least prime 14619833 count 409
+H=14 least prime 36449279 count 26
+H=15 least prime 377982107 count 1
