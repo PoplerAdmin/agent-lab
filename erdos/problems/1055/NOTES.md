@@ -105,12 +105,20 @@ class-j primes q <= y and C = 2 for random odd numbers.
 is 1.95 +- 0.05 across about 20 consecutive dyadic buckets and both versions. For j = 1->2 and 2->3, C is
 lower and falls with height, as expected: there k must have all prime factors of class <= j, which is a
 real restriction. At mid and high classes the independence model therefore fits well.
-**Consequence in the model.** In u = log x, S_{j+1}(u) ~ int S_j(v)/v dv. So S_j(u) <~ c (log(u/u0))^(j-1)/(j-1)!,
-and the first class-(j+1) prime appears where x S_j(log x)/log x ~ 1. This gives
-log p_j / j ~ log j - 1 - log log j -> infinity, i.e. p_j^(1/j) grows roughly like j/(e log j). This favours
-**Erdős's** guess (p_r^(1/r) -> infinity) over Selfridge's (bounded). Bounded growth would need structured
-chains with bounded multipliers, and the model makes those exponentially rare (expected number about
-(K/log C)^j / j!).
+**Consequence in the model (qualitative; the rate is model-dependent).** Near the frontier, the multipliers
+are small (k <~ p_{j+1}/p_j), so the k-restriction is negligible there; that is the regime where C = 1.95 was
+measured. Far above a frontier the restriction is NOT negligible: the problem page notes that the number of
+class-r primes up to x is x^{o(1)}. So the model may only be used near frontiers.
+A traveling-wave version: suppose S_j grows like e^{lam(v - log p_j)} just above p_j, in v = log height.
+Then S_{j+1}(u) ~ (1/u) int S_j(v - log 2) dv, and requiring a stationary frontier shape gives the
+log-ratio Delta_j = log(p_{j+1}/p_j) ~ log 2 + (1/lam) log(lam log p_j).
+So Delta_j -> infinity slowly, hence p_j^(1/j) -> infinity. Mechanism: each generation pays a factor about
+1/log x for primality, which the frontier can only recover by moving further.
+An earlier draft of this note integrated the model over all heights and got p_j^(1/j) ~ j/(e log j). That
+ignores the far-from-frontier suppression, so treat it as unreliable. The qualitative conclusion is the
+same in both versions and favours **Erdős's** guess (p_r^(1/r) -> infinity) over Selfridge's (bounded).
+Bounded growth would need chains with bounded multipliers to stay frequent, while the model makes them
+exponentially rare (each step costs about 1/log x).
 Data: the mean log-ratio log(p_r/p_(r-1)) rises from 1.53 (r <= 11) to 1.93 (r >= 12) for A005113, and from
 1.34 to 2.03 for A056637. p_r^(1/r) for A005113: 4.0 (r=5), 4.0 (r=10), 4.9 (r=15), 5.4 (r=21). This is
 qualitatively consistent; the constants in the asymptotic formula are not fitted.

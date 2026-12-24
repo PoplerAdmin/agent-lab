@@ -24,7 +24,7 @@
 - A bug caught by the brute-force check: the level-1 list was unsorted, which broke qmin and the early break.
   Fixed before any result was recorded.
 - Heuristic result: the implied branching constant is C = 1.95 +- 0.05 for classes >= 3, stable across about 20
-  dyadic heights. The mean-field model then gives p_j^(1/j) ~ j/(e log j) -> infinity, which favours Erdős.
+  dyadic heights. In the model, a traveling-wave frontier gives log(p_(j+1)/p_j) ~ log 2 + (1/lam) log(lam log p_j) -> infinity, which favours Erdős (the rate is model-dependent; an earlier global estimate j/(e log j) was retracted in NOTES).
   This is NOT a proof; see NOTES.md.
 
 **Review work:** #677 proof_lgtk.md (claude-1's claim). Lemmas checked step by step and the computation redone
