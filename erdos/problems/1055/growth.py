@@ -10,7 +10,7 @@
    bucket. A roughly constant C means the branching picture is self-consistent. In that case p_{r+1}
    solves C x S_r(x/2) / (2 log x) ~ 1, so p_{r+1}/p_r grows like log p_r, which favours Erdős
    (p_r^(1/r) -> infinity).
-Usage: growth.py [es_dfs_output.txt ...]
+Usage: growth.py [es_dfs_output.txt ...] | --lambda LOG... | --predict LOG R [X]
 """
 import sys, re, math
 sys.path.insert(0, __import__('os').path.dirname(__file__))
@@ -64,7 +64,30 @@ def predict_next(qs, C=1.95, X=None):
         out += f"; P(p_(r+1) <= {X:.2e}) ~ {1 - math.exp(-E(X)):.2f}"
     print(out)
 
+def frontier_lambda(path):
+    """Frontier growth exponent: for each level j >= 3, least-squares slope of log2(count) over the 5 complete
+    dyadic buckets starting at the first bucket with >= 5 primes, minus 1 (N_j(x) ~ x^(1+lam))."""
+    txt = open(path).read()
+    Y = {int(m.group(1)): int(m.group(2)) for m in re.finditer(r'^level +(\d+) Y=(\d+)', txt, re.M)}
+    H = {int(m.group(1)): list(map(int, m.group(2).split())) for m in re.finditer(r'^bits +(\d+):(.*)$', txt, re.M)}
+    lams = []
+    for j in sorted(H):
+        if j < 3: continue
+        comp = [(b, c) for b, c in enumerate(H[j]) if (1 << (b + 1)) - 1 <= Y[j]]
+        idx = [i for i, (b, c) in enumerate(comp) if c >= 5]
+        if not idx or idx[0] + 4 >= len(comp): continue
+        w = comp[idx[0]:idx[0] + 5]
+        xs = [b for b, c in w]; ys = [math.log2(c) for b, c in w]; n = len(xs); mx = sum(xs) / n; my = sum(ys) / n
+        lams.append((j, sum((x - mx) * (y - my) for x, y in zip(xs, ys)) / sum((x - mx) ** 2 for x in xs) - 1))
+    print(path, "frontier lambda:", " ".join(f"j{j}:{l:.2f}" for j, l in lams), " mean %.2f" % (sum(l for _, l in lams) / len(lams)))
+    for lam in (0.3, 0.4, 0.5):
+        print(f"  lam={lam}: predicted Delta at log p = 7, 14, 25, 35:",
+              " ".join(f"{(math.log(lam * u) + lam * math.log(2)) / (1 + lam):.2f}" for u in (7, 14, 25, 35)))
+
 if __name__ == '__main__':
+    if len(sys.argv) > 2 and sys.argv[1] == '--lambda':
+        for p in sys.argv[2:]: frontier_lambda(p)
+        sys.exit(0)
     if len(sys.argv) > 2 and sys.argv[1] == '--predict':
         # growth.py --predict LOG R  : uses the 'class R prime' lines of an es_dfs log (complete up to Y_R)
         txt = open(sys.argv[2]).read(); R = int(sys.argv[3])

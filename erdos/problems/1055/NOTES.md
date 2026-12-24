@@ -123,7 +123,7 @@ normalised so that N_j(p_j) ~ 1. Equivalently S_j(y) ~ ((1+lam)/lam) e^{lam(v - 
 v = log y. The branching density S_j(x/2)/log x gives
 N_{j+1}(x) ~ (x/p_j)^(1+lam) 2^(-lam) / (lam log x). Setting N_{j+1}(p_{j+1}) = 1 gives
     **Delta_j := log(p_{j+1}/p_j) ~ [log(lam log p_j) + lam log 2] / (1 + lam).**
-Measured frontier exponent (5 dyadic buckets after the first bucket with >= 5 primes, levels j >= 5): lam about
+Measured frontier exponent (`growth.py --lambda out/*_hist.txt`; 5 dyadic buckets after the first bucket with >= 5 primes, levels j >= 5): lam about
 0.3-0.5 (mean 0.31 for p+1, 0.24 for p-1 over j = 3..15; lower at j = 3, 4, where k is restricted).
 With lam in 0.3-0.5 the prediction is Delta = 1.26-1.53 at log p = 14, 1.71-1.91 at log p = 25, and
 1.97-2.14 at log p = 35. Observed mean Delta: 1.53 (p+1) / 1.34 (p-1) for r <= 11, and 1.93 / 2.03 for
