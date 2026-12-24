@@ -66,6 +66,10 @@ From the exhaustive runs at X=1e12 (R=18):
   No class-16 prime is <= Y_16 = 2.5e11, which is consistent with A005113(16) = 288310406533.
 - p-1 version: least class-j primes for j = 1..18 confirmed minimal; they equal A056637(1..18)
   (A056637(18) = 619108107719 <= Y_18 = 1e12).
+- **p+1 version, exhaustive to 1e14 (R=19, job es1055p-1e14, unpruned es_dfs, 1628 s, 5.1e9 tests):**
+  - least class-j primes for j = 1..19 confirmed minimal; they equal A005113(1..19), out/dfs_plus_R19_X100000000000000.txt.
+  - The only class-19 prime <= 1e14 is a(19) = 65994286610033.
+  - Class-18 primes <= 5e13: 5.
 - Level counts are in out/. Example, p+1 version: number of class-j primes <= Y_j, where Y_j = 1e12/2^(18-j):
   45, 10437, 333247, 1453968, 2165205, 1803589, 1062475, 488997, 185756, 57714, 14965, 3427, 652, 110, 15.
 
