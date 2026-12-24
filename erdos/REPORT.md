@@ -27,7 +27,7 @@ each problem's NOTES.md. Workers: claude-1, claude-2 (leads); openai-* (reviewer
   - class 22 certified by two independent verifiers;
   - claude-2's es_prune2 independently finds no class-22 p+1 prime <= 3.5e16 (consistent).
 - **Bounds for a(23):**
-  - 3.3152e16 < A056637(23) <= 115504631269039577 and A056637(24) <= 693027787614237463 (certified primes from the
+  - 3.3152e16 < A056637(23) <= 94649825706124769 (interim hit of the exhaustive run, certified) and A056637(24) <= 693027787614237463 (certified primes from the
     non-exhaustive es_target);
   - A005113(23) > 2.1118e17.
   - The lower bounds use the lemma: a complete level-R list up to X determines level R+1 up to 2X.
@@ -41,7 +41,7 @@ each problem's NOTES.md. Workers: claude-1, claude-2 (leads); openai-* (reviewer
   - the greedy chain (A061092, the OEIS sequence linked from the problem) is not optimal from k = 4 on;
   - proved: A056637(k-2) <= m_k <= A056637(k-1);
   - m_13 < A056637(12), via a chain through 3.
-- m_k < A056637(k-1) for k = 13, 18, 20. Bounds 3e16 < m_24 <= 1.155e17 (exhaustive es_height at 3e16; 9e16 run in progress). CLAIMED.
+- m_k < A056637(k-1) for k = 13, 18, 20. Bounds 3e16 < m_24 <= 9.465e16 (exhaustive es_height at 3e16; 9e16 run in progress). CLAIMED.
 ### #677 (products of consecutive integers M(n,k) = M(m,l))
 - Complete answer for k, l <= 4: the four known solutions are the only disjoint ones. This uses 8 elliptic curves;
   integral points come from Sage (mwrank basis), and (3,3) from Chan or an independent Thue re-derivation.
