@@ -114,6 +114,11 @@ k = 2 is solved exactly (factorisations of a^2 - 1). k = 3..6 use cf_search to h
 - Side observation (k = 4): a k = 4 representation is x^2 - P(n,4) a^2 = 1 (Pell, fundamental solution
   (n^2+5n+5, 1)) with 4x+5 a square. The r = 2 branch gives n = 32, m = 1679, a = 2378 (a = 2 mod 4, so
   that N is already 2-representable). No other branch r <= 8 has n < 3e5.
+  **Complete classification for a <= 10^14** (k4_classify.py): Runge with G = Z^2 - 5, D = 1 gives
+  (2n+5)^2 < 16a + 5, so only n < 2e7 is needed, and each n is a finite Pell scan. The only 4-representable
+  square a^2 with a <= 10^14 is a = 2378 (n = 32, m = 1679, r = 2). Outputs: out_k4_classify_A1e12.txt
+  (2.8 s) and out_k4_classify_A1e14.txt (28 s). The r = 2 branch is a genus-1 curve
+  (2w^2 = Y^4 - 10Y^2 + 27, with Y = 2n+5), so it is finite but not yet fully solved; r >= 3 is genus >= 2.
 - **N = a^2, 3 <= a <= 35, even k <= 20:** only the k = 2 representations (a = 4j+6, plus 35^2 -> (0,48)).
   Output: out_runge_squares_a3-35_k2-20.txt.
 - Jobs: erdos686-runge-N4-k48-400 and erdos686-runge-squares-a2-100-k30.

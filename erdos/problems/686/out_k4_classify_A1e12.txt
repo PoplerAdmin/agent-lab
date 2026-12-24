@@ -1,0 +1,2 @@
+A=1000000000000: scanned n <= 1999998; 4-representable squares a^2 with a <= A: [(2378, 32, 1679, 2)]
+all hits verified exactly
