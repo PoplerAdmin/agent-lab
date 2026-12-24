@@ -102,3 +102,11 @@ Symmetry helps a lot, but a plain tabu search stays far below AE.
   jobs/c1-59-n100.log and search/out_n100_seeded_G*_s*.txt (written only if a valid set of size >= 165 is found).
 - Next idea (not done): a fundamental-domain variant (new file) that keeps conflict counts only for orbit
   representatives. That gives 4x less memory and update work at G=4, so longer effective runs per CPU-hour.
+- **search/tabu_fd.c** (19:20 UTC): tabu_sym.c with a fundamental-domain count table. It forces centred axes, and S is always
+  a union of orbits, so per-cell data is orbit-invariant and the 196 MB N x D byte table becomes NO x D (49 MB at n=100, G=4).
+  The row of a non-representative point while its orbit is being moved = the representative's pre-move row +/- intra-orbit
+  pairs. **Checked**: compiled with -DSTEPLIMIT (3rd argument = step budget) against a step-limited copy of tabu_sym.c, giving
+  identical FOUND/END lines and identical output files for (n, G, steps) = (16,4,20k), (27,4,20k), (32,2,15k), (20,1,15k),
+  (33,4,15k), so both even and odd n. Speed (12 s CPU): n=100 G=4 AE-seeded 2066 -> 9398 steps (4.5x); n=64 G=2 12483 -> 26949
+  steps (2.2x). Job c1-59-n100 now compiles tabu_fd.c (switched before it started), so tabu_sym.c is free to edit;
+  **don't edit tabu_fd.c until c1-59-n100 has run.**
