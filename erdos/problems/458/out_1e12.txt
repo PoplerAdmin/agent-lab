@@ -1,0 +1,10 @@
+selftest ok: reduction matches brute-force lcm for all p_{k+1} <= 3000
+N=1000000000000: 80070 prime powers q^a<=N with a>=2
+gaps containing >=1 prime power: 80065; containing >=2: 5
+max (product of bases)/p_k = 0.857143 at p_k=7, powers=[(8, 2), (9, 3)]
+COUNTEREXAMPLES: none
+  ratio 0.857143  p_k=7  [(8, 2), (9, 3)]
+  ratio 0.652174  p_k=23  [(25, 5), (27, 3)]
+  ratio 0.486726  p_k=113  [(121, 11), (125, 5)]
+  ratio 0.017898  p_k=2179  [(2187, 3), (2197, 13)]
+  ratio 0.011054  p_k=32749  [(32761, 181), (32768, 2)]
