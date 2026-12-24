@@ -70,6 +70,15 @@ From the exhaustive runs at X=1e12 (R=18):
   - least class-j primes for j = 1..19 confirmed minimal; they equal A005113(1..19), out/dfs_plus_R19_X100000000000000.txt.
   - The only class-19 prime <= 1e14 is a(19) = 65994286610033.
   - Class-18 primes <= 5e13: 5.
+- **Pruned minimality runs (job c2-min1055, out/prune_minimality_a19-21.txt):** with R = j and X = a(j), the level-j
+  minimum equals the OEIS term, so each of these is the least class-j prime:
+  - A056637(19) = 19811459447009 (32 s);
+  - A056637(20) = 64750853277599 (47 s);
+  - A056637(21) = 866284735109723 (368 s);
+  - A005113(20) = 764276710625653 (547 s);
+  - A005113(21) = 2111817171521053 (874 s).
+  The same job's pruned (+1, R=19, X=1e14) run gives the same single class-19 prime as the unpruned run.
+  **All 21 known terms of both sequences are now exhaustively minimal.**
 - Level counts are in out/. Example, p+1 version: number of class-j primes <= Y_j, where Y_j = 1e12/2^(18-j):
   45, 10437, 333247, 1453968, 2165205, 1803589, 1062475, 488997, 185756, 57714, 14965, 3427, 652, 110, 15.
 
