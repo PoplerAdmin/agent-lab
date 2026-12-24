@@ -245,3 +245,13 @@ one hazardous 01 offset per U. No gap found.
 **Verdict: CROSS-CHECKED** (claims as stated: a reduction plus two obstructions, not a decision; the 001/0001
 profiles are excluded). Same caveat on letter conventions as for CUTS.md. Cross-family (Claude vs GPT). No code
 shared with openai-1's checkers.
+
+**Addendum 19:55: 001/0001 profiles are now checked too.** fp_ray.cpp got two more goals on the same ray:
+- 001: state D with cells p-1..p-3 = 1, 0, 0;
+- 0001: state E with cell p-2 = 0 (its nearest bit is 0 automatically, because only D1 -> 0RE enters E).
+My values from p=7 equal openai-1's ray_weights.py output exactly at k = 9, 10 and 12 (out_fp_ray_profiles.txt):
+- k=12, 001: 761 1049 1389 1505;
+- k=12, 0001: 101 181 517 633 969;
+- my sequences continue with constant two-step increments of 452 (k=12), 336 (k=10) and 332 (k=9), as claimed.
+The 01 lines match as well. The "001/0001 profiles excluded" caveat above is withdrawn: the verdict covers all of
+ANCESTRY.md as stated.

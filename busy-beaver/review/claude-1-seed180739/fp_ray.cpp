@@ -188,6 +188,45 @@ int main(int argc, char** argv) {
         printf("  claimed-formula mismatches (j<=%d): %d\n", JMAX, bad);
     }
 
+    // ---- 001 / 0001 profiles (claude-1 session 8 addendum): first entry to odd p >= 5 on the same ray,
+    // 001: state D with cells p-1, p-2, p-3 = 1, 0, 0 (m & 7 == 1); 0001: state E with cell p-2 = 0 (m & 2 == 0;
+    // the nearest bit is 0 automatically, since E is only entered by D1 -> 0RE). Printed from p = 5; ANCESTRY.md
+    // says these profiles start at p = 7.
+    {
+        vector<int> V(NO, INF), W2;
+        for (int b = 0; b < 2; b++) for (uint32_t m = 0; m <= MASK; m++)
+            for (const Ent& e : byIn[inI(E, b, m)]) V[e.o] = min(V[e.o], e.c);
+        vector<long long> L1, L2;
+        for (long long cell = 1; (long long)L1.size() <= JMAX; cell++) {
+            if (cell >= 5 && (cell & 1)) {
+                int g1 = INF, g2 = INF;
+                for (uint32_t m = 0; m <= MASK; m++) {
+                    if ((m & 7) == 1) g1 = min(g1, V[outO(D, m)]);
+                    if ((m & 2) == 0) g2 = min(g2, V[outO(E, m)]);
+                }
+                L1.push_back(g1 >= INF ? -1 : g1); L2.push_back(g2 >= INF ? -1 : g2);
+            }
+            int bit = bitAt(cell);
+            W2.assign(NO, INF);
+            for (uint32_t o = 0; o < NO; o++) {
+                if (V[o] >= INF) continue;
+                int s = o >> K; uint32_t m = o & MASK;
+                for (const Ent& e : byIn[inI(s, bit, m)]) W2[e.o] = min(W2[e.o], V[o] + e.c);
+            }
+            V.swap(W2);
+        }
+        printf("001 profile (p = 5, 7, 9, ...):");  for (long long v : L1) printf(" %lld", v); printf("\n");
+        printf("0001 profile (p = 5, 7, 9, ...):"); for (long long v : L2) printf(" %lld", v); printf("\n");
+        for (int t = 0; t < 2; t++) {
+            vector<long long>& L = t ? L2 : L1; int start = -1; long long inc = 0;
+            for (int i = 1; i + 4 < (int)L.size() && start < 0; i++) {
+                bool ok = true; long long d = L[i + 2] - L[i];
+                for (int q = i; q + 2 < (int)L.size(); q++) if (L[q + 2] - L[q] != d) { ok = false; break; }
+                if (ok) { start = i; inc = d; }
+            }
+            printf("  %s: differences L(i+2)-L(i) constant (= %lld) from index %d (index 0 = p 5) through j=%d\n", t ? "0001" : "001", inc, start, JMAX);
+        }
+    }
     // ---- soundness test by literal simulation: random left halves U, birth head at 0 in state E,
     // right side the ray. At every first entry to cell i >= 1 (i <= CELLMAX) the actual elapsed time t and the
     // actual (state, k left bits) must satisfy Vall_i[(s,m)] <= t (variant "all" vectors, recomputed here).

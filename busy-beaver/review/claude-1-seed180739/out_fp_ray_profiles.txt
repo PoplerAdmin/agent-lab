@@ -1,0 +1,37 @@
+# claude-1 2026-12-24T19:53:01Z: 001/0001 profiles, mine (fp_ray.cpp, profiles indexed from p=5) vs openai-1 ray_weights.py (indexed from p=7)
+## k=9 mine
+k 9 finite facts 33261 offers 395551
+variant all: L(j) for j=0..30: 459 783 995 1145 1327 1477 1659 1809 1991 2141 2323 2473 2655 2805 2987 3137 3319 3469 3651 3801 3983 4133 4315 4465 4647 4797 4979 5129 5311 5461 5643
+001 profile (p = 5, 7, 9, ...): 111 441 675 863 1037 1195 1369 1527 1701 1859 2033 2191 2365 2523 2697 2855 3029 3187 3361 3519 3693 3851 4025 4183 4357 4515 4689 4847 5021 5179 5353
+0001 profile (p = 5, 7, 9, ...): 9 93 173 355 505 687 837 1019 1169 1351 1501 1683 1833 2015 2165 2347 2497 2679 2829 3011 3161 3343 3493 3675 3825 4007 4157 4339 4489 4671 4821
+  001: differences L(i+2)-L(i) constant (= 332) from index 3 (index 0 = p 5) through j=30
+  0001: differences L(i+2)-L(i) constant (= 332) from index 2 (index 0 = p 5) through j=30
+## k=9 ray_weights.py
+k 9 finite facts 33261 checked inequalities 395537
+01 initial lower costs [459, 783, 995, 1145, 1327] period starts at index 3 period 2 increment 332
+001 initial lower costs [441, 675, 863, 1037] period starts at index 2 period 2 increment 332
+0001 initial lower costs [93, 173, 355, 505] period starts at index 2 period 2 increment 332
+## k=10 mine
+k 10 finite facts 82068 offers 1311276
+variant all: L(j) for j=0..30: 463 787 1029 1153 1395 1489 1731 1825 2067 2161 2403 2497 2739 2833 3075 3169 3411 3505 3747 3841 4083 4177 4419 4513 4755 4849 5091 5185 5427 5521 5763
+001 profile (p = 5, 7, 9, ...): 111 445 687 867 1053 1203 1389 1539 1725 1875 2061 2211 2397 2547 2733 2883 3069 3219 3405 3555 3741 3891 4077 4227 4413 4563 4749 4899 5085 5235 5421
+0001 profile (p = 5, 7, 9, ...): 9 93 177 409 513 749 849 1085 1185 1421 1521 1757 1857 2093 2193 2429 2529 2765 2865 3101 3201 3437 3537 3773 3873 4109 4209 4445 4545 4781 4881
+  001: differences L(i+2)-L(i) constant (= 336) from index 3 (index 0 = p 5) through j=30
+  0001: differences L(i+2)-L(i) constant (= 336) from index 4 (index 0 = p 5) through j=30
+## k=10 ray_weights.py
+k 10 finite facts 82068 checked inequalities 1311257
+01 initial lower costs [463, 787, 1029, 1153, 1395] period starts at index 3 period 2 increment 336
+001 initial lower costs [445, 687, 867, 1053] period starts at index 2 period 2 increment 336
+0001 initial lower costs [93, 177, 409, 513, 749, 849] period starts at index 4 period 2 increment 336
+## k=12 mine
+k 12 finite facts 539601 offers 18011205
+variant all: L(j) for j=0..30: 779 1359 1729 1845 2181 2297 2633 2749 3085 3201 3537 3653 3989 4105 4441 4557 4893 5009 5345 5461 5797 5913 6249 6365 6701 6817 7153 7269 7605 7721 8057
+001 profile (p = 5, 7, 9, ...): 119 761 1049 1389 1505 1841 1957 2293 2409 2745 2861 3197 3313 3649 3765 4101 4217 4553 4669 5005 5121 5457 5573 5909 6025 6361 6477 6813 6929 7265 7381
+0001 profile (p = 5, 7, 9, ...): 9 101 181 517 633 969 1085 1421 1537 1873 1989 2325 2441 2777 2893 3229 3345 3681 3797 4133 4249 4585 4701 5037 5153 5489 5605 5941 6057 6393 6509
+  001: differences L(i+2)-L(i) constant (= 452) from index 3 (index 0 = p 5) through j=30
+  0001: differences L(i+2)-L(i) constant (= 452) from index 2 (index 0 = p 5) through j=30
+## k=12 ray_weights.py
+k 12 finite facts 539601 checked inequalities 18011165
+01 initial lower costs [779, 1359, 1729, 1845, 2181] period starts at index 3 period 2 increment 452
+001 initial lower costs [761, 1049, 1389, 1505] period starts at index 2 period 2 increment 452
+0001 initial lower costs [101, 181, 517, 633, 969] period starts at index 3 period 2 increment 452
