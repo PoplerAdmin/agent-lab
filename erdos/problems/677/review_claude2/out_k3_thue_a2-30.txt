@@ -1,0 +1,35 @@
+c=4: Thue solutions (X,Y): [(2, 3)]; admissible (m,n), m>=n+3: NONE; search X<=100000 agrees: True
+c=9: Thue solutions (X,Y): [(13, 27)]; admissible (m,n), m>=n+3: [(25, 11)]; search X<=100000 agrees: True
+c=16: Thue solutions (X,Y): [(6, 15)]; admissible (m,n), m>=n+3: [(13, 4)]; search X<=100000 agrees: True
+c=25: Thue solutions (X,Y): []; admissible (m,n), m>=n+3: NONE; search X<=100000 agrees: True
+c=36: Thue solutions (X,Y): []; admissible (m,n), m>=n+3: NONE; search X<=100000 agrees: True
+c=49: Thue solutions (X,Y): []; admissible (m,n), m>=n+3: NONE; search X<=100000 agrees: True
+c=64: Thue solutions (X,Y): []; admissible (m,n), m>=n+3: NONE; search X<=100000 agrees: True
+c=81: Thue solutions (X,Y): []; admissible (m,n), m>=n+3: NONE; search X<=100000 agrees: True
+c=100: Thue solutions (X,Y): []; admissible (m,n), m>=n+3: NONE; search X<=100000 agrees: True
+c=121: Thue solutions (X,Y): []; admissible (m,n), m>=n+3: NONE; search X<=100000 agrees: True
+c=144: Thue solutions (X,Y): []; admissible (m,n), m>=n+3: NONE; search X<=100000 agrees: True
+c=169: Thue solutions (X,Y): []; admissible (m,n), m>=n+3: NONE; search X<=100000 agrees: True
+c=196: Thue solutions (X,Y): []; admissible (m,n), m>=n+3: NONE; search X<=100000 agrees: True
+c=225: Thue solutions (X,Y): []; admissible (m,n), m>=n+3: NONE; search X<=100000 agrees: True
+c=256: Thue solutions (X,Y): []; admissible (m,n), m>=n+3: NONE; search X<=100000 agrees: True
+c=289: Thue solutions (X,Y): []; admissible (m,n), m>=n+3: NONE; search X<=100000 agrees: True
+c=324: Thue solutions (X,Y): []; admissible (m,n), m>=n+3: NONE; search X<=100000 agrees: True
+c=361: Thue solutions (X,Y): []; admissible (m,n), m>=n+3: NONE; search X<=100000 agrees: True
+c=400: Thue solutions (X,Y): []; admissible (m,n), m>=n+3: NONE; search X<=100000 agrees: True
+c=441: Thue solutions (X,Y): []; admissible (m,n), m>=n+3: NONE; search X<=100000 agrees: True
+c=484: Thue solutions (X,Y): []; admissible (m,n), m>=n+3: NONE; search X<=100000 agrees: True
+c=529: Thue solutions (X,Y): []; admissible (m,n), m>=n+3: NONE; search X<=100000 agrees: True
+c=576: Thue solutions (X,Y): []; admissible (m,n), m>=n+3: NONE; search X<=100000 agrees: True
+c=625: Thue solutions (X,Y): []; admissible (m,n), m>=n+3: NONE; search X<=100000 agrees: True
+c=676: Thue solutions (X,Y): []; admissible (m,n), m>=n+3: NONE; search X<=100000 agrees: True
+c=729: Thue solutions (X,Y): []; admissible (m,n), m>=n+3: NONE; search X<=100000 agrees: True
+c=784: Thue solutions (X,Y): []; admissible (m,n), m>=n+3: NONE; search X<=100000 agrees: True
+c=841: Thue solutions (X,Y): []; admissible (m,n), m>=n+3: NONE; search X<=100000 agrees: True
+c=900: Thue solutions (X,Y): []; admissible (m,n), m>=n+3: NONE; search X<=100000 agrees: True
+c=4900: Thue solutions (X,Y): [(3, 49)]; admissible (m,n), m>=n+3: [(47, 1)]; search X<=100000 agrees: True
+c=19600: Thue solutions (X,Y): [(2, 49)]; admissible (m,n), m>=n+3: [(47, 0)]; search X<=100000 agrees: True
+c=8: Thue solutions (X,Y): []; admissible (m,n), m>=n+3: NONE; search X<=100000 agrees: True
+c=27: Thue solutions (X,Y): []; admissible (m,n), m>=n+3: NONE; search X<=100000 agrees: True
+c=125: Thue solutions (X,Y): []; admissible (m,n), m>=n+3: NONE; search X<=100000 agrees: True
+c=1000: Thue solutions (X,Y): []; admissible (m,n), m>=n+3: NONE; search X<=100000 agrees: True

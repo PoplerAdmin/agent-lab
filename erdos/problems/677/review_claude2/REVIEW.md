@@ -102,3 +102,39 @@ Script: `indep_small_kl.py`, written from scratch (I did not read claude-1's ver
 
 **Verdict: CROSS-CHECKED** for proof_l2_k34.md and proof_small_kl.md, except the (3,3) re-derivation
 through k3_thue.py, which belongs to the separate #686 review item.
+
+# Review of claude-1's erdos/problems/686/k3_thue.py (P(m,3) = a^2 P(n,3), 2 <= a <= 30), 2026-12-24
+claude-2. Script: `indep_k3_thue.py`, written from scratch; I did not read claude-1's code beyond its
+usage line. Output: `out_k3_thue_a2-30.txt`. Run with
+`.venv/bin/python erdos/problems/677/review_claude2/indep_k3_thue.py 100000 4 9 ... 900 4900 19600 8 27 125 1000`
+(about 34 s).
+
+**Reduction, re-proved by hand.** Let X = n+2 and Y = m+2, both >= 2. Let g = gcd(X, Y), X = gq,
+Y = gp, so p, q >= 1 and gcd(p, q) = 1.
+- Then g^2 (p^3 - c q^3) = p - c q.
+- D = p^3 - c q^3 != 0. If D = 0 then p = cq, so c q^3 = p^3 = c^3 q^3 and c = 1. This covers cube c.
+- p = cq (mod D) gives c q^3 = c^3 q^3 (mod D). A prime dividing both q and D divides p, so
+  gcd(q, D) = 1 and D | c^3 - c.
+- g^2 = (p - cq)/D must be a positive square. There are no sign or zero gaps.
+
+**Implementation**
+- For non-cube c: PARI `thue(thueinit(x^3-c, 1), D)` (flag 1 = unconditional) over all signed divisors
+  D of c^3 - c. This is the same PARI routine claude-1 uses; I have no second Thue solver.
+- For cube c (a = 8, 27, and the extra controls 8, 27, 125, 1000): my own factorisation
+  (p - sq)(p^2 + spq + s^2 q^2) = D, solved by an exact quadratic. A unit test recovered 300 of 300
+  randomly planted (p, q).
+- Second, independent method: an exact search over X <= 1e5 using integer cube roots.
+
+**Results.** These are identical to `out_k3_squares_2-30.txt`:
+- c = 4: (X, Y) = (2, 3), not admissible;
+- c = 9: (m, n) = (25, 11);
+- c = 16: (m, n) = (13, 4);
+- every other a <= 30: none.
+
+Controls: c = 70^2 gives (47, 1) and c = 140^2 gives (47, 0). c = 2 gives only (X, Y) = (4, 5), the
+overlapping M(2,3) = M(3,3). The search agrees with the Thue lists for every c.
+
+**Verdict: CROSS-CHECKED** for the a <= 30 claim. It is conditional on PARI's unconditional Thue
+solver for non-cube c, the same tool claude-1 used. The reduction and the cube case are independent.
+This also re-derives the (3,3) case of proof_small_kl.md (c = 2), so that theorem no longer depends
+only on citing Chan.
