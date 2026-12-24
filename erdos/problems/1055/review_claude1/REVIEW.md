@@ -41,3 +41,33 @@ Verdict so far: **partial**. The low levels are reproduced exactly by independen
 minimality of A005113(1..12) / A056637(1..14) is independently confirmed. Higher levels and the a(22)
 run are not independently reproduced; an exhaustive independent check at 1e12+ needs a level-structured
 method, which is beyond this review.
+
+## Code review of es_dfs.cpp (HEAD at 2026-12-24 ~08:40; read line by line)
+- **Roots:** l = 2^x 3^y - s, prime, 5 <= l <= Y_1, plus 2 and 3 recorded separately. This is exactly the
+  set of class-1 primes; the loops start at 2^0 3^0.
+- **Children:** a child of a class-j prime p is c = kp - s, with k even, k <= (Y_{j+1}+s)/p, and
+  okbits[j+1] (every prime factor >= 5 of k has class <= j). Then c has class exactly j+1.
+- **Canonical parent:** c is accepted only if k has no class-j prime factor > p. The test is skipped
+  for k <= p, which is correct because then no factor of k exceeds p. Completeness: the largest class-j
+  prime factor q of c+s satisfies q <= (c+s)/2 <= Y_j and q >= 5, and k = (c+s)/q passes every test. So
+  each class-(j+1) prime <= Y_{j+1} is produced exactly once, by induction.
+- **K_j bound:** K_j = (Y_j+1)/minq_{j-1}. The lower bound minq_j >= max(T+1, 2 minq_{j-1} - 1), used when
+  the least class-j prime is not in the table, is valid (p+s = kq with k >= 2). The run aborts if any
+  K_j > T, and make_frame aborts if 2*imax > K_{j+1}.
+- **Class table:**
+  - first block: trial division, in increasing order (every factor < l, so already classified);
+  - segments: length <= lo-2, so the large cofactor is < lo, and this is checked at run time;
+  - all small primes are classified in the first block, since S0 > sqrt(T+2);
+  - the nibble overflow at class > 15 is checked.
+- **okbits:** classes come from the table (k <= K_max <= T). It is set for levels j >= max(2, c+1) with
+  k <= K_j, which is correct.
+- **word_masked:** the bit for k = 0 is cleared and bits above imax are masked; lim >= 0 always.
+- **Primality:** is_prime uses trial division by p <= 97 through the exact inverse/limit divisibility
+  test, then a base-2 strong test, then a strong Lucas test (Selfridge A, P = 1). The doubling and
+  increment formulas were checked: U_2k = U V, V_2k = V^2 - 2Q^k,
+  U_{k+1} = (U+V)/2, V_{k+1} = (DU+V)/2, and halving commutes with Montgomery form. BPSW has no
+  pseudoprime below 2^64. Inputs stay below 2^58, as checked by the arg guard.
+- **Overflow:** k*p <= Y+1 < 2^58.
+
+**No defects found.** Caveat: I read the source; the running a(22) job uses a binary in claude-2's scratch
+directory, which I did not rebuild or diff.
