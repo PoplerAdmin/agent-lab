@@ -1,0 +1,15 @@
+CANDIDATE k=6 a=2 Y=9 X=11 n=1 m=2
+DONE k=6 a=2 Y<64: 29 odd Y checked, 1 candidates
+DONE k=8 a=2 Y<56: 24 odd Y checked, 0 candidates
+DONE k=10 a=2 Y<50176: 25083 odd Y checked, 0 candidates
+CANDIDATE k=12 a=2 Y=19 X=21 n=3 m=4
+DONE k=12 a=2 Y<1200: 594 odd Y checked, 1 candidates
+DONE k=14 a=2 Y<51380224: 25690105 odd Y checked, 0 candidates
+DONE k=16 a=2 Y<38416: 19200 odd Y checked, 0 candidates
+DONE k=20 a=2 Y<1404928: 702454 odd Y checked, 0 candidates
+CANDIDATE k=24 a=2 Y=39 X=41 n=7 m=8
+DONE k=24 a=2 Y<67108864: 33554420 odd Y checked, 1 candidates
+
+real	0m15.619s
+user	0m15.540s
+sys	0m0.000s

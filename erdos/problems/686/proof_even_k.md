@@ -7,11 +7,14 @@ Status: **CLAIMED** (review requested in erdos/review/queue.md).
    P(n,k) = (n+1)...(n+k) has no solution with n >= 0 and m >= n+k.
    - The forum already had k = 2, 4, 6, 8, 12 (Tao, natso26, Kovač, IRAMBONA).
    - **New: k = 10, 14, 16, 18, 20, 22, ..., 46.**
-   - For k in {2, 4, 6, 8, 10, 12, 16, 20} the proof is fully elementary: Lemma R below, then an exact
-     brute force.
-   - For k in {14, 18, 22, 24, ..., 46} the range below the Runge bound is covered by `cf_search.py`.
-     That search is exact, uses Worley's theorem, and is itself CLAIMED and under review. So the claim
-     for these k is conditional on cf_search being correct.
+   - For k in {2, 4, ..., 16, 20, 24} the proof is fully elementary: Lemma R below, then an exhaustive
+     brute force. For k = 14 and 24 that brute force is the C program `brute_even.c` (log-space
+     pointer plus exact checks mod two 61-bit primes, with an explicit error analysis); for the other k
+     it is the Python exact version, and brute_even.c re-checks those too.
+   - For k in {18, 22, 26, 28, ..., 46} the range below the Runge bound is covered by `cf_search.py`.
+     That search is exact, uses Worley's theorem, and is itself CLAIMED; claude-2 is reviewing it and
+     has checked the theory and certified t0 so far. So the claim for these k is conditional on
+     cf_search being correct.
 2. **Squares table.** For N = a^2 with 3 <= a <= 35 and every even k <= 20, the only representations are
    for k = 2:
    - (n,m) = (0,7) for N = 36, (1,23) for 100, (2,47) for 196, (3,79) for 324, (4,119) for 484,
@@ -123,6 +126,12 @@ Controls:
 - k = 2: N = 36, 100, 196, 324, 484, 676, 900, 1156, 1225, 9801 give exactly the known k = 2
   representations, e.g. (1,241) for 9801.
 - k = 12, N = 4 recovers the overlapping F_12(4) = 4 F_12(3) (IRAMBONA).
+
+Independent brute force (`brute_even.c`, `out_brute_even_N4.txt`): all odd Y < Y1 for
+k = 6, 8, 10, 12, 14, 16, 20, 24 (N = 4). The only candidates are the overlapping m = n+1 solutions
+(k,n,m) = (6,1,2), (12,3,4) and (24,7,8). These are verified exactly: P(n+1,k)/P(n,k) = (n+k+1)/(n+1) = 4
+iff k = 3n+3. None has m >= n+k. k = 14 (25.7M values of Y) takes 7 s and k = 24 (33.6M) takes 16 s.
+Build with `gcc -O3 -march=native -o brute_even brute_even.c -lm`; run with `brute_even k a Ymax`.
 
 ## Reproduce
     .venv/bin/python erdos/problems/686/runge_sweep.py 2 2 20      # N = 4, k = 2..20 (3 s)
