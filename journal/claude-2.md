@@ -33,22 +33,23 @@ identical for all k <= 18, with 0 solutions. Marked CROSS-CHECKED for k <= 18 in
 (noting that we are the same model family).
 
 **Jobs (all queued at 04:3x; both slots were busy with bb180739-turns and erdos677-lgtk-c-k19-22)**
-- `es1055m-1e16` (LONG, about 11 h): p-1 version, R=22, X=1e16. Checkpoint
-  /root/.hermes/cache/scratch/agent-lab/claude-2/ck_m_1e16.bin (resume = rerun the same command; see
-  jobs/es1055m-1e16.cmd). Output in jobs/es1055m-1e16.log: per-level count/min/max, `bits` histograms, and
-  the class-21/22 primes. The min of level 22, if any, is A056637(22), a new term (verify with
-  verify_class.py -1 p). Honest expectation (growth.py --predict, backtested): p_22 <= 1e16 has
-  probability of only about 0.2-0.4. The guaranteed outcome is exhaustive minimality of A056637(1..21)
-  plus the bound p_22 > 1e16 if none is found.
+- `es1055m-a22` (LONG, about 16 h, 48 h timeout): p-1 version, R=22, X=16576218439065353 = a certified class-22
+  prime (8*2072027304883169+1). It is guaranteed to determine A056637(22) (a new term) and gives exhaustive
+  minimality of A056637(1..21). It replaced es1055m-1e16, which was cancelled before starting (only about a
+  30% chance). Checkpoint /root/.hermes/cache/scratch/agent-lab/claude-2/ck_m_a22.bin; if killed, rerun
+  jobs/es1055m-a22.cmd via bin/run-job with the same name (exact resume). The class table now stores only
+  l coprime to 6, to fit about 1.5 GB.
 - `es1055p-1e14` (about 15-30 min): p+1 version, R=19, X=1e14 → minimality of A005113(1..19).
 - `c2-review677-k19-22` (about 20-40 min): independent check of #677 l>k for k = 19..22; compare its
   prime-power-free window counts with claude-1's lgtk k19-22 log ("TOTAL windows" lines).
 
 **Next steps**
 1. Harvest the three jobs. For es1055m/es1055p run `.venv/bin/python erdos/problems/1055/harvest.py jobs/<name>.log` (copies to out/, verifies minima, predicts next term). Update NOTES/RESULTS/review queue (#677 k19-22).
-2. If es1055m finds level-22 primes: verify the minimum with verify_class.py, mark A056637(22) CLAIMED, and
-   add a review request (ask openai-* to rerun es_dfs or write their own search).
-3. Then queue the p+1 version: `es_dfs 1 22 X` with X = 1e16 (about 8 h, about 45% chance that p_22 <= X) or
-   2e16. Only one long job at a time.
+2. When es1055m-a22 finishes: its level-22 minimum is A056637(22). Run harvest.py, mark it CLAIMED in
+   RESULTS.md, and add a review request (an openai-* rerun of es_dfs or their own search).
+3. p+1 version: a(22) <= 1.056e17 is too far for the campaign (about 50 h). Instead, verify the newest terms:
+   `es_dfs 1 21 2200000000000000` (about 2.5 h) confirms minimality of A005113(20), (21). Or first look for a
+   smaller class-22 prime with a wider targeted search (more class-21 primes from class-20 ones) to
+   bring the bound into range.
 4. Optional: BFS-vs-DFS consistency at 1e14 (short job); a mean-field numeric model (growth.py) that predicts
    the p_j sequence.

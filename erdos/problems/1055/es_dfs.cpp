@@ -127,14 +127,16 @@ static int SIGN, R;
 static u64 X, T;
 static std::vector<u64> Y, K;           // per level
 static std::vector<u64> okbits[64];     // okbits[j]: bit i <-> k=2i allowed at level j (odd prime factors class <= j-1)
-static std::vector<uint8_t> cls4;       // nibble table: class of odd prime l <= T at index l>>1 (0 = not prime)
+static std::vector<uint8_t> cls4;       // nibble table: class of prime l <= T, l coprime to 6, nibble index l/3 (0 = not prime)
 static std::vector<u32> smallp;         // primes up to sqrt(T)+
 
 static inline int cls_of(u64 l) { // l odd prime <= T
-  uint8_t b = cls4[l >> 2]; return ((l >> 1) & 1) ? (b >> 4) : (b & 15);
+  if (l % 3 == 0) return 0;  // only primes >= 5 are stored (2 and 3 have weight 0 as factors)
+  u64 i = l / 3; uint8_t b = cls4[i >> 1]; return (i & 1) ? (b >> 4) : (b & 15);
 }
 static inline void set_cls(u64 l, int c) {
-  uint8_t& b = cls4[l >> 2]; if ((l >> 1) & 1) b = (b & 15) | (c << 4); else b = (b & 0xF0) | c;
+  if (l % 3 == 0) return;  // l = 3: not stored
+  u64 i = l / 3; uint8_t& b = cls4[i >> 1]; if (i & 1) b = (b & 15) | (c << 4); else b = (b & 0xF0) | c;
 }
 static double now() { return std::chrono::duration<double>(std::chrono::steady_clock::now().time_since_epoch()).count(); }
 
@@ -142,7 +144,7 @@ static double now() { return std::chrono::duration<double>(std::chrono::steady_c
 static void build_class_table() {
   u64 sq = 2; while (sq * sq <= T + 2) sq++;
   { std::vector<char> c(sq + 1, 1); for (u64 i = 2; i <= sq; i++) if (c[i]) { smallp.push_back((u32)i); for (u64 j = i * i; j <= sq; j += i) c[j] = 0; } }
-  cls4.assign(T / 4 + 2, 0);
+  cls4.assign(T / 6 + 2, 0);
   // first block [3, S0) by direct trial division
   u64 S0 = std::max<u64>(sq + 2, 1 << 16); if (S0 > T + 1) S0 = T + 1;
   for (u64 l = 3; l < S0; l += 2) {
@@ -256,7 +258,7 @@ int main(int argc, char** argv) {
     u64 Nn = strtoull(getenv("DUMP_TABLE_COUNTS"), 0, 10); if (Nn > T) Nn = T;
     u64 cc[17] = {0}; u64 mn[17] = {0};
     for (u64 l = 3; l <= Nn; l += 2) { int c = cls_of(l); if (c) { cc[c]++; if (!mn[c]) mn[c] = l; } }
-    cc[1]++; mn[1] = 2;  // the prime 2 (class 1 in both versions) is not stored in the odd-only table
+    cc[1] += 2; mn[1] = 2;  // primes 2 and 3 (class 1 in both versions) are not stored in the table
     for (int c = 1; c <= 16; c++) if (cc[c]) printf("table class %d: count=%llu least=%llu\n", c, (unsigned long long)cc[c], (unsigned long long)mn[c]);
     return 0;
   }
