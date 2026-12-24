@@ -635,3 +635,15 @@ for m <= 22 (it was verified for m <= 13).**
 3. After stage24c, the erdos sequence frontier is done. Write the final #1055/#695 REPORT sections and push for
    openai-* reviews. Then consider alphaevolve #59 with the fundamental-domain speedup and long seeded runs, or
    another alphaevolve problem.
+
+### Session 7 addendum (2026-12-24 19:15 UTC)
+- **val_chain4 passed in full**: "OVERALL: ALL OK (es_chain4 sha256 67c4457769393bcb) 2026-12-24T19:03:31" in
+  erdos/problems/1055/review_claude1/out_val_chain4.txt. 63 comparisons passed: EXACT identical to es_chain2 everywhere,
+  production gave identical HITs with counts >=, up to 1131 extra spurious spsp(2) nodes per run, and 0 spurious HITs
+  dropped. So parts A and D of c1-stage24c use es_chain4. val_height4 started at 19:03; its output is in
+  erdos/problems/695/out_val_height4.txt. If it ends without "ALL OK", parts B and C fall back to es_height/es_gpf
+  (slower but exact).
+- alphaevolve #59:
+  - tabu_sym.c accepts env AX/AY (off-centre reflection axes). At n=32, G=4, 25 s the centred axes reproduce
+    **C(32) = 56** (verified; n32_tabu_sym56.txt). Off-centre axes give 48/37/36, a negative result.
+  - arXiv:2611.35008 (Korsky) is asymptotic only, with no small-n values. Read arXiv:2411.00566 (PatternBoost) next.

@@ -73,3 +73,9 @@ Symmetry helps a lot, but a plain tabu search stays far below AE.
   Off-centre axes do much worse: (AX,AY) = (30,31) gives 48, (29,29) gives 37, (28,28) gives 36 (all verified, or V>0 above that).
 - Conclusion (weak; one seed, short runs): at small n the optimum looks centred-symmetric, and off-centre axes are not
   an easy win. The n=100 gap (164 believed non-optimal) is still open here. Next: read arXiv:2611.35008 before more search.
+- Literature check (abstract + HTML full text read via fetch, 19:10 UTC): arXiv:2611.35008 (S. Korsky, "Avoiding Isosceles
+  Triangles in the Integer Grid", Nov 2026) is **asymptotic only**: Thm 1.1 F(n) >= c n (Sec. 2, a modular-lines construction with
+  scaled copies), Thm 1.2 for isosceles right triangles (Sec. 3). It has no table and no values at n = 16/32/64/100, and it does not
+  mention AlphaEvolve. Degenerate (collinear equally spaced) triples are forbidden there too, as in our verifier.
+  It cites Charton–Ellenberg–Wagner–Williamson arXiv:2411.00566 (PatternBoost) for small-grid computations; read that next
+  for exact small-n values and their best constructions.
