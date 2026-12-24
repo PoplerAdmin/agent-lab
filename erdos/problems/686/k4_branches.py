@@ -72,6 +72,39 @@ for X in xs:
         if w * w == v and (w - 5) % 2 == 0 and (w - 5) // 2 >= n + 4: r2.append((n, (w - 5) // 2))
 print(f"r=2: solutions (n, m) with n >= 0: {r2}; a = {[check_hit(n, m) for n, m in r2]}")
 
+# ---- r = 4, 6 via elliptic curves in z = s^2 (T_r is even for even r; only w^2 = 4T_r(s)+5 is used) ----
+#  r = 4: w^2 = 32 s^4 - 32 s^2 + 9; product with s: (ws)^2 = z(32z^2-32z+9). x = 32z, y = 32ws:
+#         y^2 = x^3 - 32x^2 + 288x.
+#  r = 6: w^2 = 128 z^3 - 192 z^2 + 72 z + 1. x = 128z, y = 128w:  y^2 = x^3 - 192x^2 + 9216x + 16384.
+def n_from_s(s):
+    disc = 25 - 4 * (5 - s)
+    if disc < 0: return None
+    q = isqrt(disc)
+    if q * q != disc or (q - 5) % 2: return None
+    n = (q - 5) // 2
+    return n if n >= 0 and n * n + 5 * n + 5 == s else None
+for r, ainv, scale in ((4, [0, -32, 0, 288, 0], 32), (6, [0, -192, 0, 9216, 16384], 128)):
+    t = cheb_T(r)
+    a1, a2, a3, a4, a6 = ainv
+    for s in range(-4, 5):   # polynomial identity in s (degree 6), checked at 9 points
+        z = s * s; x = scale * z; lhs = x**3 + a2 * x * x + a4 * x + a6
+        rhs = scale**2 * (4 * ev(t, s) + 5) * (z if r == 4 else 1)
+        assert lhs == rhs, (r, s)
+    Er = EllipticCurve(QQ, ainv)
+    xs = [int(P[0]) for P in Er.integral_points(both_signs=False)]
+    sols = []
+    for X in xs:
+        if X % scale or X < 0: continue
+        z = X // scale; s = isqrt(z)
+        if s * s != z: continue
+        n = n_from_s(s)
+        if n is None: continue
+        v = 4 * ev(t, s) + 5; w = isqrt(v)
+        if w * w == v and (w - 5) % 2 == 0 and (w - 5) // 2 >= n + 4: sols.append((n, (w - 5) // 2))
+    for n, m in sols: check_hit(n, m)
+    print(f"r={r}: E = {Er.ainvs()}, rank {Er.rank(proof=True)}, conductor {Er.conductor()}, integral x: {xs}; "
+          f"solutions (n, m) with n >= 0: {sols}", flush=True)
+
 # ---- odd r via Runge ----
 RMAX = int(sys.argv[1]) if len(sys.argv) > 1 else 13
 for r in range(3, RMAX + 1, 2):
