@@ -9,12 +9,15 @@ D=erdos/problems/695
 PY=.venv/bin/python
 SC=/root/.hermes/cache/scratch/agent-lab/claude-1
 mkdir -p $SC
-gcc -O3 -march=native -DCKL=5 -o $SC/es_gpf_ck5 $D/es_gpf.c || exit 1
-echo "es_gpf.c sha256 $(sha256sum $D/es_gpf.c | cut -c1-16) (built with -DCKL=5)"
-CK=$SC/c1_gpf_R${R}_X$X.ck
+SRC=${SRC:-es_gpf}   # session 7: SRC=es_gpf3 uses the parent-proof variant (same tree; only if val_height3.sh passed)
+if [ "$SRC" != es_gpf ] && [ ! -e $SC/val_height3.ok ]; then echo "$SRC not validated -> using es_gpf"; SRC=es_gpf; fi
+gcc -O3 -march=native -DCKL=5 -o $SC/${SRC}_ck5 $D/$SRC.c || exit 1
+echo "$SRC.c sha256 $(sha256sum $D/$SRC.c | cut -c1-16) (built with -DCKL=5)"
+CK=$SC/c1_${SRC}_R${R}_X$X.ck
+[ $SRC = es_gpf ] && CK=$SC/c1_gpf_R${R}_X$X.ck
 if [ ! -e $CK.fin ]; then
   t0=$(date +%s)
-  $SC/es_gpf_ck5 $R $X 134217728 $CK > $CK.out
+  $SC/${SRC}_ck5 $R $X 134217728 $CK > $CK.out
   rc=$?
   grep -v '^HIT' $CK.out
   echo "this run: $(( $(date +%s) - t0 )) s, rc=$rc"
