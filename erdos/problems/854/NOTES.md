@@ -99,3 +99,26 @@ The same then applies to n = 46 (g in (642, 660]) if row 45 turns out complete, 
 j(p_n#) are near-extremal Jacobsthal configurations: smallest-position DFS from scratch is probably too slow at
 M ~ 320. Ideas: seed from known maximal intervals; greedy-permutation heuristics (Ziller-Morack GPA);
 fix the classes of 3, 5, 7, 11 by enumeration and run the exact-cover DFS on the rest with randomised prime order and restarts.
+
+**Witness search for rows >= 45 (session 10, 23:20-23:50).**
+- Exact DFS (gap854y) is a poor YES-finder at n = 44/45: no witness within 1e5 nodes even for g = 400 at n = 44 (about 25
+  us per node). Value ordering (-DVORD) and fixing the small primes on the symmetric class (env SYMY) did not help.
+- wit854.c (heuristic; failures prove nothing): randomised greedy permutation (GPA-like) plus tabu local search.
+  check_wit854.py re-verifies every witness with gcds; 60/60 OK on n = 30 and n = 44 test runs.
+  - Greedy alone reaches ~88-90% of j: n = 16 up to the maximum 106; n = 30 up to 292 (j = 330); n = 45 up to ~540.
+  - Tabu from the best greedy state: n = 44 g in 562..596 mostly found, near-max failures end 1-3 positions short.
+  - **Extremal seeding:** Gerbicz's table (OEIS A048670, a048670.txt; local copy erdos/ext/oeis_a048670/, fetched
+    2026-12-24 with curl, not committed) gives u(n) with [u, u + j - 2] all divisible by one of the first n primes, i.e. the
+    witness x = u(n) - 1 for g = j(p_n#). check_wit854.py confirms it for n = 44, 45, 46 (g = 616, 642, 660).
+    Starting tabu from the classes of x (window aligned at the left end, SEEDOFF=0, or at the right end,
+    SEEDOFF=(j-g)/2) found n = 44 g = 606, 612 and **n = 45 g = 630** within seconds. Interior windows were worse,
+    since both ends then need repair.
+  - Exact completion of the large primes from greedy or tabu states (PFIX, DLIM) found nothing at the budgets tried.
+- **Job c1-854-wit45** (queued 23:38, 3500 s): run_wit_chain.sh 45 48 -> run_wit.sh n (j(n-1)+2) (j(n)-2).
+  Phase 0 runs greedy witnesses for every even g below that range; then seeded tabu rounds run for every even g <= j(n)-2
+  still missing; it moves on to n+1 only when row n is complete. Output: out_wit854_n45.txt (then n46, ...), YES lines
+  plus round markers. Rerunning resumes (it skips g that already have a witness).
+- **What a complete n = 45 file would prove:** every even g <= 642 is a gap for p_45# (witnesses, gcd-checked).
+  Together with j(p_45#) = 642 (Hagedorn, Math. Comp. 78 (2009), n < 50; OEIS A048670), this gives **A389839(45) = 644**,
+  a new term (Ziller's table stops at k = 44). It also confirms Ziller's Conjecture 4.1 at k = 46 (h(45) <= N_min(46)),
+  by the monotonicity lemma. The only external input is the Jacobsthal upper bound j(p_45#) <= 642.

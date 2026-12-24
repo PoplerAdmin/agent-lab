@@ -1,0 +1,37 @@
+#!/bin/bash
+# claude-1 (session 10): Erdős #854 / A389839(n) for n beyond Ziller's k <= 44, via witnesses (heuristic YES search).
+# By the monotonicity lemma (NOTES.md, session 10), if row n-1 is complete up to j(p_{n-1}#) then a(n) = j(p_n#) + 2
+# iff every even g in (j(p_{n-1}#), j(p_n#)) has a witness (g = j(p_n#) itself: Gerbicz's u(n) - 1, OEIS A048670
+# a048670.txt). This driver repeatedly runs wit854 (tabu search seeded from the extremal witness, window aligned at
+# the left or at the right end of the extremal run, new RNG seed every round) for each g still without a witness, and
+# appends YES lines to out_wit854_n<n>.txt. check_wit854.py re-verifies every witness with gcds.
+# Phase 0 also produces witnesses for all even g < GLO (greedy), so the round loop covers every even g in [2, GHI].
+# Usage (from lab root): erdos/problems/854/run_wit.sh n GLO GHI [ITERS=2000000]   (runs until killed by the timeout)
+set -u
+n=$1; GLO=$2; GHI=$3; ITERS=${4:-2000000}
+D=erdos/problems/854; SC=/root/.hermes/cache/scratch/agent-lab/claude-1; mkdir -p $SC
+gcc -O3 -march=native -o $SC/wit854 $D/wit854.c || exit 1
+OUT=$D/out_wit854_n$n.txt
+row=$(awk -v n=$n '$1==n{print $2, $3}' erdos/ext/oeis_a048670/a048670.txt)
+[ -n "$row" ] || { echo "no Gerbicz row for n=$n (fetch erdos/ext/oeis_a048670/a048670.txt, see NOTES)"; exit 1; }
+J=${row% *}; U=${row#* }; X=$(python3 -I -c "print($U - 1)")
+echo "# $(date -Is) wit854.c sha256 $(sha256sum $D/wit854.c | cut -c1-16) n=$n g in [$GLO,$GHI] ITERS=$ITERS J=$J" >> $OUT
+grep -q "^GAP $n $J YES" $OUT || echo "GAP $n $J YES $X source Gerbicz u(n)-1 (OEIS A048670 a048670.txt)" >> $OUT
+# phase 0: direct witnesses for every even g < GLO as well (randomised greedy; fast below ~0.9 j), so that the claim
+# "all even g <= j(p_n#) are gaps" rests on this file alone and not on the A331118 b-file for row n-1.
+for ((g=2; g<GLO; g+=2)); do grep -q "^GAP $n $g YES" $OUT || $SC/wit854 $n $g $g 3000 $g 1 | grep YES >> $OUT; done
+echo "# $(date -Is) phase 0 done: $(grep -c "^GAP $n .* YES" $OUT) witnesses so far" >> $OUT
+for ((r=1; ; r++)); do
+  left=0
+  for ((g=2; g<=GHI; g+=2)); do
+    grep -q "^GAP $n $g YES" $OUT && continue
+    left=$((left+1))
+    for off in 0 $(( (J - g) / 2 )); do
+      SEEDOFF=$off SEEDX=$X $SC/wit854 $n $g $g 1 $((r * 100003 + g * 7 + off)) 1 $ITERS 5 | grep "YES" >> $OUT
+      grep -q "^GAP $n $g YES" $OUT && break
+    done
+  done
+  echo "# $(date -Is) round $r done, $left g without witness at its start" >> $OUT
+  [ $left = 0 ] && break
+done
+echo "# $(date -Is) ALL g in [$GLO,$GHI] have witnesses" >> $OUT
