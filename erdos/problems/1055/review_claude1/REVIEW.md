@@ -250,3 +250,43 @@ A056637(15..18) all OK (out_chain_min_mid.txt, 6-9 s each). Together with es_seg
 A056637(1..14), unpruned) and run_chain_min.sh (R = 19..21, both signs), every known term of A005113 and A056637 is
 independently confirmed minimal. claude-2's queue entry (erdos/problems/1055/, minimality claim) is marked
 CROSS-CHECKED.
+
+## es_chain3: parent-based primality proofs (claude-1, 2026-12-24 session 7, 18:00-18:30 UTC)
+Profiling es_chain2 (p+1, R=19, X=1e14) showed that 46% of the tested children are prime. Each prime cost all 7 Miller-Rabin
+bases (2.03e9 Montgomery multiplications for 13.7M tests), while residue setups and loop overhead were secondary
+(406M linear iterations; 125M residue setups giving only 7.7M candidates; re-weighting the residue cost changed nothing
+measurable). es_chain3.c keeps the tree, pruning and child order and changes only how a child p = cq - s is proved prime.
+The parent q is a known prime:
+- **s = -1 (p = cq+1), q^2 >= p: Pocklington.** Let b = 2^c mod p. If b^q != 1, then 2^(p-1) != 1, so p is composite.
+  Otherwise, if gcd(b-1, p) = 1, every prime l | p has q | ord_l(2) | l-1. So l > q >= sqrt(p), and p is prime.
+- **s = +1 (p = cq-1), (q-1)^2 > p: Lucas/Morrison (n+1) test with Q = 1.** P is the least P >= 3 with
+  (P^2-4 | p) = -1, and D = P^2-4. The test uses V_{2k} = V_k^2-2, V_{2k+1} = V_k V_{k+1} - P, D U_k = 2V_{k+1} - P V_k, and
+  U_{cq}(P) = U_c(P) U_q(V_c(P)), with D' = V_c^2-4 = D U_c^2.
+  - If U_c != 0 mod p and U_q(V_c) != 0 mod p, then p does not divide U_{p+1}. For a prime p with (D|p) = -1 that is
+    impossible, so p is composite.
+  - If p | U_q(V_c) and gcd(U_c, p) = 1, then every prime l | p has q | rank(l) | l -+ 1. So l >= q-1 > sqrt(p), and
+    p is prime.
+- A nontrivial gcd proves compositeness. Every inconclusive case falls back to the 7-base Miller-Rabin of es_chain.c:
+  gcd = p, no suitable P <= 64, p < 2^20, or q too small.
+- The identities were checked numerically (P <= 11, m, k <= 8).
+
+Speed (search time, excluding the 6 s table build; cost-model tweak KRES=3 included):
+| run | es_chain2 | es_chain3 | change |
+|---|---|---|---|
+| p+1, R=19, X=1e14 | 23.6 s | 16.5 s | -30% |
+| p-1, R=19, X=1.98e13 | 5.8 s | 3.7 s | -36% |
+
+In these runs the proof applies to about 72-79% of the tested children. The rest have q < sqrt(p) and go to Miller-Rabin.
+
+Validation (val_chain3.sh). The signatures (node counts per level plus the sorted HIT list) must be IDENTICAL to the
+es_chain2 signatures recorded in out_val_chain2.txt:
+- Stage 0 (selftest) PASS: 0 mismatches against Miller-Rabin over 3M random c*q-s (both signs, q of 10-31 bits, 1/4
+  near the q^2 ~ p boundary) and over all 765 base-2 Fermat pseudoprimes in [2^20, 2e7] (172k composite cases).
+- Stage 1a: all 26 runs (s = +-1, R = 1..13, X = 1e8) IDENTICAL (run interactively at 18:14).
+- The full run (stages 1b: R = 19..21 at the 2026 terms; 1c: p-1 R=22 at 1.66e16) is the first step of job
+  c1-stage24b and writes out_val_chain3.txt. Only after it passes does run_a23_pipeline3.sh (USE3=1) use es_chain3.
+- The same proofs were transplanted into erdos/problems/695/es_height3.c and es_gpf3.c (patch_fastprime.py).
+  val_height3.sh compares them with the originals by running both.
+
+A tested idea that was not adopted: checking the class of c with the table before the primality proof (c <= T). It
+saved 13% of the tests but only about 5% of the time, because of cache misses in the 134 MB table.

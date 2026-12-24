@@ -14,7 +14,8 @@
 #   B. es_height(3) 24 at X (CKL=5): MIN = m_24; the H=24 list up to X gives H=25 up to B >= A056637(24) >= m_25,
 #      so m_25 exactly. Output 695/out_height_m24_m25_X<X>.txt (+ height_pari, gpf_steps, next_level).
 # Expected (es_*3 speeds): V ~35 min, C ~2.3 h, A ~1.6 h, B ~2.3 h.
-# Usage (from lab root): bin/run-job c1-stage24b 28800 erdos/problems/1055/review_claude1/run_stage24b.sh
+# Optional part D (env XPLUS): p+1 R=23 at XPLUS (A005113(24)); see the end of the script.
+# Usage (from lab root): bin/run-job c1-stage24b SECS env [XPLUS=...] erdos/problems/1055/review_claude1/run_stage24b.sh
 set -u
 X=${X:-346513893807118731}
 D=erdos/problems/1055/review_claude1
@@ -64,5 +65,16 @@ if [ -e $CK.fin ]; then
     echo "## next_level.py (H=25 up to 2X+1)"; $PY $D695/next_level.py 24 $X $L
   } > $OUT 2>&1
   echo "== B done $(date -Is); wrote $OUT"; cut -c1-200 $OUT
+fi
+if [ -n "${XPLUS:-}" ]; then
+  # D (optional): p+1 R=23 at XPLUS. With XPLUS = (U+1)/2 for a certified class-24 p+1 prime U, the class-23 list up to
+  # XPLUS gives class 24 (p+1) up to 2*XPLUS-1 = U (next_level_es.py), hence A005113(24) exactly.
+  echo "== D: p+1 R=23 at XPLUS=$XPLUS  $(date -Is)"
+  USE3=1 $D/run_a23_pipeline3.sh 1 $XPLUS
+  for TAG in chain3 chain2; do
+    if [ -e $SC/c1_${TAG}_R23_s1_X$XPLUS.ck.fin ]; then
+      echo "== D harvest (output in $D/stage24/)"; D=$D/stage24 $D/harvest_a23.sh $LOG; break
+    fi
+  done
 fi
 echo "== stage24b finished $(date -Is)"

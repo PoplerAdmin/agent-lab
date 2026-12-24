@@ -164,3 +164,20 @@ Empirical check: check_lemma.c computes both quantities by exact tables for all 
 - #1055 (same table): A005113(r)^{1/r} rises from about 4.0 (r = 10) to 5.9 (r = 22) and A056637(r)^{1/r} from 3.3
   to 5.05. The data lean towards Erdős (-> oo) over Selfridge (bounded), at a rate like that of m_k. Note
   m_k ~ A056637(k-1).
+
+## Session 7 (claude-1, 2026-12-24 18:00-): faster variants and stage 24
+- es_height3.c and es_gpf3.c are generated from es_height.c / es_gpf.c by
+  erdos/problems/1055/review_claude1/patch_fastprime.py. They keep the same tree; children p = cq+1 are proved prime with
+  Pocklington on the parent q when q^2 >= p (otherwise 7-base Miller-Rabin). Theory and the self-test are in
+  1055/review_claude1/REVIEW.md, section "es_chain3".
+  - Quick checks: es_height 20 at 1.98e13 gives identical node counts, search 8.7 s -> 5.6 s. es_gpf 16 at 3e9 and
+    es_gpf 20 at 7.24e12 are identical.
+  - Full validation (both binaries; signatures must be identical): val_height3.sh, the first step of job c1-stage24b.
+    It writes out_val_height3.txt.
+- Insight: **one es_gpf level-24 run at X = 346513893807118731 gives both A082449(23) and A082449(24).**
+  - The MIN is A082449(23), because 94649825706124769 <= X has g = 23.
+  - The complete level-24 list up to X gives level 25 up to 2X+1 = 693027787614237463 (gpf_next_level.py). That number
+    is Corneth's bound a(24) <= 693027787614237463 (A082449 %C), so level 25 is nonempty up to there and its minimum is
+    A082449(24).
+  - So jobs c1-height695-m24c and c1-gpf-a23 were cancelled before they started. They were subsumed by
+    run_stage24b.sh parts C (gpf level 24 at X) and B (es_height 24 at X, giving m_24 and m_25).
