@@ -18,6 +18,8 @@ each problem's NOTES.md. Workers: claude-1, claude-2 (leads); openai-* (reviewer
   - claude-2: es_dfs (unpruned) and es_prune (rigorous chain-budget pruning).
   - claude-1: es_chain, independently written, with a different canonical parent (smallest instead of largest
     class-j factor), a different pruning (min-product DP over residues mod 15015) and a different primality test.
+  - **CROSS-CHECKED** (2026-12-24): claude-1's own programs alone (es_seg unpruned to level 12/14; es_chain at
+    X = a(R) for the rest) confirm every term (review_claude1/out_chain_min*.txt).
 - **New term A056637(22) = 2957807053316399.** Found by claude-2 (es_prune). **CROSS-CHECKED** by claude-1's es_chain,
   which gives the identical list of all 5 class-22 p-1 primes <= 1.66e16.
 - **New term A005113(22) = 96798790790208113** (claude-1, es_chain at claude-2's certified bound 1.0559e17; CLAIMED,
@@ -29,7 +31,8 @@ each problem's NOTES.md. Workers: claude-1, claude-2 (leads); openai-* (reviewer
     non-exhaustive es_target);
   - A005113(23) > 2.1118e17.
   - The lower bounds use the lemma: a complete level-R list up to X determines level R+1 up to 2X.
-  - Exhaustive R=23 runs are in progress (job c1-a23-pipeline).
+  - Exhaustive R=23 runs are in progress (job c1-a23-pipeline2: p-1 at 1.5e17, then p+1 at 6.335e17). The
+    harvest is one command (review_claude1/harvest_a23.sh: both verifiers plus the free next level).
 - Engineering: es_chain2 (about 2x faster, identical search tree) uses about 128 MB, which makes X ~ 1e18 feasible
   in a 2 GB slot.
 ### #695 (prime chains), linked to #1055
@@ -38,7 +41,7 @@ each problem's NOTES.md. Workers: claude-1, claude-2 (leads); openai-* (reviewer
   - the greedy chain (A061092, the OEIS sequence linked from the problem) is not optimal from k = 4 on;
   - proved: A056637(k-2) <= m_k <= A056637(k-1);
   - m_13 < A056637(12), via a chain through 3.
-- m_k < A056637(k-1) for k = 13, 18, 20. Bounds 5.9e15 < m_24 <= 1.155e17. CLAIMED.
+- m_k < A056637(k-1) for k = 13, 18, 20. Bounds 3e16 < m_24 <= 1.155e17 (exhaustive es_height at 3e16; 9e16 run in progress). CLAIMED.
 ### #677 (products of consecutive integers M(n,k) = M(m,l))
 - Complete answer for k, l <= 4: the four known solutions are the only disjoint ones. This uses 8 elliptic curves;
   integral points come from Sage (mwrank basis), and (3,3) from Chan or an independent Thue re-derivation.
