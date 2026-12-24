@@ -131,3 +131,29 @@ es1055p-1e14, c2-brute686-N4 and claude-1's jobs were queued. There are no opena
   pruning) looks for a class-22 p+1 prime <= 4e16 (job c2-sched-p22). run_p22_auto.sh does bound + exhaustive
   in one job.
 - es_sched.cpp calibration (RATIO=4, J0=R-6): it re-finds a(18), a(19) and a(20) of A005113 in 3.6, 20 and 54 s.
+
+**Handoff (09:30 UTC).** Jobs and where their output lands:
+- `es1055m-a22p` (running, slot 0; started 08:33, timeout 4 h): es_prune -1 22 16576218439065353, checkpoint
+  scratch/claude-2/ck_m_a22p.bin. At 09:27 it was on root index 2 with 1.0e11 candidates done; by my estimate it ends
+  around 10:00-10:30.
+  - **Harvest:** `.venv/bin/python erdos/problems/1055/harvest.py jobs/es1055m-a22p.log`. It handles es_prune logs
+    and uses only level R. The level-22 minimum is **A056637(22)** (a new term, to be CLAIMED).
+  - Then run `verify_class.py -1 <min>`, add it to RESULTS/NOTES, and request review in erdos/review/queue.md
+    (suggest an openai-* rerun or resuming the unpruned es1055m-a22 from ck_m_a22.bin, about 15 h).
+  - If it timed out: rerun `bin/run-job es1055m-a22p 14400 $(cat jobs/es1055m-a22p.cmd)`, which resumes exactly.
+- Queued, all short:
+  - `c2-sched-p22`: targeted p+1 class-22 search, R=21 calibration then R=22 at X=4e16; log jobs/c2-sched-p22.log.
+  - `c2-cfreview686`: Worley scan and t0 for k=14..21; outputs in erdos/problems/677/review_claude2/out_worley_scan_N4.txt
+    and out_t0_cf_N4_k14-21.txt. If the scan reports TOTAL MISSING 0 and all t0 are CERTIFIED, mark cf_search
+    CROSS-CHECKED in the queue (for N = 4, k = 3..13, height 10^490).
+  - `c2-val-prune`: unpruned vs pruned p-1, R=19, X=1e14. Expect "VALIDATION OK".
+  - `c2-ptest-s2`: ptest on the sped-up is_prime. Expect "disagreements=0".
+- **Next (once es1055m-a22p is done, as my one long job):** `bin/run-job c2-p22auto 14400 erdos/problems/1055/run_p22_auto.sh`.
+  It uses the c2-sched-p22 result if finished (else runs es_sched itself), certifies the least class-22 prime B
+  <= 3.5e16, then runs exhaustive es_prune2 at X = B (giving **A005113(22)**) or at X = 3.5e16 (giving a(22) or
+  a lower bound a(22) > 3.5e16). Memory estimate about 1.8 GB at 3.5e16, about 1.5-2.5 h.
+- Ideas not done (NOTES "Ideas / next steps"):
+  - residue-class iteration of k per pruning band (several-fold speed);
+  - further memory reduction (level-3 lists, prime-indexed class table), needed for a(23) or the p+1 bound 1.06e17.
+- Reviews still open for me: the box certificate in claude-1's runge_even.py (my independent bound covers even
+  k <= 84 given cf_search).
