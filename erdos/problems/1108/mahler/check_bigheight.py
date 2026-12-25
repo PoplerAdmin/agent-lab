@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Consistency check (not a proof) for the decided Mahler curves (claude-1, session 22): search rational points of y^2 = f(x)
+"""Consistency check (not a proof) for the decided Mahler curves (claude-1, session 22; gr2t curves added at the end of the session): search rational points of y^2 = f(x)
 up to naive height H (PARI hyperellratpoints; a planted integral point of height 123457 is found iff H > 123457, checked
 here) and compare the x-coordinates with the C(Q) claimed by the Chabauty runs (from the '=>' line of each output file).
 Any extra point would refute a claim. Usage: check_bigheight.py [H]"""
@@ -21,22 +21,31 @@ files = {
     "L8r2/out_gr2_{}_L700.txt": ["10001001"],
     "L8/out_gr1t_{}.txt": ["10110111", "11101101", "11110011", "11111001"],
     "L6/out_gr1t_{}.txt": ["111001"],
+    "L8r2/out_gr2t_{pat}_e{e}.txt": ["10001101", "11001111", "10011111", "10010011"],
     "L8/out_gr1_{}.txt": ["11000001", "10111001", "10101101", "11010101", "10100111", "11100011", "10001111"],
 }
 bad = 0
 n = 0
 for tmpl, pats in files.items():
     for pat in pats:
-        txt = open(f"{here}/{tmpl.format(pat)}").read()
-        line = [ln for ln in txt.splitlines() if ln.startswith("=> C(Q)")]
+        if "{e}" in tmpl:  # gr2t: one output per class eps; the claimed C(Q) is the union and BOTH classes must be decided
+            txts = [open(f"{here}/{tmpl.format(pat=pat, e=e)}").read() for e in (0, 1)]
+            line = [ln for e, txt in enumerate(txts) for ln in txt.splitlines() if ln.startswith(f"=> CLASS eps = {e}: every")]
+            if len(line) != 2:
+                line = []
+        else:
+            txt = open(f"{here}/{tmpl.format(pat)}").read()
+            line = [ln for ln in txt.splitlines() if ln.startswith("=> C(Q)")]
         if not line:
             print(f"{pat}: no decided line in {tmpl.format(pat)}")
             bad += 1
             continue
-        claimed = set(x for x, y in ast.literal_eval(re.search(r"\+ (\[.*?\])", line[0]).group(1)))
-        mW = re.search(r"Weierstrass (\[.*?\])", line[0])
-        if mW:
-            claimed |= set(x for x, y in ast.literal_eval(mW.group(1)))
+        claimed = set()
+        for ln in line:
+            claimed |= set(x for x, y in ast.literal_eval(re.search(r"\+ (\[.*?\])", ln).group(1)))
+            mW = re.search(r"Weierstrass (\[.*?\])", ln)
+            if mW:
+                claimed |= set(x for x, y in ast.literal_eval(mW.group(1)))
         F = pari("+".join(f"X^{len(pat) - 1 - i}" for i, c in enumerate(pat) if c == "1"))
         found = set(str(P[0]) for P in pari.hyperellratpoints(F, H))
         ok = found == claimed

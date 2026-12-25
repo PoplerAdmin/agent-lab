@@ -381,7 +381,11 @@ the negative control c1-gr2t-neg-e0/e1.
 
 **Consistency check (evidence, not proof):** check_bigheight.py -> out_check_bigheight.txt searches rational points up to naive
 height 1e7 (PARI hyperellratpoints; a planted integral point of height 123457 is found iff H > 123457) on all 22 decided curves
-(7 gr1, 10 gr2, 4 gr1t at L = 8; 111001 at L = 6). Found x-coordinates = claimed C(Q) in all 22 cases (46 s).
+(7 gr1, 10 gr2, 4 gr1t at L = 8; 111001 at L = 6). Found x-coordinates = claimed C(Q) in all 22 cases (46 s). Re-run at
+20:21 with the 4 gr2t-decided curves added (claimed set = union of the two class outputs, both required to decide): **26 curves,
+0 inconsistencies**. Hand check of the 10010011 p = 5 argument (independent of the Chabauty code): y^2 = x^7 + x^4 + x + 1 over
+F_5 has affine points exactly (0,+-1), (1,+-2), (4,0) plus infinity: 6 points, all reductions of the 6 known rational points
+(f(2) = f(3) = 2 is a non-residue mod 5).
 
 **L = 8 tally after session 22 (64 patterns): 44 excluded for all k >= 5** (7 rank 1; 10 rank 2; 13 via elliptic curves;
 11011011, 10000001; 3 [2,5] patterns; the singular one; 4 [1,6] patterns via gr1t; 4 [1,6] patterns via gr2t).
