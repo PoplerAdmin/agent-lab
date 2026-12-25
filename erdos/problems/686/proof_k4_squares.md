@@ -41,6 +41,8 @@ Problem: P(m,4) = a^2 P(n,4), with P(n,4) = (n+1)(n+2)(n+3)(n+4), n >= 0, m >= n
    Moreover, Hilgart-Ziegler's Section 3 (Matveev bound, valid for EVERY solution of x^2 - a y^2 = 1, z^2 - 8x^2 = 1 with a > 8)
    bounds the exponent q < c_m(8) (effective; = 1.651e14 by their formula, re-evaluated). So only finitely many even
    branches can carry a solution.
+   Reformulation: by the composition corollary, Conjecture (U) ("for every prime p >= 5, 4T_p(v)+5 is a square only for
+   v = +-1") implies that 2378^2 is the only 4-representable square. It is checked for v <= 1e8 and 5 <= p <= 83 (conj_U.py).
    By result 1, every solution on these branches has a > 10^14. The branch structure alone gives only
    a = U_{r-1}(s) >= U_9(5) = 922080050.
 

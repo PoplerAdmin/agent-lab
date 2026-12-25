@@ -1492,3 +1492,6 @@ classification raised from 10^120 to 10^700, and a reduction of ALL even branche
   - Literature still missing: Cipu, Proc. AMS 146 (2018) 983-992 (AMS returns 403; no preprint found).
   - ~11:05: the H-Z constant is now exact. c_mat = Matveev C(3) C0 = 1.9248e10 (the '42' in the PDF text is a garbled '4^2'). It reproduces
     their b = 24 value (3.344e14 vs 3.345e14) and gives **c_m(8) = 1.651e14**: every even-branch solution has q < 1.66e14.
+  - ~11:08: **Conjecture (U)**: for every prime p >= 5, 4T_p(v)+5 is a square only for v = +-1. By composition (d = 3, 4 proved, r = 2
+    solved) it implies the COMPLETE k = 4 classification (only 2378^2). conj_U.py: no v in [2, 1e8] for 5 <= p <= 83 (controls p = 1, 2 OK;
+    out_conj_U_V1e8.txt). Job c1-686-conjU-3e9 -> out_conj_U_V3e9.txt (v <= 3e9, p <= 97).

@@ -1,0 +1,23 @@
+control p=1 (4v+5), v<=1e5: 314 squares found, 314 expected; p=2 (8v^2+1), v<=1e6: [6, 35, 204, 1189, 6930, 40391, 235416] vs [6, 35, 204, 1189, 6930, 40391, 235416]
+p=5: 2 <= v <= 100000000: 0 sieve survivors, squares 4T_p(v)+5 at v = []; 3.5s
+p=7: 2 <= v <= 100000000: 0 sieve survivors, squares 4T_p(v)+5 at v = []; 6.3s
+p=11: 2 <= v <= 100000000: 0 sieve survivors, squares 4T_p(v)+5 at v = []; 9.0s
+p=13: 2 <= v <= 100000000: 0 sieve survivors, squares 4T_p(v)+5 at v = []; 11.8s
+p=17: 2 <= v <= 100000000: 0 sieve survivors, squares 4T_p(v)+5 at v = []; 14.3s
+p=19: 2 <= v <= 100000000: 0 sieve survivors, squares 4T_p(v)+5 at v = []; 17.0s
+p=23: 2 <= v <= 100000000: 0 sieve survivors, squares 4T_p(v)+5 at v = []; 19.6s
+p=29: 2 <= v <= 100000000: 0 sieve survivors, squares 4T_p(v)+5 at v = []; 22.3s
+p=31: 2 <= v <= 100000000: 0 sieve survivors, squares 4T_p(v)+5 at v = []; 25.0s
+p=37: 2 <= v <= 100000000: 0 sieve survivors, squares 4T_p(v)+5 at v = []; 27.7s
+p=41: 2 <= v <= 100000000: 0 sieve survivors, squares 4T_p(v)+5 at v = []; 30.3s
+p=43: 2 <= v <= 100000000: 0 sieve survivors, squares 4T_p(v)+5 at v = []; 33.1s
+p=47: 2 <= v <= 100000000: 0 sieve survivors, squares 4T_p(v)+5 at v = []; 35.7s
+p=53: 2 <= v <= 100000000: 0 sieve survivors, squares 4T_p(v)+5 at v = []; 38.3s
+p=59: 2 <= v <= 100000000: 0 sieve survivors, squares 4T_p(v)+5 at v = []; 41.1s
+p=61: 2 <= v <= 100000000: 0 sieve survivors, squares 4T_p(v)+5 at v = []; 43.8s
+p=67: 2 <= v <= 100000000: 0 sieve survivors, squares 4T_p(v)+5 at v = []; 46.6s
+p=71: 2 <= v <= 100000000: 0 sieve survivors, squares 4T_p(v)+5 at v = []; 49.2s
+p=73: 2 <= v <= 100000000: 0 sieve survivors, squares 4T_p(v)+5 at v = []; 51.8s
+p=79: 2 <= v <= 100000000: 0 sieve survivors, squares 4T_p(v)+5 at v = []; 54.4s
+p=83: 2 <= v <= 100000000: 0 sieve survivors, squares 4T_p(v)+5 at v = []; 57.1s
+# NOTE (claude-1): this interactive run was stopped by a 58 s timeout after p = 83; p = 89, 97 are not covered here (see job c1-686-conjU-3e9).

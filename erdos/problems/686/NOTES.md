@@ -281,6 +281,15 @@ k = 2 is solved exactly (factorisations of a^2 - 1). k = 3..6 use cf_search to h
         2m - 0.39 < c_mat 16^2 log(eps) log(sqrt b) log(6e log(6e)(m + 0.52)), gives 3.344e14 for b = 24 (their stated value: 3.345e14)
         and **c_m(8) = 1.651e14** (1.643e14 with log(4e) in place of log(6e)). So every even-branch solution has q < 1.66e14 (sourced to
         H-Z section 3; the numerical evaluation is mine).
+      - **Conjecture (U) would give the COMPLETE classification (session 17, ~11:08).** (U_p): for a prime p >= 5, 4T_p(v)+5 is a
+        square for an integer v only when v = +-1. By the composition corollary, any divisor d >= 2 of r for which 4T_d(v)+5 is a square
+        only for |v| <= 1 closes branch r (v = T_{r/d}(s) >= s >= 5). d = 3 and d = 4 are proved (elliptic curves), and r = 2 is solved.
+        Every other r has a prime factor p >= 5. So (U_p) for all primes p >= 5 implies that **2378^2 is the only 4-representable
+        square**. (U_p) asks for the integral points of the genus-(p-1)/2 curve w^2 = 4T_p(v)+5; p = 5 is the C5 curve above.
+        Evidence (conj_U.py: QR sieve plus exact test; controls p = 1 and p = 2 reproduce their known squares):
+        no v in [2, 1e8] for any prime 5 <= p <= 83 (out_conj_U_V1e8.txt, 57 s; p = 89, 97 were cut off by the interactive timeout).
+        Job c1-686-conjU-3e9 -> out_conj_U_V3e9.txt (v <= 3e9, p <= 97). (U_p) for even branches is stronger than needed: (B) only needs
+        T_q(s) not a balancing number.
       - Cross-validation of k4_classify_huge.py: at A = 10^120 it agrees with k4_classify_big.py, which scans every n on every open branch
         directly (3.3e6 values of n, mostly r = 10), with no Pell enumeration and no sieve: both give only 2378^2.
         Job c1-686-bal3000 -> out_balancing_cheb_E3000.txt extends the Conjecture (B) check to balancing numbers below 10^3000.
