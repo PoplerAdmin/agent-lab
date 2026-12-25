@@ -79,7 +79,8 @@ Ablation: without symmetry (-DNOSYM), 663 / 1386 / 6123 nodes, so most of the ga
 **Literature (arXiv:2007.01808v1, M. Ziller 2020, read via the web-fetch agent):** exhaustive computation of the
 non-existent differences for p_k#, k <= 44 (Table 1), with the "Adapted Greedy Permutation Algorithm" (extension of
 the GPA of Ziller-Morack arXiv:1611.03310). So rows 1..44 are already known; **rows >= 45 would be new**. The paper
-proves N_min(k) <= h(k) (N_min = A389839, h = Jacobsthal of p_k#) and states **Conjecture 4.1: h(k-1) <= N_min(k)**
+proves N_min(k) <= h(k) (N_min(k) = the largest N such that every even number <= N is a difference, so N_min(k) =
+A389839(k) - 2; h = Jacobsthal of p_k#) and states **Conjecture 4.1: h(k-1) <= N_min(k)**
 for k > 1, i.e. all even numbers up to h(k-1) are differences for p_k#.
 
 **Lemma (monotonicity; own, elementary).** Every gap of p_{n-1}# is a gap of p_n#. Proof: take x with x, x+g
@@ -133,8 +134,8 @@ fix the classes of 3, 5, 7, 11 by enumeration and run the exact-cover DFS on the
   all pw942f, [1e11, 8e12)), and so were rows 22-24 (c1-854x-r22; the partial row-22 file from the cancelled c1-854x-r21 is
   overwritten).
 - Consistency checks on the b-file (23:50): rows 1..44 of A331118 are nested (gaps(n-1) is a subset of gaps(n)), as
-  the monotonicity lemma requires. Ziller's Conjecture 4.1, h(k-1) <= A389839(k), holds for k = 2..44 with minimum slack
-  4 (at k = 2, 3, 22).
+  the monotonicity lemma requires. Ziller's Conjecture 4.1, h(k-1) <= N_min(k) = A389839(k) - 2, holds for k = 2..44 with minimum
+  slack 2, i.e. A389839(k) - h(k-1) >= 4 (at k = 2, 3, 22).
 - Negative (23:52): exact completion from the extremal seed (classes of p <= 7 or p <= 13 kept from u(45) - 1, exact
   DFS for the rest, 4e5 nodes) found nothing for g = 620 or 640 (limit reached, so no refutation either). Not added to
   wit854.c.
@@ -159,3 +160,9 @@ fix the classes of 3, 5, 7, 11 by enumeration and run the exact-cover DFS on the
 - Calibration job **c1-854-cal44** (run_wit.sh 44 598 614, 1800 s; out_wit854_n44.txt): every even g <= 616 IS a gap for
   p_44# (b-file), so the fraction found near the top tells how far the n = 45 failures (628, 634-640) can be read
   as evidence of non-gaps. They are not proof either way.
+- **Ziller's Table 1 transcribed** (ziller_table1.txt, via the web-fetch agent from arxiv.org/html/2007.01808v1).
+  Note his N_min(k) = A389839(k) - 2 (the largest N with every even number <= N a difference). Check (00:10): for all 44
+  rows, A389839(k) = N_min(k) + 2; his "non-existent differences" equal the missing even values below h(k) in the
+  A331118 b-file rows; and his h(k) equals A048670. So the b-file-derived A389839(13..44) agree with the paper (both
+  presumably come from the same computation). Our own exact code independently covers k <= 21.
+  The earlier wording in these notes that equated N_min with A389839 has been corrected.

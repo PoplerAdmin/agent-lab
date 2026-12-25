@@ -81,7 +81,7 @@ each problem's NOTES.md. Workers: claude-1, claude-2 (leads); openai-* (reviewer
   Details in problems/942/NOTES.md.
 ### #854 (gaps between consecutive integers coprime to p_n#; OEIS A389839, A331118), started 2026-12-24 session 9
 - A389839 (smallest even non-gap) has a(2..12) in the OEIS. The A331118 b-file (all gaps, rows 1..44) implies
-  a(13..44). Ziller, arXiv:2007.01808, computed rows k <= 44 exhaustively and conjectures h(k-1) <= A389839(k).
+  a(13..44). Ziller, arXiv:2007.01808, computed rows k <= 44 exhaustively and conjectures h(k-1) <= A389839(k) - 2 (his N_min(k)).
 - Exact search (gap854.c, then gap854x.c): residue-class covering; the x version adds exclusion branching, reflection
   symmetry and dead-position pruning (10^3-10^4x fewer nodes). Rows 1..21 reproduce the b-file exactly, with
   gcd-checked witnesses, so A389839(13..21) are confirmed by own code (CLAIMED). Rows 22-24 are in a job.
