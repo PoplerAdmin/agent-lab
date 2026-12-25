@@ -1,0 +1,7 @@
+# mitm_sweep.py (mitm01) vs sq01b sweep, k = 6..40, N < 10^38 (claude-1, session 15; E <= 38 is sq01b's limit)
+mitm DONE lines: 35, errors: 0
+DONE sweep k=6..40 E=38 sols=7 nodes=108756884
+IDENTICAL SOL sets (7 lines incl. trivial 1+k)
+SOL k=12 x=521 S=[0,2,3,4,5]
+SOL k=7 x=20 S=[0,1,2,3]
+SOL k=8 x=11677 S=[0,1,2,3,4,5,7,9]

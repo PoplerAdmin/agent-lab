@@ -62,6 +62,8 @@ convention (0 in S) and also drops the trivial 1+k (max S > 2).
 2. **Sweep k = 5..300, all primitive N < 10^30** (out_sweep_5_300_E30.txt, sq01):
    - k = 5: exactly the A230030 terms below 10^30.
    - k >= 6: only the forum's 400 (7), 11677^2 (8), 521^2 (12), 611^2 (72), plus the trivial 1+k.
+   - **k = 6..40 below 10^38** (out_val_mitm_sweep_E38.txt): sq01b sweep and mitm_sweep.py (two different
+     algorithms) agree, with only 400, 11677^2, 521^2 (plus the trivial 1+k).
    - So for 6 <= k <= 300 there is **no primitive square in (10^19, 10^30)**. This extends the forum's 1e19 bound;
      the sweep is new as a complete computation, but no new solution was found.
    - Job **c1-mahler-sweep36**: every k in 5..15848931 with N < 10^36 (out_sweep_5_15848931_E36.txt). Together with
