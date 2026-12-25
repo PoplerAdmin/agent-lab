@@ -9,22 +9,34 @@ import sys, re, math, os
 done = {}    # (q, N) -> True
 small = set()
 ck = {}      # (q, N, K, J) -> set of resume indices
-dones = []   # (q, N, K, J, I0)
+dones = []   # (q, N, K, J, I0, mA)
 hits = []
+mdef = {}    # (q, N, K, J) -> default split m//2 from the level header (fmitm1108c CK lines carry no mA=)
+cklines = [] # (q, N, K, J, i, mA or None)
 for fn in sys.argv[1:]:
     if not os.path.exists(fn): print("missing", fn); continue
     for line in open(fn):
         if line.startswith("HIT"): hits.append((fn, line.strip()[:200]))
+        m = re.match(r"# q=(\d+) N=(\d+) K=(\d+) J=(\d+) m=(\d+) ", line)
+        if m: mdef[tuple(int(m.group(i)) for i in range(1, 5))] = int(m.group(5)) // 2; continue
         m = re.match(r"DONE q=(\d+) N=small ", line)
         if m: small.add(int(m.group(1))); continue
-        m = re.match(r"CK q=(\d+) N=(\d+) K=(\d+) (?:J=(\d+) )?i=(\d+)", line)
+        # session 15 fix: fmitm1108d writes "mA=<split> " between J= and i=/I0=; the old regexes skipped those lines
+        m = re.match(r"CK q=(\d+) N=(\d+) K=(\d+) (?:J=(\d+) )?(?:mA=(\d+) )?i=(\d+)", line)
         if m:
-            key = (int(m.group(1)), int(m.group(2)), int(m.group(3)), int(m.group(4) or 0))
-            ck.setdefault(key, set()).add(int(m.group(5))); continue
-        m = re.match(r"DONE q=(\d+) N=(\d+) K=(\d+) (?:J=(\d+) )?I0=(\d+)", line)
-        if m: dones.append((int(m.group(1)), int(m.group(2)), int(m.group(3)), int(m.group(4) or 0), int(m.group(5))))
-for q, N, K, J, I0 in dones:
-    if I0 == 0 or I0 in ck.get((q, N, K, J), set()): done[(q, N)] = True
+            cklines.append((int(m.group(1)), int(m.group(2)), int(m.group(3)), int(m.group(4) or 0), int(m.group(6)),
+                            None if m.group(5) is None else int(m.group(5)))); continue
+        m = re.match(r"DONE q=(\d+) N=(\d+) K=(\d+) (?:J=(\d+) )?(?:mA=(\d+) )?I0=(\d+)", line)
+        if m: dones.append((int(m.group(1)), int(m.group(2)), int(m.group(3)), int(m.group(4) or 0), int(m.group(6)),
+                            None if m.group(5) is None else int(m.group(5))))
+# a CK resume point counts for a DONE line only if it has the same (q, N, K, J) and the same split mA
+# (a CK without mA= used the default split m//2 of its level header)
+for q, N, K, J, i, mA in cklines:
+    eff = mA if mA is not None else mdef.get((q, N, K, J))
+    ck.setdefault((q, N, K, J), set()).add((i, eff))
+for q, N, K, J, I0, mA in dones:
+    eff = mA if mA is not None else mdef.get((q, N, K, J))
+    if I0 == 0 or (I0, eff) in ck.get((q, N, K, J), set()): done[(q, N)] = True
 qs = sorted(set(q for q, _ in done) | small)
 reach = {}
 for q in qs:

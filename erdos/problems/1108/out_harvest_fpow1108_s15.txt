@@ -1,0 +1,176 @@
+q=2    small=yes complete levels 10..113
+q=3    small=yes complete levels 10..150
+q=4    small=yes complete levels 10..150
+q=5    small=yes complete levels 10..150
+q=7    small=yes complete levels 10..150
+q=11   small=yes complete levels 10..150
+q=13   small=yes complete levels 10..150
+q=17   small=yes complete levels 10..150
+q=19   small=yes complete levels 10..150
+q=23   small=yes complete levels 10..150
+q=29   small=yes complete levels 10..150
+q=31   small=yes complete levels 10..150
+q=37   small=yes complete levels 10..150
+q=41   small=yes complete levels 10..150
+q=43   small=yes complete levels 10..150
+q=47   small=yes complete levels 10..150
+q=53   small=yes complete levels 10..150
+q=59   small=yes complete levels 10..150
+q=61   small=yes complete levels 10..150
+q=67   small=yes complete levels 10..150
+q=71   small=yes complete levels 10..150
+q=73   small=yes complete levels 10..150
+q=79   small=yes complete levels 10..150
+q=83   small=yes complete levels 10..150
+q=89   small=yes complete levels 10..150
+q=97   small=yes complete levels 10..150
+q=101  small=yes complete levels 10..150
+q=103  small=yes complete levels 10..150
+q=107  small=yes complete levels 10..150
+q=109  small=yes complete levels 10..150
+q=113  small=yes complete levels 10..150
+q=127  small=yes complete levels 10..150
+q=131  small=yes complete levels 10..150
+q=137  small=yes complete levels 10..150
+q=139  small=yes complete levels 10..150
+q=149  small=yes complete levels 10..150
+q=151  small=yes complete levels 10..150
+q=157  small=yes complete levels 10..150
+q=163  small=yes complete levels 10..150
+q=167  small=yes complete levels 10..150
+q=173  small=yes complete levels 10..150
+q=179  small=yes complete levels 10..150
+q=181  small=yes complete levels 10..150
+q=191  small=yes complete levels 10..150
+q=193  small=yes complete levels 10..150
+q=197  small=yes complete levels 10..150
+q=199  small=yes complete levels 10..150
+q=211  small=yes complete levels 10..150
+q=223  small=yes complete levels 10..150
+q=227  small=yes complete levels 10..150
+q=229  small=yes complete levels 10..150
+q=233  small=yes complete levels 10..150
+q=239  small=yes complete levels 10..150
+q=241  small=yes complete levels 10..150
+q=251  small=yes complete levels 10..150
+q=257  small=yes complete levels 10..150
+q=263  small=yes complete levels 10..150
+q=269  small=yes complete levels 10..150
+q=271  small=yes complete levels 10..150
+q=277  small=yes complete levels 10..150
+q=281  small=yes complete levels 10..150
+q=283  small=yes complete levels 10..150
+q=293  small=yes complete levels 10..150
+q=307  small=yes complete levels 10..150
+q=311  small=yes complete levels 10..150
+q=313  small=yes complete levels 10..150
+q=317  small=yes complete levels 10..150
+q=331  small=yes complete levels 10..150
+q=337  small=yes complete levels 10..150
+q=347  small=yes complete levels 10..150
+q=349  small=yes complete levels 10..150
+q=353  small=yes complete levels 10..150
+q=359  small=yes complete levels 10..150
+q=367  small=yes complete levels 10..150
+q=373  small=yes complete levels 10..150
+q=379  small=yes complete levels 10..150
+q=383  small=yes complete levels 10..150
+q=389  small=yes complete levels 10..150
+q=397  small=yes complete levels 10..150
+q=401  small=yes complete levels 10..150
+q=409  small=yes complete levels 10..150
+q=419  small=yes complete levels 10..150
+q=421  small=yes complete levels 10..150
+q=431  small=yes complete levels 10..150
+q=433  small=yes complete levels 10..150
+q=439  small=yes complete levels 10..150
+q=443  small=yes complete levels 10..150
+q=449  small=yes complete levels 10..150
+q=457  small=yes complete levels 10..150
+q=461  small=yes complete levels 10..150
+q=463  small=yes complete levels 10..150
+q=467  small=yes complete levels 10..150
+q=479  small=yes complete levels 10..150
+q=487  small=yes complete levels 10..150
+q=491  small=yes complete levels 10..150
+q=499  small=yes complete levels 10..150
+q=503  small=yes complete levels 10..150
+q=509  small=yes complete levels 10..150
+q=521  small=yes complete levels 10..150
+q=523  small=yes complete levels 10..150
+q=541  small=yes complete levels 10..150
+q=547  small=yes complete levels 10..150
+q=557  small=yes complete levels 10..150
+q=563  small=yes complete levels 10..150
+q=569  small=yes complete levels 10..150
+q=571  small=yes complete levels 10..150
+q=577  small=yes complete levels 10..150
+q=587  small=yes complete levels 10..150
+q=593  small=yes complete levels 10..150
+q=599  small=yes complete levels 10..150
+q=601  small=yes complete levels 10..150
+q=607  small=yes complete levels 10..150
+q=613  small=yes complete levels 10..150
+q=617  small=yes complete levels 10..150
+q=619  small=yes complete levels 10..150
+q=631  small=yes complete levels 10..150
+q=641  small=yes complete levels 10..150
+q=643  small=yes complete levels 10..150
+q=647  small=yes complete levels 10..150
+q=653  small=yes complete levels 10..150
+q=659  small=yes complete levels 10..150
+q=661  small=yes complete levels 10..150
+q=673  small=yes complete levels 10..150
+q=677  small=yes complete levels 10..150
+q=683  small=yes complete levels 10..150
+q=691  small=yes complete levels 10..150
+q=701  small=yes complete levels 10..150
+q=709  small=yes complete levels 10..150
+q=719  small=yes complete levels 10..150
+q=727  small=yes complete levels 10..150
+q=733  small=yes complete levels 10..150
+q=739  small=yes complete levels 10..150
+q=743  small=yes complete levels 10..150
+q=751  small=yes complete levels 10..150
+q=757  small=yes complete levels 10..150
+q=761  small=yes complete levels 10..150
+q=769  small=yes complete levels 10..150
+q=773  small=yes complete levels 10..150
+q=787  small=yes complete levels 10..150
+q=797  small=yes complete levels 10..150
+q=809  small=yes complete levels 10..150
+q=811  small=yes complete levels 10..150
+q=821  small=yes complete levels 10..150
+q=823  small=yes complete levels 10..150
+q=827  small=yes complete levels 10..150
+q=829  small=yes complete levels 10..150
+q=839  small=yes complete levels 10..150
+q=853  small=yes complete levels 10..150
+q=857  small=yes complete levels 10..150
+q=859  small=yes complete levels 10..150
+q=863  small=yes complete levels 10..150
+q=877  small=yes complete levels 10..150
+HIT lines (20):
+   out_fpow1108_main.txt HIT q=3 x=2 N=small conv=A n=8
+   out_fpow1108_main.txt HIT q=3 x=3 N=small conv=A n=27
+   out_fpow1108_main.txt HIT q=3 x=9 N=small conv=A n=729
+   out_fpow1108_main.txt HIT q=5 x=2 N=small conv=A n=32
+   out_fpow1108_main.txt HIT q=7 x=2 N=small conv=A n=128
+   out_fpow1108_main.txt HIT q=2 x=2 N=small conv=A' n=4
+   out_fpow1108_main.txt HIT q=2 x=3 N=small conv=A n=9
+   out_fpow1108_main.txt HIT q=2 x=5 N=small conv=A n=25
+   out_fpow1108_main.txt HIT q=2 x=11 N=small conv=A n=121
+   out_fpow1108_main.txt HIT q=2 x=12 N=small conv=A n=144
+   out_fpow1108_main.txt HIT q=2 x=27 N=small conv=A n=729
+   out_fpow1108_main.txt HIT q=2 x=29 N=small conv=A n=841
+   out_fpow1108_main.txt HIT q=2 x=71 N=small conv=A n=5041
+   out_fpow1108_main.txt HIT q=2 x=72 N=small conv=A n=5184
+   out_fpow1108_main.txt HIT q=2 x=213 N=small conv=A n=45369
+   out_fpow1108_main.txt HIT q=2 x=215 N=small conv=A n=46225
+   out_fpow1108_main.txt HIT q=2 x=603 N=small conv=A n=363609
+   out_fpow1108_main.txt HIT q=2 x=635 N=small conv=A n=403225
+   out_fpow1108_main.txt HIT q=2 x=1917 N=10 conv=A n=3674889
+   out_fpow1108_main.txt HIT q=2 x=1183893 N=15 conv=A n=1401602635449
+squares: complete below (113+1)! = 114! ~ 2.544e+186
+b >= 3 (A051760): q=3 to 150, q=4 to 150; 149 primes needed below log2((150+1)!) = 880.1; missing/short: []
+A051760 bound: no further term below (150+1)! = 151! ~ 8.627e+264

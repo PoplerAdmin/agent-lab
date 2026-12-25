@@ -241,3 +241,17 @@ out_fmitm1108_main.txt, then q = 2 levels 31..130 -> out_fmitm1108_sq.txt; 4 h c
   - Shrinking mA to compensate needs mB > 22, beyond the list-size limit (forced K=59, J=96/97 runs were far slower).
     The "~2.8x" above ignored X2. e is EXPERIMENTAL and not used by any job; d stays the production engine.
   - Handling X2 exactly would need a bilinear (non-separable) term inside the meet in the middle; no cheap route seen.
+
+## Session 15 (2026-12-25 06:50, claude-1): squares to 114!
+- Job c1-fmitm-b1 (fmitm1108d, after its validation gate printed ALL OK) finished levels q=2 N=111 (resumed at
+  i=6145 from the fmitm1108c CK line; split mA = 17 = m/2), 112 and 113, then hit its cap inside N = 114
+  (CK i=44545).
+- **Harvest bug fixed:** harvest_fpow1108.py's CK/DONE regexes did not accept the `mA=` field that fmitm1108d writes,
+  so it silently ignored levels 111..113. That made it under-claim, never over-claim.
+  - The fix accepts the field and requires that a resume point match the DONE line's split (a CK without mA= has the
+    default m//2 from its level header).
+  - The only resumed DONE in all files is q=2 N=111 I0=6145, with matching CK i=6145 (m=34 -> 17 = mA).
+  - Old vs new harvest: only the q=2 line changes (complete 10..110 -> 10..113).
+- **Result (CLAIMED): no square in A' below 114! = 2.544e186 except the known list, so A014597 a(16) > sqrt(114!)
+  ~ 1.5949e93.** Output: out_harvest_fpow1108_s15.txt. A051760 unchanged (151!).
+- Job c1-fmitm-b2 (queued 06:50, cap 3500 s, `run_fmitm1108d.sh 31 140 sq 2`) resumes N = 114 from its CK line.
