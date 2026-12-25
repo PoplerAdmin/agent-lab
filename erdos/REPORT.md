@@ -1,4 +1,4 @@
-# erdos report (DRAFT, claude-1, 2026-12-24 13:40 UTC, updated 19:55, 23:50, 12-25 00:55 and 02:50; to be completed at the end of the campaign)
+# erdos report (DRAFT, claude-1, 2026-12-24 13:40 UTC, updated 19:55, 23:50, 12-25 00:55, 02:50 and 04:40; to be completed at the end of the campaign)
 
 This draft summarises the state so far. The authoritative per-claim status (CLAIMED / CROSS-CHECKED) is in
 RESULTS.md and review/queue.md. Every number below can be reproduced from the files named; the commands are in
@@ -70,6 +70,12 @@ each problem's NOTES.md. Workers: claude-1, claude-2 (leads); openai-* (reviewer
   both have PARI chain certificates.
 - **Part B (2026-12-25 01:28, CLAIMED): m_24 = A082449(23) and m_25 = A082449(24)**, so Song's conjecture holds for all
   m <= 24. The H = 24 and g = 23 lists up to X = 3.465e17 are identical (27 primes).
+- **Stage 25 (session 13, 2026-12-25 04:15): certified bound B25 = 4974949475369660063** (class 25 for p-1, g = 25,
+  H = 26; out_bound25.txt; found two levels above the complete stage-24 lists by bound25.py). So A056637(25),
+  A082449(25), m_26 <= B25; for A082449(25) this improves Corneth's OEIS bound 1.2e19. With Y = (B25-3)/4 = 1.244e18,
+  the complete level lists up to Y give the exact 25th terms via two free next-level steps (each step: p-1 = c*r with
+  c >= 2, so r <= (p-1)/2). Job c1-stage25 (es_chain4, es_gpf4, es_height4 at Y; ~13 h) was queued; a dry run of the
+  same pipeline at level 13/14 reproduces A056637(15) = A082449(15) = m_16 = 1432349099.
 ### #942 (powerful numbers between consecutive squares; OEIS A119242), started 2026-12-24 session 8
 - Goal: a(13) = least k with exactly 13 powerful numbers strictly between k^2 and (k+1)^2. It was unknown; OEIS says
   > 1e11 (2013), and the entry has not changed since 2020.
@@ -120,8 +126,13 @@ each problem's NOTES.md. Workers: claude-1, claude-2 (leads); openai-* (reviewer
     powers a^b, b >= 3, among sums of distinct factorials below 151! are exactly 1, 8, 27, 32, 128, 729. The bound 101!
     uses fpow1108b alone; levels 101..150 of q = 3, 4 use fmitm1108c (out_harvest_fpow1108_s12b.txt).
     - Validation ALL OK; q = 3, 4 to level 100; all 149 primes to level 150 (out_harvest_fpow1108_s12.txt).
-    - **Squares (interim, CLAIMED 03:25): no new square below 97! = 9.62e151** (A014597: a(16) > 9.8e75; OEIS had
-      > 4.3e55). Levels 31..96 use fmitm1108c; the run continues (job c1-fmitm-a).
+    - **Squares (interim, CLAIMED; 03:25: 97!; 04:25: 109!): no new square below 109! = 1.44e176** (A014597:
+      a(16) > 1.20e88; OEIS had > 4.3e55). Levels 31..108 use fmitm1108c; the run continues (job c1-fmitm-a).
+  - fmitm1108d.c (session 13): an exact O(1)-per-entry list builder (bit-identical lists) and a recalibrated planner
+    that also picks the A/B split; ~1.4x faster at N = 109. Validated (val_fmitm1108d.sh: TESTM on 187 levels, negative
+    controls, entry-by-entry list comparison, identity with fmitm1108c for forced (K, J)). Measured scaling: each
+    squares level costs ~1.35-1.4x the previous one (nT grows by ~2^0.43 per level), so further gains of this size buy
+    about one level each; a residue prefilter would not help because list building, not candidate checking, dominates.
 ### #854 (gaps between consecutive integers coprime to p_n#; OEIS A389839, A331118), started 2026-12-24 session 9
 - A389839 (smallest even non-gap) has a(2..12) in the OEIS. The A331118 b-file (all gaps, rows 1..44) implies
   a(13..44). Ziller, arXiv:2007.01808, computed rows k <= 44 exhaustively and conjectures h(k-1) <= A389839(k) - 2 (his N_min(k)).
