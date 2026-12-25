@@ -1,0 +1,9 @@
+PARI stack size set to 2000000000 bytes, maximum size set to 2000011264
+F = X^5 - 13*X^4 + 2197*X^2 - 28561*X + 371293; disc = [13, 20; 17, 1; 97, 1]
+Phi_i leading terms: ['52/5*t^5 - 2/3*t^3', '-338/5*t^5 + 26/3*t^3 - 2*t']
+known affine rational points (naive height <= 1000): [] + inf
+Traceback (most recent call last):
+  File "/root/workspace/projects/agent-lab/erdos/problems/1108/mahler/gr1_chabauty.py", line 339, in <module>
+    assert B is not None, "no known class outside 2J(Q)"
+           ^^^^^^^^^^^^^
+AssertionError: no known class outside 2J(Q)

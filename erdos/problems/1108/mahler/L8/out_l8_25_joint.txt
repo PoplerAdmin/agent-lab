@@ -1,0 +1,12 @@
+pattern 10100001, d = 1: q = [1, 1, 1], r = [1, -1, 1, 0, -1, 1] (coefficients, leading first): no joint obstruction for these moduli
+pattern 10100001, d = 13: q = [1, 1, 1], r = [1, -1, 1, 0, -1, 1] (coefficients, leading first): no joint obstruction for these moduli
+pattern 11101011, d = 1: q = [1, 0, 1], r = [1, 1, 0, -1, 1, 1] (coefficients, leading first): no joint obstruction for these moduli
+pattern 11101011, d = 13: q = [1, 0, 1], r = [1, 1, 0, -1, 1, 1] (coefficients, leading first): joint congruence obstruction mod 8 -> branch CLOSED
+pattern 10000101, d = 1: q = [1, 1, 1], r = [1, -1, 0, 1, -1, 1] (coefficients, leading first): no joint obstruction for these moduli
+pattern 10000101, d = 13: q = [1, 1, 1], r = [1, -1, 0, 1, -1, 1] (coefficients, leading first): joint congruence obstruction mod 5 -> branch CLOSED
+pattern 11010111, d = 1: q = [1, 0, 1], r = [1, 1, -1, 0, 1, 1] (coefficients, leading first): no joint obstruction for these moduli
+pattern 11010111, d = 13: q = [1, 0, 1], r = [1, 1, -1, 0, 1, 1] (coefficients, leading first): joint congruence obstruction mod 8 -> branch CLOSED
+pattern 10100001, d = 1: q(k) = k^2 + 1k + 1 lies strictly between k^2 and (k+1)^2 for k >= 1 -> branch CLOSED
+pattern 11101011, d = 1: q(k) = k^2 + 0k + 1 lies strictly between k^2 and (k+1)^2 for k >= 1 -> branch CLOSED
+pattern 10000101, d = 1: q(k) = k^2 + 1k + 1 lies strictly between k^2 and (k+1)^2 for k >= 1 -> branch CLOSED
+pattern 11010111, d = 1: q(k) = k^2 + 0k + 1 lies strictly between k^2 and (k+1)^2 for k >= 1 -> branch CLOSED

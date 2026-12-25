@@ -242,6 +242,65 @@ points of height <= 1000).
 - Still open at L = 8: the 12 patterns with dim Sel^2 = 2 (rank-2 sieve plus a 1-dim annihilator space, as for C7), the 13 with dim 3,
   and the 28 reducible ones (elliptic/genus-2 reductions as for L = 6).
 
+## Even length L = 8, continued (session 21, claude-1; CLAIMED, conditional as stated)
+**Rank 2 (L8r2/).** All 12 patterns with dim Sel^2 = 2 have rank exactly 2: L8r2/divsearch.py finds two classes with independent
+x - theta images (factorisations of F - v^2, deg v <= 2), e.g. [(0,1) - inf] and [(1,2) - inf], or [X^2 - X - 1, -3X - 1] for
+10001001 (table in run_gr2_all.sh). L8r2/gr2_chabauty.py = rank-2 Chabauty-Coleman + 2-dimensional Mordell-Weil sieve (header lists
+every step). The p-adic log machinery is copied verbatim from gr1_chabauty.py. New parts:
+- Kernel-of-reduction elements E1, E2 = an LLL-reduced basis of {(a, b) : a B1 + b B2 = 0 in J(F_p)} (determinant |H_p|). The first
+  version used ord(B_i) B_i, whose height is ~ord^2: a single run did not finish in 10 min. Logs of 4 small combinations c1 E1 + c2 E2
+  are computed; 2 determine log E1, log E2 and the other 2 check linearity (v_p >= 66 in every run). Different log formulas (disc at
+  inf, split pair, conjugate pair, mixed) appear across the combinations, so this also cross-checks them.
+- Annihilator: the reduction of the saturated Q_p-span of log E1, log E2 (padic_sat_mod_p). At a known reduction Q-bar some
+  annihilating omega-bar is nonzero iff w(Q-bar) is not in that span. Example 10010001 at p = 13: the omega-bar is
+  (5 + 9x + 5x^2) dx/y, nonzero at x = -1, 0, 4 and at inf (checked by hand).
+- Sieve: (a, b) mod M. Pure filters with cofactors (at l: g = gcd(e_l, M), c = e_l/g, test c(aB1 + bB2) in c AJ(C(F_l))) plus
+  one-prime lifts. For GR2_LMAX <= l <= GR2_LMAX2 only the S-primary part of J(F_l) is enumerated (smooth-part sieve, S = {2..13} +
+  primes of e_p). Saturation is required for a filter (l, c) only at the primes q with v_q(#J) > v_q(c), checked by two independent
+  F_q-functionals (#J/q)(aB1 + bB2) from primes with v_q(#J) = 1.
+- Version 1 (full enumeration of H_l for l < 80, greedy lifts to lcm(M, e_l)) decided 10001011 and 11001011 and failed on 4 of
+  the other 4 tried (candidate explosion). The final version (cofactor filters + smooth part for l <= 300) also decides
+  10010001: C(Q) = {inf, (-1,+-1), (0,+-1), (4,+-129)} (p = 13; sieve modulus 990; saturation at 3, 5, 11). Note 4^7 + 4^4 + 1 =
+  129^2 is a genuine square in base 4, which is outside k >= 5.
+- Negative controls (GR2_DROP_X hides known points; a sound run must NOT decide): version 1 on 10001011 without x = 1 -> NOT
+  decided (out_gr2_negctl_10001011_drop1.txt). The final version's controls (10001011 drop x = 1, 10010001 drop x = 4) are in job
+  c1-gr2-neg.
+- Final-version outputs for all 12 patterns: jobs c1-gr2-neg / c1-gr2-c / c1-gr2-d -> L8r2/out_gr2_<pattern>.txt (the version-1
+  outputs out_gr2_10001011_dev.txt and out_gr2_10010001_v1.txt are kept for comparison).
+**Reducible L = 8 patterns (28 + 11111111).**
+- L8/l8_reducible.py (9 s, out_l8_reducible.txt): every pattern with a degree-3 sub-product A (factor degrees [3,4], [1,2,4],
+  [2,2,3]). A(k) = d a^2 with d squarefree, d | Res(A, f/A) (Cauchy: roots have |r| <= 2, so every factor is positive at k >= 5);
+  34 elliptic curves, Sage integral_points. **No k >= 5 for the 13 patterns 10000111, 10011001, 10011011, 10100101, 10101111,
+  10111011, 11000011, 11011001, 11011101, 11100001, 11100111, 11110101, 11111111.** (11111111 is the repunit (k^8-1)/(k-1); this
+  agrees with Ljunggren's theorem (1943): (x^n - 1)/(x - 1) = y^2 has only (x, n) = (3, 5), (7, 4). The theorem is quoted from memory,
+  so treat the citation as unsourced.)
+- L8/l8_lin6.py (<1 s, out_l8_lin6.txt): the 12 patterns f = (x+1) g, g a sextic; k + 1 = d a^2, g(k) = d b^2, d | g(-1).
+  - d = 1 is closed for all 12 by an explicit Runge squeeze (c g = P^2 + S, |S(k)| < 2P(k) - 1 beyond an explicit K1, direct
+    check below). So **11011011 (g(-1) = 1) has no k >= 5**, and 10000001 (k^7 + 1 = y^2) is excluded by Mihailescu.
+  - d in {2, 3, 5, 7} is OPEN for the other 10. There is no congruence obstruction to d b^2 = g(d a^2 - 1) (moduli up to 176), and
+    k = 1 solves it for the 5 patterns with d = 2. Each needs the rational points of a genus-2 sextic model (even-degree Chabauty, not
+    implemented).
+- [2,5] (10100001, 11101011, 10000101, 11010111; f = q r, q = x^2+1 or x^2+x+1, Res(q, r) = 13): q(k) = d a^2 and r(k) = d b^2
+  with d in {1, 13}.
+  - d = 1 is impossible: k^2 < q(k) < (k+1)^2 for k >= 1.
+  - d = 13 has a joint congruence obstruction (q(k) = 13a^2 and r(k) = 13b^2 simultaneously): mod 8 for 11101011 and 11010111,
+    mod 5 for 10000101 (L8/l8_25_joint.py -> out_l8_25_joint.txt; both checked by hand). **So 11101011, 10000101 and 11010111
+    have no k >= 5 (elementary).**
+  - 10100001 with d = 13 is OPEN. No obstruction (k = 3 solves the conic). The genus-2 twist Y^2 = 13^5 r(X/13) has dim Sel^2 = 1
+    (job c1-l8-25, out_25_10100001_d13_desc.txt), but no class of small height was found (divsearch.py), so rank 0 vs 1 is
+    unknown and gr1_chabauty.py cannot start. For reference the job also gives dim Sel^2 = 2 for the four d = 1 quintics and 1 for
+    the four d = 13 ones (out_25_*_desc.txt); the d = 1 curves are not needed.
+- The singular pattern 10111101: f = (x+1)(x^2-x+1)^2(x^2+x+1), so f(k) is a square iff (k+1)(k^2+k+1) is, i.e. an integral point
+  on Y^2 = x^3 + 2x^2 + 2x + 1 (conductor 24, rank 0, torsion of order 4). Its integral x are only -1 and 0, so **no k >= 5**
+  (L8/l8_singular.py -> out_l8_singular.txt).
+- 11101111 and 11110111 (irreducible): cp_descent took more than the scan's 300 s cap (the job c1-mahler-l8scan-rest crashed on
+  the TimeoutExpired). Requeue command: erdos/requeue/cancelled_2026-12-25_s21b.txt (c1-l8-desc-rest).
+**L = 8 tally after session 21 (64 patterns): 29 excluded for all k >= 5.**
+- Excluded: 7 rank 1; 3 rank 2 (10001011, 11001011, 10010001); 13 via elliptic curves; 2 of the [1,6] patterns (11011011,
+  10000001); 3 of the [2,5] patterns; the singular one.
+- Pending: 9 rank-2 patterns in jobs c1-gr2-c/-d.
+- Open: 13 with dim Sel^2 = 3 = genus; 2 descent timeouts; 10 [1,6] patterns with a d > 1 genus-2 sextic branch; 10100001 (d = 13).
+
 ## Aside (not actionable: no posting)
 The OEIS A230030 %e line says 972799^2 = 111001100000110101111001100000110101 (base 5), but the correct expansion is
 111001100000110101 (18 digits; verify_sq01.py). The example string is doubled.
