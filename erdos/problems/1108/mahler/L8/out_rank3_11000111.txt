@@ -1,0 +1,4 @@
+INDEPENDENT class: u = X, v = -1  (from v = -4*X^2 - 4*X - 1)
+INDEPENDENT class: u = X + 1, v = -1  (from v = -4*X^2 - 4*X - 1)
+INDEPENDENT class: u = X^2 + 1, v = -X  (from v = -4*X^2 - X - 4)
+=> 3 independent images in J(Q)/2J(Q) (incl. torsion if any)

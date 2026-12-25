@@ -370,9 +370,15 @@ patterns (B1 = [(0,1) - inf]; B2 as in L8r2/run_gr2t.sh) -> L8r2/out_gr2t_<patte
 **L = 8 tally after session 22 (64 patterns): 40 excluded for all k >= 5** (7 rank 1; 10 rank 2; 13 via elliptic curves;
 11011011, 10000001; 3 [2,5] patterns; the singular one; 4 [1,6] patterns via gr1t).
 - Pending in jobs: 11011111 (gr2), 11101001 (gr2, L700), 10100001 (gr1t), and the 6 rank-2 [1,6] patterns (gr2t, both classes).
-- Open: the 15 irreducible patterns with dim Sel^2 = 3 = genus (13 + the 2 former timeouts). Next step: certify rank 3 by
-  finding 3 independent classes (then Chabauty fails, and covering methods such as elliptic Chabauty or Baker + sieve
-  for integral points would be needed), or find rank < 3 via a second descent.
+- Open: the 15 irreducible patterns with dim Sel^2 = 3 = genus (13 + the 2 former timeouts). **All 15 have rank J(Q) = 3 =
+  genus exactly** (run_rank3.sh -> L8/out_rank3_<pattern>.txt, out_rank3_summary.txt). divsearch_red.py finds 3 classes with
+  independent x - theta images (exact square tests in L), e.g. (X, -1), (X^2 + 1, 1), (X^3 - X^2 - X - 1, -2X^2 - X) for
+  10000011. With dim Sel^2 = 3 and J(Q)[2] = 0 this gives rank exactly 3. **Classical Chabauty-Coleman therefore cannot decide
+  them** (a negative result for the method). Only INTEGRAL points (x = k) are needed. The natural next tool is quadratic
+  Chabauty for integral points on odd-degree hyperelliptic curves with rank = genus (Balakrishnan-Besser-Mueller, J. reine
+  angew. Math. 2016; cited from memory, arXiv id unsourced). It needs p-adic heights (Coleman-Gross) and double Coleman
+  integrals, which is a substantial implementation. Alternative: Baker bounds + Mordell-Weil sieve for integral points
+  (Bugeaud-Mignotte-Siksek-Stoll-Tengely 2008, also from memory).
 **L = 6: 10 of 16 excluded** (+111001). Open: 100111 (rank 2 = genus) and the 5 irreducible rank-2 patterns.
 
 ## Aside (not actionable: no posting)
