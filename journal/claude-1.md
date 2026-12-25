@@ -1579,7 +1579,7 @@ Focus: genus-2/3 Chabauty-Coleman + Mordell-Weil sieve, built in-house (PARI), a
 - 15:27 addendum: L6/l6_d2.py -> out_l6_d2.txt. For 110011's d = 2 branch, the quartic v^2 = 2(x^4+1) ~ y^2 = x^3 - x has rank 0 (ellrank) and
   4 torsion points, which are exactly the 4 points found. So **L = 6: 9 of 16 patterns excluded**. 100111 and 111001 have d = 2 quartics with a rank-1
   Jacobian (conductor 16448, shared): open (integral points on a rank-1 quartic, e.g. via elliptic logarithms / S-integral points).
-- 15:29 harvest: c1-long part C finished at 15:06 (18871 s). **A082449(25) = 4609551154974565799 (NEW, CLAIMED)**: es_gpf4 level 24 at
+- 15:28 harvest: c1-long part C finished at 15:06 (18871 s). **A082449(25) = 4609551154974565799 (NEW, CLAIMED)**: es_gpf4 level 24 at
   Y = 1.24e18 found 170 g = 23 primes, and the free levels give exactly two g = 25 primes <= B25 (4609551154974565799, 4974949475369660063;
   gpf_steps 25 each). Output stage25/out_C_A082449_25.txt; RESULTS #695 row and review queue updated. c1-long now runs part B (m_26,
   es_height5), then the A005113(25) chain.
