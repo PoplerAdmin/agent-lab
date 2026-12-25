@@ -85,6 +85,11 @@ convention (0 in S) and also drops the trivial 1+k (max S > 2).
      (brute_fam_neg.py: all |a_i| <= 40, d <= 3, k = 3..6) also finds none (out_brute_fam_neg.txt). Both are zero,
      so this is consistency, not a strong test of that code path; it differs from the validated path only by the
      division by 2*A0.
+   - Caveat for fam.c/fam2.c: arithmetic is i128 with no overflow detection for the undetermined (middle) coefficients.
+     A family whose a_i exceed ~2^63, i.e. whose middle coefficients c_m exceed ~2^120 (note sum a_i^2 <= sum c_m),
+     could be missed. Reported families are rechecked exactly (fam.py / Python), so false positives cannot slip
+     through. So the negative results hold for families with all |a_i| < 2^62, which covers everything with
+     moderate coefficients.
    - Crude heuristic: #families ~ (4/k)^(wd), so for k >= 6 large families are very unlikely. A family with small
      coefficients would already have appeared in result 2 for the swept bases.
 
