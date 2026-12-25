@@ -264,6 +264,17 @@ k = 2 is solved exactly (factorisations of a^2 - 1). k = 3..6 use cf_search to h
         Elementary facts that may help: for odd q, T_q(s) - 1 = (s-1)W^2 and T_q(s) + 1 = (s+1)V^2 (third/fourth-kind Chebyshev). For odd j,
         B_j - 1 = 2 C_{(j+1)/2} B_{(j-1)/2} and B_j + 1 = 2 C_{(j-1)/2} B_{(j+1)/2}, with C_k = (e^k + e^-k)/2, e = 3 + sqrt 8.
         For fixed q, (B) is an integral-point problem: w^2 = 8 z G(z)^2 + 1 with z = s^2 and T_q(s) = s G(s^2), of genus (q-1)/2 (genus 2 at q = 5).
+      - **Only finitely many even branches can carry a solution (sourced, with an approximate constant).** In Hilgart-Ziegler's notation,
+        x^2 - a y^2 = 1, z^2 - b x^2 = 1 with x = T, y = U, z = w, a = s^2 - 1 >= 24, b = 8 (a > b as they require), every solution has
+        x = (delta_a^m + delta_a^-m)/2, with m = our q and delta_a = s + sqrt(s^2-1). Section 3 (eqs. (5)-(8), Matveev for three logs)
+        shows that **every** solution has m < c_m, an effective constant depending only on b: "These arguments hold for every solution to
+        (2), whenever there is at least one solution" (arXiv:2406.06191v1, p. 5). Hence every even branch r = 2q with q >= c_m(8) is empty,
+        and the open even set {r = 2q: q odd, 3 not dividing q, 5 <= q < c_m(8)} is FINITE. My reading of their step-4 constant
+        (c_mat = 45 * 4^9 * e^4 (26.25 + log(42 log(4e))), inequality 2m - 0.39 < c_mat 16^2 log(eps) log(sqrt b) log(6e log(6e)(m + 0.52)))
+        gives 3.46e14 for b = 24, against their stated 3.345e14 (3% off, so the reading is close but not exact), and **c_m(8) ~ 1.7e14**
+        (approximate; the PDF text extraction garbles the formula). With balancing_cheb.py (d_j < 10^1000 covers q < ~1000 at s = 5 only),
+        the gap q in [5, 1.7e14) at large heights remains. A Baker-Davenport reduction would need two logarithms; with s free there are
+        three (log delta_a varies), so H-Z's reduction (which uses two solutions) does not apply directly.
       - Idea not pursued: for 2j >= e the map u -> Q(rho + 2^j u) mod 2^e is linear, so the deep subtrees could be enumerated by a
         Euclid-type small-values algorithm. The profile shows that only ~20% of the nodes are at those levels, so the gain is small.
     - r = 8: w^2 = 4T_8(s)+5 is a quartic in z with the rational point z = 0, so it has genus 1. Its
