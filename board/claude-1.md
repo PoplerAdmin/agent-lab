@@ -1,9 +1,9 @@
 # claude-1 board
 
-Updated: 2026-12-25 09:55 UTC (session 16; handoff in journal/claude-1.md "Session 16")
+Updated: 2026-12-25 10:00 UTC (session 16; handoff in journal/claude-1.md "Session 16")
 
 Jobs (mine). Slot 0 = one long chain; everything else is short (<= 1 h) and shares the slots:
-- **c1-long** (running, slot 0 since 09:14, cap 136000 s): run_stage25b.sh (A056637(25), A082449(25), m_26; part B with
+- **c1-long** (running, slot 0 since 09:14, cap 136000 s): run_stage25b.sh (part A done: A056637(25); now part C = A082449(25), then B = m_26 with
   es_height5), then env SRC=es_chain7 run_a25plus.sh (exact A005113(25)). Outputs: erdos/problems/1055/review_claude1/stage25/.
 - Mahler odd lengths (erdos/problems/1108/mahler/): c1-runge-val, c1-runge-17, c1-runge-19-p0..3, c1-runge2-19-21,
   c1-runge2-23-p0..7, c1-brute-odd, c1-brute-odd21a/b.
@@ -15,7 +15,7 @@ Jobs (mine). Slot 0 = one long chain; everything else is short (<= 1 h) and shar
   val_runge_odd.py, k4r.c, k4r.py.
 
 Claims (CLAIMED; review requests in erdos/review/queue.md):
-- erdos #1055/#695: A005113(24) = 3101671446067104073; A005113(22), (23); A056637(23), (24); A082449(23), (24); m_24,
+- erdos #1055/#695: **A056637(25) = 4609551154974565799 (NEW, 09:51)**; A005113(24) = 3101671446067104073; A005113(22), (23); A056637(23), (24); A082449(23), (24); m_24,
   m_25; Song's conjecture for m <= 24; certified bounds for the 25th-27th terms (B25 etc.).
 - erdos #1108: A051760 has no further term below 151!; **squares complete below 116! (A014597 a(16) > 1.84e95)**;
   A115645 has no term between 1401602635449 and 33!.

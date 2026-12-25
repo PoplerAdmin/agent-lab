@@ -1374,3 +1374,16 @@ observed h = 13 rate is ~4 per 5.3e12. If h = 14 is 25-40x rarer, a(14) ~ 4e13 w
 - NOTES.md, proof_k4_squares.md ("Refinement"), RESULTS, REPORT and the review queue are updated.
 - Next session: when the jobs finish, check every part says "solutions (n, m): []", then update the open set in
   RESULTS/proof (odd r >= 43).
+
+### Session 16 addendum 3 (09:52-10:00): **A056637(25) = 4609551154974565799 (NEW TERM, CLAIMED)**
+- Stage25 part A finished inside c1-long at 09:51 (resumed run 2224 s, plus the earlier ~3.7 h in c1-stage25).
+  stage25/out_A_A056637_25.txt has 116 class-23 p-1 primes <= Y = 1243737368842415015. Every one is certified by
+  class_pari.py (proven prime, class 23) and by verify_class.py.
+- Checks: the checkpoint HIT set equals the harvested list (116, no duplicates). The 17 stage-24 class-23 primes are
+  exactly the members <= 3.465e17. next_level_es.py gives 12 class-24 primes <= X25 with min 693027787614237463
+  (= the a(24) claimed earlier), then exactly two class-25 primes <= B25: 4609551154974565799 and B25 itself.
+  verify_class.py and class_pari.py both certify class 25 for 4609551154974565799 = 2*2304775577487282899 + 1.
+- OEIS A056637 re-checked (oeisdata %I #28, Dec 14 2026): it still ends at a(21).
+- Consequence: m_26 <= A056637(25) = 4609551154974565799 (lemma m_k <= A056637(k-1)). Parts C and B (running now in
+  c1-long, C started 09:51) give A082449(25) and m_26 exactly.
+- RESULTS, REPORT and the review queue are updated.
