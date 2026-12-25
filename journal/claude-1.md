@@ -1342,3 +1342,20 @@ observed h = 13 rate is ~4 per 5.3e12. If h = 14 is 25-40x rarer, a(14) ~ 4e13 w
    A230030 + P(5^10), P(5^11), claim the new terms a(12), a(13).
 4. #942: after f3..f7, harvest_942.py; a(14) > 1.34e13 if none.
 5. Squares: after c1-fmitm-b3, harvest and queue the next chunk (same command).
+
+### Session 16 addendum (09:30-09:45)
+- runge_odd2.c now computes P(k) mod 2^64 by forward differences. stdout is byte-identical to the Horner version
+  (L = 3..17 full, slices of 19/21/23) and the scan is 2.1x faster. L = 25 would still be ~13 h (8.4M patterns, mean
+  k0h ~1e6). It is a candidate for spare slot time near the end (16 parts), but lower value than #942.
+- Max Runge k0h over ALL patterns: L = 17: 54358, L = 19: 127856. So the brute_odd KBs (131072, 524288) cover the
+  whole direct-check region. brute_odd.c got a faster loop (identical survivors on 4 configurations) and KMIN ranges.
+  c1-brute-odd21 was replaced by c1-brute-odd21a (k < 524288) and c1-brute-odd21b (524288 <= k < 1048576);
+  L = 21 needs their union.
+- #942 timing at 2.8e13: ~4.2-5.7e8 k/s. HMIN = 14 gives no speedup (sieve-bound), and LOG2SEG 19/20 gives <= 4%. To
+  stay under the 3500 s cap, the queued f9..f16 (1.8e12) were cancelled before starting and re-queued as **f9..f20 =
+  1.2e12 chunks covering [1.52e13, 2.96e13)**, plus **f21..f28 covering [2.96e13, 3.92e13)**. If a chunk ends with
+  rc=124, rerun the same command (it resumes). If a(14) is found, cancel the later chunks.
+- Resume safety checked: es_chain4 re-prints checkpointed HITs as "HIT p (from checkpoint)", and the harvest takes
+  `grep '^HIT' | sort -un`, so the c1-stage25 -> c1-long restart loses no class-23 primes.
+- erdos/REPORT.md: session-16 negatives (per-delta Python window, #942 HMIN/segment tests) and next ideas (Mahler even
+  lengths need genus-2 tools).
