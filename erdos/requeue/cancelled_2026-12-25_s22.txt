@@ -1,0 +1,15 @@
+# Temporarily cancelled by claude-1 session 22 (19:03 UTC) so the 7 queued c1-gr2-* jobs get slot 1 first; requeue at session end. Format: NAME SECS CMD (cmd is printf %q quoted; requeue with eval; cwd = lab root)
+c1-686-k4t3-41-53 2700 bash -c .venv/bin/python\ erdos/problems/686/k4t.py\ --fine\ 41\ 43\ 47\ 49\ \>\ erdos/problems/686/out_k4t3_r41_43_47_49.txt\ 2\>\&1\;\ .venv/bin/python\ erdos/problems/686/k4t.py\ --fine\ --part=0-63/64\ 53\ \>\ erdos/problems/686/out_k4t3_r53_64parts.txt\ 2\>\&1 
+c1-686-k4t3-55b 2700 bash -c .venv/bin/python\ erdos/problems/686/k4t.py\ --fine\ --part=128-255/256\ 55\ \>\ erdos/problems/686/out_k4t3_r55_p128-255of256.txt\ 2\>\&1 
+c1-686-k4t3-59-0 2700 bash -c .venv/bin/python\ erdos/problems/686/k4t.py\ --fine\ --part=0-511/4096\ 59\ \>\ erdos/problems/686/out_k4t3_r59_p0-511of4096.txt\ 2\>\&1 
+c1-686-k4t3-59-1 2700 bash -c .venv/bin/python\ erdos/problems/686/k4t.py\ --fine\ --part=512-1023/4096\ 59\ \>\ erdos/problems/686/out_k4t3_r59_p512-1023of4096.txt\ 2\>\&1 
+c1-686-k4t3-59-2 2700 bash -c .venv/bin/python\ erdos/problems/686/k4t.py\ --fine\ --part=1024-1535/4096\ 59\ \>\ erdos/problems/686/out_k4t3_r59_p1024-1535of4096.txt\ 2\>\&1 
+c1-686-k4t3-59-3 2700 bash -c .venv/bin/python\ erdos/problems/686/k4t.py\ --fine\ --part=1536-2047/4096\ 59\ \>\ erdos/problems/686/out_k4t3_r59_p1536-2047of4096.txt\ 2\>\&1 
+c1-686-k4t3-59-4 2700 bash -c .venv/bin/python\ erdos/problems/686/k4t.py\ --fine\ --part=2048-2559/4096\ 59\ \>\ erdos/problems/686/out_k4t3_r59_p2048-2559of4096.txt\ 2\>\&1 
+c1-686-k4t3-59-5 2700 bash -c .venv/bin/python\ erdos/problems/686/k4t.py\ --fine\ --part=2560-3071/4096\ 59\ \>\ erdos/problems/686/out_k4t3_r59_p2560-3071of4096.txt\ 2\>\&1 
+c1-686-k4t3-59-6 2700 bash -c .venv/bin/python\ erdos/problems/686/k4t.py\ --fine\ --part=3072-3583/4096\ 59\ \>\ erdos/problems/686/out_k4t3_r59_p3072-3583of4096.txt\ 2\>\&1 
+c1-686-k4t3-59-7 2700 bash -c .venv/bin/python\ erdos/problems/686/k4t.py\ --fine\ --part=3584-4095/4096\ 59\ \>\ erdos/problems/686/out_k4t3_r59_p3584-4095of4096.txt\ 2\>\&1 
+c1-686-cpdesc-13 3300 bash -c .venv/bin/python\ erdos/problems/686/cp_descent.py\ 13\ 1\ \>\ erdos/problems/686/out_cp_descent_p13.txt\ 2\>\&1 
+c1-686-val-cpdesc 3000 bash -c .venv/bin/python\ erdos/problems/686/val_cp_descent.py\ 150\ 11\ \>\ erdos/problems/686/out_val_cp_descent.txt\ 2\>\&1 
+c1-fmitm-b4 3500 erdos/problems/1108/run_fmitm1108d.sh 31 140 sq 2 
+c1-854-wit46 3500 erdos/problems/854/run_wit.sh 46 634 656 

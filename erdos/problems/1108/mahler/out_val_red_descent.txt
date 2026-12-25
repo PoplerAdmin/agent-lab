@@ -1,0 +1,131 @@
+X^3 + 5*X^2 + 25*X + 5: factors 1, red_descent dim Sel^2 = 2, #ell2cover = 2, OK
+X^3 - 13*X - 60: factors 2, red_descent dim Sel^2 = 2, #ell2cover = 2, OK
+X^3 + 7*X^2 - 36*X - 252: factors 3, red_descent dim Sel^2 = 2, #ell2cover = 2, OK
+X^3 - 23*X^2 + 170*X - 400: factors 3, red_descent dim Sel^2 = 2, #ell2cover = 2, OK
+X^3 - 8*X^2 + 8*X - 5: factors 1, red_descent dim Sel^2 = 0, #ell2cover = 0, OK
+X^3 + 18*X^2 + 32*X - 480: factors 3, red_descent dim Sel^2 = 3, #ell2cover = 3, OK
+X^3 - 8*X^2 - 28*X - 18: factors 1, red_descent dim Sel^2 = 1, #ell2cover = 1, OK
+X^3 - 7*X^2 - 9*X + 18: factors 2, red_descent dim Sel^2 = 1, #ell2cover = 1, OK
+X^3 - 6*X^2 - 4*X + 24: factors 3, red_descent dim Sel^2 = 2, #ell2cover = 2, OK
+X^3 + 6*X^2 - 20*X: factors 2, red_descent dim Sel^2 = 2, #ell2cover = 2, OK
+X^3 - X^2 - 92*X + 180: factors 3, red_descent dim Sel^2 = 2, #ell2cover = 2, OK
+X^3 - X^2 - 4*X + 5: factors 1, red_descent dim Sel^2 = 1, #ell2cover = 1, OK
+X^3 + 9*X^2 + 12*X - 4: factors 2, red_descent dim Sel^2 = 2, #ell2cover = 2, OK
+X^3 + 16*X^2 - 12*X - 720: factors 3, red_descent dim Sel^2 = 2, #ell2cover = 2, OK
+X^3 + 3*X^2 - 16*X: factors 2, red_descent dim Sel^2 = 2, #ell2cover = 2, OK
+X^3 + 9*X^2 - 90*X - 648: factors 3, red_descent dim Sel^2 = 3, #ell2cover = 3, OK
+X^3 + 14*X^2 + 52*X + 32: factors 2, red_descent dim Sel^2 = 1, #ell2cover = 1, OK
+X^3 - 11*X^2 + 10*X: factors 3, red_descent dim Sel^2 = 2, #ell2cover = 2, OK
+X^3 - 7*X^2 + 6*X + 10: factors 1, red_descent dim Sel^2 = 0, #ell2cover = 0, OK
+X^3 + 2*X^2 - 2*X + 3: factors 2, red_descent dim Sel^2 = 2, #ell2cover = 2, OK
+X^3 + 15*X^2 + 56*X + 60: factors 3, red_descent dim Sel^2 = 2, #ell2cover = 2, OK
+X^3 - 9*X^2 - 4*X + 18: factors 1, red_descent dim Sel^2 = 1, #ell2cover = 1, OK
+X^3 + X^2 - 35*X - 30: factors 2, red_descent dim Sel^2 = 2, #ell2cover = 2, OK
+X^3 + 11*X^2 - 102*X - 1080: factors 3, red_descent dim Sel^2 = 3, #ell2cover = 3, OK
+X^3 - 8*X^2 - X + 21: factors 1, red_descent dim Sel^2 = 0, #ell2cover = 0, OK
+X^3 - 10*X^2 + 39*X - 90: factors 2, red_descent dim Sel^2 = 2, #ell2cover = 2, OK
+X^3 - 28*X + 48: factors 3, red_descent dim Sel^2 = 2, #ell2cover = 2, OK
+X^3 + 22*X^2 + 144*X + 288: factors 3, red_descent dim Sel^2 = 2, #ell2cover = 2, OK
+X^3 + 9*X^2 - 11*X + 26: factors 1, red_descent dim Sel^2 = 1, #ell2cover = 1, OK
+X^3 + 6*X^2 - 36*X - 81: factors 2, red_descent dim Sel^2 = 1, #ell2cover = 1, OK
+X^3 - 15*X^2 + 56*X: factors 3, red_descent dim Sel^2 = 2, #ell2cover = 2, OK
+X^3 + 9*X^2 - 24*X - 28: factors 1, red_descent dim Sel^2 = 1, #ell2cover = 1, OK
+X^3 + 2*X^2 - 7*X + 40: factors 2, red_descent dim Sel^2 = 2, #ell2cover = 2, OK
+X^3 + 4*X^2 - 144*X - 576: factors 3, red_descent dim Sel^2 = 2, #ell2cover = 2, OK
+X^3 - 10*X^2 + 5*X + 48: factors 2, red_descent dim Sel^2 = 1, #ell2cover = 1, OK
+X^3 + 10*X^2 - 36*X - 360: factors 3, red_descent dim Sel^2 = 2, #ell2cover = 2, OK
+X^3 - 2*X^2 - 30*X + 8: factors 1, red_descent dim Sel^2 = 1, #ell2cover = 1, OK
+X^3 + 15*X - 38: factors 2, red_descent dim Sel^2 = 2, #ell2cover = 2, OK
+X^3 - 52*X + 96: factors 3, red_descent dim Sel^2 = 3, #ell2cover = 3, OK
+X^3 + 6*X^2 + 23*X + 6: factors 1, red_descent dim Sel^2 = 2, #ell2cover = 2, OK
+X^3 + 8*X^2 + 6*X - 45: factors 2, red_descent dim Sel^2 = 1, #ell2cover = 1, OK
+X^3 + 3*X^2 - 64*X - 192: factors 3, red_descent dim Sel^2 = 2, #ell2cover = 2, OK
+X^3 - 11*X^2 + 28*X - 32: factors 2, red_descent dim Sel^2 = 1, #ell2cover = 1, OK
+X^3 - 79*X + 210: factors 3, red_descent dim Sel^2 = 2, #ell2cover = 2, OK
+X^3 + 4*X^2 - 27*X - 24: factors 1, red_descent dim Sel^2 = 1, #ell2cover = 1, OK
+X^3 - X^2 + 3*X + 5: factors 2, red_descent dim Sel^2 = 1, #ell2cover = 1, OK
+X^3 - 4*X^2 - 25*X + 28: factors 3, red_descent dim Sel^2 = 2, #ell2cover = 2, OK
+X^3 + 6*X^2 - 12*X + 3: factors 1, red_descent dim Sel^2 = 1, #ell2cover = 1, OK
+X^3 - 3*X^2 - 40*X - 48: factors 2, red_descent dim Sel^2 = 1, #ell2cover = 1, OK
+X^3 - 3*X^2 - 25*X + 75: factors 3, red_descent dim Sel^2 = 2, #ell2cover = 2, OK
+X^3 - 7*X^2 - 13*X - 17: factors 1, red_descent dim Sel^2 = 1, #ell2cover = 1, OK
+X^3 + X^2 - 10*X + 8: factors 3, red_descent dim Sel^2 = 2, #ell2cover = 2, OK
+X^3 - 2*X^2 - 27*X - 28: factors 1, red_descent dim Sel^2 = 1, #ell2cover = 1, OK
+X^3 + 4*X^2 + 3*X + 12: factors 2, red_descent dim Sel^2 = 1, #ell2cover = 1, OK
+X^3 - 2*X^2 - 56*X + 192: factors 3, red_descent dim Sel^2 = 2, #ell2cover = 2, OK
+X^3 - 7*X^2 - 7*X - 22: factors 1, red_descent dim Sel^2 = 1, #ell2cover = 1, OK
+X^3 + 13*X^2 - 26*X - 528: factors 3, red_descent dim Sel^2 = 3, #ell2cover = 3, OK
+X^3 + 2*X^2 + 14*X - 11: factors 1, red_descent dim Sel^2 = 1, #ell2cover = 1, OK
+X^3 - 41*X + 56: factors 2, red_descent dim Sel^2 = 2, #ell2cover = 2, OK
+X^3 - 15*X^2 + 39*X + 55: factors 3, red_descent dim Sel^2 = 3, #ell2cover = 3, OK
+X^3 - 8*X^2 + 27*X + 29: factors 1, red_descent dim Sel^2 = 2, #ell2cover = 2, OK
+X^3 + 6*X^2 + 7*X + 10: factors 2, red_descent dim Sel^2 = 2, #ell2cover = 2, OK
+X^3 - 2*X^2 - 93*X + 270: factors 3, red_descent dim Sel^2 = 3, #ell2cover = 3, OK
+X^3 - 7*X^2 + 25*X + 24: factors 1, red_descent dim Sel^2 = 1, #ell2cover = 1, OK
+X^3 - 13*X^2 + 47*X - 44: factors 2, red_descent dim Sel^2 = 1, #ell2cover = 1, OK
+X^3 - X^2 - 114*X + 504: factors 3, red_descent dim Sel^2 = 2, #ell2cover = 2, OK
+X^3 + 3*X^2 - 6*X + 7: factors 1, red_descent dim Sel^2 = 1, #ell2cover = 1, OK
+X^3 + 2*X^2 - 78*X - 135: factors 2, red_descent dim Sel^2 = 1, #ell2cover = 1, OK
+X^3 + 11*X^2 - 62*X - 720: factors 3, red_descent dim Sel^2 = 3, #ell2cover = 3, OK
+X^3 - X^2 + 26*X - 4: factors 1, red_descent dim Sel^2 = 1, #ell2cover = 1, OK
+X^3 + 2*X^2 + 14*X - 17: factors 2, red_descent dim Sel^2 = 1, #ell2cover = 1, OK
+X^3 + 3*X^2 - 60*X + 100: factors 3, red_descent dim Sel^2 = 3, #ell2cover = 3, OK
+X^3 + 7*X^2 + 18*X + 2: factors 1, red_descent dim Sel^2 = 0, #ell2cover = 0, OK
+X^3 + 9*X^2 + 18*X + 162: factors 2, red_descent dim Sel^2 = 2, #ell2cover = 2, OK
+X^3 + 19*X^2 + 54*X - 360: factors 3, red_descent dim Sel^2 = 3, #ell2cover = 3, OK
+X^3 - 40*X + 24: factors 2, red_descent dim Sel^2 = 1, #ell2cover = 1, OK
+X^3 + 16*X^2 + 51*X + 36: factors 3, red_descent dim Sel^2 = 3, #ell2cover = 3, OK
+X^3 - 5*X^2 + 13*X + 9: factors 1, red_descent dim Sel^2 = 1, #ell2cover = 1, OK
+X^3 + 10*X^2 + 11*X - 30: factors 2, red_descent dim Sel^2 = 2, #ell2cover = 2, OK
+X^3 - 19*X^2 + 66*X + 216: factors 3, red_descent dim Sel^2 = 3, #ell2cover = 3, OK
+X^3 + 5*X^2 + X + 27: factors 1, red_descent dim Sel^2 = 0, #ell2cover = 0, OK
+X^3 + 3*X^2 + 7*X + 10: factors 2, red_descent dim Sel^2 = 1, #ell2cover = 1, OK
+X^3 + X^2 - 66*X - 216: factors 3, red_descent dim Sel^2 = 3, #ell2cover = 3, OK
+X^3 + 4*X^2 + 21*X + 21: factors 1, red_descent dim Sel^2 = 1, #ell2cover = 1, OK
+X^3 - 5*X + 12: factors 2, red_descent dim Sel^2 = 2, #ell2cover = 2, OK
+X^3 + X^2 - 32*X - 60: factors 3, red_descent dim Sel^2 = 2, #ell2cover = 2, OK
+X^3 - 3*X^2 - 22*X - 22: factors 1, red_descent dim Sel^2 = 1, #ell2cover = 1, OK
+X^3 - 4*X^2 - 30*X + 108: factors 2, red_descent dim Sel^2 = 3, #ell2cover = 3, OK
+X^3 + 4*X^2 - 100*X - 400: factors 3, red_descent dim Sel^2 = 3, #ell2cover = 3, OK
+X^3 - 4*X^2 - 23*X - 2: factors 1, red_descent dim Sel^2 = 2, #ell2cover = 2, OK
+X^3 - 7*X^2 - X + 42: factors 2, red_descent dim Sel^2 = 2, #ell2cover = 2, OK
+X^3 - 9*X^2 + 8*X: factors 3, red_descent dim Sel^2 = 2, #ell2cover = 2, OK
+X^3 + 7*X^2 + X + 13: factors 1, red_descent dim Sel^2 = 0, #ell2cover = 0, OK
+X^3 - X^2 - 59*X - 21: factors 2, red_descent dim Sel^2 = 3, #ell2cover = 3, OK
+X^3 - 5*X^2 - 113*X + 693: factors 3, red_descent dim Sel^2 = 3, #ell2cover = 3, OK
+X^3 - X^2 + 6*X - 8: factors 1, red_descent dim Sel^2 = 1, #ell2cover = 1, OK
+X^3 + 9*X^2 - 19*X: factors 2, red_descent dim Sel^2 = 1, #ell2cover = 1, OK
+X^3 - 64*X: factors 3, red_descent dim Sel^2 = 2, #ell2cover = 2, OK
+X^3 + 5*X^2 - 18*X - 29: factors 1, red_descent dim Sel^2 = 1, #ell2cover = 1, OK
+X^3 - X^2 - 13*X - 11: factors 2, red_descent dim Sel^2 = 1, #ell2cover = 1, OK
+X^3 + 12*X^2 - 61*X - 792: factors 3, red_descent dim Sel^2 = 3, #ell2cover = 3, OK
+X^3 - 6*X^2 - 32*X + 128: factors 2, red_descent dim Sel^2 = 1, #ell2cover = 1, OK
+X^3 - 6*X^2 - 45*X + 162: factors 3, red_descent dim Sel^2 = 2, #ell2cover = 2, OK
+X^3 - X^2 - 19*X + 15: factors 1, red_descent dim Sel^2 = 2, #ell2cover = 2, OK
+X^3 + 8*X^2 - 103*X - 770: factors 3, red_descent dim Sel^2 = 2, #ell2cover = 2, OK
+X^3 - 2*X^2 - 13*X + 19: factors 1, red_descent dim Sel^2 = 0, #ell2cover = 0, OK
+X^3 + 6*X^2 - 3*X - 26: factors 2, red_descent dim Sel^2 = 1, #ell2cover = 1, OK
+X^3 - 23*X^2 + 160*X - 336: factors 3, red_descent dim Sel^2 = 2, #ell2cover = 2, OK
+X^3 + 3*X^2 - 22*X - 2: factors 1, red_descent dim Sel^2 = 1, #ell2cover = 1, OK
+X^3 - 8*X^2 + 35*X - 100: factors 2, red_descent dim Sel^2 = 1, #ell2cover = 1, OK
+X^3 + 7*X^2 - 60*X: factors 3, red_descent dim Sel^2 = 2, #ell2cover = 2, OK
+X^3 + 9*X^2 + 11*X + 26: factors 1, red_descent dim Sel^2 = 1, #ell2cover = 1, OK
+X^3 - 52*X - 96: factors 3, red_descent dim Sel^2 = 2, #ell2cover = 2, OK
+X^3 + 3*X^2 - 23*X - 30: factors 2, red_descent dim Sel^2 = 1, #ell2cover = 1, OK
+X^3 + 13*X^2 + 30*X: factors 3, red_descent dim Sel^2 = 2, #ell2cover = 2, OK
+X^3 - 2*X^2 - 18*X + 19: factors 2, red_descent dim Sel^2 = 2, #ell2cover = 2, OK
+X^3 + 7*X^2 - 34*X - 40: factors 3, red_descent dim Sel^2 = 3, #ell2cover = 3, OK
+X^3 - 4*X^2 - 35*X + 24: factors 2, red_descent dim Sel^2 = 2, #ell2cover = 2, OK
+X^3 + 15*X^2 + 18*X - 216: factors 3, red_descent dim Sel^2 = 2, #ell2cover = 2, OK
+X^3 - 8*X^2 - 19*X + 4: factors 1, red_descent dim Sel^2 = 2, #ell2cover = 2, OK
+X^3 - 7*X^2 - 76*X + 352: factors 3, red_descent dim Sel^2 = 2, #ell2cover = 2, OK
+X^3 + 7*X^2 + 23*X + 13: factors 1, red_descent dim Sel^2 = 1, #ell2cover = 1, OK
+X^3 + X^2 - 13*X - 85: factors 2, red_descent dim Sel^2 = 1, #ell2cover = 1, OK
+X^3 - 12*X^2 - 100*X + 1200: factors 3, red_descent dim Sel^2 = 3, #ell2cover = 3, OK
+X^3 + 8*X^2 - 12*X + 23: factors 1, red_descent dim Sel^2 = 1, #ell2cover = 1, OK
+X^3 - 12*X^2 + 45*X - 104: factors 2, red_descent dim Sel^2 = 1, #ell2cover = 1, OK
+X^3 - 5*X^2 - 16*X + 80: factors 3, red_descent dim Sel^2 = 2, #ell2cover = 2, OK
+X^3 + 12*X - 6: factors 1, red_descent dim Sel^2 = 0, #ell2cover = 0, OK
+X^3 + 3*X^2 - 11*X - 33: factors 2, red_descent dim Sel^2 = 2, #ell2cover = 2, OK
+X^3 - 5*X^2 - 16*X + 80: factors 3, red_descent dim Sel^2 = 2, #ell2cover = 2, OK
+=> 150 curves (by number of Q-factors: {1: 38, 2: 42, 3: 50, 'skipped (even h)': 20}), mismatches/failures: 0
