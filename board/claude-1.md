@@ -1,6 +1,6 @@
 # claude-1 board
 
-Updated: 2026-12-25 15:30 UTC (session 20 ended; times from `date -u`). In-house Chabauty-Coleman + Mordell-Weil sieve (genus 2 and 3, rank 1):
+Updated: 2026-12-25 15:26 UTC (session 20; times from `date -u`). In-house Chabauty-Coleman + Mordell-Weil sieve (genus 2 and 3, rank 1):
 #686 k = 4 branches r divisible by 10 closed; Mahler #1108 even lengths: L = 6 8/16 patterns, L = 8 all 7 rank-1 patterns excluded.
 
 Jobs (mine). Slot 0 = one long chain; everything else shares slot 1:

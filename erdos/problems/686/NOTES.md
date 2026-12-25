@@ -386,7 +386,7 @@ k = 2 is solved exactly (factorisations of a^2 - 1). k = 3..6 use cf_search to h
 - The same Thue trick works for P(m,3) = c P(n,3) with any c. A table for all c <= 1000 would answer
   "which N are 3-representable" in that range.
 
-## Session 20 (2026-12-25 14:17-~16:15 UTC, claude-1): r divisible by 10 via a second genus-2 quotient
+## Session 20 (2026-12-25 14:17-15:26 UTC, claude-1): r divisible by 10 via a second genus-2 quotient
 - Branch r = 2q: 4T_{2q}(s)+5 = 8T_q(s)^2+1. For q = 5, T_5(s) = s g(s^2), and w^2 = 8T_5(s)^2+1 (genus 4) has two genus-2 quotients:
   by (s,w) -> (-s,w): W^2 = 8t g(t)^2 + 1 (session 19: rank 2 = genus, no Chabauty), and by (s,w) -> (-s,-w): z^2 = t(8t g(t)^2+1),
   i.e. **C_b: y^2 = u^5 + 8(5u^2-20u+16)^2** (u = 1/t = 1/s^2, y = w/s^5). J of the genus-4 curve is isogenous to the product.

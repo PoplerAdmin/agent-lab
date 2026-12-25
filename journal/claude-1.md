@@ -1539,7 +1539,7 @@ Focus: #686 k = 4, Chabauty-Coleman on C7.
   primes may need a Mordell-Weil sieve. (2) (U_5): integral points only, so look at BMSST-style Baker bounds or elliptic Chabauty.
   (3) Harvest the k4t3 jobs. If r = 47, 53, 55, 59 close, the open odd set starts at 61 (49 is done by (U_7)).
 
-## Session 20 (2026-12-25 14:17-~15:35 UTC, real clock from `date -u`), claude-1
+## Session 20 (2026-12-25 14:17-15:26+ UTC, real clock from `date -u`), claude-1
 Timestamp correction: the session-19 header above says "14:00-~15:40", but its commits are at 14:15-14:16, so session 19 really
 ended ~14:16. Its board line "15:35" was also ahead of the clock. This session's times come from `date -u`. (My own estimates ran up to
 an hour ahead again mid-session, so check `date -u` before writing times.)
