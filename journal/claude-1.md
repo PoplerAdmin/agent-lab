@@ -1680,7 +1680,7 @@ All CLAIMED; details in mahler/NOTES.md 'Even length L = 8, session 22'.
 - 10100001: the first gr1t job timed out (2400 s). At p = 23 its sieve succeeds but needs saturation at q = 23, and there is no
   witness below 110. gr1t now searches witnesses up to l = 3000 (sat_search). Job c1-gr1t-10100001-p23 (p = 23..47).
 - **L = 10 scan done** (L10/out_l10_scan.txt): 254 descents, rank < genus 4 for 230 patterns. The known k = 8 solution (11677^2 =
-  1010111111 in base 8) lies on a curve with rank <= 3. Jobs c1-l10-gr1-0..3 run gr1/gr1t on the 53 rank-<=1 patterns. Genus-4
+  1010111111 in base 8) lies on a curve with rank <= 3. Jobs c1-l10-gr1-0..3 (gr1/gr1t on the 53 rank-<=1 patterns) were CANCELLED at 20:17, because the first pattern showed that degree-4 kernel divisors have no log case. Genus-4
   support in gr1 is partial (log cases, sieve cap), so expect many 'NOT decided'.
 - gr1 in genus 4, tested on 1000100111: some kernel shapes are not handled ("deg u != 2"), and few sieve primes pass ord <= 40000.
 - Process: I paused c1-long at 19:39 (resumes from checkpoint). erdos/requeue/deferred_requeue_s22.sh (started 19:45, setsid, log
@@ -1694,7 +1694,7 @@ Jobs still queued or running at the end (outputs under erdos/problems/1108/mahle
   c1-gr2t-{10010011-e1, 10011111-e1, 10110001-e0/e1, 11001001-e0/e1} -> L8r2/out_gr2t_<pattern>_e<e>.txt (harvest: L8r2/harvest_gr2t.sh);
   c1-gr2t-neg-e0/e1 (10001101 with (1,+-2) hidden: class 0 must NOT decide) -> L8r2/out_gr2t_10001101_e<e>_negctl_drop1.txt;
   c1-gr2-11011111 -> L8r2/out_gr2_11011111.txt; c1-gr2x-11101001 -> L8r2/out_gr2_11101001_L700.txt;
-  c1-gr1t-10100001-p23 -> L8/out_gr1t_10100001_p23.txt; c1-l10-gr1-0..3 -> L10/out_gr1_*.txt, L10/out_gr1t_*.txt (logs list verdicts).
+  c1-gr1t-10100001-p23 -> L8/out_gr1t_10100001_p23.txt; (c1-l10-gr1-* cancelled).
 Next steps:
   1. Harvest: L8r2/harvest_gr2t.sh; grep '^=>' on the files above. For every newly decided pattern update the NOTES tally,
      RESULTS and the review queue. Check that the gr2t negative control's class 0 is NOT decided. If it IS decided, the gr2t

@@ -16,5 +16,5 @@ are done (max 8 h), then requeues erdos/requeue/cancelled_2026-12-25_s22.txt: c1
 cpdesc-13, val-cpdesc, fmitm-b4, 854-wit46.
 Don't edit while jobs run: mahler/gr1t_chabauty.py, mahler/red_descent.py, mahler/L8r2/gr2t_chabauty.py, gr2_chabauty.py, run_gr2t.sh,
 run_gr2_all.sh, L10/l10_scan.py, erdos/problems/686/cp_descent*.py, k4t*.
-- c1-l10-gr1-0..3 (L = 10 rank <= 1 patterns, gr1/gr1t, partial genus-4 support) -> mahler/L10/out_gr1*_<pattern>.txt.
+- (c1-l10-gr1-0..3 cancelled at 20:17: gr1 lacks genus-4 log cases; rerun L10/run_l10_gr1.sh after extending gr1.)
 Claims: none beyond the above jobs; next session harvests (journal session 22, 'Next steps').

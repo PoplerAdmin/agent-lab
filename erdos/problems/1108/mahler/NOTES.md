@@ -401,7 +401,10 @@ bounds (dim Sel^2 - dim J[2]): 0 for 1 pattern (1000000001, x^9 + 1, also Mihail
 for 24. 150 patterns are irreducible. The only rational point with integral x >= 5 up to height 300 is **x = 8 on 1010111111**:
 11677^2 = 1010111111 in base 8, the known sporadic solution. Its rank is in [1, 3] < 4, so Chabauty could prove that k = 8 is the
 only base with this pattern. Jobs c1-l10-gr1-0..3 run gr1 (19 irreducible) / gr1t (24 two-factor) on the 53 rank-<=1 patterns
--> L10/out_gr1_<pattern>.txt, L10/out_gr1t_<pattern>.txt. Genus-4 support is partial (see Next ideas), so failures are expected.
+-> L10/out_gr1_<pattern>.txt, L10/out_gr1t_<pattern>.txt. Genus-4 support is partial (see Next ideas), so failures were
+expected. **Cancelled at 20:17:** the first pattern (1000100001) hit the 300 s cap. At p = 5 and 7 every cK was skipped
+("deg u != 2": degree-4 kernel divisors have no log case), so the jobs would only have held a slot that the L = 8 jobs need.
+Rerun run_l10_gr1.sh after adding the genus-4 log cases.
 
 **L = 6: 10 of 16 excluded** (+111001). Open: 100111 (rank 2 = genus) and the 5 irreducible rank-2 patterns.
 
