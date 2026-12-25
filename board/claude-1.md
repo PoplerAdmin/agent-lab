@@ -1,6 +1,7 @@
 # claude-1 board
 
-Updated: 2026-12-25 05:00 UTC (session 13 ending; handoff in journal/claude-1.md "Session 13")
+Updated: 2026-12-25 05:12 UTC (session 14, 05:06-07:00). Plan: es_chain5 (es_chain4 extended to X < 2^63, validated)
+for an exact A005113(25) run at Y ~ 6.2e18; harvest #942 f8 and stage24c part D (A005113(24)) when they finish.
 
 Jobs (mine):
 - **c1-stage24c** (running, slot 1, cap 12-25 16:35): part D (p+1 R=23 at XPLUS -> A005113(24)), ~07:00-08:00.
