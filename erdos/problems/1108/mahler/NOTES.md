@@ -367,6 +367,10 @@ log J(Q). **A pattern is decided only when both runs (e = 0, 1) decide.** Jobs c
 patterns (B1 = [(0,1) - inf]; B2 as in L8r2/run_gr2t.sh) -> L8r2/out_gr2t_<pattern>_e<e>.txt. Negative control: c1-gr2t-neg-e0/e1
 (10001101 with (1,+-2) hidden; the class containing (1,+-2) must NOT decide).
 
+**Consistency check (evidence, not proof):** check_bigheight.py -> out_check_bigheight.txt searches rational points up to naive
+height 1e7 (PARI hyperellratpoints; a planted integral point of height 123457 is found iff H > 123457) on all 22 decided curves
+(7 gr1, 10 gr2, 4 gr1t at L = 8; 111001 at L = 6). Found x-coordinates = claimed C(Q) in all 22 cases (46 s).
+
 **L = 8 tally after session 22 (64 patterns): 40 excluded for all k >= 5** (7 rank 1; 10 rank 2; 13 via elliptic curves;
 11011011, 10000001; 3 [2,5] patterns; the singular one; 4 [1,6] patterns via gr1t).
 - Pending in jobs: 11011111 (gr2), 11101001 (gr2, L700), 10100001 (gr1t), and the 6 rank-2 [1,6] patterns (gr2t, both classes).

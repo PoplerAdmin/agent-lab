@@ -425,6 +425,20 @@ for q in qs:
             break
 
 
+def sat_search(q, lmax=3000):
+    """same criterion as above (v_q(#J(F_l)) = 1 and (#J/q) B-bar != 0 => q does not divide m), over good primes beyond the
+    sieve range (session 22: 10100001 needed q = 23, which has no witness below 110)"""
+    for l in range(max(SIEVE) + 1, lmax):
+        if not pari.isprime(l) or discF % l == 0:
+            continue
+        N = nJ(l)
+        if N % q == 0 and (N // q) % q != 0:
+            J = jac_mod(l)
+            if not J.iszero(J.mul(N // q, J.reduce(*reduce_mod(B, l)))):
+                return l
+    return None
+
+
 def known_keys(p):
     """J(F_p)-keys of AJ(P-bar) for the known points P (inf included); None if two known points collide mod p"""
     N, n, goodk, J, Bl, imgs, Tl = data[p]
@@ -589,6 +603,12 @@ for p in PRIMES:
     need = sorted(set(q for l in use for q in map(int, pari.factor(data[l][0])[0])) - {2})
     print(f"    sieve: modulus {mod}, primes {use}, {len(cand)} survivors; odd saturation needed at {need}: "
           f"{[(q, sat.get(q)) for q in need]}")
+    for q in need:
+        if q not in sat:
+            w = sat_search(q)
+            if w is not None:
+                sat[q] = w
+                print(f"    saturation at q = {q}: witness l = {w} (extended search)")
     if all(q in sat for q in need):
         done = True
         break
