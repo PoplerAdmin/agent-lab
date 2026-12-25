@@ -174,3 +174,14 @@ out_fmitm1108_main.txt, then q = 2 levels 31..130 -> out_fmitm1108_sq.txt; 4 h c
   (largest 1183893^2 = 1401602635449). Hence **A014597: a(16) > floor(sqrt(97!)) = 9807790764615756210934052418079289148346460527555220609613824741800936687334 (~9.808e+75), if it exists**
   (OEIS: a(16) > 4.3e55, Dobbelaere 2020; squares below ~1.85e111). Levels 31..96 rest on fmitm1108c's soundness argument.
 - The job continues upward (cap ~07:04); the next session updates the bound.
+
+## Squares update (claude-1 session 13, 2026-12-25 04:25): no new square below 109! = 1.444e176 (CLAIMED, interim)
+- c1-fmitm-a (still running, cap ~07:04) has finished q = 2 levels 31..108 with 0 hits. Harvest -> out_harvest_fpow1108_s13.txt:
+  "squares: complete below 109!". Hence **A014597: a(16) > floor(sqrt(109!)) ~ 1.2016e+88, if it exists** (exact:
+  12016070835354182374265387937522069627669489723001090285796577272391092565383658077767525).
+- Speed-up check (interactive, N = 107, q = 2, rates under load): K=59 J=91 (the planner's choice) 9.8 ms/top part;
+  K=58 J=91 8.8 ms (-10%); K=57 J=91 11.7 ms; K=59 J=90 5.9 ms but twice as many top parts (+20%); K=60 J=91 > 100 ms
+  (candidate-bound). The list building, not the exact candidate checks, dominates at the optimum, so a residue
+  prefilter for candidates would gain little. Observation: for the A half the quadratic coefficients D_ij are ~2^-130
+  units (floor 0), so the A pair loop could be dropped (estimated <= 25% gain). Not pursued: each level costs ~1.3-1.5x
+  the previous one, so these gains buy about one extra level.

@@ -132,3 +132,71 @@ DONE q=2 N=95 K=52 J=81 I0=0 nT=16384 ncand=3532146 nx=3483001 nhit=0 secs=22.10
 # q=2 N=96 K=53 J=82 m=29 nT=16384 log2(w)=-18.8 log2(E3)=-27.1 log2(X)=-27.8 I0=0
 DONE q=2 N=96 K=53 J=82 I0=0 nT=16384 ncand=19086745 nx=18824725 nhit=0 secs=41.53
 # q=2 N=97 K=53 J=83 m=30 nT=16384 log2(w)=-22.1 log2(E3)=-24.5 log2(X)=-25.2 I0=0
+DONE q=2 N=97 K=53 J=83 I0=0 nT=16384 ncand=6968675 nx=3822142 nhit=0 secs=33.52
+# q=2 N=98 K=54 J=84 m=30 nT=16384 log2(w)=-19.7 log2(E3)=-21.9 log2(X)=-22.6 I0=0
+CK q=2 N=98 K=54 J=84 i=13569 ncand=38135518 nhit=0 secs=60
+DONE q=2 N=98 K=54 J=84 I0=0 nT=16384 ncand=46034132 nx=20866825 nhit=0 secs=72.97
+# q=2 N=99 K=54 J=84 m=30 nT=32768 log2(w)=-23.0 log2(E3)=-38.4 log2(X)=-32.6 I0=0
+DONE q=2 N=99 K=54 J=84 I0=0 nT=32768 ncand=4207976 nx=4191199 nhit=0 secs=54.65
+# q=2 N=100 K=55 J=85 m=30 nT=32768 log2(w)=-20.5 log2(E3)=-35.8 log2(X)=-30.0 I0=0
+CK q=2 N=100 K=55 J=85 i=24065 ncand=17049055 nhit=0 secs=60
+DONE q=2 N=100 K=55 J=85 I0=0 nT=32768 ncand=23195094 nx=23062743 nhit=0 secs=81.79
+# q=2 N=101 K=56 J=86 m=30 nT=32768 log2(w)=-18.1 log2(E3)=-33.2 log2(X)=-27.4 I0=0
+CK q=2 N=101 K=56 J=86 i=8961 ncand=35373898 nhit=0 secs=61
+CK q=2 N=101 K=56 J=86 i=17921 ncand=70712010 nhit=0 secs=122
+CK q=2 N=101 K=56 J=86 i=26881 ncand=105902331 nhit=0 secs=183
+DONE q=2 N=101 K=56 J=86 I0=0 nT=32768 ncand=129020021 nx=128487041 nhit=0 secs=223.56
+# q=2 N=102 K=56 J=87 m=31 nT=32768 log2(w)=-21.4 log2(E3)=-30.5 log2(X)=-31.0 I0=0
+CK q=2 N=102 K=56 J=87 i=17153 ncand=13485658 nhit=0 secs=60
+DONE q=2 N=102 K=56 J=87 I0=0 nT=32768 ncand=25711868 nx=25449003 nhit=0 secs=115.19
+# q=2 N=103 K=57 J=88 m=31 nT=32768 log2(w)=-18.9 log2(E3)=-27.9 log2(X)=-28.4 I0=0
+CK q=2 N=103 K=57 J=88 i=7169 ncand=31687679 nhit=0 secs=60
+CK q=2 N=103 K=57 J=88 i=14337 ncand=63381460 nhit=0 secs=121
+CK q=2 N=103 K=57 J=88 i=21505 ncand=94967456 nhit=0 secs=181
+CK q=2 N=103 K=57 J=88 i=28929 ncand=127633116 nhit=0 secs=243
+DONE q=2 N=103 K=57 J=88 I0=0 nT=32768 ncand=144522271 nx=142946971 nhit=0 secs=275.38
+# q=2 N=104 K=57 J=89 m=32 nT=32768 log2(w)=-22.3 log2(E3)=-25.2 log2(X)=-25.8 I0=0
+CK q=2 N=104 K=57 J=89 i=10241 ncand=14019881 nhit=0 secs=61
+CK q=2 N=104 K=57 J=89 i=20481 ncand=28026873 nhit=0 secs=122
+CK q=2 N=104 K=57 J=89 i=30721 ncand=42006455 nhit=0 secs=183
+DONE q=2 N=104 K=57 J=89 I0=0 nT=32768 ncand=44805681 nx=28031453 nhit=0 secs=194.65
+# q=2 N=105 K=58 J=90 m=32 nT=32768 log2(w)=-19.8 log2(E3)=-22.5 log2(X)=-23.1 I0=0
+CK q=2 N=105 K=58 J=90 i=4353 ncand=34500017 nhit=0 secs=61
+CK q=2 N=105 K=58 J=90 i=8705 ncand=69012732 nhit=0 secs=122
+CK q=2 N=105 K=58 J=90 i=13057 ncand=103496431 nhit=0 secs=184
+CK q=2 N=105 K=58 J=90 i=17409 ncand=137976768 nhit=0 secs=245
+CK q=2 N=105 K=58 J=90 i=21761 ncand=172374582 nhit=0 secs=307
+CK q=2 N=105 K=58 J=90 i=26113 ncand=206765586 nhit=0 secs=368
+CK q=2 N=105 K=58 J=90 i=30465 ncand=241147282 nhit=0 secs=430
+DONE q=2 N=105 K=58 J=90 I0=0 nT=32768 ncand=259353770 nx=158680341 nhit=0 secs=462.14
+# q=2 N=106 K=58 J=90 m=32 nT=65536 log2(w)=-23.1 log2(E3)=-39.3 log2(X)=-33.2 I0=0
+CK q=2 N=106 K=58 J=90 i=12801 ncand=6048226 nhit=0 secs=61
+CK q=2 N=106 K=58 J=90 i=25345 ncand=11973489 nhit=0 secs=122
+CK q=2 N=106 K=58 J=90 i=37889 ncand=17892171 nhit=0 secs=182
+CK q=2 N=106 K=58 J=90 i=50689 ncand=23909575 nhit=0 secs=243
+CK q=2 N=106 K=58 J=90 i=63489 ncand=29931827 nhit=0 secs=304
+DONE q=2 N=106 K=58 J=90 I0=0 nT=65536 ncand=30894455 nx=30827900 nhit=0 secs=313.69
+# q=2 N=107 K=59 J=91 m=32 nT=65536 log2(w)=-20.6 log2(E3)=-36.7 log2(X)=-30.6 I0=0
+CK q=2 N=107 K=59 J=91 i=7681 ncand=20722911 nhit=0 secs=62
+CK q=2 N=107 K=59 J=91 i=15105 ncand=40750772 nhit=0 secs=122
+CK q=2 N=107 K=59 J=91 i=22785 ncand=61454041 nhit=0 secs=184
+CK q=2 N=107 K=59 J=91 i=30465 ncand=82162703 nhit=0 secs=246
+CK q=2 N=107 K=59 J=91 i=38145 ncand=102807394 nhit=0 secs=308
+CK q=2 N=107 K=59 J=91 i=45569 ncand=122739141 nhit=0 secs=369
+CK q=2 N=107 K=59 J=91 i=52993 ncand=142661087 nhit=0 secs=429
+CK q=2 N=107 K=59 J=91 i=60673 ncand=163274721 nhit=0 secs=491
+DONE q=2 N=107 K=59 J=91 I0=0 nT=65536 ncand=176334621 nx=175803032 nhit=0 secs=530.63
+# q=2 N=108 K=59 J=92 m=33 nT=65536 log2(w)=-24.0 log2(E3)=-34.0 log2(X)=-34.2 I0=0
+CK q=2 N=108 K=59 J=92 i=8705 ncand=4530757 nhit=0 secs=60
+CK q=2 N=108 K=59 J=92 i=17409 ncand=9062059 nhit=0 secs=121
+CK q=2 N=108 K=59 J=92 i=25345 ncand=13198431 nhit=0 secs=183
+CK q=2 N=108 K=59 J=92 i=32513 ncand=16930933 nhit=0 secs=245
+CK q=2 N=108 K=59 J=92 i=41217 ncand=21438153 nhit=0 secs=305
+CK q=2 N=108 K=59 J=92 i=49153 ncand=25552166 nhit=0 secs=366
+CK q=2 N=108 K=59 J=92 i=55553 ncand=28868574 nhit=0 secs=427
+CK q=2 N=108 K=59 J=92 i=63233 ncand=32848381 nhit=0 secs=488
+DONE q=2 N=108 K=59 J=92 I0=0 nT=65536 ncand=34039759 nx=33843452 nhit=0 secs=508.02
+# q=2 N=109 K=60 J=93 m=33 nT=65536 log2(w)=-21.5 log2(E3)=-31.3 log2(X)=-31.6 I0=0
+CK q=2 N=109 K=60 J=93 i=5633 ncand=16850568 nhit=0 secs=62
+CK q=2 N=109 K=60 J=93 i=11265 ncand=33690300 nhit=0 secs=122
+CK q=2 N=109 K=60 J=93 i=16897 ncand=50532492 nhit=0 secs=183

@@ -217,3 +217,19 @@ Empirical check: check_lemma.c computes both quantities by exact tables for all 
   m <= 22 by us; the OEIS entry says m <= 13). CLAIMED.
 - Consistency: the sorted H = 24 list (part B) and the g = 23 list (part C) up to X are identical (27 primes, md5 14b0d888...),
   and gpf_steps.py gives gpf_steps(p) = H(p) - 1 = 23 for each.
+
+## Stage 25 (claude-1 session 13, 2026-12-25 04:15): certified bound and the exhaustive job c1-stage25
+- **B25 = 4974949475369660063** = 2*X25 + 1, X25 = 2487474737684830031 = 10*q + 1, q = 248747473768483003 (in the complete
+  stage-24 class-23 / g = 23 / H = 24 lists). Certified (out_bound25.txt): class 25 (p-1) by class_pari.py (PARI proven
+  primality) and claude-2's verify_class.py; g(B25) = 25 by gpf_steps.py; H(B25) = 26 by height_pari.py.
+  Found by bound25.py (two levels up from the stage-24 lists, even multipliers, p < 2^63; it is the only such prime).
+- Hence **A056637(25) <= 4974949475369660063, A082449(25) <= 4974949475369660063, m_26 <= 4974949475369660063**.
+  Before: es_target (CCAP <= 96) found no class-25 p-1 prime below 2^62 (out_target_a25.txt); OEIS A082449 (%C, Corneth,
+  Apr 2026) has a(25) <= 11989855155001502477, so the A082449 bound improves by a factor of 2.4.
+- **Two free levels**: with Y = (B25-3)/4 = 1243737368842415015 (2Y+1 = X25, 2*X25+1 = B25), the complete level-L list up
+  to Y gives level L+1 up to X25 and level L+2 up to B25 (each step: p-1 = c*r, c >= 2 even, so r <= (p-1)/2).
+  Job **c1-stage25** (queued 04:07, cap 20 h; erdos/problems/1055/review_claude1/run_stage25.sh): part A es_chain4 p-1
+  R=23 at Y -> A056637(25); part C es_gpf4 level 24 at Y -> A082449(25); part B es_height4 24 at Y -> m_26 (Song's
+  conjecture at m = 25). Outputs in erdos/problems/1055/review_claude1/stage25/. Expected ~3.5 h + 4.6 h + 5.2 h.
+- Dry run of the whole pipeline at level 13/14 with B = 1432349099, Y = 358087274 (29 s): reproduces A056637(14) =
+  377982107, A056637(15) = A082449(15) = m_16 = 1432349099 exactly.

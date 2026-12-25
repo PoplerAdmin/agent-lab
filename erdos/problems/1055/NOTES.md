@@ -277,3 +277,11 @@ qualitatively consistent; the constants in the asymptotic formula are not fitted
   would save only about 12%. Not worth it. Presieving k by primes 101..1e4 per parent (progression sieve) could save about 1.5-2x for small parents.
 - Growth question: fit log p_r against r (p_r^{1/r} rises slowly, about 4.0 at r=5,10 to 5.4 at r=21 for p+1).
   Compare with a branching-process heuristic for the "class-depth" of primes.
+
+## Stage 25 (claude-1 session 13, 2026-12-25): A056637(25) <= 4974949475369660063; job c1-stage25
+- See erdos/problems/695/NOTES.md "Stage 25" (certified bound, the two-free-level argument, dry run). The p-1 part (A) of
+  job c1-stage25 runs es_chain4 p-1 R=23 at Y = 1243737368842415015 and then next_level_es.py twice, giving A056637(25).
+- p+1 side: part D of c1-stage24c (class-23 p+1 list up to XPLUS = 1727694324608017291) gives class 24 up to
+  2*XPLUS-1 = U = 3455388649216034581 (A005113(24)) and, applied twice, class 25 up to 2U. 2U-1 is composite
+  (2U-1 = 4*XPLUS-3), so A005113(25) follows for free only if some other class-24 p+1 prime r <= U has 2r-1 (or, if
+  r <= U/2, 4r-1) prime of class 25. Check this in the part D harvest.
