@@ -187,6 +187,30 @@ k = 2 is solved exactly (factorisations of a^2 - 1). k = 3..6 use cf_search to h
         Also fixed a variable-shadowing bug in k4r.py: the rem-root loop reassigned n0, the range start that --verify
         uses. It could only bite when rem has a qualifying integer root below B. No recorded run had one (all report
         "rem roots ... []"), and the scan itself never used the shadowed value.
+    - **Session 16, 10:00-10:15: k4t.c + k4t.py, a 2-adic tree replaces the linear scan. r = 37 CLOSED (CLAIMED); r = 31
+      and 35 re-closed independently of the float test.**
+      - Necessary condition: a solution with rem(s) != 0 and lead*s - SP >= D has dl(n) <= |R|/P <= T*(n) = SR/(lead*s - SP),
+        since |R| >= dl(2P - dl) >= dl*P (dl <= D <= P) and |R| <= SR s^(h-1), P >= s^(h-1)(lead s - SP). T* is decreasing
+        in n. tup(rho) = 2^k with k least such that nk[k] <= rho, where nk[k] is the least n with T*(n) <= 2^k (exact).
+      - P(s(n)) mod 2^j depends only on n mod 2^j. The DFS over rho = n mod 2^j (children rho, rho + 2^j) prunes a class
+        when 2 tup(rho) + 1 < 2^j (j <= e) and P(s(rho)) mod 2^j lies in (t, 2^j - t). Every n in the class is >= rho, so
+        T*(n) <= tup(rho). Leaves are at 2^j >= N, where dl is computed exactly mod D. All arithmetic is exact u128 (mod 2^128),
+        e <= 127, with no floats anywhere. Candidates and the integer roots of rem are then tested exactly in Python.
+      - Cost: about B^(1/3) nodes, against N ~ B^(1/2) for k4r. Measured: r = 31: 1.65e7 nodes (N = 2.1e8), 1.2 s;
+        r = 35: 9.3e7 (N = 2.2e9), 7.3 s; r = 37: 1.93e8 (N = 6.1e9), 15.9 s. About 80 ns per node.
+      - Validation (out_k4t_validate.txt): exact brute force of the non-excluded set E for every odd r <= 23 gives E within
+        the tree candidates (0 missing). For r = 25..31, every k4r.c candidate that is exactly non-excluded is a tree
+        candidate. Negative control (SR/1e6) FAILs, with 4/7/12 missing at r = 15/19/21. The part split for r = 31
+        (4 residue classes mod 4) gives candidate counts summing to the unsplit 376.
+      - Results (out_k4t_r31_35_37.txt): r = 31, 35, 37: no solutions.
+      - Jobs (replacing the cancelled linear jobs c1-686-k4r-31-37/-41-p*/-43-p*, 11.6 h of caps):
+        - c1-686-k4t-41-43 -> out_k4t_r41_43.txt;
+        - c1-686-k4t-47a/b -> out_k4t_r47_p{0-511,512-1023}of1024.txt;
+        - c1-686-k4t-49-0..3 -> out_k4t_r49_p{0-255,...,768-1023}of1024.txt.
+
+        A branch is closed only if every part line reports "solutions (n, m): []" and all 1024 parts are present.
+        Calibrations from single parts: r = 41 ~1.35e9 nodes, r = 43 ~3.5e9, r = 47 ~3.1e10, r = 49 ~6.5e10,
+        r = 53 ~3.6e11 (~10 h, not queued). r = 45 and 51 are covered by composition (3 | r).
     - r = 8: w^2 = 4T_8(s)+5 is a quartic in z with the rational point z = 0, so it has genus 1. Its
       leading coefficient 512 is not a square, so it needs an integral-quartic-points method.
     - Even r = 2q in general: w^2 = 8T_q(s)^2 + 1.

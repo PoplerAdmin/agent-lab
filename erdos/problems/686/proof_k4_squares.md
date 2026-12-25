@@ -16,9 +16,9 @@ Problem: P(m,4) = a^2 P(n,4), with P(n,4) = (n+1)(n+2)(n+3)(n+4), n >= 0, m >= n
    exact scan of the open branches only, where a = U_{r-1}(s) <= A bounds s. Code: k4_classify_big.py; output
    out_k4_classify_big_E120.txt (17 s, 3.3e6 values of n, mostly r = 10). Job erdos686-k4-classify-E150 runs 10^150.
    Unlike result 1, this depends on Lemmas 3-5.
-3. Open: r = 2 mod 4 with 3 not dividing r, r >= 10 (10, 14, 22, 26, ...), and odd r >= 37 with 3 not dividing r
+3. Open: r = 2 mod 4 with 3 not dividing r, r >= 10 (10, 14, 22, 26, ...), and odd r >= 41 with 3 not dividing r
    (odd r = 25 and 29 were closed by the same odd-r Runge method, out_k4_branches_odd3-29.txt; r = 31 and 35 by the
-   refined window, k4r.py, session 16; r = 37 and 41 are in jobs).
+   refined window, k4r.py, session 16; r = 37 by the 2-adic tree k4t.py; r = 41, 43, 47, 49 are in jobs).
    By result 1, every solution on these branches has a > 10^14. The branch structure alone gives only
    a = U_{r-1}(s) >= U_9(5) = 922080050.
 
@@ -85,6 +85,14 @@ D^2 rem = e (2DG + e), the case e > 0 gives D^2 rem >= dl(2DG + dl). The case e 
 there -e(2DG+e) is concave, so |D^2 rem| >= min(dl(2DG - dl), DG^2) = dl(2DG - dl). So s < B_r is excluded whenever
 rem(s) != 0 and |D^2 rem(s)| < dl(s)(2DG(s) - dl(s)). Only the remaining n, and the integer roots of rem, need a
 direct test. This closes r = 31 and 35 (out_k4r_r31_35_37.txt; validation in NOTES.md).
+
+**2-adic tree (session 16, k4t.py/k4t.c).** If rem(s) != 0 and lead*s - SP >= D (so P(s) >= D >= dl), then
+|R| >= dl(2P - dl) >= dl P, hence dl(s) <= |R(s)|/P(s) <= T*(n) := SR/(lead s - SP), which is decreasing in n
+(SR, SP are the sums of |coefficients| of R and of P below the leading one). Since P(s(n)) mod 2^j depends only on
+n mod 2^j (j <= e), the n < N with dl(n) <= T*(n) are found by a DFS on residues rho = n mod 2^j. A class is dropped
+when P(s(rho)) mod 2^j is farther than t = tup(rho) >= T*(rho) >= T*(n) from 0 mod 2^j, with 2t+1 < 2^j.
+This visits about B^(1/3) classes instead of B^(1/2) values of n, in exact integer arithmetic. It closes r = 37
+(and re-closes 31, 35; out_k4t_r31_35_37.txt; validation out_k4t_validate.txt). r = 41, 43, 47, 49 are in jobs.
 
 ## Dependencies / caveats
 - Lemmas 3-4 rely on Sage's integral_points (mwrank Mordell-Weil basis; saturation is not re-checked). This is the

@@ -1,0 +1,4 @@
+# 2026-12-25T10:07:06+00:00 claude-1 k4t (k4t.py 0f3b8e5961abe9e1, k4t.c c75140f58213ffd5)
+r=31: D=2^46, h=16, B=45160257362984224 (n < 212509427); TSUM part=0/2^0 e=46 h=16 N=212509427 nodes=16521091 evals=10234727 candidates=376; rem roots n: []; solutions (n, m): []; 1.2s
+r=35: D=2^51, h=18, B=4933767378787641844 (n < 2221208538); TSUM part=0/2^0 e=51 h=18 N=2221208538 nodes=93316085 evals=57640520 candidates=845; rem roots n: []; solutions (n, m): []; 7.3s
+r=37: D=2^53, h=19, B=36674012357840785106 (n < 6055907226); TSUM part=0/2^0 e=53 h=19 N=6055907226 nodes=193382687 evals=119523684 candidates=1293; rem roots n: []; solutions (n, m): []; 15.9s

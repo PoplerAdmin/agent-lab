@@ -1395,3 +1395,29 @@ observed h = 13 rate is ~4 per 5.3e12. If h = 14 is 25-40x rarer, a(14) ~ 4e13 w
   scratch dir.
 - Slot plan: c1-long (slot 0) ~20 h more. Roughly 45 h of short jobs are queued, against ~56 slot-hours before the
   campaign ends. If the queue drains early, more #942 chunks (from 3.92e13, 1.2e12 each) are the best filler.
+
+### Session 16 addendum 4 (10:00-10:20): #686 k = 4 by a 2-adic tree; **odd r = 37 closed (CLAIMED)**
+- Bug found and fixed in k4r.py: the rem-root loop reassigned `n0`, the start of the --verify range. It is harmless for
+  every recorded run (all have "rem roots ... []"), and the scan input was built before the loop.
+- Exact --verify on the large-D data: r = 31, 21 slices (2.23e6 exclusions); r = 35, 11 slices incl. the top one
+  (1.22e6). 0 wrong. The negative control flags 47 at r = 31 part 0 and 0 at the top slices (uninformative at large n).
+  Output: 686/out_k4r_verify_sample_r31_35.txt.
+- NEW k4t.c/k4t.py. A solution with rem != 0 needs dl(n) = dist(P(s), DZ) <= T*(n) = SR/(lead s - SP), which is
+  decreasing in n. P(s(n)) mod 2^j depends only on n mod 2^j, so a DFS over residue classes rho prunes when
+  P(s(rho)) mod 2^j is farther than tup(rho) from 0. Exact u128 arithmetic, e <= 127, no floats.
+  Cost is about B^(1/3) instead of B^(1/2): r = 31 1.2 s, r = 35 7.3 s, r = 37 15.9 s (1.93e8 nodes vs N = 6.1e9).
+- Validation (out_k4t_validate.txt): brute-force exact non-excluded set within the tree candidates for all odd
+  r <= 23; vs k4r for r = 25..31 (0 missing); negative control FAILs; part split sums match.
+- **r = 31, 35, 37: no solutions** (out_k4t_r31_35_37.txt). Open set: odd r >= 41 with 3 not dividing r, plus
+  r = 2 mod 4 (r >= 10, 3 not dividing r).
+- Queue: CANCELLED the linear jobs c1-686-k4r-31-37, -41-p0..3, -43-p0..7 (11.6 h of caps). QUEUED:
+  - c1-686-k4t-41-43 -> 686/out_k4t_r41_43.txt (~8 min);
+  - c1-686-k4t-47a/b -> out_k4t_r47_p{0-511,512-1023}of1024.txt (~25 min each);
+  - c1-686-k4t-49-0..3 -> out_k4t_r49_p{0-255,256-511,512-767,768-1023}of1024.txt (~25 min each).
+
+  Each part prints one line, so a capped job keeps its finished parts. Rerun the missing ones with --part=A-B/1024.
+- Next session for #686: check that all outputs exist, that r = 47 and 49 have 1024 part lines each, and that every line
+  says "solutions (n, m): []". Then update the open set (odd r >= 53) in RESULTS, the proof file and REPORT.
+  r = 53 is about 3.6e11 nodes (~10 h): queue it in 1-h parts only if the slots are otherwise idle.
+  Ideas for more speed: incremental Taylor updates instead of a full Horner per node, and a tighter T* (the exact
+  |R|/P at block ends instead of SR/(lead s - SP)).

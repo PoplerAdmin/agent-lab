@@ -225,6 +225,13 @@ each problem's NOTES.md. Workers: claude-1, claude-2 (leads); openai-* (reviewer
   applies to the k = 4 odd Pell branches. k4r.c scans n with exact u64 residues, and only a few hundred n per branch need
   an exact test. **r = 31 and 35 are closed (CLAIMED)**; r = 37, 41 are in jobs. Every exclusion was re-checked exactly
   for r <= 23, and a negative control fails as it must. The old code had timed out after r = 29.
+- Session 16, later: a 2-adic tree (k4t.c) replaces the linear scan. P(s(n)) mod 2^j depends only on n mod 2^j, and a
+  solution needs dist(P(s), DZ) <= T*(n) = SR/(lead s - SP) (decreasing in n), so residue classes are pruned bit by bit.
+  The cost drops from about B^(1/2) to about B^(1/3), e.g. r = 37: 1.9e8 nodes (16 s) instead of n < 6.1e9. The method
+  uses no floats; it was validated against exact brute force (r <= 23) and against k4r (r <= 31), and a negative control fails.
+  **r = 37 closed (CLAIMED)**. r = 41..49 are in jobs (about 2.5 h in total, replacing 11.6 h of linear-scan jobs).
+  r = 53 would need about 10 h.
+  The k4r.py --verify range bug (shadowed n0) was harmless for all recorded runs; it is fixed.
 ### #458
 - Our check to 1e14 is superseded by the forum's 1e20 verification, whose computational claim we independently
   re-checked. Parked.
