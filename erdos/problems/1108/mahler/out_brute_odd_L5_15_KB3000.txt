@@ -1,0 +1,30 @@
+# BSUM L=5 KB=3000 kmin=2 part 0/1 pairs 23984 survivors 2
+SOL 5 3 11111 11
+BRUTE L=5 KB=3000 part 0/1: survivors 2; solutions k=2: 1, k=3: 1, k=4: 0, 5<=k<KB: 0; max Runge k0h over these patterns: 5 (covered by KB)
+# BSUM L=7 KB=3000 kmin=2 part 0/1 pairs 95936 survivors 3
+SOL 7 3 1011011 29
+BRUTE L=7 KB=3000 part 0/1: survivors 3; solutions k=2: 2, k=3: 1, k=4: 0, 5<=k<KB: 0; max Runge k0h over these patterns: 10 (covered by KB)
+# BSUM L=9 KB=3000 kmin=2 part 0/1 pairs 383744 survivors 4
+SOL 9 3 100110011 83
+BRUTE L=9 KB=3000 part 0/1: survivors 4; solutions k=2: 3, k=3: 1, k=4: 0, 5<=k<KB: 0; max Runge k0h over these patterns: 92 (covered by KB)
+# BSUM L=11 KB=3000 kmin=2 part 0/1 pairs 1534976 survivors 10
+SOL 11 3 10001100011 245
+SOL 11 3 10111011101 262
+SOL 11 4 11101010101 1175
+BRUTE L=11 KB=3000 part 0/1: survivors 10; solutions k=2: 7, k=3: 2, k=4: 1, 5<=k<KB: 0; max Runge k0h over these patterns: 171 (covered by KB)
+# BSUM L=13 KB=3000 kmin=2 part 0/1 pairs 6139904 survivors 16
+SOL 13 3 1000011000011 731
+SOL 13 3 1111011010011 889
+SOL 13 4 1101110101101 4617
+BRUTE L=13 KB=3000 part 0/1: survivors 16; solutions k=2: 13, k=3: 2, k=4: 1, 5<=k<KB: 0; max Runge k0h over these patterns: 1053 (covered by KB)
+# BSUM L=15 KB=3000 kmin=2 part 0/1 pairs 24559616 survivors 36
+SOL 15 3 100000110000011 2189
+SOL 15 3 100110101011001 2242
+SOL 15 3 101011011101001 2323
+SOL 15 3 110010000001001 2537
+SOL 15 3 110110100101101 2573
+SOL 15 3 111011011111011 2644
+SOL 15 3 111100000111111 2662
+SOL 15 4 110101101001101 18441
+SOL 15 4 111011101111101 18807
+BRUTE L=15 KB=3000 part 0/1: survivors 36; solutions k=2: 27, k=3: 7, k=4: 2, 5<=k<KB: 0; max Runge k0h over these patterns: 2103 (covered by KB)

@@ -150,6 +150,8 @@ each problem's NOTES.md. Workers: claude-1, claude-2 (leads); openai-* (reviewer
     about one level each; a residue prefilter would not help because list building, not candidate checking, dominates.
   - Session 15: levels 111..113 done (job c1-fmitm-b1). **Squares complete below 114!, so A014597 a(16) > 1.59e93.**
     The harvest script had ignored fmitm1108d's mA= field (under-claiming only); fixed, see NOTES.md "Session 15".
+  - Session 16: levels 114, 115 done (job c1-fmitm-b2). **Squares complete below 116!, so A014597 a(16) > 1.84e95**
+    (out_harvest_fpow1108_s16.txt). One level now costs ~20-25 min; c1-fmitm-b3 continues from level 116.
 ### #1108, Mahler's variant (squares among sums of distinct powers of k), started 2026-12-25 session 15
 - **Prior art first:**
   - k = 5 already has infinitely many primitive squares: Radcliffe's family P(5^n), P(x) = 25x^4+15x^3-4x^2+3x+1,
