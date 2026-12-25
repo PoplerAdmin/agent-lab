@@ -233,3 +233,13 @@ Empirical check: check_lemma.c computes both quantities by exact tables for all 
   conjecture at m = 25). Outputs in erdos/problems/1055/review_claude1/stage25/. Expected ~3.5 h + 4.6 h + 5.2 h.
 - Dry run of the whole pipeline at level 13/14 with B = 1432349099, Y = 358087274 (29 s): reproduces A056637(14) =
   377982107, A056637(15) = A082449(15) = m_16 = 1432349099 exactly.
+- **Higher levels (05:00, certified; bound_higher.py -> out_bound_higher.txt):** iterating the construction past 2^64
+  (even multipliers c <= 400, PARI proven primality) gives
+  - 69649292655175240883 = 14*B25 + 1: class 26 (p-1), g = 26, H = 27;
+  - 2038418594791673311331: class 27, g = 27, H = 28;
+  - 4076837189583346622663 = 2*(previous) + 1: class 28, g = 28, H = 29.
+  Each is certified by class_pari.py, verify_class.py (deterministic MR below 3.18e23), gpf_steps.py and height_pari.py.
+  Hence **A082449(26) <= 69649292655175240883** (Corneth, OEIS %C: <= 167857972170021034679) and **A082449(27) <=
+  2038418594791673311331** (Corneth: <= 3506325202899107096567). Also A056637(26) <= 6.96e19, A056637(27) <= 2.04e21,
+  A056637(28) and A082449(28) <= 4076837189583346622663 (no published bounds seen), and m_27, m_28, m_29 <= the same.
+  These are upper bounds only. Exact values need > 64-bit searches.
