@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """L = 10 status table (session 23): classify all 256 ten-digit patterns from the outputs in this directory.
 Methods: Mihailescu (1000000001, x^9 + 1), red_branches (out_red_branches_L10.txt), elliptic curves (out_l10_reducible.txt,
-out_l10_singular_ec.txt, out_cover_ec.txt), gr1g / gr1tg / gr2g Chabauty (out_gr1g_<pat>.txt / out_gr1tg_<pat>.txt /
-out_gr2g_<pat>.txt with a '=> C(Q)' line; conditional on the scan's rank bound). Open patterns are listed with factor degrees and the scan's rank bounds. Usage: l10_status.py"""
+out_l10_singular_ec.txt, out_cover_ec.txt), gr1g / gr1tg / gr1t2g / gr2g Chabauty (out_gr1g_<pat>.txt / out_gr1tg_<pat>.txt / out_gr1t2g_<pat>.txt /
+out_gr2g_<pat>.txt with a '=> C(Q)' line; gr2tg: out_gr2tg_<pat>_e0/e1.txt, both classes decided; conditional on the scan's rank bound). Open patterns are listed with factor degrees and the scan's rank bounds. Usage: l10_status.py"""
 import ast
 import os
 import re
@@ -25,9 +25,17 @@ if os.path.exists(f"{here}/out_cover_ec.txt"):
     for m in re.finditer(r"^(\d{10}): E = .*\n.*-> EXCLUDED", open(f"{here}/out_cover_ec.txt").read(), re.M):
         excl.setdefault(m.group(1), []).append("elliptic(cover t = X^3)")
 for fn in sorted(os.listdir(here)):
-    m = re.match(r"out_(gr1g|gr1tg|gr2g)_(\d{10})\.txt$", fn)
+    m = re.match(r"out_(gr1g|gr1tg|gr1t2g|gr2g)_(\d{10})\.txt$", fn)
     if m and re.search(r"^=> C\(Q\)", open(f"{here}/{fn}").read(), re.M):
         excl.setdefault(m.group(2), []).append(m.group(1))
+    # session 24: gr2tg (two Q-factors, rank 2) decides a pattern only if BOTH classes eps = 0, 1 are decided
+    m = re.match(r"out_gr2tg_(\d{10})_e0\.txt$", fn)
+    if m:
+        ok = all(os.path.exists(f"{here}/out_gr2tg_{m.group(1)}_e{e}.txt") and
+                 re.search(rf"^=> CLASS eps = {e}: every rational point", open(f"{here}/out_gr2tg_{m.group(1)}_e{e}.txt").read(), re.M)
+                 for e in (0, 1))
+        if ok:
+            excl.setdefault(m.group(1), []).append("gr2tg")
 excl.setdefault("1000000001", []).append("Mihailescu")
 allp = ["1" + format(i, "08b") + "1" for i in range(256)]
 n_ex = sum(1 for p in allp if p in excl)

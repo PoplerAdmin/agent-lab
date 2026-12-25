@@ -1,0 +1,28 @@
+== X^9+X^5+X^2+X+1 p = 11
+F = X^9+X^5+X^2+X+1, p = 11: square non-Weierstrass discs x0 in [0, 1, 2, 4, 7, 9]
+  2 points, x = ['11', '22']: trace log: x0 = 0 x2 (v_z >= 1); v_p(Sage - trace) = [59, 59, 59, 59], v_p(log) = [1, 2, 3, 4] -> OK
+  2 points, x = ['12', '23']: trace log: x0 = 1 x2 (v_z >= 1); v_p(Sage - trace) = [59, 59, 59, 59], v_p(log) = [1, 1, 1, 1] -> OK
+  4 points, x = ['11', '22', '12', '23']: trace log: x0 = 0 x2 (v_z >= 1) + x0 = 1 x2 (v_z >= 1); v_p(Sage - trace) = [59, 59, 59, 59], v_p(log) = [1, 1, 1, 1] -> OK
+  negative test (both points near (x0, +Y0)): assertion triggered as required (sum of branch signs != 0 at x0 = 0)
+=> ALL OK
+== X^9+X^5+X^2+X+1 p = 13
+F = X^9+X^5+X^2+X+1, p = 13: square non-Weierstrass discs x0 in [0, 3, 4, 9, 10, 12]
+  2 points, x = ['13', '26']: trace log: x0 = 0 x2 (v_z >= 1); v_p(Sage - trace) = [60, 60, 60, 60], v_p(log) = [1, 2, 3, 4] -> OK
+  2 points, x = ['16', '29']: trace log: x0 = 3 x2 (v_z >= 1); v_p(Sage - trace) = [60, 60, 60, 60], v_p(log) = [1, 1, 1, 1] -> OK
+  4 points, x = ['13', '26', '16', '29']: trace log: x0 = 0 x2 (v_z >= 1) + x0 = 3 x2 (v_z >= 1); v_p(Sage - trace) = [60, 60, 60, 60], v_p(log) = [1, 1, 1, 1] -> OK
+  negative test (both points near (x0, +Y0)): assertion triggered as required (sum of branch signs != 0 at x0 = 0)
+=> ALL OK
+== X^7+X^6+X^5+X+1 p = 7
+F = X^7+X^6+X^5+X+1, p = 7: square non-Weierstrass discs x0 in [0, 5]
+  2 points, x = ['7', '14']: trace log: x0 = 0 x2 (v_z >= 1); v_p(Sage - trace) = [60, 60, 60], v_p(log) = [1, 2, 4] -> OK
+  2 points, x = ['12', '19']: trace log: x0 = 5 x2 (v_z >= 1); v_p(Sage - trace) = [60, 60, 60], v_p(log) = [1, 1, 1] -> OK
+  4 points, x = ['7', '14', '12', '19']: trace log: x0 = 0 x2 (v_z >= 1) + x0 = 5 x2 (v_z >= 1); v_p(Sage - trace) = [60, 60, 60], v_p(log) = [1, 1, 1] -> OK
+  negative test (both points near (x0, +Y0)): assertion triggered as required (sum of branch signs != 0 at x0 = 0)
+=> ALL OK
+== X^7+X^6+X^5+X+1 p = 11
+F = X^7+X^6+X^5+X+1, p = 11: square non-Weierstrass discs x0 in [0, 1, 4, 5]
+  2 points, x = ['11', '22']: trace log: x0 = 0 x2 (v_z >= 1); v_p(Sage - trace) = [60, 60, 60], v_p(log) = [1, 2, 3] -> OK
+  2 points, x = ['12', '23']: trace log: x0 = 1 x2 (v_z >= 1); v_p(Sage - trace) = [60, 60, 60], v_p(log) = [1, 1, 1] -> OK
+  4 points, x = ['11', '22', '12', '23']: trace log: x0 = 0 x2 (v_z >= 1) + x0 = 1 x2 (v_z >= 1); v_p(Sage - trace) = [60, 60, 60], v_p(log) = [1, 1, 1] -> OK
+  negative test (both points near (x0, +Y0)): assertion triggered as required (sum of branch signs != 0 at x0 = 0)
+=> ALL OK
