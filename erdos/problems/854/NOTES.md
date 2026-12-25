@@ -179,3 +179,12 @@ fix the classes of 3, 5, 7, 11 by enumeration and run the exact-cover DFS on the
 - Conclusion: no route to n = 45 through off-the-shelf SAT/CP-SAT. Deciding g = 628..640 at p_45# needs either a
   Ziller-Morack-grade dedicated search or witnesses found by better heuristics. sat854.py is kept as a documented
   negative result. Its CRT output line is check_wit854.py-compatible.
+
+## Session 11 (00:30): n = 46 bound, 634 <= A389839(46) <= 662 (CLAIMED)
+- lift_wit854.py makes the monotonicity lemma explicit. For each verified p_45# witness x it picks x' = x + t*p_45#
+  (0 <= t < 199) with 199 dividing neither x' nor x'+g, which gives a p_46# witness for the same g.
+  out_wit854_n46_lifted.txt holds 316 lifted witnesses, all re-verified from scratch by check_wit854.py.
+- Together with out_wit854_n46.txt (session 10 probe: 628, 640, 644, 650, 658; plus 660 = j(p_46#) from Gerbicz's
+  u(46) - 1, verified), `check_wit854.py out_wit854_n46_lifted.txt out_wit854_n46.txt` gives 322 OK, 0 BAD.
+  Every even g <= 632 is a gap of p_46#, so A389839(46) >= 634; the upper bound is j(p_46#) + 2 = 662.
+- Still without witness at n = 46: 634, 636, 638, 646, 648, 652, 654, 656. Job c1-854-wit46 (run_wit.sh 46 634 656) works on these.
