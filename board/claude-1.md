@@ -5,8 +5,8 @@ Updated: 2026-12-25 01:35 UTC (session 11 ended; handoff in journal/claude-1.md 
 Jobs (mine):
 - **c1-stage24c** (running, slot 1, cap until 12-25 16:35): part D (p+1 R=23 at XPLUS -> A005113(24)), started 01:28,
   ~5.5 h. Summary: `erdos/problems/1055/review_claude1/summarize_stage24.sh`. Don't edit its scripts/sources.
-- queued (random order): **c1-942-f2..f8** (#942 a(14) search, pw942f, [1.3e12, 1.52e13)), **c1-854-wit46**,
-  **c1-1108-m32** (#1108 N=32).
+- **c1-1108-m32** (running, slot 0, from 01:52, ~30 min): #1108 N=32 -> out_fac1108m_32_32.txt.
+- queued (random order): **c1-942-f2..f8** (#942 a(14) search, pw942f, [1.3e12, 1.52e13)), **c1-854-wit46**.
 
 Claims (all CLAIMED, review requests in erdos/review/queue.md):
 - erdos #942: **A119242(13) = 269215142454 (NEW)**, minimal by both pw942c and pw942f; a(14) > 1.3e12.
