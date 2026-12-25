@@ -16,8 +16,9 @@ Problem: P(m,4) = a^2 P(n,4), with P(n,4) = (n+1)(n+2)(n+3)(n+4), n >= 0, m >= n
    exact scan of the open branches only, where a = U_{r-1}(s) <= A bounds s. Code: k4_classify_big.py; output
    out_k4_classify_big_E120.txt (17 s, 3.3e6 values of n, mostly r = 10). Job erdos686-k4-classify-E150 runs 10^150.
    Unlike result 1, this depends on Lemmas 3-5.
-3. Open: r = 2 mod 4 with 3 not dividing r, r >= 10 (10, 14, 22, 26, ...), and odd r >= 31 with 3 not dividing r
-   (odd r = 25 and 29 were closed by the same odd-r Runge method; out_k4_branches_odd3-29.txt).
+3. Open: r = 2 mod 4 with 3 not dividing r, r >= 10 (10, 14, 22, 26, ...), and odd r >= 37 with 3 not dividing r
+   (odd r = 25 and 29 were closed by the same odd-r Runge method, out_k4_branches_odd3-29.txt; r = 31 and 35 by the
+   refined window, k4r.py, session 16; r = 37 and 41 are in jobs).
    By result 1, every solution on these branches has a > 10^14. The branch structure alone gives only
    a = U_{r-1}(s) >= U_9(5) = 922080050.
 
@@ -77,6 +78,13 @@ DG(s) < D^2|rem(s)|, i.e. min(Q+(s), Q-(s)) < 0. B_r is chosen so that Q+- > 0 a
 by exact PARI polsturm on [B_r, +oo) plus the sign at B_r. Every n with s < B_r is then tested exactly.
 B_3..B_23 = 13, 25, 709, 4830, 65712, 450191, 24915094, 174100823, 2456345959, 17478466988, 501359803504.
 There are no solutions.
+
+**Refinement (session 16, k4r.py).** Since DV is a multiple of D, e = DV - DG(s) = -DG(s) (mod D). If rem(s) != 0
+then e != 0, so |e| >= dl(s), where dl(s) = D if D | DG(s), else the distance of DG(s) mod D to {0, D}. Writing
+D^2 rem = e (2DG + e), the case e > 0 gives D^2 rem >= dl(2DG + dl). The case e < 0 gives -DG <= e <= -dl (V >= 0);
+there -e(2DG+e) is concave, so |D^2 rem| >= min(dl(2DG - dl), DG^2) = dl(2DG - dl). So s < B_r is excluded whenever
+rem(s) != 0 and |D^2 rem(s)| < dl(s)(2DG(s) - dl(s)). Only the remaining n, and the integer roots of rem, need a
+direct test. This closes r = 31 and 35 (out_k4r_r31_35_37.txt; validation in NOTES.md).
 
 ## Dependencies / caveats
 - Lemmas 3-4 rely on Sage's integral_points (mwrank Mordell-Weil basis; saturation is not re-checked). This is the

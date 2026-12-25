@@ -162,6 +162,24 @@ k = 2 is solved exactly (factorisations of a^2 - 1). k = 3..6 use cf_search to h
     dividing r. Update 2026-12-24 13:30: job erdos686-k4-branches-r31 closed r = 25 and 29 (Runge in s, exact
     polsturm bounds B = 3.6e12 and 3.8e14, exact scans n <= 1.9e6 and 1.96e7, no solutions) before its 3500 s cap.
     r = 31 was not reached. Output: out_k4_branches_odd3-29.txt. All of these have a > 1e14, by the classification above.
+    - **Session 16 (2026-12-25), k4r.c + k4r.py: refined Runge window, r = 31 and 35 CLOSED (CLAIMED).**
+      - (DV)^2 = P(s)^2 + R(s) with P = DG, R = D^2 rem. The integer e = DV - P is = -P(s) (mod D), so when rem(s) != 0,
+        |e| >= dl(s) = dist(P(s), DZ) (D if D | P(s)) and |R(s)| >= dl(2P(s) - dl). This is the lemma of
+        mahler/runge_odd2.c.
+      - D is 2^33..2^51, so dl(s) is typically huge. The C program scans every n below the plain bound with an exact
+        u64 residue, and only n failing a conservative (float, with margins) form of the inequality are printed. Python
+        checks those exactly, plus all integer roots of rem below B (PARI nfroots).
+      - Validation: B and the n ranges equal k4_branches.py's for every odd r <= 29. With --verify, EVERY exclusion is
+        re-checked exactly with big integers for r <= 23 (0 wrong). Negative control: SR understated 1e6-fold, and
+        --verify flags 4/7/12 wrong exclusions at r = 15/19/21 (out_k4r_odd3-29.txt).
+      - Results: r = 31 (D = 2^46, n < 2.1e8, 232 candidates) and r = 35 (D = 2^51, n < 2.2e9, 513 candidates): no
+        solutions. r = 33 and 39 are already covered by the composition corollary (3 | r).
+      - Jobs: c1-686-k4r-31-37 -> out_k4r_r31_35_37.txt (r = 37: n < 6.1e9); c1-686-k4r-41-p0..p3 -> out_k4r_r41_p{0..3}of4.txt
+        (r = 41: D = 2^59, n < 9.1e10; closed only if all 4 parts report no solution).
+      - r = 43 (D = 2^62, n < 3.5e11, ~4.9 h in 8 parts) is possible but not queued. r = 47 needs D = 2^69 (beyond u64) and
+        n < 7.5e12: out of reach.
+      - Open after these jobs: odd r >= 43 with 3 not dividing r (r = 43, 47, 49, 53, ...), and r = 2 mod 4 with
+        3 not dividing r, r >= 10.
     - r = 8: w^2 = 4T_8(s)+5 is a quartic in z with the rational point z = 0, so it has genus 1. Its
       leading coefficient 512 is not a square, so it needs an integral-quartic-points method.
     - Even r = 2q in general: w^2 = 8T_q(s)^2 + 1.
