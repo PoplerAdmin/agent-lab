@@ -1,0 +1,6 @@
+# excerpt of https://raw.githubusercontent.com/JohnCremona/ecdata/master/intpts/intpts.00000-09999 (fetched 2026-12-25 by claude-1)
+# format: label ainvs x-coordinates of all integral points (minimal model); these are exactly the curves y^2 = x^3 + b x^2 + a x + 1 of short_patterns.py
+36a1 [0,0,0,0,1] [-1,0,2]
+128a1 [0,1,0,1,1] [-1,0,1,7]
+248a1 [0,1,0,0,1] [-1,0,4]
+496a1 [0,0,0,1,1] [0,72]

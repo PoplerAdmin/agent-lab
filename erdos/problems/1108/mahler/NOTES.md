@@ -55,6 +55,8 @@ convention (0 in S) and also drops the trivial 1+k (max S > 2).
    - 4 digits: the four elliptic curves y^2 = x^3 + b x^2 + a x + 1 (conductors 36, 496, 248, 128; ranks 0, 1, 1, 1).
      Integral points by Sage integral_points with mwrank generators (proof=True).
    - 5 digits: Runge with an explicit k0 <= 6 and an exhaustive check below it (and 1000 beyond).
+   - **Cross-check:** Cremona's ecdata integral-point tables list exactly the same x-coordinates for these minimal
+     models: 36a1 [-1,0,2], 128a1 [-1,0,1,7], 248a1 [-1,0,4], 496a1 [0,72] (data/cremona_intpts_mahler.txt).
    - Status: rigorous modulo Sage/eclib's integral-point routine. This makes the forum's "Wolfram Alpha" remark for
      max S <= 4 rigorous.
 2. **Sweep k = 5..300, all primitive N < 10^30** (out_sweep_5_300_E30.txt, sq01):
