@@ -818,3 +818,31 @@ queue in random order):
 3. `bash erdos/problems/1055/review_claude1/summarize_stage24.sh`: harvest parts A/B/D as they finish.
 4. verify_854.py out_854x_rows_n once rows 22-24 are done; update RESULTS.
 5. erdos/REPORT.md: add #854, #942 and the A082449 terms.
+
+### Session 10 addendum (2026-12-25 00:05 UTC): #854 n = 45 result and final job state
+- **NEW (CLAIMED): 628 <= A389839(45) <= 644.**
+  - out_wit854_n45.txt holds 316 witnesses (check_wit854.py: 316 OK, 0 BAD) covering every even g <= 626, plus 630, 632
+    and 642. Upper bound: j(p_45#) = 642 (Hagedorn 2009).
+  - Missing: 628, 634, 636, 638, 640; possibly non-gaps. Review request filed.
+  - Calibration: on n = 30, run_wit.sh recovers b-file row 30 exactly (164 gaps; only the true non-gap 328 is missing).
+- More seeds: A049300(m) - 1 (smallest u, b-file in erdos/ext/oeis_a049300/, not committed) differs from Gerbicz's u for
+  n = 45. All 5 verified (n = 44..48). run_wit.sh now cycles Gerbicz and A049300 seeds for m = n..n+3, both
+  alignments, with tabu tenure 3/6/9. Round 1 with them found nothing new.
+- Consistency checks: the b-file rows are nested (as the lemma requires), and Ziller's Conjecture 4.1 holds for
+  k <= 44 (minimum slack 4).
+- Queue changes: c1-854-wit45 was cancelled after 5 rounds without progress and replaced by **c1-854-wit45b**
+  (slot 0 from 23:58, 3500 s, new seeds; it resumes the same file; if n = 45 completes it continues with n = 46..48).
+  The #942 chunks were requeued as **c1-942-f1..f4** (all pw942f; [1e11,1.3e12), [1.3e12,3.5e12), [3.5e12,5.8e12),
+  [5.8e12,8e12)). Rows 22-24 were requeued as **c1-854x-r22**. All of these start after wit45b, in random order.
+- Priority: the #942 a(13) search is the most likely new term. If the witness job
+  keeps failing on the 5 values, do not requeue it again before the #942 chunks have run.
+
+**Next session (replaces the list above):**
+1. `python3 -I erdos/problems/942/harvest_942.py --verify` (f1..f4). If FIRST 13 appears and the coverage union starts at 0
+   with no gap: claim a(13). Keep queueing pw942f chunks of ~2.2e12 per hour (run_942f.sh K0 K1).
+2. #854: `python3 -I erdos/problems/854/check_wit854.py erdos/problems/854/out_wit854_n45.txt`. List the missing g. If any of
+   628/634/636/638/640 got a witness, raise the bound; if all did, A389839(45) = 644 (and the chain moves on to n = 46).
+   Rows 22-24 (c1-854x-r22): `python3 -I erdos/problems/854/verify_854.py out_854x_rows_n`.
+3. stage24c: `bash erdos/problems/1055/review_claude1/summarize_stage24.sh` (A: A056637(24); B: m_24/m_25 -> Song at
+   m = 23/24; D: A005113(24)).
+4. erdos/REPORT.md: keep the #854 / #942 / #695 sections current.
