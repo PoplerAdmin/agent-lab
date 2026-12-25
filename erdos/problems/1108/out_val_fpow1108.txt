@@ -1,0 +1,53 @@
+# 2026-12-25T02:41:26+00:00 fpow1108b.c sha256 1838671ea0e20fc0 fpow1108.c sha256 35c8bdee0a7eb697
+== V1 q=1 counts
+N=10 hits=640 expect=640
+N=11 hits=1280 expect=1280
+N=12 hits=2560 expect=2560
+N=13 hits=5120 expect=5120
+N=14 hits=10240 expect=10240
+N=15 hits=20480 expect=20480
+N=16 hits=40960 expect=40960
+N=17 hits=81920 expect=81920
+N=18 hits=163840 expect=163840
+N=18 K=15 I0=3: hits=102400 expect=102400
+== V2 q=2 (A014597)
+got: 2 3 5 11 12 27 29 71 72 213 215 603 635 1917 1183893 
+exp: 2 3 5 11 12 27 29 71 72 213 215 603 635 1917 1183893 
+== V3 brute force
+q=3 N<=19 identical (3 hits)
+q=4 N<=23 identical (0 hits)
+q=5 N<=27 identical (1 hits)
+q=7 N<=33 identical (1 hits)
+== V4 Python window method vs fpow1108b (same K)
+q=3 levels 10..44: 35 levels compared, 0 mismatches, python hits 0
+q=4 levels 10..52: 43 levels compared, 0 mismatches, python hits 0
+q=5 levels 10..60: 51 levels compared, 0 mismatches, python hits 0
+== V5 CHECK2
+q=3 N=20..90 stage-2 verdicts compared: 51936045, mismatches 0 (program exits 4 on a mismatch)
+q=4 N=40..90 stage-2 verdicts compared: 985542, mismatches 0 (program exits 4 on a mismatch)
+q=5 N=60..100 stage-2 verdicts compared: 286814, mismatches 0 (program exits 4 on a mismatch)
+== V6 fpow1108.c vs fpow1108b.c, same K
+q=3 N=80 K=60 old xsum=1.68017e+08 new xsum=168016610
+q=3 N=90 K=68 old xsum=2.65313e+10 new xsum=26531258185
+q=4 N=90 K=72 old xsum=93816 new xsum=93816
+q=5 N=100 K=80 old xsum=0 new xsum=0
+== V7 fmitm1108 TESTM (fmitm1108.c sha256 914d15ee382f9a26)
+q=2 N=20..50 rc=0 levels=31 violations=0 windows_with_power=8647 hits=0
+q=3 N=30..66 rc=0 levels=37 violations=0 windows_with_power=1609 hits=0
+q=4 N=40..78 rc=0 levels=39 violations=0 windows_with_power=897 hits=0
+q=5 N=50..86 rc=0 levels=37 violations=0 windows_with_power=630 hits=0
+q=7 N=60..92 rc=0 levels=33 violations=0 windows_with_power=215 hits=0
+forced q N N K J I0 = 2 40 40 22 31 0: TESTM q=2 N=40 windows_with_power=169 all_candidates=yes ncand=181
+forced q N N K J I0 = 2 44 44 20 34 0: TESTM q=2 N=44 windows_with_power=0 all_candidates=yes ncand=92
+forced q N N K J I0 = 2 50 50 26 39 0: TESTM q=2 N=50 windows_with_power=34 all_candidates=yes ncand=575
+forced q N N K J I0 = 3 60 60 44 54 0: w or E too large
+forced q N N K J I0 = 3 72 72 52 64 0: w or E too large
+== V8 fmitm1108b.c (sha256 3e5de9a64e2d6692) vs fmitm1108.c
+q N0 N1 = 2 31 72: identical (42 levels, total ncand 724435)
+q N0 N1 = 3 66 116: identical (51 levels, total ncand 2282654)
+q N0 N1 = 4 76 112: identical (37 levels, total ncand 74639)
+q N0 N1 = 5 86 120: identical (35 levels, total ncand 25120)
+q N0 N1 = 7 92 124: identical (33 levels, total ncand 2342)
+fmitm1108b TESTM q=2 N=20..50 rc=0 violations=0 windows_with_power=8647
+fmitm1108b TESTM q=3 N=30..66 rc=0 violations=0 windows_with_power=1609
+OVERALL: ALL OK
