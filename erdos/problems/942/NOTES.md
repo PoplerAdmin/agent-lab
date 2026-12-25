@@ -157,3 +157,9 @@ Jobs c1-942-ev and c1-942-e2 failed at once (rc 126) because run_942e.sh was not
   [1e12, 1e12+2e8) H=8 NS=6 lg=19 and [3e11, 3e11+8e7) H=9 NS=4 lg=16 all PASS. Sorted-BIG hashes d2c65bd75c71c9e9,
   f6289a53afea9478 and 676d6268a186bc9c and the candidate counts match pw942e, and the first two hashes match the
   session-10 lines in out_val_942f.txt.
+- **Self-check done (c1-942-chk, 01:16, rc=0, 1893 s):** pw942c (full histogram; no filter, no fixed point, no buckets) on
+  [1e11, 269215142455) gives FIRST 12 263313909740, then FIRST 13 269215142454, and no other h >= 13.
+  HIST 0:46706330450 1:66938859872 2:39133867630 3:13037667005 4:2877539085 5:458999090 6:55983531 7:5432498
+  8:432968 9:28646 10:1613 11:65 12:1 13:1 (out_942_100000000000_269215142455.txt). So the minimality of
+  a(13) = 269215142454 now follows from pw942c alone (two runs, [0, 1e11) and [1e11, k]), and independently from pw942f
+  on [1e11, k]. harvest_942.py: completed coverage [0, 1.3e12); k with h >= 13: 269215142454 and 1154122807990.
