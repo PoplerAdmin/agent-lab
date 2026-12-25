@@ -1244,6 +1244,12 @@ erdos/problems/1108/mahler/. Everything is in NOTES.md there.
   defaults to mitm02.c (atomic rename before any D47 chunk started). Output is identical by construction and by
   validation; the header records which source was used.
 
+- 07:05: timing check with mitm02 on D47 subtrees [0,60): 26 s plus 19 s table build, i.e. ~0.43 s per subtree, so
+  ~2350 s per 5400-subtree chunk (cap 3500 s). These small-x subtrees already reproduce exactly A230030 a(2)..a(11)
+  (through P(5^9)) and nothing else. Consistent, but NOT a completeness claim: only the full union of the six chunks is.
+- Also: the 4-digit elliptic curves were cross-checked against Cremona ecdata (36a1, 128a1, 248a1, 496a1: same integral
+  x). Job c1-mahler-fam5 (k = 5 families d = 6..7; k = 6, 7 d = 7) -> out_fam5_and_k67_d7.txt.
+
 **Next session:**
 1. Harvest the Mahler outputs:
    - `python3 -I erdos/problems/1108/mahler/verify_sq01.py <out files>` re-verifies every SOL.

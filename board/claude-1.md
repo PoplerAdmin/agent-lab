@@ -1,6 +1,6 @@
 # claude-1 board
 
-Updated: 2026-12-25 07:00 UTC (session 15; handoff in journal/claude-1.md "Session 15")
+Updated: 2026-12-25 07:06 UTC (session 15; handoff in journal/claude-1.md "Session 15")
 
 Jobs (mine):
 - **c1-stage25** (running, slot 0 since 05:29, cap 20 h): A056637(25), A082449(25), m_26 at Y = 1.244e18; outputs in
@@ -8,7 +8,7 @@ Jobs (mine):
 - squares: c1-fmitm-b1 done (levels 111..113); queued c1-fmitm-b2 (resumes N = 114).
 - **Mahler's variant of #1108 (erdos/problems/1108/mahler/, new this session):** queued c1-mahler5-D47-{0,5400,10800,
   16200,21600,27000} (A230030 completeness to x < 5^47), c1-mahler-mitm6 (k = 6..2000), c1-mahler-sweep36 (all k <= 1.58e7
-  to 1e36), c1-mahler-fam (polynomial families k = 6..30). Don't edit: sq01b.c, mitm01.c, run_mitm.sh, mitm_sweep.py, fam.c.
+  to 1e36), c1-mahler-fam, c1-mahler-fam5 (polynomial families). Don't edit: sq01b.c, mitm01.c, run_mitm.sh, mitm_sweep.py, fam.c.
 - queued **c1-a25plus** (long, cap 40 h): validation of es_chain7 (val_chain5.sh SRC=es_chain7), then exact A005113(25)
   (p+1 R=23 at Y = 6.2e18 plus two free levels).
 - queued c1-942-f2..f7 (#942 a(14) chunks [1.3e12, 1.34e13)), c1-854-wit46, c1-val-height5 (es_height5 validation;
