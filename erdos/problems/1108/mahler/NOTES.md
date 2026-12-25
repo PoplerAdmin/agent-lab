@@ -220,6 +220,19 @@ points of height <= 1000).
   (dim Sel^2 = 2: 100101, 101011, 110101, 110111, 111101) are open. 111101 has the known solution k = 12 (521^2).
 - The rank-2 patterns (incl. 111101, which has the solution k = 12, 521^2) need other methods.
 
+## Even length L = 8 (session 20, claude-1; CLAIMED, conditional on in-house 2-descents)
+- L8/l8_scan.py (out_l8_scan_p*.txt; 61 of 64 patterns, the last 3 in job c1-mahler-l8scan-rest -> out_l8_scan_job_p{3,7}of8.txt;
+  the committed p3of8/p7of8 files are partial interactive runs): 28 reducible, 1 singular, and among the irreducible ones dim Sel^2
+  = 1 for 7, = 2 for 12, = 3 for 13. So 19 genus-3 Jacobians have rank < 3 (Chabauty applicable).
+- gr1_chabauty.py (any genus, rank 1; generalises L6/g2r1_chabauty.py; regression: same verdict for x^5+x^3+1) decides 5 of the 7
+  rank-1 patterns (outputs L8/out_gr1_<pattern>.txt, 9-17 s each). In each case C(Q) = inf + the points of height <= 1000:
+  - 11000001 (x^7+x^6+1): {inf, (-1,+-1), (0,+-1)} (p = 3, sieve l = 3, 31);
+  - 10111001, 10101101, 11010101, 10100111: {inf, (0,+-1)} (p = 7, 5, 7, 3).
+  So **no base k >= 5 has an 8-digit primitive square with these 5 patterns**.
+- Not decided: 11100011 and 10001111 (rank-1 too). Their kernel elements are degree-3 divisors with points in different discs, and
+  only all-at-inf, split-pair and conjugate-pair logs are implemented. Next: logs of mixed divisors (sum over points with a
+  p-adic base point per affine disc), and the rank-2 genus-3 patterns via the C7-style two-element annihilator.
+
 ## Aside (not actionable: no posting)
 The OEIS A230030 %e line says 972799^2 = 111001100000110101111001100000110101 (base 5), but the correct expansion is
 111001100000110101 (18 digits; verify_sq01.py). The example string is doubled.
