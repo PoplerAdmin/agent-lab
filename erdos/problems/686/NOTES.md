@@ -203,14 +203,25 @@ k = 2 is solved exactly (factorisations of a^2 - 1). k = 3..6 use cf_search to h
         candidate. Negative control (SR/1e6) FAILs, with 4/7/12 missing at r = 15/19/21. The part split for r = 31
         (4 residue classes mod 4) gives candidate counts summing to the unsplit 376.
       - Results (out_k4t_r31_35_37.txt): r = 31, 35, 37: no solutions.
-      - Jobs (replacing the cancelled linear jobs c1-686-k4r-31-37/-41-p*/-43-p*, 11.6 h of caps):
+      - **10:25, tighter bound (now the default; the first version is kept as --crude).** T**(n) = Ra(s)/Pb(s) with
+        Ra = sum |R_i| s^i >= |R| and Pb = lead s^h - sum_{i<h} |P_i| s^i <= P. Ra/s^(h-1) is decreasing and Pb/s^(h-1)
+        increasing, so "Pb >= D and Ra <= 2^k Pb" is monotone in n. Asymptotically T** ~ |R_{h-1}|/(lead s), against
+        SR/(lead s) before (SR/|R_{h-1}| = 20, 35, 89, 157 at r = 31, 37, 47, 53).
+        - Nodes: r = 31: 6.3e6 (vs 1.65e7); r = 37: 6.0e7 (vs 1.9e8, 5.0 s).
+        - The same validations pass, for both versions: brute force r <= 23, vs k4r r = 25..31, negative controls FAIL,
+          r = 31 parts 0..7 of 8 sum to 86 (out_k4t_validate.txt).
+        - **r = 41 CLOSED** (D = 2^59, n < 9.05e10, 3.7e8 nodes, 421 candidates, 33 s; out_k4t_r41.txt).
+      - Jobs (replacing the cancelled linear jobs c1-686-k4r-31-37/-41-p*/-43-p*, 11.6 h of caps; all use the tight version):
         - c1-686-k4t-41-43 -> out_k4t_r41_43.txt;
-        - c1-686-k4t-47a/b -> out_k4t_r47_p{0-511,512-1023}of1024.txt;
-        - c1-686-k4t-49-0..3 -> out_k4t_r49_p{0-255,...,768-1023}of1024.txt.
+        - c1-686-k4t-47-49 -> out_k4t_r47_49_1024parts.txt (1024 part lines per r);
+        - c1-686-k4t-53a/b/c -> out_k4t_r53_p{0-1365,1366-2731,2732-4095}of4096.txt.
+
+        Tight calibration from single parts: r = 43 ~9e8 nodes, 47 ~7e9, 49 ~1.4e10, 53 ~6.7e10 (~1.5 h), 55 ~2.1e11 (~4.7 h,
+        not queued; 55 = 5*11 is open).
 
         A branch is closed only if every part line reports "solutions (n, m): []" and all 1024 parts are present.
-        Calibrations from single parts: r = 41 ~1.35e9 nodes, r = 43 ~3.5e9, r = 47 ~3.1e10, r = 49 ~6.5e10,
-        r = 53 ~3.6e11 (~10 h, not queued). r = 45 and 51 are covered by composition (3 | r).
+        Crude-bound calibrations (superseded): r = 41 ~1.35e9 nodes, 43 ~3.5e9, 47 ~3.1e10, 49 ~6.5e10, 53 ~3.6e11.
+        r = 45 and 51 are covered by composition (3 | r).
     - r = 8: w^2 = 4T_8(s)+5 is a quartic in z with the rational point z = 0, so it has genus 1. Its
       leading coefficient 512 is not a square, so it needs an integral-quartic-points method.
     - Even r = 2q in general: w^2 = 8T_q(s)^2 + 1.

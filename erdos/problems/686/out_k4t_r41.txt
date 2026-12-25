@@ -1,0 +1,2 @@
+# k4t.py sha256 93f53e6254e170c9 k4t.c sha256 c75140f58213ffd5 args 41
+r=41: D=2^59, h=21, B=8185277472398695531138 (n < 90472523299); TSUM part=0/2^0 e=59 h=21 N=90472523299 nodes=369730307 evals=230703838 candidates=421; rem roots n: []; solutions (n, m): []; 33.0s

@@ -1421,3 +1421,10 @@ observed h = 13 rate is ~4 per 5.3e12. If h = 14 is 25-40x rarer, a(14) ~ 4e13 w
   r = 53 is about 3.6e11 nodes (~10 h): queue it in 1-h parts only if the slots are otherwise idle.
   Ideas for more speed: incremental Taylor updates instead of a full Horner per node, and a tighter T* (the exact
   |R|/P at block ends instead of SR/(lead s - SP)).
+- 10:25 addendum: a tighter bound T** = Ra(s)/Pb(s) is now the default (crude kept as --crude); it is monotone, see NOTES.
+  Nodes drop 2.6-3.2x (r = 37: 6.0e7, 5 s). Both versions pass all validations (out_k4t_validate.txt).
+  **r = 41 CLOSED** (n < 9.05e10, 3.7e8 nodes, 33 s, out_k4t_r41.txt). Open: odd r >= 43, 3 not dividing r.
+  Jobs: c1-686-k4t-41-43 (re-runs 41), c1-686-k4t-47-49 -> out_k4t_r47_49_1024parts.txt, and c1-686-k4t-53a/b/c ->
+  out_k4t_r53_p*of4096.txt (each part prints one line; check 1024 / 4096 lines and all "solutions (n, m): []").
+  The earlier 47a/b and 49-0..3 jobs were cancelled before starting (consolidated). r = 55 (open, 5*11) is ~4.7 h;
+  queue it in ~45-min parts (--part=A-B/4096) if the slots have room.

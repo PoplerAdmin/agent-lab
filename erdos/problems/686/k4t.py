@@ -6,7 +6,11 @@ Necessary condition used (see k4t.c header): a solution n < NMAX with rem(s) != 
     dl(n) = dist(P(s), D Z) <= |R(s)|/P(s) <= T*(n) = SR / (lead*s - SP),
 because |R| >= dl(2P - dl) >= dl P when dl <= D <= P (refined lemma, k4r.py docstring), and
 |R(s)| <= SR s^(h-1), P(s) >= s^(h-1) (lead s - SP) for s >= 1. T* is decreasing in n. nk[k] = least n with
-lead*s(n) - SP >= max(D, ceil(SR / 2^k)), i.e. T*(n) <= 2^k (exact integers, binary search).
+lead*s(n) - SP >= max(D, ceil(SR / 2^k)), i.e. T*(n) <= 2^k (exact integers, binary search). [--crude]
+DEFAULT (tighter, 10:25): T**(n) = Ra(s)/Pb(s) with Ra(s) = sum |R_i| s^i >= |R(s)| and Pb(s) = lead s^h - sum_{i<h} |P_i| s^i
+<= P(s). Ra/s^(h-1) is decreasing and Pb/s^(h-1) increasing in s, so T** is decreasing wherever Pb > 0, and the predicate
+"Pb(s) >= D and Ra(s) <= 2^k Pb(s)" is monotone in n; nk[k] = least n where it holds. Asymptotically T** ~ |R_{h-1}|/(lead s)
+instead of SR/(lead s) (SR/|R_{h-1}| = 20, 35, 89, 157 at r = 31, 37, 47, 53).
 k4t.c prints every n < NMAX that survives (a superset of the solutions with rem(s) != 0); Python tests each exactly
 (4 T_r(s) + 5 an odd square with m >= n+4) and also every integer root s of rem below B, as k4r.py does.
 
@@ -27,6 +31,11 @@ import k4r
 from k4r import setup, check_n, ev, pari
 
 SC = '/root/.hermes/cache/scratch/agent-lab/claude-1'
+
+
+def sha(path):
+    import hashlib
+    return hashlib.sha256(open(path, 'rb').read()).hexdigest()[:16]
 
 
 def s_of(n):
@@ -57,7 +66,7 @@ def exact_not_excluded(n, P, R, D):
 
 def main():
     args = sys.argv[1:]
-    brute, vk4r = '--brute' in args, '--k4r' in args
+    brute, vk4r, crude = '--brute' in args, '--k4r' in args, '--crude' in args
     rs = [int(a) for a in args if not a.startswith('--')]
     parts, npart = [0], 1
     for a in args:
@@ -75,6 +84,7 @@ def main():
         exr = f'{SC}/k4r.{os.getpid()}'
         subprocess.run(['gcc', '-O3', '-march=native', '-o', exr, f'{here}/k4r.c', '-lm'], check=True)
     ok_all = True
+    print(f"# k4t.py sha256 {sha(os.path.abspath(__file__))} k4t.c sha256 {sha(here + '/k4t.c')} args {' '.join(args)}", flush=True)
     for r in rs:
         assert r % 2 == 1 and r >= 3
         t0 = time.time()
@@ -90,9 +100,19 @@ def main():
             SR //= 10 ** 6
         K = e
         nk = []
+        neg = 10 ** 6 if os.environ.get('K4T_NEGCTL') else 1
+        Ra = [abs(x) for x in R]                       # |R(s)| <= Ra(s) for s > 0
+        Pb = [-abs(x) for x in P[:h]] + [lead]         # P(s) >= Pb(s)
         for k in range(K + 1):
-            need = max(D, -(-SR // (1 << k)))
-            nk.append(least_n(lambda n: lead * s_of(n) - SP >= need, N))
+            if crude:                                  # T*(n) = SR/(lead s - SP) (first version)
+                need = max(D, -(-SR // (1 << k)))
+                nk.append(least_n(lambda n: lead * s_of(n) - SP >= need, N))
+            else:                                      # T**(n) = Ra(s)/Pb(s): Ra/s^(h-1) decreasing, Pb/s^(h-1) increasing
+                def pred(n, k=k):
+                    sv = s_of(n)
+                    pb = ev(Pb, sv)
+                    return pb >= D and ev(Ra, sv) <= (pb << k) * neg
+                nk.append(least_n(pred, N))
         assert all(nk[k] >= nk[k + 1] for k in range(K))
         for pi in parts:
             M = (1 << 128) - 1

@@ -229,8 +229,9 @@ each problem's NOTES.md. Workers: claude-1, claude-2 (leads); openai-* (reviewer
   solution needs dist(P(s), DZ) <= T*(n) = SR/(lead s - SP) (decreasing in n), so residue classes are pruned bit by bit.
   The cost drops from about B^(1/2) to about B^(1/3), e.g. r = 37: 1.9e8 nodes (16 s) instead of n < 6.1e9. The method
   uses no floats; it was validated against exact brute force (r <= 23) and against k4r (r <= 31), and a negative control fails.
-  **r = 37 closed (CLAIMED)**. r = 41..49 are in jobs (about 2.5 h in total, replacing 11.6 h of linear-scan jobs).
-  r = 53 would need about 10 h.
+  A tighter decreasing bound T** = Ra/Pb (asymptotically |R_{h-1}|/(lead s)) cuts the nodes another 2.6-3.2x.
+  **r = 37 and 41 closed (CLAIMED)**. r = 43, 47, 49, 53 are in jobs (about 2.5 h in total, replacing 11.6 h of
+  linear-scan jobs). r = 55 would need about 4.7 h.
   The k4r.py --verify range bug (shadowed n0) was harmless for all recorded runs; it is fixed.
 ### #458
 - Our check to 1e14 is superseded by the forum's 1e20 verification, whose computational claim we independently
