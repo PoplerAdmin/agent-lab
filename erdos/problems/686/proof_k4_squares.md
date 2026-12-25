@@ -35,6 +35,9 @@ Problem: P(m,4) = a^2 P(n,4), with P(n,4) = (n+1)(n+2)(n+3)(n+4), n >= 0, m >= n
    (odd r = 25 and 29 were closed by the same odd-r Runge method, out_k4_branches_odd3-29.txt; r = 31 and 35 by the
    refined window, k4r.py, session 16; r = 37 and 41 by the 2-adic tree k4t.py; r = 43 by k4t2.c, session 17,
    out_k4t2_r43.txt; r = 47, 49, 53, 55 are in jobs c1-686-k4t3-41-53 and c1-686-k4t3-55a/b).
+   Even branches: by Yuan (Proc. AMS 132, 2004) / Hilgart-Ziegler (arXiv:2406.06191, Thm 1.3), for each s at most one q has
+   T_q(s) a balancing number. A full closure would follow from Conjecture (B) (T_q(s) is never a balancing number for q >= 2,
+   s >= 2), which balancing_cheb.py confirms for all balancing numbers below 10^1000 (NOTES.md, session 17).
    By result 1, every solution on these branches has a > 10^14. The branch structure alone gives only
    a = U_{r-1}(s) >= U_9(5) = 922080050.
 

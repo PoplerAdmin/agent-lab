@@ -248,6 +248,22 @@ k = 2 is solved exactly (factorisations of a^2 - 1). k = 3..6 use cf_search to h
         A^(1/18)). Odd open branches: QR sieve mod 74 primes 7..397 + exact gmpy2 test. Controls built in (--control).
         Jobs: c1-686-chuge-900 (unconditional, 10^900) and c1-686-chuge-1200c (10^1200, CONDITIONAL on r = 47, 49, 53, 55 being
         closed by the k4t3 jobs; it skips those branches).
+      - **Even branches = balancing numbers (lead for a full proof).** r = 2q needs T_q(s) = d_j, and the d_j (1, 6, 35, 204, 1189, ...)
+        are the balancing numbers (8d^2+1 = square). Equivalently, the simultaneous Pell system w^2 - 8T^2 = 1, T^2 - (s^2-1)U^2 = 1 has a
+        solution with (T, U) = (T_q(s), U_{q-1}(s)). Literature (sources: Hilgart-Ziegler arXiv:2406.06191, section 1 and Thm 1.3):
+        Yuan, Proc. AMS 132 (2004) 1561-1566, proved AT MOST ONE positive solution when the coefficient is 4m(m+1) (m = 1 gives 8), and
+        H-Z Thm 1.3 (b <= 10000, a >= b; here b = 8, a = s^2-1) gives the same. So for each s at most one q works. That excludes q >= 2
+        only when s is itself a balancing number; q = 1, s = 1189 = d_5 is the r = 2 solution n = 32.
+        **Conjecture (B):** T_q(s) is never a balancing number for q >= 2, s >= 2 (i.e. the unique solution, if any, is the fundamental
+        one, (s, 1)). Together with r = 2 (elliptic curve), (B) would close EVERY even branch. Evidence: balancing_cheb.py finds no
+        solution for any d_j < 10^1000, any q >= 2, any s >= 2 (1,141,127 pairs, 18.9 s; control q = 1 finds all 1306 d_j;
+        out_balancing_cheb_E1000.txt). Next step: check whether Cipu, Proc. AMS 146 (2018), "Explicit formula for the solution of
+        simultaneous Pell equations x^2-(a^2-1)y^2=1, y^2-bz^2=1" (a = 3 is our case) or Irmak, Period. Math. Hungar. 73 (2016) proves
+        that the solution is the fundamental one. The abstract (per a search snippet, unverified) only treats ODD b with at most two primes
+        in its squarefree part, but our b = s^2-1 = (n+1)(n+2)(n+3)(n+4) is even. The AMS pages return 403 to curl and to WebFetch.
+        Elementary facts that may help: for odd q, T_q(s) - 1 = (s-1)W^2 and T_q(s) + 1 = (s+1)V^2 (third/fourth-kind Chebyshev). For odd j,
+        B_j - 1 = 2 C_{(j+1)/2} B_{(j-1)/2} and B_j + 1 = 2 C_{(j-1)/2} B_{(j+1)/2}, with C_k = (e^k + e^-k)/2, e = 3 + sqrt 8.
+        For fixed q, (B) is an integral-point problem: w^2 = 8 z G(z)^2 + 1 with z = s^2 and T_q(s) = s G(s^2), of genus (q-1)/2 (genus 2 at q = 5).
       - Idea not pursued: for 2j >= e the map u -> Q(rho + 2^j u) mod 2^e is linear, so the deep subtrees could be enumerated by a
         Euclid-type small-values algorithm. The profile shows that only ~20% of the nodes are at those levels, so the gain is small.
     - r = 8: w^2 = 4T_8(s)+5 is a quartic in z with the rational point z = 0, so it has genus 1. Its

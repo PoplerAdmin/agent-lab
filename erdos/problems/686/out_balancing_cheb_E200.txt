@@ -1,0 +1,1 @@
+E=200: balancing numbers d_j, 2 <= j < 263; 45516 pairs (j, q >= 2); solutions of T_q(s) = d_j with q >= 2, s >= 2: []; control q = 1 found 261 of 261 (must be all); 0.4s
