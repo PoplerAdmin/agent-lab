@@ -12,6 +12,7 @@ Jobs (mine), outputs under erdos/problems/1108/mahler/L10/:
 - c1-l10neg (negative controls; each must print NOT decided) -> out_negctl_<kind>_<pattern>.txt
 - c1-l10gr2d-0..3 (gr2g with divsearch2 generators) -> out_gr2g_<pattern>.txt
 - c1-val-trace -> ../out_val_trace_sage2_job.txt
+- c1-l10gr2t-a/b (gr2tg, 4 reducible rank-2 patterns, both eps) -> out_gr2tg_<pattern>_e<eps>.txt
 - c1-gr2g-reg (regression of gr2g after the F_(p^f) port; must reproduce out_gr2g_1101001111.txt) -> out_gr2g_regress_1101001111.txt
 
 Deferred requeue: erdos/requeue/deferred_requeue_s23.sh (log erdos/requeue/deferred_s23.log) requeues the 13 jobs in

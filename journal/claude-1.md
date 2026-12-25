@@ -1772,3 +1772,7 @@ Addendum (22:06):
 - gr2d runner reads the frozen list L10/gr2d_patterns.txt (35 patterns, 16 with candidate divisors).
 - (22:08) c1-l10gr2-1 also decided 1111111011 (gr2g, run with the pre-port code). **L = 10: 99/256.** All 8 irreducible exact-rank-2
   patterns are done. The 4 remaining exact-rank-2 patterns are reducible ([1,8] x2, [2,7], [4,5]) and need gr2tg.
+- (22:08) New gr2tg_chabauty.py (gr2t + log_trace). Smoke test: L8 11001111 class 0 gives the same verdict, and the trace log agrees
+  to v >= 111. Jobs c1-l10gr2t-a/b on the 4 reducible exact-rank-2 L10 patterns -> L10/out_gr2tg_<pat>_e<eps>.txt.
+  - Decided only if both eps classes decide.
+  - TODO next session: teach l10_status.py to read these files, and run negative controls (GR2_DROP_X=0 per class) for any decision.

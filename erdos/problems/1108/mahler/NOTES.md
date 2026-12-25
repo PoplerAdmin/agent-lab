@@ -529,7 +529,12 @@ cover).**
 Open (158), by the scan's rank bounds:
 - rank exactly 1: 3 (1010100011 and 1110101111, both in job c1-l10g-retry; 1110111101 [1, 4, 4], which needs J(Q)[2] = (Z/2)^2
   support);
-- rank exactly 2: 4 (all reducible: [1, 8], [2, 7], [4, 5]; need gr2tg);
+- rank exactly 2: 4 (all reducible: [1, 8] x2, [2, 7], [4, 5]). New gr2tg_chabauty.py = L8r2/gr2t_chabauty.py + gr2g's log_trace
+  machinery and fast aff_series. Its log_any cross-checks the old formulas.
+  - Smoke test on L8 11001111 class 0 (L8r2/out_gr2tg_regress_11001111_e0.txt): same verdict as out_gr2t_11001111_e0.txt; trace
+    log agrees with the old formulas to v_p >= 111.
+  - Jobs c1-l10gr2t-a/b (L10/run_l10_gr2tg.sh) -> L10/out_gr2tg_<pattern>_e<0|1>.txt. Decided only if both classes print
+    '=> CLASS eps'. l10_status.py does not read these files yet.
 - 1 <= rank <= 2: 51. Selmer gives 2 but only one generator is known. Search for a second generator; otherwise rank 1 is unproven;
 - the rest have upper bound 3 or 4.
 **Second generators for the 51 patterns with 1 <= rank <= 2 (L10/divsearch2.py -> L10/out_divsearch2_B40.txt, 5 s).** The search
