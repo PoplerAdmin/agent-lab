@@ -142,3 +142,16 @@ condition: frac(u~ + w + E3) <= w + E3 + Xmax. J! can now reach ~T^(5/6) instead
 **Jobs (queued 02:30):** c1-fpow-val (validation); c1-fpow-a (fpow1108b: q = 3, 4 to level 100, all primes 5..~1000
 to level 150, q = 2 to level 30 -> out_fpow1108_main.txt); c1-fmitm-a (fmitm: q = 3, 4 levels 101..150 ->
 out_fmitm1108_main.txt, then q = 2 levels 31..130 -> out_fmitm1108_sq.txt; 4 h cap, resumable with the same command).
+
+## Result (CLAIMED, 2026-12-25 03:05): A051760 has no further term below 101! = 9.4259e159
+- Job c1-fpow-va: val_fpow1108.sh -> out_val_fpow1108.txt (**OVERALL: ALL OK**, V1..V8), then fpow1108b production ->
+  out_fpow1108_main.txt. harvest_fpow1108.py (-> out_harvest_fpow1108_s12.txt):
+  - q = 3 and q = 4: phase small + levels 10..100 complete (gap-free); every prime 5 <= q <= 877 (all 149 primes with
+    2^q < 151!): small + levels 10..150 complete; q = 2: small + levels 10..30.
+  - HIT lines: only 8 = 2^3, 27 = 3^3, 729 = 9^3 (= 27^2 = 3^6), 32 = 2^5, 128 = 2^7 (all in A), plus the squares of
+    A014597 (x = 2 (A' only), 3, 5, ..., 1917, 1183893), all below level 16.
+- So **the perfect powers a^b with b >= 3 that are sums of distinct factorials and lie below 101! are exactly 1, 8, 27,
+  32, 128, 729** (either convention: 0! and 1! distinct or not). OEIS A051760 said "no further terms up to 10^18".
+  Since every a^b with b >= 3 is a cube, a 4th power or a p-th power (p >= 5 prime), the q-list is complete; the 97
+  primes needed below log2(101!) = 531.4 are all complete to level 150.
+- Squares: complete below 31! here (agrees with A014597); fmitm1108c continues from level 31 in job c1-fmitm-a.
