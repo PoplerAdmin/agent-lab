@@ -39,3 +39,20 @@ N = 23: 33 s. Extrapolated: N = 24 ~100 s, 25 ~5 min, 26 ~17 min, 27 ~55 min, 28
   (HIT and DONE lines, including survivor counts) is identical to the previous version for TOP N = 19, 20, 21, 22 and
   full N = 19. TOP N = 23 now takes 14.7 s (was 32.8 s), a 2.2x gain. New estimates: N = 26 ~8 min, 27 ~25 min,
   28 ~1.3 h.
+
+## fac1108m.c: meet-in-the-middle version (session 11, 01:00-01:05)
+- Same candidates (TOP level N: n = N! + subset sum of {1!..(N-1)!}) and the same exact test, organised as a sieve.
+  Low factorials 1!..L! (index l) and high ones (index h, including N!). For each prime 1000 < p <= B, a hash of
+  vl[l] mod p is probed with -VH[h] mod p; this finds exactly the candidates divisible by p. v_p = 1 rejects the
+  candidate (bitmap); v_p >= 2 is recorded as an event (c, p). Pass 2 does trial division by p <= 1000
+  (exact-division test), divides out the recorded primes, then runs the 1/square/cube test on the cofactor.
+- Validation against fac1108.c:
+  - identical HIT lines (incl. masks) and survivor counts for every TOP N = 4..15;
+  - identical survivor counts for N = 16, 18, 20, 21, 22, 23 and 24 (725496);
+  - the chain fac1108 full N = 3 plus fac1108m TOP N = 4..19 equals the fac1108 full N = 19 list (the 26 OEIS terms);
+  - the pass-2 exact-division variant (installed version, sha256 74a443b0...) gives byte-identical HIT/DONE lines to
+    the first MITM version for every N = 4..24, and the same survivors at N = 25 (1371018).
+- Speed (TOP): N = 23: 2.4 s (fac1108: 14.7 s; original: 32.8 s), N = 24: 3.5 s (fac1108: 48 s), N = 25: 7.2 s.
+  The cost grows ~2.1x per level, so N = 31 should take ~10 min. Memory: bitmap 2^(N-1) bits (128 MB at N = 31, 512 MB at N = 33).
+- Job **c1-1108-m31** (run_fac1108m.sh 20 31 -> out_fac1108m_20_31.txt) replaces the cancelled fac1108 jobs n26/n27/n28.
+  It covers every element of A below 32! = 2.63e35.
