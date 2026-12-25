@@ -1,0 +1,18 @@
+PARI stack size set to 2000000000 bytes, maximum size set to 2000011264
+F = X^9 + X^8 + X^6 + X^5 + 1; disc = [5, 2; 41, 1; 562841, 1]
+Phi_i leading terms: ['0', '-2/5*t^5', '-4/5*t^5 - 2/3*t^3', '-2/5*t^5 - 2/3*t^3 - 2*t']
+B1 = (X, 1)
+B2 = (X + 1, 1)
+x - theta images of B1, B2, B1+B2 (Mumford rep), img(B1)*img(B2) squares in L? [False, False, False, False]
+=> B1, B2 independent in J(Q)/2J(Q); with dim Sel^2 = 2 and J(Q)[2] = 0: J(Q)/2J(Q) = <B1, B2>, rank J(Q) = 2, and G = <B1, B2> has odd index m in J(Q)
+known affine rational points (naive height <= 1000): [('-1', '1'), ('-1', '-1'), ('0', '1'), ('0', '-1')] + inf
+odd part of gcd of #J(F_l), l in [3, 7, 11, 13, 17, 19, 23, 29, 31, 37, 43, 47]: 1 (J(Q)[2] = 0 since F is irreducible)
+  l = 3: #J = 107, ord B1 = 107, ord B2 = 107, |H| = 107, exponent 107, AJ hits 5, density 0.0467
+  l = 7: #J = 3640, ord B1 = 1820, ord B2 = 364, |H| = 3640, exponent 1820, AJ hits 12, density 0.0033
+  l = 11: #J = 16902, ord B1 = 8451, ord B2 = 8451, |H| = 8451, exponent 8451, AJ hits 5, density 0.0006
+  l = 13: #J = 38432, ord B1 = 2402, ord B2 = 19216, |H| = 19216, exponent 19216, AJ hits 7, density 0.0004
+  l = 17: #J = 88540, ord B1 = 44270, ord B2 = 22135, |H| = 44270, exponent 44270, AJ hits 11, density 0.0002
+  l = 19: #J = 156148, ord B1 = 156148, ord B2 = 156148, |H| = 156148, exponent 156148, AJ hits 22, density 0.0001
+  l = 23: #J = 262576, ord B1 = 131288, ord B2 = 131288, |H| = 131288, exponent 131288, AJ hits 13, density 0.0001
+  l = 29: #J = 866004, ord B1 = 288668, ord B2 = 866004, |H| = 866004, exponent 866004, AJ hits 35, density 0.0000
+  l = 31: #J = 1285151, ord B1 = 183593, ord B2 = 1285151, |H| = 1285151, exponent 1285151, AJ hits 41, density 0.0000

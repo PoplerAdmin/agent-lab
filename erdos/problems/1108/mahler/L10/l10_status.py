@@ -1,0 +1,47 @@
+#!/usr/bin/env python3
+"""L = 10 status table (session 23): classify all 256 ten-digit patterns from the outputs in this directory.
+Methods: Mihailescu (1000000001, x^9 + 1), red_branches (out_red_branches_L10.txt), elliptic curves (out_l10_reducible.txt,
+out_l10_singular_ec.txt, out_cover_ec.txt), gr1g / gr1tg / gr2g Chabauty (out_gr1g_<pat>.txt / out_gr1tg_<pat>.txt /
+out_gr2g_<pat>.txt with a '=> C(Q)' line; conditional on the scan's rank bound). Open patterns are listed with factor degrees and the scan's rank bounds. Usage: l10_status.py"""
+import ast
+import os
+import re
+here = os.path.dirname(os.path.abspath(__file__))
+scan = {}
+for ln in open(f"{here}/out_l10_scan.txt"):
+    m = re.match(r"pattern (\d+): (.*)", ln)
+    if m:
+        scan[m.group(1)] = m.group(2)
+excl = {}
+rb = open(f"{here}/out_red_branches_L10.txt").read()
+for p in ast.literal_eval(re.search(r"EXCLUDED by Runge/congruence branches: (\[.*?\])", rb).group(1)):
+    excl.setdefault(p, []).append("red_branches")
+m = re.search(r"=> patterns treated: (\[.*?\]); with a square f\(k\), k >= 5: (\[.*?\])", open(f"{here}/out_l10_reducible.txt").read())
+for p in set(ast.literal_eval(m.group(1))) - set(ast.literal_eval(m.group(2))):
+    excl.setdefault(p, []).append("elliptic")
+if "=> 1101111011: EXCLUDED" in open(f"{here}/out_l10_singular_ec.txt").read():
+    excl.setdefault("1101111011", []).append("elliptic(singular)")
+if os.path.exists(f"{here}/out_cover_ec.txt"):
+    for m in re.finditer(r"^(\d{10}): E = .*\n.*-> EXCLUDED", open(f"{here}/out_cover_ec.txt").read(), re.M):
+        excl.setdefault(m.group(1), []).append("elliptic(cover t = X^3)")
+for fn in sorted(os.listdir(here)):
+    m = re.match(r"out_(gr1g|gr1tg|gr2g)_(\d{10})\.txt$", fn)
+    if m and re.search(r"^=> C\(Q\)", open(f"{here}/{fn}").read(), re.M):
+        excl.setdefault(m.group(2), []).append(m.group(1))
+excl.setdefault("1000000001", []).append("Mihailescu")
+allp = ["1" + format(i, "08b") + "1" for i in range(256)]
+n_ex = sum(1 for p in allp if p in excl)
+print(f"L = 10: {n_ex} of 256 patterns excluded for all k >= 5 (CLAIMED; Chabauty ones conditional on the descent rank bound)")
+by = {}
+for p in allp:
+    for meth in excl.get(p, []):
+        by[meth] = by.get(meth, 0) + 1
+print("by method (a pattern may count under several):", by)
+print("open patterns:")
+for p in allp:
+    if p not in excl:
+        s = scan.get(p, "?")
+        fd = re.search(r"factor degrees (\[[^\]]*\])", s)
+        rk = re.search(r"\d+ <= rank J\(Q\) <= \d+", s)
+        ix = re.search(r"integral x >= 5: (\[[^\]]*\])", s)
+        print(f"  {p}: {fd.group(1) if fd else s[:40]}; {rk.group(0) if rk else '-'}; integral x >= 5 (height <= 300): {ix.group(1) if ix else '?'}")

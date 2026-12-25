@@ -1,0 +1,25 @@
+PARI stack size set to 2000000000 bytes, maximum size set to 2000011264
+F = X^9 + X^8 + X^5 + X^4 + X^2 + 1; disc = [2, 3; 97235107, 1]
+Phi_i leading terms: ['0', '-2/5*t^5', '-4/5*t^5 - 2/3*t^3', '-2/5*t^5 - 2/3*t^3 - 2*t']
+known affine rational points (naive height <= 1000): [('0', '1'), ('0', '-1')] + inf
+base class B = [(0,1) - inf] = (X, 1): x - theta image not a square in L, so B is not in 2J(Q)
+odd part of gcd of #J(F_l), l in [3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41]: 1 (J(Q)[2] = 0 since F is irreducible)
+sieve primes (ord B-bar <= 40000): [(3, 24), (5, 259), (7, 1042), (11, 6246), (13, 25719), (19, 15418)]
+trying p = 3 (#J = 72, ord B = 24)
+    p = 3: 1K (K = 24B): trace log: Weierstrass x0 = 1 x2 (v_y >= 1/2) + x0 = 2 x2 (v_z >= 1, F(x0) non-square) [working precision 480], precision 85.0, v_p(log) = [1, 2, 1, 2]
+    p = 3: 2K (K = 24B): trace log: x0 = 2 x2 (v_z >= 1, F(x0) non-square) + Weierstrass x0 = 1 x2 (v_y >= 1/2) [working precision 480], precision 85.0, v_p(log) = [1, 2, 1, 2]
+    p = 3: 3K (K = 24B): trace log: x0 = 2 x2 (v_z >= 2, F(x0) non-square) + Weierstrass x0 = 1 x2 (v_y >= 1/2) [working precision 1920], precision 191.1, v_p(log) = [2, 3, 2, 3]
+    p = 3: 4K (K = 24B): trace log: Weierstrass x0 = 1 x2 (v_y >= 1/2) + x0 = 2 x2 (v_z >= 1, F(x0) non-square) [working precision 480], precision 85.0, v_p(log) = [1, 2, 1, 2]
+    p = 3: log K / p^1 mod p = [2, 0, 2, 0] (annihilators: a with a . Lbar = 0); linearity v_p >= 85
+    omega-bar nonvanishing at all 3 known reductions: True
+      sieve step: + l = 19 (ord 15418), modulus 185016, 6 survivors, 1 bad classes
+    sieve for p = 3: not conclusive
+trying p = 5 (#J = 777, ord B = 259)
+    p = 5: 1K (K = 259B): trace log: x0 in F_5^2 (X^2 + 2*X + 4) x4 (v_z >= 1/2), precision 95.2, v_p(log) = [1, 1, 1, 1]
+    p = 5: 2K (K = 259B): trace log: x0 in F_5^2 (X^2 + 2*X + 4) x4 (v_z >= 1/2), precision 95.2, v_p(log) = [1, 1, 1, 1]
+    p = 5: 3K (K = 259B): trace log: x0 in F_5^2 (X^2 + 2*X + 4) x4 (v_z >= 1/2), precision 95.2, v_p(log) = [1, 1, 1, 1]
+    p = 5: 4K (K = 259B): trace log: x0 in F_5^2 (X^2 + 2*X + 4) x4 (v_z >= 1/2), precision 95.2, v_p(log) = [1, 1, 1, 1]
+    p = 5: log K / p^1 mod p = [4, 3, 3, 2] (annihilators: a with a . Lbar = 0); linearity v_p >= 116
+    omega-bar nonvanishing at all 3 known reductions: True
+    sieve: modulus 259, primes [5], 3 survivors; odd saturation needed at [3, 7, 37]: [(3, 13), (7, 5), (37, 5)]
+=> C(Q) = {inf} + [('0', '1'), ('0', '-1')] (conditional on rank J(Q) <= 1)

@@ -1,0 +1,14 @@
+PARI stack size set to 2000000000 bytes, maximum size set to 2000011264
+F = X^9 + X^6 + 1; disc = [3, 9; 31, 3]
+Phi_i leading terms: ['0', '-2/5*t^5', '-2/3*t^3', '-2*t']
+B1 = (X, 1)
+B2 = (X + 1, 1)
+x - theta images of B1, B2, B1+B2 (Mumford rep), img(B1)*img(B2) squares in L? [False, False, False, False]
+=> B1, B2 independent in J(Q)/2J(Q); with dim Sel^2 = 2 and J(Q)[2] = 0: J(Q)/2J(Q) = <B1, B2>, rank J(Q) = 2, and G = <B1, B2> has odd index m in J(Q)
+known affine rational points (naive height <= 1000): [('-1', '1'), ('-1', '-1'), ('0', '1'), ('0', '-1')] + inf
+odd part of gcd of #J(F_l), l in [5, 7, 11, 13, 17, 19, 23, 29, 37, 41, 43, 47]: 3 (J(Q)[2] = 0 since F is irreducible)
+Traceback (most recent call last):
+  File "/root/workspace/projects/agent-lab/erdos/problems/1108/mahler/L10/../gr2g_chabauty.py", line 423, in <module>
+    assert tors == 1, "odd torsion not excluded"
+           ^^^^^^^^^
+AssertionError: odd torsion not excluded

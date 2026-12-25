@@ -560,9 +560,12 @@ def log_trace(Dd, p):
     """log_trace0 at working precision PP; if cancellation leaves < 60 digits, retry at 4x and 16x the precision"""
     for wp in (PP, 4 * PP, 16 * PP):
         res, info = log_trace0(Dd, p, wp)
-        if res is None or res[1] >= 60:
-            return res, info + (f" [working precision {wp}]" if wp != PP and res is not None else "")
-    return None, info + f" (precision {res[1]:.1f} even at working precision {wp})"
+        if res is None:
+            return res, info
+        out, (tmin, prec) = res
+        if prec >= 60 or prec >= tmin:  # retry only if the p-adic working precision (not the series tail) is the limit
+            return (out, min(tmin, prec)), info + (f" [working precision {wp}]" if wp != PP else "")
+    return None, info + f" (precision {prec} even at working precision {wp})"
 
 
 def log_trace0(Dd, p, PP):
@@ -597,8 +600,15 @@ def log_trace0(Dd, p, PP):
                 if all(int(pari.valuation(pari.polcoef(sh, i, "X"), p)) >= 1 for i in range(dj)):
                     key = x0
                     break
+            if key is not None and FORCE_EXT and int(pari.valuation(pari.subst(FQ, "X", key), p)) == 0:
+                key = ("ext", f"X - {key}")  # test only: route an F_p group through the Q_q code (f = 1)
             if key is None:
-                return None, "roots reduce to x-coordinates outside F_p"
+                # session 23: reduction = hbar^e with hbar irreducible of degree f > 1 (x-coordinates in F_(p^f))
+                fint = pari.Pol([pari.truncate(pari.polcoef(fj, dj - i, "X")) for i in range(dj + 1)], "X")
+                fb = pari.factormod(fint, p)
+                if int(pari.matsize(fb)[0]) != 1:
+                    return None, "reduction of an irreducible factor is not a prime power"
+                key = ("ext", str(pari.lift(fb[0][0])))
         else:
             return None, "mixed root valuations in an irreducible factor"
         groups[key] = groups.get(key, pari.Pol(pari(1) + pari(f"O({p}^{PP})"), "X")) * fj
@@ -619,6 +629,51 @@ def log_trace0(Dd, p, PP):
                 out[i] += pari.trace(_ev_alg(cPhi[i], T))
             tails.append(min(float(m * mu) - math.log(m, p) for m in range(MM + 1, 50 * MM)))
             desc.append(f"inf x{dU} (v_t >= {mu})")
+            continue
+        if isinstance(key, tuple):
+            # roots reduce to x0-bar in F_q, q = p^f, f > 1. Q_q = Q_p[w]/T, T = (lift of hbar)(w), x0 = w. Hensel-lift the
+            # factorisation U = prod_i (X - w^(p^i))^E over Z_q (polhensellift with [p, T]); U0 = the factor near x0 = w. The
+            # branch formula of (b) applies verbatim over Q_q (contribution C0 in Q_q); the conjugate factors give sigma^i(C0),
+            # so the total is Tr_{Q_q/Q_p} C0. Sign-sum condition Tr_{Q_q[X]/U0}(v / sq(z)) = 0 checked in Q_q. Tail bound: the
+            # roots of U0 satisfy v_p(r - x0) >= 1/E (ramification index <= E = deg U0).
+            hb = pari(key[1])
+            f = int(pari.poldegree(hb))
+            T = pari.subst(hb, "X", WQ)
+            E = dU // f
+            Uint = pari.Pol([pari.truncate(pari.polcoef(U, dU - i, "X")) for i in range(dU + 1)], "X")
+            Bs = []
+            for i in range(f):
+                wi = pari.lift(pari.Mod(WQ, T) ** (p ** i))
+                Bs.append(pari.lift((X - pari.Mod(wi, T)) ** E))
+            lifts = pari.polhensellift(Uint, Bs, pari([p, T]), PP) if f > 1 else [Uint]
+            U0 = sum(pari.Mod(pari.polcoef(lifts[0], k, "X") * (1 + O), T) * X ** k for k in range(E + 1))
+            x0q = pari.Mod(WQ, T)
+            F0q = pari.subst(FQ, "X", x0q)
+            if int(pari.valuation(pari.norm(F0q), p)) > 0:
+                return None, "roots in a Weierstrass disc over F_(p^f)"
+            sser = pari.Ser(pari.subst(FQ, "X", x0q + ZV) / F0q, ZV, MM + 2)  # constant term 1
+            sqq = pari.Ser(pari(1), ZV, MM + 2)
+            for _ in range(10):  # Newton: the square root with constant term 1 (PARI's sqrt returns both roots here)
+                sqq = (sqq + sser / sqq) / 2
+            chk = sqq * sqq - sser
+            assert all(pari.polcoef(chk, m, ZV) == 0 for m in range(MM + 1)), "Newton square root not converged"
+            isqq = 1 / sqq
+            isqc = [pari.polcoef(isqq, m, ZV) for m in range(MM + 1)]
+            Rq = [pari.intformal((x0q + ZV) ** i / sqq, ZV) for i in range(G)]
+            Rc = [[pari.polcoef(Rq[i], m, ZV) for m in range(MM + 1)] for i in range(G)]
+            Z = pari.Mod(X - x0q, U0)
+            vU = pari.Mod(v * (1 + O), U0)
+            wel = vU * _ev_alg(isqc, Z)
+            ssum = pari.trace(wel)
+            if DEBUG:
+                print("      [ext] T =", T, "E =", E, "ssum =", ssum, "types:", pari.type(sser), pari.type(isqc[1]))
+            assert pari.lift(ssum) == 0 or int(pari.valuation(pari.lift(ssum), p)) >= 40, f"sum of branch signs != 0 over F_{p}^{f}"
+            for i in range(G):
+                C0 = pari.trace(wel * _ev_alg(Rc[i], Z)) / F0q
+                out[i] += pari.trace(C0)
+            vz = Fraction(1, E)
+            tails.append(min(float(m * vz) - math.log(m, p) for m in range(MM + 1, 50 * MM)))
+            desc.append(f"x0 in F_{p}^{f} ({key[1]}) x{dU} (v_z >= {vz})")
             continue
         x0 = key
         F0 = int(pari.subst(FQ, "X", x0))
@@ -665,19 +720,27 @@ def log_trace0(Dd, p, PP):
     prec = min(int(pari.padicprec(x, p)) for x in out)
     if DEBUG:
         print(f"      [log_trace0 wp={PP}] groups {desc}, tails {[round(t, 1) for t in tails]}, padicprec {prec}", flush=True)
-    return (out, min(tails + [prec])), "trace log: " + " + ".join(desc)
+    return (out, (min(tails), prec)), "trace log: " + " + ".join(desc)
 
 
 _wser = {}
+WQ = pari('varlower("wq")')  # session 23: variable of Q_q = Q_p[wq]/T, lower priority than X and z
+FORCE_EXT = __import__("os").environ.get("GR1G_FORCE_EXT", "") == "1"  # test only: F_p groups via the Q_q branch with f = 1
+ZV = pari('varhigher("zq")')  # series variable for the F_(p^f) branch series (must outrank WQ)
 DEBUG = __import__("os").environ.get("GR1G_DEBUG") == "1"
 TRACE_ONLY = __import__("os").environ.get("GR1G_TRACE_ONLY") == "1"
 
 
-def chabauty(p, cmax=4):
+CMAX = int(__import__("os").environ.get("GR1G_CMAX", "4"))
+
+
+def chabauty(p, cmax=CMAX):
     np_ = data[p][1]
     K = JQ.mul(np_, B)
     elems = {}
-    for c in range(1, cmax + 1):
+    for c in range(1, max(cmax, 8) + 1):  # session 23: up to 8 multiples, stop after cmax supported ones (or 6 straight failures)
+        if len(elems) >= cmax or (c > 6 and not elems):
+            break
         Kc = JQ.mul(c, K)
         res, info = (None, "trace only") if TRACE_ONLY else log_inf(Kc, p)
         if res is None and not TRACE_ONLY:

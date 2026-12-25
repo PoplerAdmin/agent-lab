@@ -1,0 +1,4 @@
+1000001001: E = (0, 0, 0, 1, 1), rank 1, torsion 1, integral t: [0, 72]
+    t = k^3 cubes: [(0, 1)]; with k >= 5: [] -> EXCLUDED (no square for k >= 5)
+1001000001: E = (0, 1, 0, 0, 1), rank 1, torsion 1, integral t: [-1, 0, 4]
+    t = k^3 cubes: [(0, 1)]; with k >= 5: [] -> EXCLUDED (no square for k >= 5)

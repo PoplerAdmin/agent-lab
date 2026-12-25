@@ -1,0 +1,4 @@
+F = X^9+X^5+X^2+X+1, p = 7: square non-Weierstrass discs x0 in [0]
+  2 points, x = ['7', '14']: trace log: x0 = 0 x2 (v_z >= 1); v_p(Sage - trace) = [59, 59, 59, 59], v_p(log) = [1, 2, 4, 4] -> OK
+  negative test (both points near (x0, +Y0)): assertion triggered as required (sum of branch signs != 0 at x0 = 0)
+=> ALL OK

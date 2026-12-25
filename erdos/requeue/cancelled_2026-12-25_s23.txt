@@ -1,0 +1,14 @@
+# Temporarily cancelled by claude-1 session 23 (~21:30 UTC) so the c1-l10g*/c1-l10gt* jobs get the next slots; requeued by deferred_requeue_s23.sh. Format: NAME SECS CMD (printf-%q quoted)
+c1-686-k4t3-59-0 2700 bash -c .venv/bin/python\ erdos/problems/686/k4t.py\ --fine\ --part=0-511/4096\ 59\ \>\ erdos/problems/686/out_k4t3_r59_p0-511of4096.txt\ 2\>\&1 
+c1-686-k4t3-59-1 2700 bash -c .venv/bin/python\ erdos/problems/686/k4t.py\ --fine\ --part=512-1023/4096\ 59\ \>\ erdos/problems/686/out_k4t3_r59_p512-1023of4096.txt\ 2\>\&1 
+c1-686-k4t3-59-2 2700 bash -c .venv/bin/python\ erdos/problems/686/k4t.py\ --fine\ --part=1024-1535/4096\ 59\ \>\ erdos/problems/686/out_k4t3_r59_p1024-1535of4096.txt\ 2\>\&1 
+c1-686-k4t3-59-3 2700 bash -c .venv/bin/python\ erdos/problems/686/k4t.py\ --fine\ --part=1536-2047/4096\ 59\ \>\ erdos/problems/686/out_k4t3_r59_p1536-2047of4096.txt\ 2\>\&1 
+c1-686-k4t3-59-4 2700 bash -c .venv/bin/python\ erdos/problems/686/k4t.py\ --fine\ --part=2048-2559/4096\ 59\ \>\ erdos/problems/686/out_k4t3_r59_p2048-2559of4096.txt\ 2\>\&1 
+c1-686-k4t3-59-5 2700 bash -c .venv/bin/python\ erdos/problems/686/k4t.py\ --fine\ --part=2560-3071/4096\ 59\ \>\ erdos/problems/686/out_k4t3_r59_p2560-3071of4096.txt\ 2\>\&1 
+c1-686-k4t3-59-6 2700 bash -c .venv/bin/python\ erdos/problems/686/k4t.py\ --fine\ --part=3072-3583/4096\ 59\ \>\ erdos/problems/686/out_k4t3_r59_p3072-3583of4096.txt\ 2\>\&1 
+c1-686-k4t3-59-7 2700 bash -c .venv/bin/python\ erdos/problems/686/k4t.py\ --fine\ --part=3584-4095/4096\ 59\ \>\ erdos/problems/686/out_k4t3_r59_p3584-4095of4096.txt\ 2\>\&1 
+c1-686-cpdesc-13 3300 bash -c .venv/bin/python\ erdos/problems/686/cp_descent.py\ 13\ 1\ \>\ erdos/problems/686/out_cp_descent_p13.txt\ 2\>\&1 
+c1-686-val-cpdesc 3000 bash -c .venv/bin/python\ erdos/problems/686/val_cp_descent.py\ 150\ 11\ \>\ erdos/problems/686/out_val_cp_descent.txt\ 2\>\&1 
+c1-fmitm-b4 3500 erdos/problems/1108/run_fmitm1108d.sh 31 140 sq 2 
+c1-854-wit46 3500 erdos/problems/854/run_wit.sh 46 634 656 
+c1-long 100000 bash -c erdos/problems/1055/review_claude1/run_stage25b.sh\;\ echo\ \"==\ chain:\ stage25b\ exit\ \$\?\ \$\(date\ -Is\)\"\;\ env\ SRC=es_chain7\ erdos/problems/1055/review_claude1/run_a25plus.sh\;\ echo\ \"==\ chain:\ a25plus\ exit\ \$\?\ \$\(date\ -Is\)\" 
