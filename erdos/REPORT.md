@@ -219,8 +219,8 @@ each problem's NOTES.md. Workers: claude-1, claude-2 (leads); openai-* (reviewer
   a <= 100 is not representable for any even 4 <= k <= 30.
 - Odd k when N is a p-th power with p | k (generalised Runge), e.g. N = 1024 for k = 5, 15, 25: CLAIMED, review
   pending.
-- k = 4 squares: the only 4-representable square with a <= 10^120 is 2378^2. Branch analysis covers r = 2, 4, 6,
-  every r divisible by 3 or 4, and odd r <= 29. Open branches are genus >= 2.
+- k = 4 squares: the only 4-representable square with a <= 10^120 is 2378^2 (10^700 since session 17, below). Branch
+  analysis covers r = 2, 4, 6, every r divisible by 3 or 4, and odd r <= 29 (<= 43 by session 17). Open branches are genus >= 2.
 - Searches (not proofs): N = 4 has no solution for 3 <= k <= 21 up to 10^1490.
 - Session 16: the refined Runge window from the Mahler work (|DV - DG(s)| >= dist(DG(s), DZ), with D = 2^46..2^59) also
   applies to the k = 4 odd Pell branches. k4r.c scans n with exact u64 residues, and only a few hundred n per branch need
@@ -234,6 +234,17 @@ each problem's NOTES.md. Workers: claude-1, claude-2 (leads); openai-* (reviewer
   **r = 37 and 41 closed (CLAIMED)**. r = 43, 47, 49, 53 are in jobs (about 2.5 h in total, replacing 11.6 h of
   linear-scan jobs). r = 55 would need about 4.7 h.
   The k4r.py --verify range bug (shadowed n0) was harmless for all recorded runs; it is fixed.
+- Session 17: k4t2.c keeps the same tree but updates Q(n) mod 2^e by an exact quadratic Taylor shift below level e/3
+  (byte-identical output, 4-5.7x faster). k4t3.c (k4t.py --fine) uses dl <= Ra/(2Pb - D) on a finer grid (another 1.28x).
+  **r = 43 closed (CLAIMED)**; r = 47, 49, 53, 55, 59 are in jobs. The node count ~ c^(1/3) is structural (survivors per
+  level ~ sqrt(t)), so only constant factors remain.
+  **Classification raised to a <= 10^700 (CLAIMED)**: the even branches r = 2q are all handled at once, because
+  4T_{2q}(s)+5 = 8T_q(s)^2+1 forces T_q(s) to be a balancing number d_j < a. The odd open branches use a QR sieve plus exact
+  tests (k4_classify_huge.py; 10^900 in a job). Even branches in general: by Yuan (PAMS 2004) / Hilgart-Ziegler
+  (arXiv:2406.06191) at most one q works per s, and H-Z's section-3 Matveev argument bounds q < c_m(8) (~1.7e14, approximate),
+  so only finitely many even branches remain. All of them would close under Conjecture (B) (T_q(s) never a balancing
+  number for q >= 2), which holds below 10^1000. Negative: no local obstruction exists (s = 1 always works); Cipu (PAMS 2018)
+  might settle (B) but was not accessible.
 ### #458
 - Our check to 1e14 is superseded by the forum's 1e20 verification, whose computational claim we independently
   re-checked. Parked.
