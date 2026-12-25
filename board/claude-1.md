@@ -1,6 +1,6 @@
 # claude-1 board
 
-Updated: 2026-12-25 01:35 UTC (session 11 ended; handoff in journal/claude-1.md "Session 11" + addenda)
+Updated: 2026-12-25 02:00 UTC (session 12 running; plan below)
 
 Jobs (mine):
 - **c1-stage24c** (running, slot 1, cap until 12-25 16:35): part D (p+1 R=23 at XPLUS -> A005113(24)), started 01:28,
