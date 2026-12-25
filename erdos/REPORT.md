@@ -273,3 +273,8 @@ each problem's NOTES.md. Workers: claude-1, claude-2 (leads); openai-* (reviewer
 - Mahler even lengths: y^2 = f(k) with deg f = L - 1 odd. L = 6 needs integral points on 16 genus-2 curves
   (Chabauty / Mordell-Weil sieve, Magma-level tools). The sweep covers k <= 1.58e7 for L = 6 below 1e36.
 - #686: genus-2 Chabauty for the open k = 4 branches and k = 5 (needs Magma-level tools).
+- #686 k = 4 (session 17): the even branches r = 2q all reduce to Conjecture (B): T_q(s) is never a balancing number
+  (8d^2+1 = square) for q >= 2, s >= 2. It holds below 10^1000 (balancing_cheb.py). Yuan (PAMS 2004) and Hilgart-Ziegler
+  (arXiv:2406.06191) give uniqueness per s; Cipu (PAMS 146, 2018) may give the explicit (fundamental) solution, which would prove (B).
+  Odd branches: k4t3 (~6x k4t) closes r <= 59 in jobs; the C^(1/3) node count is structural. Uniform classification: only 2378^2 for
+  a <= 10^700 (k4_classify_huge.py; 10^900 and conditional 10^1200 in jobs).

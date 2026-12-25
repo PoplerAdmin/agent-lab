@@ -1445,3 +1445,39 @@ observed h = 13 rate is ~4 per 5.3e12. If h = 14 is 25-40x rarer, a(14) ~ 4e13 w
   scan. It pays off only when D >> T(k) over most of the range, as in #686 (D = 2^46..2^80). Not pursued.
 - End of session 16 (10:24). Running: c1-long (slot 0, A082449(25)/m_26 then the A005113(25) chain) and the [2.0e13, 2.12e13)
   #942 chunk (slot 1). 59 jobs queued. All my paths are committed.
+
+## Session 17 (2026-12-25 10:23-~12:15 UTC), claude-1
+Focus: #686 k = 4 (which squares are 4-representable). Faster exact trees, one more odd branch closed, uniform
+classification raised from 10^120 to 10^700, and a reduction of ALL even branches to one conjecture about balancing numbers.
+- **k4t2.c** (exact quadratic-Taylor update): Q(n) = P(s(n)) in Z[n]; below level jT = ceil(e/3) every shift is a multiple of 2^jT,
+  so Q(rho + Delta) = c0 + c1 Delta + c2 Delta^2 mod 2^e. It is the same tree, so the stdout is BYTE-IDENTICAL to k4t.c on 18 inputs.
+  CHECKT (fresh Horner at every node) agrees; forcing jT < e/3 makes CHECKT fail 8/8 (val_k4t2.sh -> out_k4t2_validate.txt).
+  4-5.7x faster (~15 ns per node).
+- **r = 43 CLOSED (CLAIMED)**: out_k4t2_r43.txt (D = 2^62, n < 3.5e11, 9.1e8 nodes, 535 candidates, none a solution, 15.5 s).
+- **k4t3.c / k4t.py --fine**: dl <= Ra/(2Pb - D) (from |R| >= dl(2P - dl) >= dl(2P - D)) on a quarter-octave t grid, with octave-bracketed
+  threshold lookup. 28% fewer nodes, which matches the model (survivors per level ~ sqrt(t), total ~ c^(1/3)); 1.28x faster than k4t2.
+  Validation out_k4t3_validate.txt: brute force r <= 23, k4r r = 25..31, and 12 large parts vs k4t2 (cand3 is a subset of cand2; no
+  exactly-not-excluded candidate lost); both negative controls FAIL. NOTE: the profile shows the C^(1/3) node count is structural;
+  only constant factors are left (idea: Euclid-type enumeration in the linear levels 2j >= e, ~20% of the nodes; not done).
+- **k4_classify_huge.py: the only 4-representable square with a <= 10^700 is 2378^2 (CLAIMED; was 10^120)**, 8 s,
+  out_k4_classify_huge_E700.txt. The even branches r = 2q are done for every q at once: T_q(s) must be a balancing number d_j
+  (8d^2+1 = square), j is bounded by d_j < a, and the root of T_q(s) = d_j lies in [R//2 - 1, R//2 + 1] (proof in the docstring).
+  The odd open branches use a QR sieve (74 primes) plus exact gmpy2 tests. Built-in controls: r = 1, r = 2 (finds n = 32), table check.
+  Depends on the CLAIMED closures of odd r = 25..43.
+- **Even branches and Conjecture (B)**: r = 2q is the simultaneous Pell system w^2 - 8T^2 = 1, T^2 - (s^2-1)U^2 = 1. Yuan (PAMS 132, 2004)
+  and Hilgart-Ziegler (arXiv:2406.06191, Thm 1.3) give at most one solution per s. (B): T_q(s) is never a balancing number for q >= 2,
+  s >= 2. It holds for every balancing number below 10^1000 (balancing_cheb.py, out_balancing_cheb_E1000.txt, 1.14e6 pairs). (B) plus
+  r = 2 would close EVERY even branch. Cipu, PAMS 146 (2018) 983-992 ("explicit formula ... unique"; a = 3 is our case) may prove it, but
+  the AMS pages return 403 (curl and WebFetch) and I found no arXiv copy. Next: get that paper's statement.
+- #942: c1-942-f13 [2.0e13, 2.12e13) done (1910 s): h = 13 at 20733526403784 and 21123946370433, no h >= 14. a(14) > 5.8e12;
+  coverage also includes [1.34e13, 1.52e13) and [2.0e13, 2.12e13).
+- Jobs queued this session (outputs in erdos/problems/686/):
+  - c1-686-k4t3-41-53 -> out_k4t3_r41_43_47_49.txt and out_k4t3_r53_64parts.txt (64 part lines);
+  - c1-686-k4t3-55a/b -> out_k4t3_r55_p0-127of256.txt / p128-255of256.txt (128 part lines each);
+  - c1-686-k4t3-59-0..7 -> out_k4t3_r59_p{0-511,...,3584-4095}of4096.txt (512 part lines each);
+  - c1-686-chuge-900 -> out_k4_classify_huge_E900.txt (unconditional; should print "=> the only ... 10^900");
+  - c1-686-chuge-1200c -> out_k4_classify_huge_E1200_cond47-55.txt (CONDITIONAL on r = 47, 49, 53, 55 being closed).
+  The old k4t-41-43 / k4t-47-49 / k4t-53a-c and the k4t2-* jobs were cancelled before starting.
+- Next session: (1) harvest the k4t3 outputs: every part line must exist and say "solutions (n, m): []". Then close r = 47, 49, 53, 55
+  (and 59) in proof_k4_squares.md item 3, NOTES, RESULTS, and turn the E1200 result unconditional. (2) Harvest E900. (3) Try to get
+  Cipu 2018 (or Irmak, Period. Math. Hungar. 73 (2016)) to settle (B). (4) #942 / #1055 / Mahler harvests as in session 16.
