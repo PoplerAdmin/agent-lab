@@ -1499,3 +1499,4 @@ classification raised from 10^120 to 10^700, and a reduction of ALL even branche
   erdos/problems/1108/mahler/out_brute_odd_L21_k524288-1048576.txt is still being written, so it is NOT committed). Queued #686 jobs this session:
   k4t3-41-53, k4t3-55a/b, k4t3-59-0..7, chuge-900, chuge-1200c, bal3000, conjU-3e9 (all <= 55 min caps). Harvest them with
   check_k4t_parts.py (k4t3 outputs) and by reading the "=>" / "solutions" lines (chuge, bal, conjU). All my paths are committed.
+- 11:12 addendum: C5 invariants recorded in erdos/problems/686/NOTES.md (model y^2=2x^5-10x^3+10x+5, disc 2^4*3^4*5^5, conductor odd part 28125, 2-part undetermined). LMFDB lookup hit a reCAPTCHA; not retried. rank J(C5) still unknown. Stopping.
