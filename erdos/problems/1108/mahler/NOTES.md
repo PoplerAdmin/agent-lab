@@ -373,19 +373,18 @@ patterns (B1 = [(0,1) - inf]; B2 as in L8r2/run_gr2t.sh) -> L8r2/out_gr2t_<patte
 
 **gr2t results (harvest with L8r2/harvest_gr2t.sh; state at 20:14):** **10001101 DECIDED** (both classes at p = 7, saturation
 at 13; T-bar lies in H_7, so the two runs coincide there). C(Q) = {inf, (0,+-1), (1,+-2), (-1,0)}. **11001111 DECIDED** (both
-classes at p = 11 with sound cofactor filters, saturation at 31): C(Q) = {inf, (0,+-1), (-1,0)}. Class 0 is decided for
-10011111 (p = 19) and 10010011. The remaining classes and patterns (10010011 e1, 10011111 e1, 10110001, 11001001) and the
-negative control c1-gr2t-neg-e0/e1 are still in the queue.
+classes at p = 11 with sound cofactor filters, saturation at 31): C(Q) = {inf, (0,+-1), (-1,0)}. **10011111 DECIDED**
+(20:17; both classes at p = 19, saturation at 5 and 127): C(Q) = {inf, (0,+-1), (-1,0)}. Class 0 of 10010011 is decided. Still
+in the queue at session end: 10010011 e1, 10110001, 11001001, and the negative control c1-gr2t-neg-e0/e1.
 
 **Consistency check (evidence, not proof):** check_bigheight.py -> out_check_bigheight.txt searches rational points up to naive
 height 1e7 (PARI hyperellratpoints; a planted integral point of height 123457 is found iff H > 123457) on all 22 decided curves
 (7 gr1, 10 gr2, 4 gr1t at L = 8; 111001 at L = 6). Found x-coordinates = claimed C(Q) in all 22 cases (46 s).
 
-**L = 8 tally after session 22 (64 patterns): 42 excluded for all k >= 5** (7 rank 1; 10 rank 2; 13 via elliptic curves;
-11011011, 10000001; 3 [2,5] patterns; the singular one; 4 [1,6] patterns via gr1t; 2 [1,6] patterns via gr2t).
+**L = 8 tally after session 22 (64 patterns): 43 excluded for all k >= 5** (7 rank 1; 10 rank 2; 13 via elliptic curves;
+11011011, 10000001; 3 [2,5] patterns; the singular one; 4 [1,6] patterns via gr1t; 3 [1,6] patterns via gr2t).
 - Pending in jobs: 11011111 (gr2), 11101001 (gr2, L700), 10100001 (gr1t; the first run timed out after 2400 s; the retry from
-  p = 23 with extended saturation is c1-gr1t-10100001-p23), and 4 rank-2 [1,6] patterns (gr2t: 10010011, 10011111, 10110001,
-  11001001).
+  p = 23 with extended saturation is c1-gr1t-10100001-p23), and 3 rank-2 [1,6] patterns (gr2t: 10010011, 10110001, 11001001).
 - Open: the 15 irreducible patterns with dim Sel^2 = 3 = genus (13 + the 2 former timeouts). **All 15 have rank J(Q) = 3 =
   genus exactly** (run_rank3.sh -> L8/out_rank3_<pattern>.txt, out_rank3_summary.txt). divsearch_red.py finds 3 classes with
   independent x - theta images (exact square tests in L), e.g. (X, -1), (X^2 + 1, 1), (X^3 - X^2 - X - 1, -2X^2 - X) for

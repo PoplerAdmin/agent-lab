@@ -1675,8 +1675,8 @@ All CLAIMED; details in mahler/NOTES.md 'Even length L = 8, session 22'.
 - (later, 19:50-20:15) gr1t negative controls (same Chabauty prime as the deciding run, one point hidden): **all 4 NOT decided**
   (11110011, 11101101, 10110111, 111001). The first control job (all primes) was too slow, so I cancelled it and replaced it with
   c1-gr1t-neg2 (139 s).
-- **gr2t: 10001101 DECIDED** (both classes at p = 7) **and 11001111 DECIDED** (both at p = 11). **L = 8 tally: 42 of 64.** Class 0
-  of 10011111 and 10010011 is decided; the other classes are pending.
+- **gr2t: 10001101 DECIDED** (both classes at p = 7) **and 11001111 DECIDED** (both at p = 11), **and 10011111 DECIDED** (20:17, both at p = 19).
+  **L = 8 tally: 43 of 64.** Class 0 of 10010011 is decided; the other classes are pending.
 - 10100001: the first gr1t job timed out (2400 s). At p = 23 its sieve succeeds but needs saturation at q = 23, and there is no
   witness below 110. gr1t now searches witnesses up to l = 3000 (sat_search). Job c1-gr1t-10100001-p23 (p = 23..47).
 - **L = 10 scan done** (L10/out_l10_scan.txt): 254 descents, rank < genus 4 for 230 patterns. The known k = 8 solution (11677^2 =
@@ -1691,7 +1691,7 @@ All CLAIMED; details in mahler/NOTES.md 'Even length L = 8, session 22'.
 - Mistake noted: I misjudged the elapsed time early on (I thought it was 20:15 when it was 19:18). No harm done, but check
   `date -u` instead of estimating.
 Jobs still queued or running at the end (outputs under erdos/problems/1108/mahler/):
-  c1-gr2t-{10010011-e1, 10011111-e1, 10110001-e0/e1, 11001001-e0/e1} -> L8r2/out_gr2t_<pattern>_e<e>.txt (harvest: L8r2/harvest_gr2t.sh);
+  c1-gr2t-{10010011-e1, 10110001-e0/e1, 11001001-e0/e1} -> L8r2/out_gr2t_<pattern>_e<e>.txt (harvest: L8r2/harvest_gr2t.sh);
   c1-gr2t-neg-e0/e1 (10001101 with (1,+-2) hidden: class 0 must NOT decide) -> L8r2/out_gr2t_10001101_e<e>_negctl_drop1.txt;
   c1-gr2-11011111 -> L8r2/out_gr2_11011111.txt; c1-gr2x-11101001 -> L8r2/out_gr2_11101001_L700.txt;
   c1-gr1t-10100001-p23 -> L8/out_gr1t_10100001_p23.txt; (c1-l10-gr1-* cancelled).

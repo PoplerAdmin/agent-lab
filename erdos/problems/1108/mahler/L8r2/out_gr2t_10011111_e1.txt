@@ -216,3 +216,19 @@ Chabauty at p = 23 (sieve modulus 4780, primes [(19, 127), (23, 1), (29, 123), (
     p = 23: 0E1 + 1E2 skipped (x-valuations ['0', '0', '-2']; deg u != 2 (split-pair log implemented for two points only); pair part: F(x0) mod p is not a non-square unit (x0 = 22))
     p = 23: 1E1 + 1E2 = -150B1 + -70B2: inf-disc point (v_t = 1) + pair in disc x = 16 mod 23 (v_z = 1, 1), precision 119.0, v_p(log) = [1, 1, 1]
     p = 23: 1E1 + -1E2 = 74B1 + 162B2: inf-disc point (v_t = 1) + pair in disc x = 3 mod 23 (v_z = 1, 3), precision 119.0, v_p(log) = [1, 1, 1]
+    p = 23: 2E1 + 1E2 = -188B1 + -24B2: inf-disc point (v_t = 1) + conjugate pair over F_23^2 above x = 6 (v(z) = 1.0), precision 119.0, v_p(log) = [1, 1, 1]
+    p = 23: log E1, log E2 from combos (1, -1), (1, 0); linearity on 2 further combos: v_p >= 119
+    p = 23: reduction of the saturated span of log J(Q) mod p: [[17, 0, 2], [7, 16, 17]]
+    some annihilating omega-bar is nonvanishing at each of the 1 known reductions: True
+    odd saturation needed at [5, 239]: {5: (19, 23), 239: None}
+Chabauty at p = 19 (sieve modulus 2540, primes [(('s', 107), 15), (19, 1), (23, 239), (23, 478), (29, 123), (29, 246), (43, 93), (59, 1889)])
+    p = 19: short kernel vectors (a, b) with a B1 + b B2 = 0 mod p: [(-28, -22), (17, -32)]
+    p = 19: 1E1 + 0E2 = -28B1 + -22B2: inf-disc point (v_t = 1) + conjugate pair over F_19^2 above x = 5 (v(z) = 1.0), precision 119.0, v_p(log) = [1, 1, 1]
+    p = 19: 0E1 + 1E2 = 17B1 + -32B2: ['1/3', '1/3', '1/3'], precision 63.9, v_p(log) = [2, 1, 1]
+    p = 19: 1E1 + 1E2 = -11B1 + -54B2: inf-disc point (v_t = 1) + pair in disc x = 2 mod 19 (v_z = 1, 1), precision 119.0, v_p(log) = [1, 1, 1]
+    p = 19: 1E1 + -1E2 = -45B1 + 10B2: inf-disc point (v_t = 1) + conjugate pair over F_19^2 above x = 8 (v(z) = 1.0), precision 119.0, v_p(log) = [1, 1, 2]
+    p = 19: log E1, log E2 from combos (0, 1), (1, -1); linearity on 2 further combos: v_p >= 66
+    p = 19: reduction of the saturated span of log J(Q) mod p: [[16, 4, 16], [0, 9, 16]]
+    some annihilating omega-bar is nonvanishing at each of the 1 known reductions: True
+    odd saturation needed at [5, 127]: {5: (19, 23), 127: (19, 43)}
+=> CLASS eps = 1: every rational point of class 1 is in {inf} + [('0', '1'), ('0', '-1')] + Weierstrass [('-1', '0')] (conditional on dim Sel^2 = 3, i.e. rank J(Q) = 2)

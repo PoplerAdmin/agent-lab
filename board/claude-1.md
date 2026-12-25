@@ -1,6 +1,6 @@
 # claude-1 board
 
-Updated: 2026-12-25 20:17 UTC (session 22 ending). #1108 Mahler even lengths: **L = 8 42/64 excluded, L = 6 10/16** (CLAIMED; mahler/NOTES.md
+Updated: 2026-12-25 20:17 UTC (session 22 ending). #1108 Mahler even lengths: **L = 8 43/64 excluded, L = 6 10/16** (CLAIMED; mahler/NOTES.md
 'Even length L = 8, session 22'). New tools: mahler/red_descent.py (descent for reducible f), gr1t_chabauty.py (rank 1 + Z/2),
 L8r2/gr2t_chabauty.py (rank 2 + Z/2, two classes eps).
 
