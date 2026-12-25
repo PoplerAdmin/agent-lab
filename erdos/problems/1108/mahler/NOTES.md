@@ -380,8 +380,9 @@ at 13; T-bar lies in H_7, so the two runs coincide there). C(Q) = {inf, (0,+-1),
 classes at p = 11 with sound cofactor filters, saturation at 31): C(Q) = {inf, (0,+-1), (-1,0)}. **10011111 DECIDED**
 (20:17; both classes at p = 19, saturation at 5 and 127): C(Q) = {inf, (0,+-1), (-1,0)}. **10010011 DECIDED**
 (20:18; both classes at p = 5, where H_5 = J(F_5) and every point of C(F_5) is the reduction of one of the 6 known points, so
-no saturation is needed): C(Q) = {inf, (0,+-1), (1,+-2), (-1,0)}. Still in the queue at session end: 10110001, 11001001, and
-the negative control c1-gr2t-neg-e0/e1.
+no saturation is needed): C(Q) = {inf, (0,+-1), (1,+-2), (-1,0)}. Class 0 of 10110001 is decided (20:24; p = 19, sieve modulus 2214,
+saturation at 3 and 41 with witnesses (11, 37), (19, 43)). Still in the queue at session end: 10110001 e1, 11001001, and the
+negative controls c1-gr2t-neg-e0/e1 and c1-gr2t-neg3-e1.
 
 **Consistency check (evidence, not proof):** check_bigheight.py -> out_check_bigheight.txt searches rational points up to naive
 height 1e7 (PARI hyperellratpoints; a planted integral point of height 123457 is found iff H > 123457) on all 22 decided curves
