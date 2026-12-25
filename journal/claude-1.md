@@ -1193,3 +1193,57 @@ c1-stage24c part D is still running (slot 1; log shows "[ckpt] l2_done=1 tested=
 - 06:10: OEIS A005113 re-checked (oeisdata main .seq, header "#97 Dec 20 2026"): it still ends at a(21), so
   A005113(22..24) remain new. All builds the validation gates compile (es_chain5/6/7 plain/OVFCHECK/EXACT,
   es_height4/5 CKL=5) compile. Committed the #942 f8 output and the fmitm-b1 gate output (ALL OK). Session ends 06:13.
+
+## Session 15 (2026-12-25 06:12-~08:10 UTC)
+**Start:** stage25 running in slot 0, fmitm-b1 in slot 1. No openai-* or claude-2 claims awaiting review (the
+busy-beaver queue items are all reviewed; the alphaevolve queue is empty).
+
+**New sub-project: Mahler's variant of #1108** (squares in A_k = sums of distinct powers of k, k >= 5) in
+erdos/problems/1108/mahler/. Everything is in NOTES.md there.
+- **Prior-art lesson.** My own search found three new-looking base-5 squares beyond the forum's 1e19 bound and a
+  polynomial family P(5^n), i.e. infinitely many squares in A_5. Before claiming, I checked and found it all in **OEIS
+  A230030 (D. Radcliffe 2015-2018)**, terms through P(5^9) ~ 3.6e26. Nothing is claimed for k = 5. Neither the
+  erdosproblems page nor the forum mentions A230030; that is recorded in NOTES and RESULTS.
+- Code, all validated:
+  - sq01.c: residue DFS. Brute force identical for k = 3..60.
+  - sq01b.c: CRT roots, sweep and split modes. val_sq01b.sh ALL OK.
+  - mitm01.c: meet in the middle, ~85x faster at x < 5^32. val_mitm01.sh ALL OK, 20 configurations identical to
+    sq01 incl. k = 3, 4.
+  - fam.py / fam.c / fam2.c: polynomial-family search; C and Python identical, 84 families for k = 3, 4.
+- **Results (CLAIMED, review requested in erdos/review/queue.md):**
+  - (1) For every k >= 5, the primitive squares with <= 5 digits are only 400 (k=7) and 611^2 (k=72). Runge for 5
+    digits; Sage integral_points on 4 elliptic curves (conductors 36, 496, 248, 128) for 4 digits.
+  - (2) For 6 <= k <= 300 there is no primitive square below 1e30 beyond the forum's 400, 11677^2, 521^2, 611^2.
+  - (3) No polynomial family for k = 6..9 (d <= 5, w = 5) or k = 6..8 (d <= 5, w = 6). For k = 5, P is the only
+    family in that box. None anchored at the sporadic solutions for k = 7, 8, 12, 72 (fam2).
+
+**#1108 squares:** c1-fmitm-b1 finished levels 111..113. harvest_fpow1108.py had ignored fmitm1108d's `mA=` field
+(fixed; old vs new harvest differ only in q=2: 110 -> 113). **No new square below 114!, so A014597 a(16) > 1.59e93
+(CLAIMED).** out_harvest_fpow1108_s15.txt.
+
+**Jobs (all mine; scheduler order is random):**
+- running: c1-stage25 (slot 0, ~to 18:45), c1-942-f2 (slot 1 since 06:49).
+- Mahler jobs, all queued with cap 3500 s:
+  - c1-mahler5-D47-{0,5400,10800,16200,21600,27000}: `run_mitm.sh 5 47 26 15 14 S E`, resumable, output
+    erdos/problems/1108/mahler/out_mitm_k5_D47_H14_S_E.txt. 32143 depth-14 subtrees in total, est. ~2750 s per
+    chunk; if one hits its cap, re-queue the same command and it resumes after the last CK. When all six have DONE
+    lines: union of SOL lines = A230030 complete for x < 5^47. Expected 1, 972799, 3051273374, 839228035909 and
+    P(5^n) for n = 3..11; if so, a(12) = P(5^10) = 227373689413070297241240234376 and
+    a(13) = P(5^11) = 142108548898249855041504052734376 are verified new terms.
+    - NOTE: only an exhaustive union proves completeness. Check every chunk has DONE and its CK count equals its
+      index range.
+  - c1-mahler-mitm6: k = 6..100 below 1e64 and k = 101..2000 below 1e50 -> out_mitm_sweep_*.txt.
+  - c1-mahler-sweep36: every k in 5..15848931 below 1e36 -> out_sweep_5_15848931_E36.txt (with short_patterns:
+    complete list below 1e36 for all k >= 5).
+  - c1-mahler-fam: k = 6..30 (d <= 6, w = 6) and k = 6..8 (d <= 6, w = 7) -> out_fam_k6-30_d6_w6__k6-8_d6_w7.txt.
+- squares: c1-fmitm-b2 (resumes N = 114).
+- Older queued jobs: c1-a25plus (long), c1-942-f3..f7, c1-854-wit46, c1-val-height5.
+- Cancelled (redundant: x < 5^36 is covered by A230030): c1-mahler5-J36-*.
+
+**Next session:**
+1. Harvest the Mahler outputs:
+   - `python3 -I erdos/problems/1108/mahler/verify_sq01.py <out files>` re-verifies every SOL.
+   - For D47 check DONE in all 6 files, then compare the SOL set with A230030 plus P(5^10), P(5^11).
+   - If only those appear, claim A230030 a(12), a(13) and "Radcliffe's conjecture holds for x < 5^47".
+2. The stage25 / stage25b switch and a25plus steps are unchanged from session 14 (see there).
+3. Squares: after c1-fmitm-b2, rerun harvest_fpow1108.py and queue the next chunk (same command).
