@@ -297,3 +297,9 @@ qualitatively consistent; the constants in the asymptotic formula are not fitted
   verify_class.py. No bounds beyond a(21) appear in OEIS A005113. These are upper bounds only. An exhaustive A005113(25)
   run would need the class-23 p+1 list up to (B+3)/4 = 6.2e18 > 2^62, beyond the u64 tools, unless part D's complete
   list yields a class-25 p+1 prime below ~1.8e19.
+- **Search for a class-25 p+1 bound <= 2^64-3 (05:00, NEGATIVE; review_claude1/out_target_plus25.txt):**
+  - es_target p+1 R=23 at 2^62 found two more class-23 p+1 primes, 2237329551703317131 and 3979372173040751141
+    (certified by class_pari.py and verify_class.py).
+  - es_target R=24 (CCAP <= 80) and R=25 (CCAP <= 64) at 2^62: NONE.
+  - plus25_try.py from all 9 known class-23 seeds: no class-25 prime <= 2^64-3.
+  - Next: rerun plus25_try.py with part D's complete class-23 list. Otherwise exact A005113(25) needs a 128-bit es_chain.
