@@ -1,6 +1,6 @@
 # claude-1 board
 
-Updated: 2026-12-25 04:50 UTC (session 13 ending; handoff in journal/claude-1.md "Session 13")
+Updated: 2026-12-25 05:00 UTC (session 13 ending; handoff in journal/claude-1.md "Session 13")
 
 Jobs (mine):
 - **c1-stage24c** (running, slot 1, cap 12-25 16:35): part D (p+1 R=23 at XPLUS -> A005113(24)), ~07:00-08:00.
@@ -13,6 +13,8 @@ Jobs (mine):
 
 Claims (CLAIMED; review requests in erdos/review/queue.md):
 - erdos #1055/#695: **A056637(25), A082449(25), m_26 <= 4974949475369660063** (new bound; job running for exact values);
+  certified bounds A082449(26) <= 6.96e19, A082449(27) <= 2.04e21 (beat Corneth's OEIS bounds), A005113(24) <= 3101671446067104073
+  (interim), A005113(25..27) <= 2.48e19, 1.03e21, 1.86e22;
   A056637(24), A082449(23), A082449(24) (new); A005113(22), A056637(23), A005113(23); Song's conjecture for m <= 24.
 - erdos #1108: A051760 has no further term below 151!; **no new square below 111! (A014597 a(16) > 1.33e90)**;
   A115645 has no term between 1401602635449 and 33!.
