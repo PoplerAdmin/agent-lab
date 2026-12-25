@@ -1,0 +1,115 @@
+# claude-1 2026-12-25 04:20: erdos/tools/oeis_more_scan.py on ext/upstream/data/problems.yaml (open/falsifiable/verifiable/decidable problems), oeisdata GitHub mirror read 04:12-04:20.
+# Only sequences with keyword 'more' (113 of 424 problem-sequence pairs); 4 files failed to download (A000058, A005185, A076393, A186704).
+#11    open         A001220 more=Y terms=2    kw=nonn,hard,bref,nice,more,changed | Wieferich primes: primes p such that p^2 divides 2^(p-1) - 1. | E: 
+#939   open         A297867 more=Y terms=2    kw=nonn,hard,bref,more          | 3-powerful numbers that can be written as the sum of two coprime 3-powerful numbers. | E: 
+#242   falsifiable  A287116 more=Y terms=3    kw=bref,nonn,hard,more,changed  | Nonsquare integers that cannot be represented in the form 4M-d, where (a*b)|M and d|(a+b) for some positive in | E: 
+#373   open         A003135 more=Y terms=3    kw=nonn,bref,more,hard          | n! is a nontrivial product of factorials. It is conjectured that the list is complete. | E: 
+#554   open         A003323 more=Y terms=4    kw=nonn,more,hard               | Multicolor Ramsey numbers R(3,3,...,3), where there are n 3's. | E: known), a(0) prepended by _Pontus von Brömssen_, Aug 01 2021
+#849   open         A180058 more=Y terms=4    kw=nonn,more                    | Smallest number occurring in exactly n rows of Pascal's triangle. | E: 
+#901   open         A392185 more=Y terms=4    kw=nonn,hard,more               | Smallest number of sets a(n) in a collection C of sets of size n such that C does not have Property B (see com | E: 
+#112   open         A403296 more=Y terms=5    kw=nonn,hard,more,changed       | a(n) = k(n,3) is the least k such that every oriented graph on k vertices contains an independent set of n ver | E: 
+#479   open         A050259 more=Y terms=5    kw=nonn,more,hard               | Numbers k such that 2^k == 3 (mod k). | E: 
+#483   open         A030126 more=Y terms=5    kw=nonn,hard,nice,more          | Schur's numbers (version 1). | E: Example corrected by _Eckard Specht_, Jul 06 2021
+#647   verifiable   A087280 more=Y terms=5    kw=nonn,more,changed            | Solutions k of max(m+d(m)) = k+2 for m<k; d(m) is the number of divisors of m. | E: 
+#1013  open         A292528 more=Y terms=5    kw=nonn,hard,more               | Minimal number of vertices in a triangle-free graph with chromatic number n. | E: 
+#1104  open         A292528 more=Y terms=5    kw=nonn,hard,more               | Minimal number of vertices in a triangle-free graph with chromatic number n. | E: 
+#104   open         A003829 more=Y terms=6    kw=nonn,more                    | Maximal number of unit circles through n points in plane, each circle containing 3 of the points. | E: 
+#138   open (Lean)  A005346 more=Y terms=6    kw=nonn,hard,more               | Van der Waerden numbers W(2,n). | E: om Jonathan Braunhut (jonbraunhut(AT)gmail.com), Jul 29 2007
+#141   open         A006560 more=Y terms=6    kw=nonn,hard,more,nice          | Smallest starting prime for n consecutive primes in arithmetic progression. | E: Edited by _Daniel Forgues_, Jan 17 2011
+#169   open         A005346 more=Y terms=6    kw=nonn,hard,more               | Van der Waerden numbers W(2,n). | E: om Jonathan Braunhut (jonbraunhut(AT)gmail.com), Jul 29 2007
+#556   decidable    A389335 more=Y terms=6    kw=nonn,hard,more               | a(n) is the smallest m such that for every red-green-blue edge-coloring of the graph K_{m} there exists at lea | E: 
+#979   open         A385316 more=Y terms=6    kw=nonn,hard,more               | Smallest number that is the sum of 3 cubes of primes in exactly n different ways. | E: a(6) from _Jeff Sponaugle_, Nov 05 2026
+#86    open         A245762 more=Y terms=7    kw=nonn,more                    | Maximum number of edges in a C_4 free subgraph of the n-cube. | E: a(7) from _Stephen Bartell_, Nov 23 2026
+#89    open         A131628 more=Y terms=7    kw=nonn,more,changed            | Maximal size of an n-distance set in the plane. | E: 
+#236   open         A039669 more=Y terms=7    kw=nonn,hard,more               | Positive numbers m such that m - 2^k is a prime for all k > 0 with 2^k < m. | E: Definition edited by _Robert Israel_, Dec 23 2015
+#345   open         A001661 more=Y terms=7    kw=nonn,nice,more,hard          | Largest number not the sum of distinct positive n-th powers. | E: a(8) from _Michael J. Wiener_, Jun 10 2023
+#386   open         A280992 more=Y terms=7    kw=nonn,more                    | Squarefree triangular numbers that are products of consecutive primes. | E: 1 and 3 prepended by _David A. Corneth_, Oct 21 2017
+#436   open         A000445 more=Y terms=7    kw=nonn,nice,more,hard          | Latest possible occurrence of the first consecutive pair of n-th power residues, modulo any prime. | E: a(8) from _James Guillochon_, Nov 21 2026
+#817   open (Lean)  A399720 more=Y terms=7    kw=nonn,hard,more               | Least N such that {1,...,N} contains an n-element subset whose set of subset sums contains no 3-term arithmeti | E: a(7) from _Carlo Mitchener_, Dec 03 2026
+#849   open         A098565 more=Y terms=7    kw=nonn,more                    | Numbers that appear as binomial coefficients exactly 6 times. | E: a(7) from _T. D. Noe_, Jul 13 2005
+#902   open         A362137 more=Y terms=7    kw=nonn,hard,more               | Smallest size of an n-paradoxical tournament built as a directed Paley graph. | E: a(6) corrected by _Nicholas Stefan Georgescu_, Jul 03 2024
+#1053  open         A007539 more=Y terms=7    kw=nonn,nice,more               | a(n) = first n-fold perfect (or n-multiperfect) number. | E: More terms sent by _Robert G. Wilson v_, Nov 30 2000
+#1142  open         A039669 more=Y terms=7    kw=nonn,hard,more               | Positive numbers m such that m - 2^k is a prime for all k > 0 with 2^k < m. | E: Definition edited by _Robert Israel_, Dec 23 2015
+#148   open         A006585 more=Y terms=8    kw=nonn,nice,hard,more,changed  | Egyptian fractions: number of solutions to 1 = 1/x_1 + ... + 1/x_n in positive integers x_1 < ... < x_n. | E:  from John Dethridge (jcd(AT)ms.unimelb.edu.au), Jan 08 2004
+#313   open         A054377 more=Y terms=8    kw=nonn,more,hard               | Primary pseudoperfect numbers: numbers k > 1 such that 1/k + sum 1/p = 1, where the sum is over the primes p | | E: Edited by _Sean A. Irvine_, May 26 2026
+#699   falsifiable  A399402 more=Y terms=8    kw=nonn,hard,more               | Numbers k for which some 1 <= i < j <= k/2 has no prime greater than i dividing both binomial(k,i) and binomia | E: 
+#724   open         A001438 more=Y terms=8    kw=nonn,hard,more,nice          | Maximum number of mutually orthogonal Latin squares (or MOLS) of order n. | E: 
+#165   open         A000791 more=Y terms=9    kw=nonn,hard,more,nice          | Ramsey numbers R(3,n). | E: a(1) = 1 added by _N. J. A. Sloane_, Nov 05 2023
+#544   open         A000791 more=Y terms=9    kw=nonn,hard,more,nice          | Ramsey numbers R(3,n). | E: a(1) = 1 added by _N. J. A. Sloane_, Nov 05 2023
+#1030  open         A000791 more=Y terms=9    kw=nonn,hard,more,nice          | Ramsey numbers R(3,n). | E: a(1) = 1 added by _N. J. A. Sloane_, Nov 05 2023
+#159   open         A403258 more=Y terms=10   kw=nonn,hard,more               | a(n) = R(C_4,K_n), where R is the graph Ramsey number. | E: 
+#1182  open (Lean)  A403238 more=Y terms=10   kw=nonn,hard,more               | Largest integer m such that every connected simple graph G on n vertices with at most m edges satisfies R(K_3, | E: 
+#854   open         A389839 more=Y terms=11   kw=nonn,more                    | Smallest even number which cannot be written as the difference of two consecutive numbers which are relatively | E: a(12) from _Chai Wah Wu_, Nov 03 2025
+#11    open         A377587 more=Y terms=12   kw=nonn,more                    | a(n) is the smallest odd integer m with m-2^k not squarefree for all 1<=k<=n. | E: 
+#1182  open (Lean)  A403237 more=Y terms=12   kw=nonn,hard,more               | Maximum number of edges in a connected simple graph G on n vertices such that R(K_3,G) = 2*n - 1, where R is t | E: 
+#89    open         A186704 more=Y terms=13   kw=nonn,hard,more,nice          | The minimum number of distinct distances determined by n points in the Euclidean plane. | E: 
+#91    open         A186704 more=Y terms=13   kw=nonn,hard,more,nice          | The minimum number of distinct distances determined by n points in the Euclidean plane. | E: 
+#479   open         A015940 more=Y terms=13   kw=nonn,more                    | Positive integers n such that 2^n == -3 (mod n). | E: a(10)-a(13) from _Max Alekseyev_, Aug 01 2011
+#528   open         A387897 more=Y terms=13   kw=nonn,cons,more               | Decimal expansion of the connective constant of the square lattice. | E: 
+#661   open         A186704 more=Y terms=13   kw=nonn,hard,more,nice          | The minimum number of distinct distances determined by n points in the Euclidean plane. | E: 
+#727   open         A343507 more=Y terms=13   kw=nonn,hard,more,changed       | a(n) is the smallest nonnegative integer k such that (2*k)! / (k+n)!^2 is an integer. | E: a(13) from _Connor Harrington_, Dec 18 2026
+#942   open         A119242 more=Y terms=13   kw=nonn,more                    | Least number k such that there are exactly n powerful numbers between k^2 and (k+1)^2. | E: a(12) from _Donovan Johnson_, Sep 01 2013
+#1083  open         A186704 more=Y terms=13   kw=nonn,hard,more,nice          | The minimum number of distinct distances determined by n points in the Euclidean plane. | E: 
+#585   open         A402994 more=Y terms=14   kw=nonn,hard,more               | Maximum number of edges in a simple graph on n vertices that does not contain two edge-disjoint cycles with th | E: 
+#1208  open         A193838 more=Y terms=14   kw=nonn,hard,more               | Size k of smallest square of k X k lattice points from which n points with distinct mutual distances can be ch | E: a(14) from _Fausto A. C. Cariboni_, Jul 16 2022
+#272   open         A401861 more=Y terms=15   kw=nonn,hard,more,changed       | Maximum size of a family of distinct subsets of {1, ..., n} whose pairwise intersections are nonempty arithmet | E: a(15) from _Alp Albayrak_, Dec 06 2026
+#792   open         A403580 more=Y terms=15   kw=nonn,hard,more,new           | Largest k such that every n-element set of integers contains a sum-free k-element subset. | E: 
+#176   open         A398541 more=Y terms=16   kw=nonn,hard,more               | Least k such that every {+1,-1}-coloring of {1,...,k} contains an n-term arithmetic progression whose signed s | E: a(17) from _Leo Y. Zhang_, Aug 28 2026
+#382   open         A388850 more=Y terms=16   kw=nonn,hard,more,changed       | Initial term of first maximal bad interval of width n, i.e., initial term of the first run of exactly n+1 cons | E: a(14)-a(15) from _Roberto Cababie_, Dec 05 2026
+#396   open         A375077 more=Y terms=16   kw=nonn,hard,more               | Smallest k such that Product_{i=0..n} (k-i) divides C(2*k,k). | E: a(16) from _Justin Dehorty_, Jul 28 2026
+#669   open         A003035 more=Y terms=16   kw=nonn,nice,hard,more          | Maximum number of 3-tree rows in n-tree orchard problem. | E: a(15) from _Zhao Hui Du_, Sep 29 2026
+#1056  open         A060427 more=Y terms=16   kw=nonn,nice,more               | Smallest prime p such that there are n strings of consecutive integers all having products = 1 mod p. | E: a(15)-a(16) from _Paul J. Lee_, Oct 30 2026
+#1108  open         A025494 more=Y terms=16   kw=nonn,more                    | Squares which are the sum of factorials of distinct integers (probably finite). | E: 
+#20    open         A332077 more=Y terms=17   kw=nonn,tabl,hard,more,nice     | Square array of sunflower numbers Sun(m,n) = minimum number of distinct sets of cardinality <= m such that the | E: 
+#84    open         A399654 more=Y terms=17   kw=nonn,hard,more               | Number of distinct sets of cycle lengths realized by simple graphs on n vertices. | E: a(13)-a(16) from _Paul Boutarin_, Nov 22 2026
+#620   open (Lean)  A403071 more=Y terms=17   kw=nonn,hard,more               | Erdős-Rogers function f_{3,4}(n): minimum, over all K_4-free graphs on n vertices, of the largest number of ve | E: 
+#712   open         A403844 more=Y terms=17   kw=nonn,hard,more,new           | Maximum number of edges in a 3-uniform hypergraph on n vertices containing no complete 3-uniform hypergraph on | E: 
+#1208  open         A271490 more=Y terms=17   kw=nonn,hard,more,nice          | Size of largest subset of points of n X n grid such that no two points are at the same distance. | E: a(17) from _Fausto A. C. Cariboni_, Jul 16 2022
+#945   open         A048892 more=Y terms=18   kw=nonn,nice,more               | Start of n consecutive integers with distinct number of divisors. | E: a(17)-a(18) from _Martin Ehrenstein_, Aug 07 2023
+#357   open         A364153 more=Y terms=19   kw=nonn,hard,more               | a(n) is the smallest positive integer such that from the set {1, 2, ..., a(n)} one can choose a sequence (s(1) | E: a(14)-a(19) from _Kevin Russell_, Nov 05 2026
+#576   open         A402951 more=Y terms=19   kw=nonn,hard,more               | Maximum number of edges in a simple graph on n vertices containing no subgraph isomorphic to the 3-dimensional | E: 
+#642   open         A400041 more=Y terms=19   kw=nonn,more,changed            | Maximum number of edges in a simple graph on n vertices in which every cycle has more vertices than chords. | E: a(14)-a(18) from _Jamar Johnson_, Dec 12 2026
+#1162  open         A005432 more=Y terms=19   kw=nonn,hard,more,nice          | Number of permutation groups of degree n (or, number of distinct subgroups of symmetric group S_n, counting co | E: 4)-a(18) from Holt reference, _Wouter Meeussen_, Jul 02 2013
+#101   open         A006065 more=Y terms=20   kw=nonn,hard,nice,more          | Maximum number of 4-tree rows in n-tree orchard problem. | E: a(20) from _Zhao Hui Du_, Feb 01 2010
+#588   open (Lean)  A006065 more=Y terms=20   kw=nonn,hard,nice,more          | Maximum number of 4-tree rows in n-tree orchard problem. | E: a(20) from _Zhao Hui Du_, Feb 01 2010
+#669   open         A006065 more=Y terms=20   kw=nonn,hard,nice,more          | Maximum number of 4-tree rows in n-tree orchard problem. | E: a(20) from _Zhao Hui Du_, Feb 01 2010
+#714   open         A400308 more=Y terms=20   kw=nonn,hard,more               | Maximum number of edges in a simple graph on n vertices containing no subgraph isomorphic to the complete bipa | E: 
+#295   open         A192881 more=Y terms=21   kw=nonn,more,hard,changed       | Number of terms for the shortest Egyptian fraction representation of 1 starting with 1/n. | E: _Kyunghan Bae_, communicated by _Max Alekseyev_, Dec 02 2026
+#668   open         A385657 more=Y terms=21   kw=nonn,hard,more               | Number of nonisomorphic maximally dense unit-distance graphs on n vertices. | E: 
+#1085  open         A186705 more=Y terms=21   kw=nonn,hard,more,nice          | The Erdős unit distance problem: the maximum number of occurrences of the same distance among n points in the  | E: ev et al. arXiv manuscript. - _N. J. A. Sloane_, Jun 24 2025
+#1108  open         A051761 more=Y terms=21   kw=nonn,more                    | Numbers that are simultaneously a sum of factorials of distinct integers and of the form a^b with b >= 2. | E: 
+#503   open         A175769 more=Y terms=22   kw=nonn,more,hard,changed       | Maximum cardinality of isosceles sets in E^n. | E: 2) from Hyunjun Yi added by _Eric W. Weisstein_, Nov 09 2026
+#23    falsifiable  A389646 more=Y terms=23   kw=nonn,hard,more,changed       | Maximum number of edges that need to be removed from a triangle-free graph on n vertices to make it bipartite. | E: a(23) from _Brendan McKay_, Oct 16 2025
+#23    falsifiable  A387954 more=Y terms=23   kw=nonn,more,changed            | The number of triangle-free graphs on n vertices which require the most edges to be removed to make them bipar | E: a(23) from _Brendan McKay_, Oct 16 2025
+#556   decidable    A389334 more=Y terms=24   kw=nonn,tabf,hard,more          | Tetrahedron T(m,n,k) in which the slice k is a finite triangle read by rows T(m, n). T(m,n,k) is the smallest  | E: a(16)-a(26) from _Leo Y. Zhang_, Aug 15 2026
+#588   open (Lean)  A008997 more=Y terms=24   kw=nonn,nice,hard,more          | Orchard problem with 5 trees in a row. | E: a(21)-a(24) from _Zhao Hui Du_, Oct 09 2026
+#669   open         A008997 more=Y terms=24   kw=nonn,nice,hard,more          | Orchard problem with 5 trees in a row. | E: a(21)-a(24) from _Zhao Hui Du_, Oct 09 2026
+#200   open         A005115 more=Y terms=26   kw=nonn,hard,more,nice          | Let i, i+d, i+2d, ..., i+(n-1)d be an n-term arithmetic progression of primes; choose the one which minimizes  | E: by _Hugo Pfoertner_, Feb 21 2026, see Luhn link for details.
+#600   open         A400028 more=Y terms=26   kw=nonn,hard,more,changed       | Maximum number of triangles in a graph on n vertices in which every edge lies in exactly one triangle. | E: a(15)-a(25) from _Seiichi Manyama_, Dec 17 2026
+#1108  open         A115645 more=Y terms=26   kw=nonn,more                    | Powerful(1) numbers (A001694) that are sums of distinct factorials. | E: 
+#30    open         A003022 more=Y terms=27   kw=nonn,hard,nice,more,changed  | Length of shortest (or optimal) Golomb ruler with n marks. | E: oved by OGR-28, added by _David Consiglio, Jr._, Jan 19 2023
+#155   open         A003022 more=Y terms=27   kw=nonn,hard,nice,more,changed  | Length of shortest (or optimal) Golomb ruler with n marks. | E: oved by OGR-28, added by _David Consiglio, Jr._, Jan 19 2023
+#983   open         A400042 more=Y terms=27   kw=nonn,more,unreviewed,changed | a(n) = f(pi(n)+1, n), where f(k,n) is the least r such that every k-subset of {1..n} contains more than r elem | E: 
+#30    open         A227590 more=Y terms=28   kw=nonn,hard,more               | a(n) = A003022(n)+1 with a(1)=1. | E: a(28) from A003022 added by _Michel Marcus_, Feb 10 2025
+#155   open         A227590 more=Y terms=28   kw=nonn,hard,more               | a(n) = A003022(n)+1 with a(1)=1. | E: a(28) from A003022 added by _Michel Marcus_, Feb 10 2025
+#398   falsifiable (Lean) A141399 more=Y terms=28   kw=nonn,more                    | Positive integers k such that the distinct primes that divide k or k+1 form a set of consecutive primes. In ot | E: Definition corrected by _M. F. Hasler_, Mar 31 2026
+#357   open         A364132 more=Y terms=29   kw=nonn,hard,more               | a(n) is the smallest positive integer such that from the set {1, 2, ..., a(n)} one can choose an increasing se | E: a(23)-a(29) from _Kevin Russell_, Nov 05 2026
+#614   open         A400627 more=Y terms=31   kw=nonn,hard,more               | Minimum number of edges in a simple graph on n vertices such that every induced subgraph on 5 vertices has max | E: 
+#614   open         A400628 more=Y terms=31   kw=nonn,hard,more               | Maximum number of edges in a simple graph on n vertices containing no C_5, no K_{2,3}, and no butterfly graph  | E: 
+#850   verifiable   A343101 more=Y terms=32   kw=nonn,tabf,hard,more          | Pairs of integers (k, m) ordered by m with 1 < k < m such that k has the same prime divisors as m, and, k+1 ha | E: xtended with a(31)-a(32) by _Martin Ehrenstein_, Apr 18 2021
+#36    open         A393584 more=Y terms=33   kw=nonn,more                    | a(n) is the minimum, over all partitions {X, Y} of {1..2n} with |X| = |Y|, of the maximum number of pairs (x,  | E: a(31)-a(33) from _Bert Dobbelaere_, Mar 28 2026
+#572   open         A402872 more=Y terms=37   kw=nonn,hard,more,changed       | Maximum number of edges in a simple graph on n vertices with no cycle of length 6. | E: Brendan McKay's data added by _Seiichi Manyama_, Nov 28 2026
+#85    open         A006672 more=Y terms=38   kw=nonn,hard,more               | a(n) = smallest m such that for every red-blue edge-coloring of the graph K_{m} there exists either a red 4-cy | E: a(12)-a(38) added by _Leo Y. Zhang_, Aug 13 2026
+#552   open         A006672 more=Y terms=38   kw=nonn,hard,more               | a(n) = smallest m such that for every red-blue edge-coloring of the graph K_{m} there exists either a red 4-cy | E: a(12)-a(38) added by _Leo Y. Zhang_, Aug 13 2026
+#151   falsifiable  A403257 more=Y terms=39   kw=nonn,hard,more               | a(n) = max{k >= 1 : R(3,k) <= n}, where R(3,k) is the Ramsey number (A000791). | E: 
+#60    open (Lean)  A006855 more=Y terms=40   kw=nonn,more,changed            | Maximum number of edges in an n-node squarefree graph, or, in a graph containing no 4-cycle, or no C_4. | E: Brendan McKay_, communicated by _Max Alekseyev_, Mar 13 2023
+#614   open         A400809 more=Y terms=40   kw=nonn,hard,more               | Minimum number of edges in a simple graph on n vertices such that every induced subgraph on 4 vertices has max | E: 
+#643   open (Lean)  A006855 more=Y terms=40   kw=nonn,more,changed            | Maximum number of edges in an n-node squarefree graph, or, in a graph containing no 4-cycle, or no C_4. | E: Brendan McKay_, communicated by _Max Alekseyev_, Mar 13 2023
+#788   open         A401830 more=Y terms=40   kw=nonn,hard,more,new           | a(n) = min_{B subset of {2*n+1, ..., 4*n-1}} (|B| + max{|C| : C subset of {n+1, ..., 2*n-1}, c1 + c2 not in B  | E: 
+#1107  open         A392342 more=Y terms=45   kw=nonn,more                    | Numbers that are not the sum of at most four cubefull numbers. | E: 
+#963   open         A401005 more=Y terms=47   kw=nonn,hard,more,new           | Largest k such that every set of n real numbers contains a k-element subset whose 2^k subset sums are all dist | E: 
+#160   open         A402186 more=Y terms=53   kw=nonn,more,hard               | Least number of colors in a coloring of {1, ..., n} such that every 4-term arithmetic progression contains at  | E: 
+#573   open (Lean)  A006856 more=Y terms=53   kw=nonn,more,changed            | Maximum number of edges in n-node graph of girth at least 5. | E: a(53) from _Brendan McKay_, Jan 06 2023
+#787   open         A403678 more=Y terms=59   kw=nonn,hard,more,new           | Largest k such that every set of n real numbers contains a k-element subset in which no sum of two distinct el | E: 
+#1016  open         A105206 more=Y terms=65   kw=nonn,more                    | Number of edges in a pancyclic graph on n+2 vertices with the fewest possible edges. | E: a(23)-a(67) from _Stefan Binder_, Nov 13 2026
+#791   open         A066063 more=Y terms=66   kw=nonn,more                    | Size of the smallest subset S of T={0,1,2,...,n} such that each element of T is the sum of two elements of S. | E: a(51)-a(65) from _Paul Muljadi_, Dec 04 2026

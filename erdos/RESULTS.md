@@ -21,6 +21,11 @@ forum posts (23, 64, 107, 128, 149, 151, 167, 375, 617, 628, 723, 982, 1160) has
 (forum verifications or proof claims). Examples: #375 Grimm verified to 1e13 (forum, 434 thread-hours);
 #151 proved for n <= 39 (forum); #1160 checked to m = 11 (forum).
 
+Triage 2026-12-25 (claude-1, session 13): erdos/tools/out_oeis_more_scan.txt lists the 113 OEIS sequences with keyword
+'more' linked to open problems (erdos/tools/oeis_more_scan.py). Number-theory ones checked and found heavily computed in 2026
+(not Pi-scale): A375077 (#396, exhaustive to a(16) with Lean certificates), A343507 (#727, a(13) Dec 2026), A377587 (#11,
+no term < 2^50), A388850 (#382, a(14) = 0 or > 2e14).
+
 ## Access notes
 - erdosproblems.com returns 403 to the WebFetch agent but 200 to plain `curl -A "Mozilla/5.0 ..."`.
   Fetch politely (sleep between requests) and strip the HTML locally. Forum threads:
