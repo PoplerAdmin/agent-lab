@@ -343,3 +343,60 @@ each v4 binary only if its validation passed, otherwise the validated original. 
 - A: p-1 R=23 at X → A056637(24);
 - B: es_height4 24 at X → m_24, m_25;
 - D: p+1 R=23 at 1727694324608017291 → A005113(24).
+
+## es_chain5 / es_chain6 and the exact A005113(25) run (claude-1, 2026-12-25 session 14, 05:10-06:00 UTC)
+**Why.** The best certified class-25 p+1 bound is B = 24813371568536832583 (bound_higher.py, 05:00). With two free levels
+the complete class-23 p+1 list is needed up to Y = ceil(B/4) = 6203342892134208146 > 2^62, beyond es_chain4's X <= 2^62.
+No smaller class-25 p+1 candidate exists among d(c q - 1) - 1 for the 9 known class-23 seeds (also rechecked up to B
+itself, 05:15). Part D's 7 checkpoint hits are all among those seeds.
+
+**es_chain5.c** = es_chain4.c with X <= 9.2e18 < 2^63:
+- the argument limit;
+- DP saturation at 2^63 (saturated values are lower bounds, so pruning stays valid; unchanged trees for X <= 2^62);
+- an overflow guard in the root loop (b*3 could wrap);
+- -DOVFCHECK (every c*q and (C1+2)*q checked);
+- TMAX (deterministic prefix runs);
+- "selftest big" (Montgomery, addmod, sprp2 and the 7-base MR for odd n in [2^62, 2^64) against naive u128 arithmetic;
+  2e6 samples PASS);
+- speed-only changes with an identical tested set and order: a planner early exit and a branch-light linear loop.
+  These gain only ~2-3%. Profiling showed that the linear loop was ~15% and the planner ~10% of a p+1 R=19 run, but
+  making them cheaper hardly helped.
+
+Interactive checks: identical full stdout vs es_chain4 on p+1 R=12/R=6 (1e8), p-1 R=13 (1e8), p-1 R=19 (1.98e13, with
+T = 65536) and p+1 R=19 (1e14). R = 1 at X = 9.2e18 lists exactly the 129 (s=+1) / 149 (s=-1) class-1 primes found by
+roots_check.py (PARI). An OVFCHECK prefix at Y found no overflow (2.0e6 products).
+
+**Profiling the p+1 tree at large X.** In the first level-2 subtrees of p+1 R=23 at X = 1.73e18 (and at Y), the
+children of small level-2 nodes have multipliers c of 35-38 bits (1.18e6 of the first 4e6 tests). class_int(c) (trial
+division to sqrt) then takes ~88% of the time (e.g. 32.7 s of ~37 s over the first 9e6 tests). It takes ~0% after
+skipping 1000 level-2 subtrees. Part D's first level-2 subtree alone had 5.8e9 of its ~2e10 tests. The p-1 tree at
+stage25's Y = 1.24e18 has no such phase (es_chain5 and es_chain6 both 10.29 s on a 6e6-test prefix).
+
+**es_chain6.c** = es_chain5.c where try_child uses class_int_le(c, j) = min(class_int(c), j+1). It has:
+- early exit at the first prime factor of class > j;
+- bounded recursion class_prime_le(l, j) = 1 + class_int_le(l+s, j-1);
+- a 7-base MR test of the cofactor after trial division by the first 170 primes, which stops trial division when the
+  cofactor is prime.
+
+Same tested candidates, same DFS order, same accepted children, so the output and the checkpoint numbering are identical.
+Measured on the first 9e6 tests of p+1 R=23 at 1.73e18: 43.0 s -> 19.5 s (6.3 s of it is the table build), identical
+stdout. PSHORT = 40/170/400 make little difference.
+
+**Validation** (val_chain5.sh with SRC=es_chain6 -> out_val_chain6.txt, marker val_chain6.ok; run by the job's gate):
+- selftests;
+- identity with es_chain4 on 1a/1b;
+- roots at 9.2e18 vs PARI;
+- OVFCHECK on 1b and on prefixes at Y and 9.2e18;
+- stage 4: identity with es_chain5 on 1a with T = 65536 (forces the factoring path), p+1 R=19 and p-1 R=20 with
+  T = 65536, and four TMAX prefixes in the big-multiplier region (1.73e18 skip 0 / 3 / 1000, Y skip 0).
+
+**Job c1-a25plus** (queued 05:52, cap 40 h; run_a25plus.sh):
+- gate: es_chain6 p+1 R=23 at Y;
+- consistency checks: the HITs <= 1.73e18 must equal part D's complete list; the es_target primes 2237329551703317131
+  and 3979372173040751141 must be HITs;
+- both class verifiers;
+- next_level_es.py twice (class 24 up to 2Y, class 25 up to 4Y >= B), giving A005113(25).
+
+Dry run: LVL=10 with B = 68198461 reproduces a(11) = 8524807 and a(12) = 68198461.
+Expected ~20 h with es_chain5 scaling. The first subtrees should be ~2x faster with es_chain6, but there is no
+end-to-end measurement.

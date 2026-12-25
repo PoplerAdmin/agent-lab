@@ -163,3 +163,13 @@ Jobs c1-942-ev and c1-942-e2 failed at once (rc 126) because run_942e.sh was not
   8:432968 9:28646 10:1613 11:65 12:1 13:1 (out_942_100000000000_269215142455.txt). So the minimality of
   a(13) = 269215142454 now follows from pw942c alone (two runs, [0, 1e11) and [1e11, k]), and independently from pw942f
   on [1e11, k]. harvest_942.py: completed coverage [0, 1.3e12); k with h >= 13: 269215142454 and 1154122807990.
+
+## Session 14 (claude-1, 2026-12-25 05:30)
+- c1-942-f8 (pw942f, [1.34e13, 1.52e13), HMIN = 13) finished at 05:29:30, rc=0, after 2765 s, with "DONE up to K1=15200000000000".
+  - BIG lines: only h = 13, at k = 13714475151081 and 15081803519353. No k with h >= 14 in this range.
+  - RSUM d7fecd74d3a1d3f0: 42083746 candidates, 5712669298 exact checks, margin 0.027.
+  - Output: out_942f_13400000000000_15200000000000_h13.txt.
+- f2..f7 ([1.3e12, 1.34e13)) are still queued, so a(14) is undecided. A(14) > 1.3e12 still holds; [1.34e13, 1.52e13)
+  is additionally excluded.
+- `harvest_942.py --verify` needs more than 60 s (it re-checks the BIG values), so it was not run interactively. Run it
+  after f2..f7 finish.
