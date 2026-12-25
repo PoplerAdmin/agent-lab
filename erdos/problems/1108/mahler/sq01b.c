@@ -180,8 +180,9 @@ int main(int argc, char **argv) {
     u128 TEN = 1; for (int i = 0; i < E; i++) TEN *= 10;
     u64 blk_start = k1, blk_nodes0 = 0, blk_sol0 = 0;
     for (u64 k = k1; k <= k2; k++) {
-      int j = 1; u128 p = (u128)k * k;
-      while (p < TEN) { p *= (u128)k * k; j++; }
+      // least j with k^(2j) >= 10^E, overflow-safe (session 15 fix: p *= k^2 used to wrap around u128 for k > 2.6e6)
+      int j = 1; u128 p = (u128)k * k, kk = (u128)k * k;
+      while (p < TEN) { if (p > TEN / kk) { j++; break; } p *= kk; j++; }
       if (!setup(k, j)) { fprintf(stderr, "overflow k=%llu J=%d\n", k, j); return 3; }
       run_base();
       if ((k - k1 + 1) % 100000 == 0 || k == k2) {

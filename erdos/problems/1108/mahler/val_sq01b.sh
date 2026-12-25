@@ -47,4 +47,14 @@ PY
 [[ $bad -eq 0 ]] && echo "4: CRT root counts = brute force for k = 3..3000" || { echo "ROOTS DIFFER ($bad)"; ok=0; }
 # 5. brute force (independent Python) on small cases
 python3 -I $D/brute_sq01.py $SC/sq01 5 12 10 | tail -1 | grep -q 'ALL OK' && echo "5: brute k=5..12 J=10 OK" || { echo "BRUTE FAIL"; ok=0; }
+# 6. large bases: sweep mode must pick the same J as Python (least J with k^(2J) >= 10^E) -> identical node counts
+#    with 'one k J' (regression test for the u128 overflow in the J loop, fixed in session 15)
+for kk in 2700000 9999991 15848931; do
+  J=$(python3 -c "
+k=$kk; J=1
+while k**(2*J) < 10**36: J+=1
+print(J)")
+  a=$($SC/sq01b sweep $kk $kk 36 | grep '^DONE' | sed 's/.*nodes=//'); b=$($SC/sq01b one $kk $J | grep '^DONE' | sed 's/.*nodes=\([0-9]*\).*/\1/')
+  if [[ "$a" == "$b" && -n "$a" ]]; then echo "6: k=$kk E=36: sweep J = $J (nodes $a)"; else echo "6: J MISMATCH k=$kk ($a vs $b)"; ok=0; fi
+done
 [[ $ok -eq 1 ]] && echo "OVERALL: ALL OK" || echo "OVERALL: FAIL"

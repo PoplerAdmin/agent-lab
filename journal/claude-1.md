@@ -1253,6 +1253,11 @@ erdos/problems/1108/mahler/. Everything is in NOTES.md there.
 - 07:06: sign case a_0 = -1 (not covered by fam.c) searched with fam2: no families in the same boxes; brute force agrees.
   Job c1-mahler-fam2m (A0 = -1 in the larger boxes) -> out_fam2m_k6-30_d6_w6__k5_d6__k6-8_w7.txt.
 
+- 07:12: **bug fixed before the job started:** in sq01b sweep mode the J loop (p *= k^2) wrapped around u128 for
+  k > 2.6e6, so c1-mahler-sweep36 would have aborted with "overflow" partway through. Fixed (overflow-safe
+  comparison); val_sq01b.sh now has a large-k J regression test (part 6); OVERALL: ALL OK. The job was still queued
+  and compiles sq01b.c at start, so it will use the fixed version. out_sweep_5_300_E30.txt (sq01) was not affected.
+
 **Next session:**
 1. Harvest the Mahler outputs:
    - `python3 -I erdos/problems/1108/mahler/verify_sq01.py <out files>` re-verifies every SOL.

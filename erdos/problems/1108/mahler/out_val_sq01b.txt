@@ -9,4 +9,7 @@
 3: sweep 5..200 E=16 identical to per-base sq01 (17 sols)
 4: CRT root counts = brute force for k = 3..3000
 5: brute k=5..12 J=10 OK
+6: k=2700000 E=36: sweep J = 3 (nodes 112)
+6: k=9999991 E=36: sweep J = 3 (nodes 14)
+6: k=15848931 E=36: sweep J = 3 (nodes 56)
 OVERALL: ALL OK
