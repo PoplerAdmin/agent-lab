@@ -230,3 +230,14 @@ out_fmitm1108_main.txt, then q = 2 levels 31..130 -> out_fmitm1108_sq.txt; 4 h c
   with b) plus a mixed part sum_{j in lo} W_{b,r}[j], W_{b,r}[j] = sum_{k in r} 6 T_{bjk}. That part is linear in lo, so
   one more subset-sum recursion per hi row gives 2 adds per entry. Validate with TESTM, CHECKLIST against a direct
   triple loop, and a negative control that flips the cubic sign.
+- **05:10 result (corrects the estimate above): fmitm1108e.c implements the third-order version, but it gains only ~10%
+  at N = 109.** Validated: val_fmitm1108e.sh -> out_val_fmitm1108e.txt, all sections OK. It covers TESTM q = 2, 3, 4, 5, 7
+  on 187 levels (0 violations; there J sits well past the old E3 limit, so the cubic terms matter), and negative controls
+  (cubic signs flipped; cubic terms dropped) that FAIL TESTM. CHECKLIST checks the O(1) builder against a direct
+  triple-loop reference on 43 levels.
+  - At N = 109 the planner moves J only from 93 to 94 (est. 426 s vs d's 469 s per level, interactive). The binding
+    term is then the quadratic cross term X2 = 2|c2| (K+mA)! J!, not the remainder: log2 X2 = -37.8, -31.3, -24.7,
+    -18.1, -11.5 for J = 93..97 at K+mA = 75. Its slack adds 2^m X2 candidates per top part.
+  - Shrinking mA to compensate needs mB > 22, beyond the list-size limit (forced K=59, J=96/97 runs were far slower).
+    The "~2.8x" above ignored X2. e is EXPERIMENTAL and not used by any job; d stays the production engine.
+  - Handling X2 exactly would need a bilinear (non-separable) term inside the meet in the middle; no cheap route seen.

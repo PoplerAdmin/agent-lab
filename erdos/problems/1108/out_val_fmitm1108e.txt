@@ -1,0 +1,28 @@
+# 2026-12-25T04:53:38+00:00 fmitm1108e.c sha256 eda777af2d3571de
+q=2 N=20..52 rc=0 levels=33 violations=0 windows_with_power=7040 unbalanced_levels=32 hits=0
+OVERALL: ALL OK
+# 2026-12-25T04:54:05+00:00 fmitm1108e.c sha256 eda777af2d3571de
+q=3 N=30..68 rc=0 levels=39 violations=0 windows_with_power=4365 unbalanced_levels=37 hits=0
+OVERALL: ALL OK
+# 2026-12-25T04:54:17+00:00 fmitm1108e.c sha256 eda777af2d3571de
+q=4 N=40..80 rc=0 levels=41 violations=0 windows_with_power=1626 unbalanced_levels=38 hits=0
+OVERALL: ALL OK
+# 2026-12-25T04:54:20+00:00 fmitm1108e.c sha256 eda777af2d3571de
+q=5 N=50..88 rc=0 levels=39 violations=0 windows_with_power=702 unbalanced_levels=34 hits=0
+OVERALL: ALL OK
+# 2026-12-25T04:54:22+00:00 fmitm1108e.c sha256 eda777af2d3571de
+q=7 N=60..94 rc=0 levels=35 violations=0 windows_with_power=109 unbalanced_levels=26 hits=0
+OVERALL: ALL OK
+# 2026-12-25T04:54:23+00:00 fmitm1108e.c sha256 eda777af2d3571de
+negc q=2 rc=5 violations=1 (expected: rc=5, a violation)
+negc q=3 rc=5 violations=1 (expected: rc=5, a violation)
+negd q=2 rc=5 violations=1 (expected: rc=5, a violation)
+negd q=3 rc=5 violations=1 (expected: rc=5, a violation)
+OVERALL: ALL OK
+# 2026-12-25T04:54:26+00:00 fmitm1108e.c sha256 eda777af2d3571de
+CHECKLIST q=2 N=31..52 rc=0 levels_ok=22 mismatches=0
+CHECKLIST q=3 N=50..70 rc=0 levels_ok=21 mismatches=0
+OVERALL: ALL OK
+# 2026-12-25T04:54:28+00:00 fmitm1108e.c sha256 eda777af2d3571de
+q=2 levels 20..60 hits=0
+OVERALL: ALL OK
