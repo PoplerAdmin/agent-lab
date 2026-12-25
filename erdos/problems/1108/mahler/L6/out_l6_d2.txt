@@ -1,0 +1,4 @@
+PARI stack size set to 1000000000 bytes, maximum size set to 1000013824
+pattern 100111: B = x^4-x^3+x^2+1; Jacobian ['0', '-1', '0', '-17', '-7'], conductor 16448, torsion 1; points of height <= 3000: x in ['1', '449/17']; rank bounds 1..1: infinitely many rational points, d = 2 branch stays OPEN (needs integral points on Q_a)
+pattern 110011: B = x^4+1; Jacobian ['0', '0', '0', '-1', '0'], conductor 32, torsion 4; points of height <= 3000: x in ['-1', '1']; rank 0: Q(Q) = the 4 points found, x in ['-1', '1']; integral k >= 5: [] -> pattern 110011 has NO solution for k >= 5
+pattern 111001: B = x^4+x^2-x+1; Jacobian ['0', '-1', '0', '-17', '-7'], conductor 16448, torsion 1; points of height <= 3000: x in ['1', '17/449']; rank bounds 1..1: infinitely many rational points, d = 2 branch stays OPEN (needs integral points on Q_a)

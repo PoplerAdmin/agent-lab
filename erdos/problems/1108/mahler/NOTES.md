@@ -215,8 +215,11 @@ points of height <= 1000).
     squares). **The d = 2 branch (k + 1 = 2a^2, B(k) = 2b^2) is OPEN**: the genus-1 quartic 2b^2 = B(x) has the rational
     point x = 1, but integral points on quartic models are not implemented, and the genus-2 quotient z^2 = A q(A) (A = a^2)
     has two rational Weierstrass points (cp_descent.py needs irreducible F).
-  Status of L = 6 (k >= 5): **8 of 16 patterns have no solution** (101001, 101111, 111011 conditional on the descent;
-  100001, 100011, 110001, 101101, 111111 unconditional given Sage/mwrank). 3 patterns are open only on the d = 2 branch, and 5
+  - d = 2 branches (L6/l6_d2.py -> out_l6_d2.txt): the quartic v^2 = 2B(x) has the point (1, 2), so it is its own Jacobian.
+    **110011**: Jacobian y^2 = x^3 - x (conductor 32), ellrank proves rank 0, torsion 4, and exactly 4 points (+-1, +-2) are found.
+    So no k >= 5 (this is the classical x^4 + 1 = 2z^2). 100111 and 111001 share a rank-1 Jacobian (conductor 16448): still open.
+  Status of L = 6 (k >= 5): **9 of 16 patterns have no solution** (101001, 101111, 111011 conditional on the descent;
+  100001, 100011, 110001, 101101, 111111, 110011 unconditional given Sage/mwrank and PARI ellrank). 2 patterns are open only on the d = 2 branch, and 5
   (dim Sel^2 = 2: 100101, 101011, 110101, 110111, 111101) are open. 111101 has the known solution k = 12 (521^2).
 - The rank-2 patterns (incl. 111101, which has the solution k = 12, 521^2) need other methods.
 
