@@ -1,0 +1,2 @@
+# BSUM L=21 KB=1048576 kmin=524288 part 0/1 pairs 274877906944 survivors 4509
+BRUTE L=21 k in [524288, 1048576) part 0/1: survivors 4509; solutions k=2: 0, k=3: 0, k=4: 0, 5<=k<KB: 0; max Runge k0h over these patterns: 773824 (covered by KB; with KMIN > 2 only the union of the k ranges counts)

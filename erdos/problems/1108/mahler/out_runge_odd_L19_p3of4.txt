@@ -1,0 +1,5 @@
+# runge_odd.py L=19..19 part 3/4
+SOL 19 3 1111101110010100111 24073
+SOL 19 3 1011010010101011111 21130
+SOL 19 3 1110111010101111111 23803
+L=19 part 3/4: patterns 32768, k0 max 127856, mean 11432.28, direct checks 374547494; solutions k=2: 0 (not listed), k=3: 3, k=4: 0, k>=5: 0

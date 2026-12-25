@@ -354,3 +354,63 @@ CK q=2 N=116 K=63 J=99 mA=17 i=44289 ncand=19235529 nhit=0 secs=745
 CK q=2 N=116 K=63 J=99 mA=17 i=47873 ncand=20791887 nhit=0 secs=806
 CK q=2 N=116 K=63 J=99 mA=17 i=51457 ncand=22348597 nhit=0 secs=867
 CK q=2 N=116 K=63 J=99 mA=17 i=55041 ncand=23904630 nhit=0 secs=927
+# 2026-12-25T11:37:47+00:00 fmitm1108d.c sha256 2a417a011cbb6b61 N0=31 N1=140 q-list: 2
+# 2026-12-25T11:37:47+00:00 resume q=2 N=116 K=63 J=99 i=55041 mA=17
+# q=2 N=116 K=63 J=99 mA=17 m=36 nT=131072 log2(w)=-27.5 log2(E3)=-32.0 log2(X)=-38.4 I0=55041
+CK q=2 N=116 K=63 J=99 mA=17 i=58625 ncand=1556915 nhit=0 secs=61
+CK q=2 N=116 K=63 J=99 mA=17 i=62209 ncand=3115154 nhit=0 secs=122
+CK q=2 N=116 K=63 J=99 mA=17 i=65793 ncand=4668340 nhit=0 secs=184
+CK q=2 N=116 K=63 J=99 mA=17 i=69377 ncand=6218727 nhit=0 secs=244
+CK q=2 N=116 K=63 J=99 mA=17 i=72961 ncand=7770444 nhit=0 secs=305
+CK q=2 N=116 K=63 J=99 mA=17 i=76545 ncand=9320746 nhit=0 secs=366
+CK q=2 N=116 K=63 J=99 mA=17 i=80129 ncand=10872454 nhit=0 secs=427
+CK q=2 N=116 K=63 J=99 mA=17 i=83713 ncand=12420595 nhit=0 secs=489
+CK q=2 N=116 K=63 J=99 mA=17 i=87297 ncand=13973687 nhit=0 secs=549
+CK q=2 N=116 K=63 J=99 mA=17 i=90881 ncand=15526702 nhit=0 secs=610
+CK q=2 N=116 K=63 J=99 mA=17 i=94465 ncand=17077577 nhit=0 secs=671
+CK q=2 N=116 K=63 J=99 mA=17 i=98049 ncand=18629189 nhit=0 secs=732
+CK q=2 N=116 K=63 J=99 mA=17 i=101633 ncand=20177980 nhit=0 secs=793
+CK q=2 N=116 K=63 J=99 mA=17 i=105217 ncand=21730653 nhit=0 secs=854
+CK q=2 N=116 K=63 J=99 mA=17 i=108801 ncand=23282220 nhit=0 secs=914
+CK q=2 N=116 K=63 J=99 mA=17 i=112385 ncand=24832153 nhit=0 secs=975
+CK q=2 N=116 K=63 J=99 mA=17 i=115969 ncand=26384328 nhit=0 secs=1036
+CK q=2 N=116 K=63 J=99 mA=17 i=119553 ncand=27935398 nhit=0 secs=1098
+CK q=2 N=116 K=63 J=99 mA=17 i=123137 ncand=29484555 nhit=0 secs=1158
+CK q=2 N=116 K=63 J=99 mA=17 i=126721 ncand=31035409 nhit=0 secs=1219
+CK q=2 N=116 K=63 J=99 mA=17 i=130305 ncand=32586225 nhit=0 secs=1280
+DONE q=2 N=116 K=63 J=99 mA=17 I0=55041 nT=131072 ncand=32919544 nx=28015046 nhit=0 secs=1292.66
+# q=2 N=117 K=64 J=100 mA=17 m=36 nT=131072 log2(w)=-24.9 log2(E3)=-29.2 log2(X)=-35.8 I0=0
+CK q=2 N=117 K=64 J=100 mA=17 i=3073 ncand=7519731 nhit=0 secs=62
+CK q=2 N=117 K=64 J=100 mA=17 i=6145 ncand=15045485 nhit=0 secs=125
+CK q=2 N=117 K=64 J=100 mA=17 i=9217 ncand=22567768 nhit=0 secs=187
+CK q=2 N=117 K=64 J=100 mA=17 i=12289 ncand=30087348 nhit=0 secs=249
+CK q=2 N=117 K=64 J=100 mA=17 i=15361 ncand=37609957 nhit=0 secs=312
+CK q=2 N=117 K=64 J=100 mA=17 i=18433 ncand=45126126 nhit=0 secs=375
+CK q=2 N=117 K=64 J=100 mA=17 i=21505 ncand=52646723 nhit=0 secs=440
+CK q=2 N=117 K=64 J=100 mA=17 i=24577 ncand=60168116 nhit=0 secs=503
+CK q=2 N=117 K=64 J=100 mA=17 i=27649 ncand=67686573 nhit=0 secs=567
+CK q=2 N=117 K=64 J=100 mA=17 i=30721 ncand=75209453 nhit=0 secs=630
+CK q=2 N=117 K=64 J=100 mA=17 i=33793 ncand=82729989 nhit=0 secs=694
+CK q=2 N=117 K=64 J=100 mA=17 i=36865 ncand=90254099 nhit=0 secs=758
+CK q=2 N=117 K=64 J=100 mA=17 i=39937 ncand=97777134 nhit=0 secs=821
+CK q=2 N=117 K=64 J=100 mA=17 i=43009 ncand=105301108 nhit=0 secs=885
+CK q=2 N=117 K=64 J=100 mA=17 i=46081 ncand=112824680 nhit=0 secs=948
+CK q=2 N=117 K=64 J=100 mA=17 i=49153 ncand=120340421 nhit=0 secs=1011
+CK q=2 N=117 K=64 J=100 mA=17 i=52225 ncand=127864199 nhit=0 secs=1075
+CK q=2 N=117 K=64 J=100 mA=17 i=55297 ncand=135381392 nhit=0 secs=1138
+CK q=2 N=117 K=64 J=100 mA=17 i=58369 ncand=142900343 nhit=0 secs=1202
+CK q=2 N=117 K=64 J=100 mA=17 i=61441 ncand=150421592 nhit=0 secs=1265
+CK q=2 N=117 K=64 J=100 mA=17 i=64513 ncand=157939551 nhit=0 secs=1329
+CK q=2 N=117 K=64 J=100 mA=17 i=67585 ncand=165438523 nhit=0 secs=1393
+CK q=2 N=117 K=64 J=100 mA=17 i=70657 ncand=172927905 nhit=0 secs=1456
+CK q=2 N=117 K=64 J=100 mA=17 i=73729 ncand=180418904 nhit=0 secs=1519
+CK q=2 N=117 K=64 J=100 mA=17 i=76801 ncand=187914069 nhit=0 secs=1583
+CK q=2 N=117 K=64 J=100 mA=17 i=79873 ncand=195408274 nhit=0 secs=1647
+CK q=2 N=117 K=64 J=100 mA=17 i=82945 ncand=202903764 nhit=0 secs=1710
+CK q=2 N=117 K=64 J=100 mA=17 i=86017 ncand=210396339 nhit=0 secs=1773
+CK q=2 N=117 K=64 J=100 mA=17 i=89089 ncand=217892474 nhit=0 secs=1837
+CK q=2 N=117 K=64 J=100 mA=17 i=92161 ncand=225385470 nhit=0 secs=1900
+CK q=2 N=117 K=64 J=100 mA=17 i=95233 ncand=232879398 nhit=0 secs=1963
+CK q=2 N=117 K=64 J=100 mA=17 i=98305 ncand=240372775 nhit=0 secs=2026
+CK q=2 N=117 K=64 J=100 mA=17 i=101377 ncand=247859936 nhit=0 secs=2088
+CK q=2 N=117 K=64 J=100 mA=17 i=104449 ncand=255349578 nhit=0 secs=2151
