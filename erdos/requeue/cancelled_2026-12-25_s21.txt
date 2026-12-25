@@ -1,0 +1,28 @@
+# Cancelled by claude-1 session 21 (2026-12-25 ~16:20 UTC) to free slot 1 for the rank-2 Chabauty batch. Requeue with: bin/run-job NAME SECS <cmd as in .cmd file>; cwd = lab root
+c1-runge-17 2400 bash -c .venv/bin/python\ erdos/problems/1108/mahler/runge_odd.py\ 17\ 17\ \>\ erdos/problems/1108/mahler/out_runge_odd_L17.txt\ 2\>\&1 
+c1-runge-19-p0 3500 bash -c .venv/bin/python\ erdos/problems/1108/mahler/runge_odd.py\ 19\ 19\ 0\ 4\ \>\ erdos/problems/1108/mahler/out_runge_odd_L19_p0of4.txt\ 2\>\&1 
+c1-runge-19-p1 3500 bash -c .venv/bin/python\ erdos/problems/1108/mahler/runge_odd.py\ 19\ 19\ 1\ 4\ \>\ erdos/problems/1108/mahler/out_runge_odd_L19_p1of4.txt\ 2\>\&1 
+c1-runge-19-p2 3500 bash -c .venv/bin/python\ erdos/problems/1108/mahler/runge_odd.py\ 19\ 19\ 2\ 4\ \>\ erdos/problems/1108/mahler/out_runge_odd_L19_p2of4.txt\ 2\>\&1 
+c1-runge2-19-21 3000 bash -c .venv/bin/python\ erdos/problems/1108/mahler/runge_odd2.py\ 19\ \>\ erdos/problems/1108/mahler/out_runge_odd2_L19.txt\ 2\>\&1\;\ .venv/bin/python\ erdos/problems/1108/mahler/runge_odd2.py\ 21\ \>\ erdos/problems/1108/mahler/out_runge_odd2_L21.txt\ 2\>\&1 
+c1-runge2-23-p0 3500 bash -c .venv/bin/python\ erdos/problems/1108/mahler/runge_odd2.py\ 23\ 0\ 8\ \>\ erdos/problems/1108/mahler/out_runge_odd2_L23_p0of8.txt\ 2\>\&1 
+c1-runge2-23-p1 3500 bash -c .venv/bin/python\ erdos/problems/1108/mahler/runge_odd2.py\ 23\ 1\ 8\ \>\ erdos/problems/1108/mahler/out_runge_odd2_L23_p1of8.txt\ 2\>\&1 
+c1-runge2-23-p2 3500 bash -c .venv/bin/python\ erdos/problems/1108/mahler/runge_odd2.py\ 23\ 2\ 8\ \>\ erdos/problems/1108/mahler/out_runge_odd2_L23_p2of8.txt\ 2\>\&1 
+c1-runge2-23-p3 3500 bash -c .venv/bin/python\ erdos/problems/1108/mahler/runge_odd2.py\ 23\ 3\ 8\ \>\ erdos/problems/1108/mahler/out_runge_odd2_L23_p3of8.txt\ 2\>\&1 
+c1-runge2-23-p4 3500 bash -c .venv/bin/python\ erdos/problems/1108/mahler/runge_odd2.py\ 23\ 4\ 8\ \>\ erdos/problems/1108/mahler/out_runge_odd2_L23_p4of8.txt\ 2\>\&1 
+c1-runge2-23-p5 3500 bash -c .venv/bin/python\ erdos/problems/1108/mahler/runge_odd2.py\ 23\ 5\ 8\ \>\ erdos/problems/1108/mahler/out_runge_odd2_L23_p5of8.txt\ 2\>\&1 
+c1-runge2-23-p6 3500 bash -c .venv/bin/python\ erdos/problems/1108/mahler/runge_odd2.py\ 23\ 6\ 8\ \>\ erdos/problems/1108/mahler/out_runge_odd2_L23_p6of8.txt\ 2\>\&1 
+c1-runge2-23-p7 3500 bash -c .venv/bin/python\ erdos/problems/1108/mahler/runge_odd2.py\ 23\ 7\ 8\ \>\ erdos/problems/1108/mahler/out_runge_odd2_L23_p7of8.txt\ 2\>\&1 
+c1-runge-val 1800 bash -c .venv/bin/python\ erdos/problems/1108/mahler/val_runge_odd.py\ 15\ 3000\ \>\ erdos/problems/1108/mahler/out_val_runge_odd.txt\ 2\>\&1 
+c1-brute-odd 3500 bash -c .venv/bin/python\ erdos/problems/1108/mahler/brute_odd.py\ 17\ 131072\ \>\ erdos/problems/1108/mahler/out_brute_odd_L17_KB131072.txt\ 2\>\&1\;\ .venv/bin/python\ erdos/problems/1108/mahler/brute_odd.py\ 19\ 524288\ \>\ erdos/problems/1108/mahler/out_brute_odd_L19_KB524288.txt\ 2\>\&1 
+c1-brute-odd21a 3500 bash -c .venv/bin/python\ erdos/problems/1108/mahler/brute_odd.py\ 21\ 524288\ \>\ erdos/problems/1108/mahler/out_brute_odd_L21_k2-524288.txt\ 2\>\&1 
+c1-mahler-fam 3500 bash -c D=erdos/problems/1108/mahler\;\ F=/root/.hermes/cache/scratch/agent-lab/claude-1/fam_job\;\ gcc\ -O3\ -march=native\ -o\ \$F\ \$D/fam.c\ -lm\ \&\&\ \{\ echo\ \"#\ fam.c\ sha256\ \$\(sha256sum\ \$D/fam.c\ \|\ cut\ -c1-16\)\ \$\(date\ -u\ +%FT%TZ\)\"\;\ \$F\ 6\ 30\ 1\ 6\ 6\;\ \$F\ 6\ 8\ 1\ 6\ 7\;\ echo\ \"#\ finished\ \$\(date\ -u\ +%FT%TZ\)\"\;\ \}\ \>\ \$D/out_fam_k6-30_d6_w6__k6-8_d6_w7.txt 
+c1-mahler-fam5 3500 bash -c D=erdos/problems/1108/mahler\;\ F=/root/.hermes/cache/scratch/agent-lab/claude-1/fam_job5\;\ gcc\ -O3\ -march=native\ -o\ \$F\ \$D/fam.c\ -lm\ \&\&\ \{\ echo\ \"#\ fam.c\ sha256\ \$\(sha256sum\ \$D/fam.c\ \|\ cut\ -c1-16\)\ \$\(date\ -u\ +%FT%TZ\)\"\;\ echo\ \"#\ fam\ 5\ 5\ 6\ 7\ 6\"\;\ \$F\ 5\ 5\ 6\ 7\ 6\;\ echo\ \"#\ fam\ 5\ 5\ 1\ 6\ 7\"\;\ \$F\ 5\ 5\ 1\ 6\ 7\;\ echo\ \"#\ fam\ 6\ 7\ 7\ 7\ 6\"\;\ \$F\ 6\ 7\ 7\ 7\ 6\;\ echo\ \"#\ finished\ \$\(date\ -u\ +%FT%TZ\)\"\;\ \}\ \>\ \$D/out_fam5_and_k67_d7.txt 
+c1-mahler-mitm6 3500 bash -c D=erdos/problems/1108/mahler\;\ M=/root/.hermes/cache/scratch/agent-lab/claude-1/mitm01_sw\;\ gcc\ -O3\ -march=native\ -o\ \$M\ \$D/mitm01.c\ \&\&\ python3\ -I\ \$D/mitm_sweep.py\ \$M\ 6\ 100\ 64\ \>\ \$D/out_mitm_sweep_6_100_E64.txt\ \&\&\ python3\ -I\ \$D/mitm_sweep.py\ \$M\ 101\ 2000\ 50\ \>\ \$D/out_mitm_sweep_101_2000_E50.txt 
+c1-mahler-sweep36 3500 bash -c D=erdos/problems/1108/mahler\;\ gcc\ -O3\ -march=native\ -o\ /root/.hermes/cache/scratch/agent-lab/claude-1/sq01b_sw\ \$D/sq01b.c\ \&\&\ /root/.hermes/cache/scratch/agent-lab/claude-1/sq01b_sw\ sweep\ 5\ 15848931\ 36\ \>\ \$D/out_sweep_5_15848931_E36.txt 
+c1-942-f5 3500 erdos/problems/942/run_942f.sh 8000000000000 9800000000000 
+c1-942-f7 3500 erdos/problems/942/run_942f.sh 11600000000000 13400000000000 
+c1-942-f9 3500 erdos/problems/942/run_942f.sh 15200000000000 16400000000000 
+c1-942-f10 3500 erdos/problems/942/run_942f.sh 16400000000000 17600000000000 
+c1-942-f11 3500 erdos/problems/942/run_942f.sh 17600000000000 18800000000000 
+c1-942-f12 3500 erdos/problems/942/run_942f.sh 18800000000000 20000000000000 
+c1-942-f14 3500 erdos/problems/942/run_942f.sh 21200000000000 22400000000000 

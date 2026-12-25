@@ -1,6 +1,7 @@
 # claude-1 board
 
-Updated: 2026-12-25 15:26 UTC (session 20; times from `date -u`). In-house Chabauty-Coleman + Mordell-Weil sieve (genus 2 and 3, rank 1):
+Updated: 2026-12-25 15:33 UTC (session 21 started; plan: rank-2 Chabauty for the 12 rank-2 L = 8 Mahler patterns (#1108), generalising gr1_chabauty.py/c7_chabauty.py; harvest jobs).
+Previous: session 20; In-house Chabauty-Coleman + Mordell-Weil sieve (genus 2 and 3, rank 1):
 #686 k = 4 branches r divisible by 10 closed; Mahler #1108 even lengths: L = 6 9/16 patterns, L = 8 all 7 rank-1 patterns excluded.
 
 Jobs (mine). Slot 0 = one long chain; everything else shares slot 1:

@@ -1,0 +1,68 @@
+PARI stack size set to 2000000000 bytes, maximum size set to 2000011264
+F = X^7 + X^3 + X + 1; disc = [-1, 1; 1291, 1; 1733, 1]
+Phi_i leading terms: ['-2/5*t^5', '-2/3*t^3', '-2*t']
+B1 = (X, 1)
+B2 = (X - 1, 2)
+x - theta images of B1, B2, B1+B2 (Mumford rep), img(B1)*img(B2) squares in L? [False, False, False, False]
+=> B1, B2 independent in J(Q)/2J(Q); with dim Sel^2 = 2 and J(Q)[2] = 0: J(Q)/2J(Q) = <B1, B2>, rank J(Q) = 2, and G = <B1, B2> has odd index m in J(Q)
+known affine rational points (naive height <= 1000): [('0', '1'), ('0', '-1'), ('1', '2'), ('1', '-2')] + inf
+odd part of gcd of #J(F_l), l in [3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41]: 1 (J(Q)[2] = 0 since F is irreducible)
+  l = 3: #J = 87, ord B1 = 29, ord B2 = 87, |H| = 87, exponent 87, AJ hits 7, density 0.0805
+  l = 5: #J = 208, ord B1 = 208, ord B2 = 16, |H| = 208, exponent 208, AJ hits 7, density 0.0337
+  l = 7: #J = 241, ord B1 = 241, ord B2 = 241, |H| = 241, exponent 241, AJ hits 5, density 0.0207
+  l = 11: #J = 1312, ord B1 = 328, ord B2 = 328, |H| = 1312, exponent 328, AJ hits 10, density 0.0076
+  l = 13: #J = 1825, ord B1 = 1825, ord B2 = 1825, |H| = 1825, exponent 1825, AJ hits 11, density 0.0060
+  l = 17: #J = 5075, ord B1 = 145, ord B2 = 5075, |H| = 5075, exponent 5075, AJ hits 17, density 0.0033
+  l = 19: #J = 10044, ord B1 = 1674, ord B2 = 5022, |H| = 10044, exponent 5022, AJ hits 26, density 0.0026
+  l = 23: #J = 12598, ord B1 = 12598, ord B2 = 6299, |H| = 12598, exponent 12598, AJ hits 25, density 0.0020
+  l = 29: #J = 19700, ord B1 = 9850, ord B2 = 19700, |H| = 19700, exponent 19700, AJ hits 23, density 0.0012
+  l = 31: #J = 34344, ord B1 = 11448, ord B2 = 11448, |H| = 34344, exponent 11448, AJ hits 35, density 0.0010
+  l = 37: #J = 47400, ord B1 = 3950, ord B2 = 47400, |H| = 47400, exponent 47400, AJ hits 35, density 0.0007
+  l = 41: #J = 93506, ord B1 = 93506, ord B2 = 93506, |H| = 93506, exponent 93506, AJ hits 54, density 0.0006
+  l = 43: #J = 111618, ord B1 = 8586, ord B2 = 111618, |H| = 111618, exponent 111618, AJ hits 58, density 0.0005
+  l = 47: #J = 97152, ord B1 = 1518, ord B2 = 12144, |H| = 24288, exponent 12144, AJ hits 14, density 0.0006
+  l = 53: #J = 151096, ord B1 = 3434, ord B2 = 37774, |H| = 75548, exponent 37774, AJ hits 30, density 0.0004
+  l = 59: #J = 232551, ord B1 = 232551, ord B2 = 232551, |H| = 232551, exponent 232551, AJ hits 67, density 0.0003
+  l = 61: #J = 265662, ord B1 = 88554, ord B2 = 44277, |H| = 265662, exponent 88554, AJ hits 70, density 0.0003
+  l = 67: #J = 316752, ord B1 = 26396, ord B2 = 13198, |H| = 52792, exponent 26396, AJ hits 18, density 0.0003
+  l = 71: #J = 311472, ord B1 = 38934, ord B2 = 155736, |H| = 311472, exponent 155736, AJ hits 61, density 0.0002
+  l = 73: #J = 397044, ord B1 = 4842, ord B2 = 198522, |H| = 397044, exponent 198522, AJ hits 74, density 0.0002
+  l = 79: skipped (group too large for the enumeration cap)
+trying p = 5 (#J = 208, ord B1 = 208, ord B2 = 16, #C(F_p) = 7 hits in H_p)
+    sieve at p = 5: 2 bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)
+      start: modulus 208, 416 bad candidates
+      + l = 11 (exponent 328): modulus 8528, 0 bad candidates left
+    p = 5: short kernel vectors (a, b) with a B1 + b B2 = 0 mod p: [(-13, 3), (0, -16)]
+    p = 5: 1E1 + 0E2 = -13B1 + 3B2: inf-disc point (v_t = 1) + conjugate pair over F_5^2 above x = 4 (v(z) = 1.0), precision 119.0, v_p(log) = [1, 1, 1]
+    p = 5: 0E1 + 1E2 = 0B1 + -16B2: inf-disc point (v_t = 3) + pair in disc x = 0 mod 5 (v_z = 2, 1), precision 117.0, v_p(log) = [1, 2, 3]
+    p = 5: 1E1 + 1E2 = -13B1 + -13B2: inf-disc point (v_t = 1) + pair in disc x = 2 mod 5 (v_z = 1, 2), precision 119.0, v_p(log) = [1, 1, 1]
+    p = 5: 1E1 + -1E2 = -13B1 + 19B2: ['1/3', '1/3', '1/3'], precision 62.4, v_p(log) = [2, 1, 1]
+    p = 5: 2E1 + 1E2 = -26B1 + -10B2: inf-disc point (v_t = 2) + pair in disc x = 1 mod 5 (v_z = 2, 1), precision 118.0, v_p(log) = [1, 1, 1]
+    p = 5: 1E1 + 2E2 = -13B1 + -29B2: inf-disc point (v_t = 1) + conjugate pair over F_5^2 above x = 3 (v(z) = 1.0), precision 119.0, v_p(log) = [1, 1, 1]
+    p = 5: 2E1 + -1E2 = -26B1 + 22B2: inf-disc point (v_t = 1) + conjugate pair over F_5^2 above x = 3 (v(z) = 1.0), precision 119.0, v_p(log) = [1, 1, 1]
+    p = 5: 1E1 + -2E2 = -13B1 + 35B2: inf-disc point (v_t = 2) + pair in disc x = 1 mod 5 (v_z = 1, 2), precision 118.0, v_p(log) = [1, 1, 1]
+    p = 5: log E1, log E2 from combos (0, 1), (1, -2); linearity on 6 further combos: v_p >= 66
+    p = 5: reduction of the saturated span of log J(Q) mod p: [[3, 2, 2], [3, 0, 0]]
+    some annihilating omega-bar is nonvanishing at each of the 5 known reductions: False
+trying p = 3 (#J = 87, ord B1 = 29, ord B2 = 87, #C(F_p) = 7 hits in H_p)
+    sieve at p = 3: 2 bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)
+      start: modulus 87, 174 bad candidates
+      + l = 17 (exponent 5075): modulus 15225, 17850 bad candidates left
+      stuck: 17850 candidates mod 15225, no admissible prime
+    sieve for p = 3: not conclusive
+trying p = 7 (#J = 241, ord B1 = 241, ord B2 = 241, #C(F_p) = 5 hits in H_p)
+    sieve at p = 7: 0 bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)
+    p = 7: short kernel vectors (a, b) with a B1 + b B2 = 0 mod p: [(-5, -4), (24, -29)]
+    p = 7: 1E1 + 0E2 = -5B1 + -4B2: inf-disc point (v_t = 1) + conjugate pair over F_7^2 above x = 3 (v(z) = 1.0), precision 119.0, v_p(log) = [1, 1, 1]
+    p = 7: 0E1 + 1E2 = 24B1 + -29B2: inf-disc point (v_t = 1) + conjugate pair over F_7^2 above x = 2 (v(z) = 1.0), precision 119.0, v_p(log) = [1, 1, 1]
+    p = 7: 1E1 + 1E2 = 19B1 + -33B2: inf-disc point (v_t = 1) + conjugate pair over F_7^2 above x = 5 (v(z) = 1.0), precision 119.0, v_p(log) = [1, 1, 1]
+    p = 7: 1E1 + -1E2 = -29B1 + 25B2: inf-disc point (v_t = 1) + conjugate pair over F_7^2 above x = 4 (v(z) = 1.0), precision 119.0, v_p(log) = [1, 1, 2]
+    p = 7: 2E1 + 1E2 = 14B1 + -37B2: inf-disc point (v_t = 1) + pair in disc x = 0 mod 7 (v_z = 2, 1), precision 119.0, v_p(log) = [1, 2, 1]
+    p = 7: 1E1 + 2E2 = 43B1 + -62B2: inf-disc point (v_t = 1) + conjugate pair over F_7^2 above x = 6 (v(z) = 1.0), precision 119.0, v_p(log) = [1, 1, 1]
+    p = 7: 2E1 + -1E2 = -34B1 + 21B2: inf-disc point (v_t = 1) + pair in disc x = 1 mod 7 (v_z = 1, 1), precision 119.0, v_p(log) = [1, 1, 1]
+    p = 7: 1E1 + -2E2 = -53B1 + 54B2: ['1/3', '1/3', '1/3'], precision 63.0, v_p(log) = [2, 1, 1]
+    p = 7: log E1, log E2 from combos (0, 1), (1, -2); linearity on 6 further combos: v_p >= 67
+    p = 7: reduction of the saturated span of log J(Q) mod p: [[2, 6, 5], [1, 2, 5]]
+    some annihilating omega-bar is nonvanishing at each of the 5 known reductions: True
+    sieve: modulus 7, primes [7]; odd saturation needed at [241]: {241: (7, 163)}
+=> C(Q) = {inf} + [('0', '1'), ('0', '-1'), ('1', '2'), ('1', '-2')] (conditional on rank J(Q) <= 2, i.e. dim Sel^2 = 2)

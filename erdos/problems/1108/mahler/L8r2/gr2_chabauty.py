@@ -1,0 +1,752 @@
+#!/usr/bin/env python3
+"""Rank-2 Chabauty-Coleman + 2-dimensional Mordell-Weil sieve for y^2 = F(X), F monic of odd degree 2g+1 >= 7, irreducible
+over Q (so J(Q)[2] = 0), when dim Sel^2(J/Q) = 2 < g. Generalises ../gr1_chabauty.py (rank 1); the p-adic log machinery
+(log_inf, log_affine_pair, log_conj_pair, log_mixed, Jacobian over Q and F_l) is copied from it verbatim (only argv
+positions changed).
+Inputs: F and two classes B1, B2 as Mumford pairs 'u;v' (u | F - v^2). Steps:
+  1. B1, B2, B1+B2 have non-square x - theta images in L = Q[t]/F => independent in J(Q)/2J(Q); with dim Sel^2 = 2:
+     rank J(Q) = 2 and G = <B1, B2> has odd index m. Odd torsion excluded by gcd #J(F_l).
+  2. For good primes l < 80: H_l = <B1-bar, B2-bar> enumerated (canonical coordinates), and the set of (a, b) with
+     a B1-bar + b B2-bar = [Q - inf], Q in C(F_l).
+  3. If m is prime to #J(F_l) for every used l (checked in step 6), every rational point Q has
+     [Q - inf]-bar = a B1-bar + b B2-bar in all J(F_l) with ONE pair (a, b) in Z^2 (multiply by m^-1 mod the exponents).
+     Sieve: (a, b) whose image at the Chabauty prime p is AJ of a point of C(F_p) that is NOT the reduction of a known
+     rational point are lifted/filtered with the other l until none survive => every rational point reduces mod p to the
+     reduction of a known point.
+  4. Chabauty at p: E1, E2 = LLL-short basis of the lattice of (a, b) with a B1-bar + b B2-bar = 0 in J(F_p) (kernel
+     of reduction, small height); logs of several small combinations c1 E1 + c2 E2 (disc at inf / split pair /
+     conjugate pair / mixed), log E1, log E2 solved from two of them, linearity verified on the others (v_p >= 30). The
+     annihilator of log J(Q) reduces mod p to Vbar^perp, Vbar = reduction of the saturated span of log E1, log E2.
+  5. At each known point's reduction Q-bar (affine, non-Weierstrass, or inf; all distinct mod p) some annihilating
+     omega-bar is nonvanishing iff w(Q-bar) not in Vbar (w = (1, x0, ..., x0^(g-1)) or (0, ..., 0, 1) at inf). Then that
+     disc holds at most one rational point (Strassmann, p >= 3).
+  6. Odd saturation: for every odd prime q | #J(F_l), l used in the sieve: two primes l', l'' with v_q(#J) = 1 whose
+     functionals (a, b) -> (#J/q)(a B1 + b B2) have different kernel lines in F_q^2 => q does not divide m.
+Output: C(Q) = {inf} + known points (PARI hyperellratpoints, height <= 1000), conditional on dim Sel^2 = 2 (certified
+descent run separately: ../L8/l8_scan.py -> erdos/problems/686/cp_descent.py poly mode with bnfcertify).
+Usage: gr2_chabauty.py 'F(X)' 'u1;v1' 'u2;v2' [p1,p2,... [M]]
+"""
+import math
+import sys
+from fractions import Fraction
+import cypari2
+
+pari = cypari2.Pari()
+pari.allocatemem(2 * 10**9)
+FQ = pari(sys.argv[1])
+DEG = int(pari.poldegree(FQ))
+assert DEG % 2 == 1 and DEG >= 5 and pari.pollead(FQ) == 1 and pari.polisirreducible(FQ)
+G = (DEG - 1) // 2
+NMAX = 40000
+X = pari("X")
+PRIMES = [int(x) for x in sys.argv[4].split(",")] if len(sys.argv) > 4 and sys.argv[4] else [l for l in range(3, 60) if pari.isprime(l)]
+M = int(sys.argv[5]) if len(sys.argv) > 5 else 200
+discF = pari.poldisc(FQ)
+print(f"F = {FQ}; disc = {pari.factor(discF)}")
+
+
+def PX(x):
+    """simplify, but keep a t_POL in X (simplify turns constant polynomials into scalars)"""
+    return pari.Pol(pari.simplify(x), "X")
+
+
+class Jac:
+    """Mumford pairs (u, v), deg v < deg u <= G, v^2 = F mod u; Cantor's algorithm; F monic odd degree."""
+
+    def __init__(self, F):
+        self.F = F
+        self.ZERO = (pari.Pol(pari.pollead(F), "X"), pari.Pol(0 * pari.pollead(F), "X"))
+
+    def reduce(self, u, v):
+        F = self.F
+        while pari.poldegree(u) > G:
+            u = PX((F - v * v) / u)
+            v = (-v) % u
+        u = u / pari.pollead(u)
+        if pari.poldegree(u) == 0:
+            return self.ZERO
+        return (u, v % u)
+
+    def add(self, A, B):
+        u1, v1 = A
+        u2, v2 = B
+        r = pari.gcdext(u1, u2)
+        e1, e2, d0 = r[0], r[1], r[2]
+        lc = pari.pollead(d0)
+        e1, e2, d0 = e1 / lc, e2 / lc, d0 / lc
+        r2 = pari.gcdext(d0, v1 + v2)
+        c1, c2, d = r2[0], r2[1], r2[2]
+        lc = pari.pollead(d)
+        c1, c2, d = c1 / lc, c2 / lc, d / lc
+        s1, s2, s3 = c1 * e1, c1 * e2, c2
+        u = PX((u1 * u2) / (d * d))
+        vv = PX((s1 * u1 * v2 + s2 * u2 * v1 + s3 * (v1 * v2 + self.F)) / d) % u
+        out = self.reduce(u, vv)
+        assert PX((out[1] ** 2 - self.F) % out[0]) == 0
+        return out
+
+    def neg(self, D):
+        return (D[0], (-D[1]) % D[0]) if pari.poldegree(D[0]) > 0 else self.ZERO
+
+    def iszero(self, D):
+        return pari.poldegree(D[0]) == 0
+
+    def mul(self, n, D):
+        if n < 0:
+            return self.neg(self.mul(-n, D))
+        R, Q = self.ZERO, D
+        while n:
+            if n & 1:
+                R = self.add(R, Q)
+            n >>= 1
+            if n:
+                Q = self.add(Q, Q)
+        return R
+
+    def key(self, D):
+        return (str(D[0]), str(D[1]))
+
+
+
+
+def jac_mod(l):
+    return Jac(FQ * pari.Mod(1, l))
+
+
+def reduce_mod(Dq, l):
+    return (Dq[0] * pari.Mod(1, l), Dq[1] * pari.Mod(1, l))
+
+
+def nJ(l):
+    return int(pari.subst(pari(f"hyperellcharpoly(Mod(1,{l})*({FQ}))"), "x", 1))
+
+
+def order(J, P, N):
+    """order of P given that N*P = 0"""
+    assert J.iszero(J.mul(N, P))
+    n = N
+    for q in map(int, pari.factor(N)[0]):
+        while n % q == 0 and J.iszero(J.mul(n // q, P)):
+            n //= q
+    return n
+
+
+def curve_points(l):
+    pts = []
+    for x in range(l):
+        fx = int(pari.lift(pari.subst(FQ * pari.Mod(1, l), "X", x)))
+        pts += [(x, y) for y in range(l) if (y * y - fx) % l == 0]
+    return pts
+
+
+def aj_images(l, J):
+    imgs = {J.key(J.ZERO): "inf"}
+    for (x, y) in curve_points(l):
+        imgs[J.key(J.reduce(pari(f"Mod(1,{l})*(X-{x})"), pari.Pol(pari(f"Mod({y},{l})"), "X")))] = (x, y)
+    return imgs
+
+
+
+
+# ---- step 4 machinery: logs in the disc at inf ----
+coef = [int(pari.polcoef(FQ, DEG - i, "X")) for i in range(DEG + 1)]
+pari("Gs = " + " + ".join(f"({coef[i]})*S^{i}" for i in range(DEG + 1)))
+pari(f"ss = t^2 + O(t^{M + 4}); for(k = 1, {M}, ss = t^2 * subst(Gs, S, ss))")
+pari(f"ss2 = t^2 * subst(Gs, S, ss) + O(t^{M + 4}); if(valuation(ss2 - ss, t) < {M + 4}, error(\"s(t) not converged\"))")
+Phis = [pari(f"intformal(-ss^({G - 2 - i}) * t * deriv(ss, t), t)") for i in range(G)]
+MM = M - 4
+cPhi = [[pari.polcoef(Phis[i], m, "t") for m in range(MM + 1)] for i in range(G)]
+print("Phi_i leading terms:", [str(pari.truncate(Phis[i] + pari('O(t^6)'))) for i in range(G)])
+PP = 120
+
+
+def log_inf(Dd, p):
+    u, v = Dd
+    d = int(pari.poldegree(u))
+    if d == 0:
+        return None, "zero"
+    rootv = [Fraction(str(x)) for x in pari.newtonpoly(u, p)]
+    if not all(r < 0 for r in rootv):
+        return None, f"x-valuations {[str(r) for r in rootv]}"
+    tau = pari.Mod(X ** G * pari.lift(pari.Mod(v, u) ** -1), u)
+    cp = pari.charpoly(tau)
+    tv = [Fraction(str(x)) for x in pari.newtonpoly(cp, p)]
+    assert all(x > 0 for x in tv)
+    mu = min(tv)
+    e = [pari(1)] + [pari((-1) ** k * pari.polcoef(cp, d - k)) + pari(f"O({p}^{PP})") for k in range(1, d + 1)]
+    ps = []
+    for m in range(1, MM + 1):
+        val = pari(0)
+        for j in range(1, min(m, d) + 1):
+            val += (-1) ** (j - 1) * (e[j] * ps[m - j - 1] if m - j >= 1 else e[j] * m)
+        ps.append(val)
+    for i in range(G):
+        for m in range(1, MM + 1):
+            c = cPhi[i][m]
+            assert c == 0 or int(pari.valuation(c, p)) >= -int(pari.valuation(m, p)), "unexpected denominator"
+    out = [sum(cPhi[i][m] * ps[m - 1] for m in range(1, MM + 1) if cPhi[i][m] != 0) for i in range(G)]
+    tail = min(float(m * mu) - math.log(m, p) for m in range(MM + 1, 50 * MM))
+    prec = min(int(pari.padicprec(x, p)) for x in out)
+    return (out, min(tail, prec)), [str(x) for x in tv]
+
+
+def log_affine_pair(Dd, p):
+    """log(D) = int_{iota P2}^{P1} omega when D = [P1 + P2 - 2 inf], u splits over Q_p into distinct unit roots and
+    P1, P2 reduce to Q-bar, iota Q-bar (Q-bar affine, non-Weierstrass). Tiny integral on the branch through a p-adic
+    base point Q0 = (x0, Y0) of that disc: x0 = integer lift, Y0 = p-adic sqrt F(x0) = y(P1) mod p. The unknown
+    int_inf^Q0 omega cancels: int_inf^P1 + int_inf^P2 = int_Q0^P1 - int_Q0^(iota P2)."""
+    u, v = Dd
+    if int(pari.poldegree(u)) != 2:
+        return None, "deg u != 2 (split-pair log implemented for two points only)"
+    fac = pari.factorpadic(u, p, PP)
+    if int(pari.matsize(fac)[0]) != 2 or any(int(pari.poldegree(fac[0][j])) != 1 for j in range(2)):
+        return log_conj_pair(Dd, p)
+    pts_ = []
+    for j in range(2):
+        fj = fac[0][j]
+        x = -pari.polcoef(fj, 0) / pari.polcoef(fj, 1)
+        if x != 0 and int(pari.valuation(x, p)) < 0:
+            return None, "a point in the disc at inf"
+        pts_.append((x, pari.subst(v, "X", x)))
+    (x1, y1), (x2, y2) = pts_
+    xr = [int(pari.lift(pari.Mod(pari.truncate(x), p))) for x in (x1, x2)]
+    yr = [int(pari.lift(pari.Mod(pari.truncate(y), p))) for y in (y1, y2)]
+    if xr[0] != xr[1] or (yr[0] + yr[1]) % p != 0 or yr[0] % p == 0:
+        return None, f"reductions {list(zip(xr, yr))} not a non-Weierstrass pair Q, iota Q"
+    x0 = xr[0]
+    F0 = int(pari.subst(FQ, "X", x0))
+    Y0 = pari.sqrt(pari(F0) + pari(f"O({p}^{PP})"))
+    if int(pari.lift(pari.Mod(pari.truncate(Y0), p))) != yr[0]:
+        Y0 = -Y0
+    key = (p, x0)
+    if key not in _affser:
+        sq = pari(f"sqrt(subst({FQ}, X, {x0} + z) / {F0} + O(z^{MM + 2}))")
+        _affser[key] = ([[pari(f"polcoef(intformal(({x0} + z)^{i} / ({sq}), z), {m}, z)") for m in range(MM + 1)]
+                         for i in range(G)], sq)
+    R, sq = _affser[key]
+    z1, z2 = x1 - x0, x2 - x0
+    v1, v2 = int(pari.valuation(z1, p)), int(pari.valuation(z2, p))
+    assert v1 >= 1 and v2 >= 1
+    # branch checks: P1 = (x1, y1) and iota P2 = (x2, -y2) lie on Y = Y0 sqrt(F(x0+z)/F0)
+    assert int(pari.valuation(Y0 * pari.subst(pari.truncate(sq), "z", z1) - y1, p)) >= 40
+    assert int(pari.valuation(Y0 * pari.subst(pari.truncate(sq), "z", z2) + y2, p)) >= 40
+    out = [(evalser(R[i], z1) - evalser(R[i], z2)) / Y0 for i in range(G)]
+    tail = min(m * min(v1, v2) - math.log(m, p) for m in range(MM + 1, 50 * MM))
+    prec = min(int(pari.padicprec(x, p)) for x in out)
+    return (out, min(tail, prec)), f"pair in disc x = {x0} mod {p} (v_z = {v1}, {v2})"
+
+
+_affser = {}
+
+
+def aff_series(p, x0):
+    key = (p, x0)
+    if key not in _affser:
+        F0 = int(pari.subst(FQ, "X", x0))
+        sq = pari(f"sqrt(subst({FQ}, X, {x0} + z) / {F0} + O(z^{MM + 2}))")
+        _affser[key] = ([[pari(f"polcoef(intformal(({x0} + z)^{i} / ({sq}), z), {m}, z)") for m in range(MM + 1)]
+                         for i in range(G)], sq)
+    return _affser[key]
+
+
+def modp(c, p):
+    """residue mod p of a p-integral rational or p-adic number (truncate only p-adics: on a t_FRAC it is the integer part)"""
+    return int(pari.lift(pari.Mod(pari.truncate(c) if str(pari.type(c)) == "t_PADIC" else c, p)))
+
+
+def log_conj_pair(Dd, p):
+    """D = [P1 + P2 - 2 inf] with u irreducible over Q_p, u = (X - x0)^2 mod p, F(x0) a non-square unit mod p:
+    P1, P2 are conjugate over the unramified quadratic extension, P2-bar = iota P1-bar (a point over F_{p^2} above
+    x0 in F_p). log D = int_{iota P2}^{P1} omega = (R(z1) - R(z2)) / Y0 on the branch Y = Y0 sqrt(F(x0+z)/F(x0)) through
+    P1 (both P1 and iota P2 lie on it). With z1 - z2 = w, w^2 = Delta = disc u(x0 + z), and S_m = (z1^m - z2^m)/w
+    (S_0 = 0, S_1 = 1, S_m = -b S_(m-1) - c S_(m-2)): R_i(z1) - R_i(z2) = w sum_m c_im S_m. Arithmetic in
+    Q_p[w]/(w^2 - Delta); the result must lie in Q_p (checked)."""
+    u, v = Dd
+    ub = [modp(pari.polcoef(u, i, "X"), p) for i in range(3)]
+    x0 = None
+    for xx in range(p):
+        if all(int(pari.lift(pari.Mod(pari.polcoef(pari(f"(X-{xx})^2"), i, "X"), p))) == ub[i] for i in range(3)):
+            x0 = xx
+    if x0 is None:
+        return None, "u mod p is not (X - x0)^2 with x0 in F_p"
+    F0 = int(pari.subst(FQ, "X", x0))
+    if F0 % p == 0 or int(pari.kronecker(F0, p)) != -1:
+        return None, f"F(x0) mod p is not a non-square unit (x0 = {x0})"
+    ut = pari.subst(u, "X", pari(f"X + {x0}"))
+    b, c = pari.polcoef(ut, 1, "X"), pari.polcoef(ut, 0, "X")
+    vb, vc = int(pari.valuation(b, p)), int(pari.valuation(c, p))
+    assert vb >= 1 and vc >= 1
+    O = pari(f"O({p}^{PP})")
+    bp, cp = b + O, c + O
+    Delta = bp * bp - 4 * cp
+    W = pari.Mod(pari("w"), pari("w^2") - Delta)
+    z1, z2 = (W - bp) / 2, (-W - bp) / 2
+    R, sq = aff_series(p, x0)
+
+    def ev(coefs, z):
+        acc = pari(0)
+        for m in range(len(coefs) - 1, -1, -1):
+            acc = acc * z + coefs[m]
+        return acc
+    sqc = [pari.polcoef(sq, m, "z") for m in range(MM + 1)]
+    y1 = pari.subst(v, "X", z1 + x0)
+    y2 = pari.subst(v, "X", z2 + x0)
+    Y0 = y1 / ev(sqc, z1)
+    chk = pari.lift(Y0 * ev(sqc, z2) + y2)
+    assert min(int(pari.valuation(pari.polcoef(chk, i, "w"), p)) for i in range(2)) >= 40, "iota P2 not on the branch"
+    chk2 = pari.lift(Y0 * Y0 - F0)
+    assert min(int(pari.valuation(pari.polcoef(chk2, i, "w"), p)) for i in range(2)) >= 40
+    S = [pari(0) + O, pari(1) + O]
+    for m in range(2, MM + 1):
+        S.append(-bp * S[-1] - cp * S[-2])
+    out = []
+    for i in range(G):
+        T = sum(R[i][m] * S[m] for m in range(1, MM + 1) if R[i][m] != 0)
+        val = pari.lift(W * T / Y0)
+        im, re = pari.polcoef(val, 1, "w"), pari.polcoef(val, 0, "w")
+        assert int(pari.valuation(im, p)) >= 40, "log not in Q_p"
+        out.append(re)
+    vz = vc / 2
+    tail = min(m * vz - math.log(m, p) for m in range(MM + 1, 50 * MM))
+    prec = min(int(pari.padicprec(x, p)) for x in out)
+    return (out, min(tail, prec)), f"conjugate pair over F_{p}^2 above x = {x0} (v(z) = {vz})"
+
+
+def evalser(coefs, z):
+    acc = pari(0)
+    for m in range(len(coefs) - 1, 0, -1):
+        acc = (acc + coefs[m]) * z
+    return acc
+
+
+
+
+def log_mixed(Dd, p):
+    """deg u = 3 (genus 3): one point in the disc at inf plus two affine points. On a genus-3 hyperelliptic curve
+    L(3 inf) = <1, x>, so a kernel element of degree 3 reduces to inf + Q-bar + iota Q-bar. Factor u over Q_p (Newton
+    polygon): the root with v_p(x) < 0 contributes Phi(t), t = x^g/y; the quadratic factor u2 of the other two roots, with
+    v2 = v mod u2, is a pair handled by the split-pair / conjugate-pair logs."""
+    u, v = Dd
+    if int(pari.poldegree(u)) != 3:
+        return None, "deg u != 3"
+    fac = pari.factorpadic(u, p, PP)
+    lin_inf, rest = None, pari.Pol(pari(1) + pari(f"O({p}^{PP})"), "X")
+    for j in range(int(pari.matsize(fac)[0])):
+        fj = fac[0][j]
+        for _ in range(int(fac[1][j])):
+            if int(pari.poldegree(fj)) == 1:
+                x = -pari.polcoef(fj, 0) / pari.polcoef(fj, 1)
+                if x != 0 and int(pari.valuation(x, p)) < 0 and lin_inf is None:
+                    lin_inf = x
+                    continue
+            rest = rest * fj
+    if lin_inf is None or int(pari.poldegree(rest)) != 2:
+        return None, "not (one point at inf) + (two affine points)"
+    rest = rest / pari.pollead(rest)
+    y_inf = pari.subst(v, "X", lin_inf)
+    t = lin_inf ** G / y_inf
+    vt = int(pari.valuation(t, p))
+    assert vt >= 1
+    out_inf = [evalser(cPhi[i], t) for i in range(G)]
+    v2 = v % rest
+    res, info = log_affine_pair((rest, v2), p)
+    if res is None:
+        return None, "pair part: " + info
+    out = [out_inf[i] + res[0][i] for i in range(G)]
+    tail = min(m * vt - math.log(m, p) for m in range(MM + 1, 50 * MM))
+    prec = min(int(pari.padicprec(x, p)) for x in out)
+    return (out, min(tail, prec, res[1])), f"inf-disc point (v_t = {vt}) + {info}"
+
+
+# ======================= rank-2 part (new in gr2_chabauty.py) =======================
+import numpy as np
+
+CMAX = 400000  # cap on Jacobian operations per sieve prime
+
+
+def parse_cls(s):
+    us, vs = s.split(";")
+    u = pari.Pol(pari(us), "X")
+    v = pari.Pol(pari(vs), "X")
+    u = u / pari.pollead(u)
+    assert PX((FQ - v * v) % u) == 0, f"u does not divide F - v^2 for {s}"
+    return JQ.reduce(u, v % u)
+
+
+def is_sq_L(elt):
+    return int(pari.matsize(pari(f"nffactor(nfL, y^2 - ({elt}))"))[0]) > 1
+
+
+def ximg(Dd):
+    u = Dd[0]
+    return pari.lift(pari.Mod(pari.subst(u, "X", pari("t")) * (-1) ** int(pari.poldegree(u)), pari.subst(FQ, "X", "t")))
+
+
+pari(f"nfL = nfinit(subst({FQ}, X, t))")
+JQ = Jac(FQ)
+B1 = parse_cls(sys.argv[2])
+B2 = parse_cls(sys.argv[3])
+i1, i2 = ximg(B1), ximg(B2)
+i12 = ximg(JQ.add(B1, B2))
+sq = [is_sq_L(i1), is_sq_L(i2), is_sq_L(i12), is_sq_L(pari.lift(pari.Mod(i1 * i2, pari.subst(FQ, "X", "t"))))]
+print(f"B1 = {B1}\nB2 = {B2}\nx - theta images of B1, B2, B1+B2 (Mumford rep), img(B1)*img(B2) squares in L? {sq}")
+assert not any(sq), "B1, B2 not independent in J(Q)/2J(Q)"
+print("=> B1, B2 independent in J(Q)/2J(Q); with dim Sel^2 = 2 and J(Q)[2] = 0: J(Q)/2J(Q) = <B1, B2>, rank J(Q) = 2,"
+      " and G = <B1, B2> has odd index m in J(Q)")
+rp = pari.hyperellratpoints(FQ, 1000)
+known = [(pari(P[0]), pari(P[1])) for P in rp]
+print("known affine rational points (naive height <= 1000):", [(str(x), str(y)) for x, y in known], "+ inf")
+assert all(y != 0 for x, y in known)
+
+good_l = [l for l in range(3, 400) if pari.isprime(l) and discF % l != 0]
+tors = 0
+for l in good_l[:12]:
+    tors = math.gcd(tors, nJ(l))
+while tors % 2 == 0:
+    tors //= 2
+print(f"odd part of gcd of #J(F_l), l in {good_l[:12]}: {tors} (J(Q)[2] = 0 since F is irreducible)")
+assert tors == 1, "odd torsion not excluded"
+
+
+class GData:
+    pass
+
+
+def group_data(l):
+    """image H_l = <B1-bar, B2-bar> in J(F_l): n1 = ord B1-bar, b0 = order of B2-bar mod <B1-bar>, b0 B2 = a0 B1.
+    canonical coordinates of a B1 + b B2: ((a + (b div b0) a0) mod n1, b mod b0). table[a', b'] = 1 iff that element is
+    AJ(Q) = [Q - inf] for some Q in C(F_l) (inf included)."""
+    J = jac_mod(l)
+    N = nJ(l)
+    B1l = J.reduce(*reduce_mod(B1, l))
+    B2l = J.reduce(*reduce_mod(B2, l))
+    n1 = order(J, B1l, N)
+    n2 = order(J, B2l, N)
+    if n1 > CMAX:
+        return None
+    pts = curve_points(l)
+    d1 = {}
+    P = J.ZERO
+    for a in range(n1):
+        d1[J.key(P)] = a
+        P = J.add(P, B1l)
+    assert J.iszero(P)
+    T = J.ZERO
+    b0 = a0 = None
+    for b in range(1, n2 + 1):
+        T = J.add(T, B2l)
+        if J.key(T) in d1:
+            b0, a0 = b, d1[J.key(T)]
+            break
+        if n1 + b * (len(pts) + 1) > CMAX:
+            return None
+    if n1 + b0 * (len(pts) + 1) > CMAX:
+        return None
+    table = np.zeros((n1, b0), dtype=bool)
+    who = {}
+    nB2 = J.neg(B2l)
+    for Q in ["inf"] + pts:
+        T = J.ZERO if Q == "inf" else J.reduce(pari(f"Mod(1,{l})*(X-{Q[0]})"), pari.Pol(pari(f"Mod({Q[1]},{l})"), "X"))
+        for b in range(b0):
+            k = J.key(T)
+            if k in d1:
+                table[d1[k], b] = True
+                who[(d1[k], b)] = Q
+                break
+            T = J.add(T, nB2)
+    g = GData()
+    g.l, g.N, g.J, g.B1l, g.B2l, g.n1, g.n2, g.b0, g.a0, g.table, g.who = l, N, J, B1l, B2l, n1, n2, b0, a0, table, who
+    g.e = n1 * n2 // math.gcd(n1, n2)
+    g.dens = table.sum() / table.size
+    return g
+
+
+def canon(g, a, b):
+    q = b // g.b0
+    return (a + q * g.a0) % g.n1, b % g.b0
+
+
+SIEVE_L = [l for l in good_l if l < 80]
+data = {}
+for l in SIEVE_L:
+    g = group_data(l)
+    if g is None:
+        print(f"  l = {l}: skipped (group too large for the enumeration cap)")
+        continue
+    data[l] = g
+    print(f"  l = {l}: #J = {g.N}, ord B1 = {g.n1}, ord B2 = {g.n2}, |H| = {g.n1 * g.b0}, exponent {g.e}, "
+          f"AJ hits {int(g.table.sum())}, density {g.dens:.4f}", flush=True)
+SIEVE = sorted(data)
+
+
+def known_keys(p):
+    """canonical coordinates (at p) of AJ(P-bar) for the known points P (inf included); None if two collide mod p or a
+    known point reduces to a Weierstrass point or to inf"""
+    g = data[p]
+    J = g.J
+    tgt = {}
+    keys = {}
+    for Q, xy in [("inf", "inf")] + [(None, P) for P in known]:
+        if Q == "inf":
+            D, red = J.ZERO, "inf"
+        else:
+            x, y = xy
+            if x != 0 and int(pari.valuation(x, p)) < 0:
+                return None, "a known affine point reduces to inf"
+            xb, yb = int(pari.lift(pari.Mod(x, p))), int(pari.lift(pari.Mod(y, p)))
+            if yb == 0:
+                return None, "a known point reduces to a Weierstrass point"
+            D, red = J.reduce(pari(f"Mod(1,{p})*(X-{xb})"), pari.Pol(pari(f"Mod({yb},{p})"), "X")), (xb, yb)
+        k = J.key(D)
+        if k in keys:
+            return None, "two known points collide mod p"
+        keys[k] = red
+    for c, Q in g.who.items():
+        if (Q if Q == "inf" else tuple(Q)) in [r if r == "inf" else tuple(r) for r in keys.values()]:
+            tgt[c] = Q
+    if len(tgt) != len(keys):
+        return None, "a known point's AJ image not found in H_p (inconsistent)"
+    return tgt, "ok"
+
+
+def sieve_for(p, tgt, maxcand=12 * 10**6, maxmod=10**6):
+    """bad candidates: (a, b) mod M whose image at p is AJ of a point of C(F_p) that is NOT the reduction of a known point.
+    Lift to lcm(M, e_l) and filter with the AJ table at l. Success = no bad candidate survives."""
+    g = data[p]
+    bad = [c for c in zip(*np.nonzero(g.table)) if (int(c[0]), int(c[1])) not in tgt]
+    print(f"    sieve at p = {p}: {len(bad)} bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)")
+    if not bad:
+        return p, [p]
+    M_ = g.e
+    A, Bv = [], []
+    for (aa, bb) in bad:
+        for q in range(M_ // g.b0):
+            b = int(bb) + q * g.b0
+            a_base = (int(aa) - q * g.a0) % g.n1
+            for r in range(M_ // g.n1):
+                A.append(a_base + r * g.n1)
+                Bv.append(b)
+    A = np.array(A, dtype=np.int64)
+    Bv = np.array(Bv, dtype=np.int64)
+    ca, cb = canon(g, A, Bv)
+    assert g.table[ca, cb].all()
+    use = [p]
+    tried = set()
+    print(f"      start: modulus {M_}, {len(A)} bad candidates")
+    while len(A) > 0:
+        best = None
+        for l in SIEVE:
+            if l in use or l in tried:
+                continue
+            gl = data[l]
+            new = M_ * gl.e // math.gcd(M_, gl.e)
+            f = new // M_
+            if new > maxmod or len(A) * f * f > maxcand:
+                continue
+            est = len(A) * f * f * gl.dens
+            if best is None or est < best[0]:
+                best = (est, l, new)
+        if best is None:
+            print(f"      stuck: {len(A)} candidates mod {M_}, no admissible prime")
+            return None
+        est, l, new = best
+        gl = data[l]
+        f = new // M_
+        if f > 1:
+            ii, jj = np.meshgrid(np.arange(f), np.arange(f), indexing="ij")
+            A = (A[:, None] + M_ * ii.reshape(1, -1)).reshape(-1)
+            Bv = (Bv[:, None] + M_ * jj.reshape(1, -1)).reshape(-1)
+        ca, cb = canon(gl, A, Bv)
+        keep = gl.table[ca, cb]
+        if f == 1 and keep.all():
+            tried.add(l)  # no progress (information not used); skip it from now on
+            continue
+        A, Bv = A[keep], Bv[keep]
+        M_ = new
+        use.append(l)
+        print(f"      + l = {l} (exponent {gl.e}): modulus {M_}, {len(A)} bad candidates left", flush=True)
+    return M_, use
+
+
+def functional(l, q):
+    """for v_q(#J(F_l)) = 1: kernel of (a, b) -> (N/q)(a B1 + b B2) in J(F_l)[q] = Z/q, as a vector w in F_q^2 (kernel
+    = F_q w), or None if the map is zero (kernel everything)"""
+    J = jac_mod(l)
+    N = nJ(l)
+    if N % q or (N // q) % q == 0:
+        return "skip"
+    g1 = J.mul(N // q, J.reduce(*reduce_mod(B1, l)))
+    g2 = J.mul(N // q, J.reduce(*reduce_mod(B2, l)))
+    z1, z2 = J.iszero(g1), J.iszero(g2)
+    if z1 and z2:
+        return None
+    if z1:
+        return (1, 0)
+    if z2:
+        return (0, 1)
+    T = J.ZERO
+    for c in range(q):
+        if J.key(T) == J.key(g2):
+            return (-c % q, 1)  # g2 = c g1: a + c b = 0 on the kernel, kernel vector (-c, 1)
+        T = J.add(T, g1)
+    raise AssertionError("discrete log failed")
+
+
+def saturated_at(q, lmax=400, qmax=30000):
+    """q does not divide [J(Q) : G] if the kernels of the functionals from two primes l are different lines"""
+    if q > qmax:
+        return None
+    ker = None
+    for l in good_l:
+        if l > lmax:
+            break
+        w = functional(l, q)
+        if w == "skip" or w is None:
+            continue
+        if ker is None:
+            ker = (w, l)
+        elif (w[0] * ker[0][1] - w[1] * ker[0][0]) % q != 0:
+            return (ker[1], l)
+    return None
+
+
+def padic_sat_mod_p(vecs, p):
+    """F_p-reduction of the saturation in Z_p^G of the Q_p-span of vecs (independent)"""
+    vecs = [list(v) for v in vecs]
+    for _ in range(200):
+        red = []
+        for v in vecs:
+            mv = min(int(pari.valuation(x, p)) for x in v)
+            red.append([x / pari(p) ** mv for x in v])
+        vecs = red
+        Mb = pari.matrix(len(vecs), G, [modp(x, p) for v in vecs for x in v]) * pari.Mod(1, p)
+        if int(pari.matrank(Mb)) == len(vecs):
+            return [[modp(x, p) for x in v] for v in vecs]
+        ker = pari.matker(pari.mattranspose(Mb))  # combination of rows that vanishes mod p
+        c = [int(pari.lift(ker[i, 0])) for i in range(len(vecs))]
+        j = max(i for i in range(len(vecs)) if c[i] % p)
+        cj_inv = pow(c[j], -1, p)
+        newv = [sum(c[i] * cj_inv * vecs[i][k] for i in range(len(vecs))) / p for k in range(G)]
+        vecs[j] = newv
+    raise AssertionError("saturation did not terminate (precision?)")
+
+
+def log_any(Dd, p):
+    res, info = log_inf(Dd, p)
+    if res is None:
+        res, info2 = log_affine_pair(Dd, p)
+        info = info2 if res is not None else info + "; " + str(info2)
+    if res is None and int(pari.poldegree(Dd[0])) == 3:
+        res, info3 = log_mixed(Dd, p)
+        info = info3 if res is not None else info + "; " + str(info3)
+    return res, info
+
+
+def chabauty2(p):
+    """E1, E2 = LLL-short basis of the kernel lattice {(a, b): a B1-bar + b B2-bar = 0 in J(F_p)} (determinant |H_p|),
+    so E1, E2 lie in the kernel of reduction and have small height. Logs of c1 E1 + c2 E2 for small (c1, c2)."""
+    g = data[p]
+    lat = pari.matrix(2, 2, [g.n1, -g.a0, 0, g.b0])  # columns (n1, 0), (-a0, b0)
+    bas = lat * pari.qflll(lat)
+    V = [(int(bas[0, j]), int(bas[1, j])) for j in range(2)]
+    for (a, b) in V:
+        assert canon(g, a, b) == (0, 0)
+    print(f"    p = {p}: short kernel vectors (a, b) with a B1 + b B2 = 0 mod p: {V}")
+    combos = [(1, 0), (0, 1), (1, 1), (1, -1), (2, 1), (1, 2), (2, -1), (1, -2)]
+    logs = {}
+    for c1, c2 in combos:
+        a = c1 * V[0][0] + c2 * V[1][0]
+        b = c1 * V[0][1] + c2 * V[1][1]
+        E = JQ.add(JQ.mul(a, B1), JQ.mul(b, B2))
+        if JQ.iszero(E):
+            continue
+        res, info = log_any(E, p)
+        if res is not None:
+            logs[(c1, c2)] = res
+            print(f"    p = {p}: {c1}E1 + {c2}E2 = {a}B1 + {b}B2: {info}, precision {res[1]:.1f}, "
+                  f"v_p(log) = {[int(pari.valuation(x, p)) for x in res[0]]}", flush=True)
+        else:
+            print(f"    p = {p}: {c1}E1 + {c2}E2 skipped ({info})", flush=True)
+        if len(logs) >= 4:
+            break
+    ks = sorted(logs)
+    pair = None
+    for i in range(len(ks)):
+        for j in range(i + 1, len(ks)):
+            d = ks[i][0] * ks[j][1] - ks[i][1] * ks[j][0]
+            if d != 0 and d % p != 0:
+                pair = (ks[i], ks[j], d)
+                break
+        if pair:
+            break
+    if pair is None:
+        return None
+    (a1, b1), (a2, b2), d = pair
+    La, ea = logs[(a1, b1)]
+    Lb, eb = logs[(a2, b2)]
+    L1 = [(b2 * La[k] - b1 * Lb[k]) / d for k in range(G)]  # log E1
+    L2 = [(-a2 * La[k] + a1 * Lb[k]) / d for k in range(G)]  # log E2
+    worst = 10**9
+    for (c1, c2), (Lc, ec) in logs.items():
+        if (c1, c2) in ((a1, b1), (a2, b2)):
+            continue
+        dv = min(int(pari.valuation(Lc[k] - c1 * L1[k] - c2 * L2[k], p)) for k in range(G))
+        worst = min(worst, dv)
+    nchk = len(logs) - 2
+    print(f"    p = {p}: log E1, log E2 from combos {pair[0]}, {pair[1]}; linearity on {nchk} further combos: v_p >= {worst}")
+    if nchk < 1 or worst < 30:
+        return None
+    mv = min(int(pari.valuation(x, p)) for x in L1 + L2)
+    assert min(ea, eb) > mv + 20, "insufficient precision"
+    Vbar = padic_sat_mod_p([L1, L2], p)
+    print(f"    p = {p}: reduction of the saturated span of log J(Q) mod p: {Vbar}")
+    return Vbar
+
+
+def nonvanishing(Vbar, xy, p):
+    w = [0] * (G - 1) + [1] if xy == "inf" else [pow(int(xy[0]), i, p) for i in range(G)]
+    Mb = pari.matrix(len(Vbar) + 1, G, [x for v in Vbar for x in v] + w) * pari.Mod(1, p)
+    return int(pari.matrank(Mb)) == len(Vbar) + 1
+
+
+done = False
+cands = []
+for p in PRIMES:
+    if p not in data or p == 2:
+        continue
+    tgt, why = known_keys(p)
+    if tgt is None:
+        print(f"p = {p}: skipped ({why})")
+        continue
+    print(f"sieve for p = {p} (#J = {data[p].N}, ord B1 = {data[p].n1}, ord B2 = {data[p].n2}, |H_p| = {data[p].n1 * data[p].b0}, "
+          f"{int(data[p].table.sum())} points of C(F_p) with AJ in H_p)", flush=True)
+    sv = sieve_for(p, tgt)
+    if sv is None:
+        print(f"    sieve for p = {p}: not conclusive")
+        continue
+    cands.append((len(sv[1]), p, tgt, sv))
+for _, p, tgt, (mod, use) in sorted(cands):
+    print(f"Chabauty at p = {p} (sieve modulus {mod}, primes {use})", flush=True)
+    Vbar = chabauty2(p)
+    if Vbar is None:
+        print(f"    p = {p}: Chabauty data not obtained")
+        continue
+    nz = all(nonvanishing(Vbar, xy, p) for xy in tgt.values())
+    print(f"    some annihilating omega-bar is nonvanishing at each of the {len(tgt)} known reductions: {nz}")
+    if not nz:
+        continue
+    if use == [p] and data[p].n1 * data[p].b0 == data[p].N:
+        print("    no bad class and H_p = J(F_p): every point of C(F_p) is the reduction of a known rational point, so the"
+              " Mordell-Weil group is not needed for the disc argument; no saturation needed")
+        need = []
+    else:
+        need = sorted(set(q for l in use for q in map(int, pari.factor(data[l].N)[0])) - {2})
+    sat = {q: saturated_at(q) for q in need}
+    print(f"    odd saturation needed at {need}: {sat}")
+    if all(sat[q] is not None for q in need):
+        done = True
+        break
+if done:
+    print(f"=> C(Q) = {{inf}} + {[(str(x), str(y)) for x, y in known]} (conditional on rank J(Q) <= 2, i.e. dim Sel^2 = 2)")
+else:
+    print("=> NOT decided by this run")
