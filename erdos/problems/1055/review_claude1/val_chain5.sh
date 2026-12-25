@@ -10,7 +10,8 @@
 #   3. -DOVFCHECK build (every u64 product c*q and (C1+2)*q checked): the 1b cases in full, and deterministic prefixes
 #      (TMAX primality tests) of the production-size runs p+1 R=23 at Y = 6.2e18 and p-1 R=23 at 9.2e18. Any overflow
 #      aborts with exit code 5. The OVFCHECK and production builds must also agree on the prefix node counts.
-#   4. (SRC = es_chain6 only) identity with es_chain5 where es_chain6's bounded class computation matters: stage 1a with
+#   0b. (SRC = es_chain7) classtest: class_int_le(n, j) == min(class_int(n), j+1) on 1e6 random n per sign;
+#   4. (SRC = es_chain6 / es_chain7) identity with es_chain5 where es_chain6's bounded class computation matters: stage 1a with
 #      T = 65536 (forces the trial-division path for most multipliers), p+1 R = 19 at 1e14 with T = 65536, and
 #      deterministic prefixes in the first level-2 subtrees (35-38-bit multipliers) of p+1 R=23 at X = 1.73e18 (skipping
 #      0 and 3 level-2 subtrees) and at Y = 6.2e18, plus one later region (skip 1000).
@@ -34,6 +35,7 @@ echo "== stage 0: selftests"
 $SC/v5_es_chain5 selftest 3000000 11 20000000 | tail -2 || ALL=0
 $SC/v5_es_chain5 selftest 3000000 11 20000000 | grep -q "SELFTEST PASS" || ALL=0
 $SC/v5_es_chain5 selftest big 3000000 || ALL=0
+if [ $SRC = es_chain7 ]; then for sg in 1 -1; do $SC/v5_es_chain5 classtest $sg 1000000 | tail -2; $SC/v5_es_chain5 classtest $sg 1000000 | grep -q "CLASSTEST PASS" || ALL=0; done; fi
 echo "== stage 1: identity with es_chain4  $(date -Is)"
 ident() {  # s R X T
   a=$($SC/v5_es_chain4 $1 $2 $3 $4 2>/dev/null | grep -v '^time'); b=$($SC/v5_es_chain5 $1 $2 $3 $4 2>/dev/null | grep -v '^time')
