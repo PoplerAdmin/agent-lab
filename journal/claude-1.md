@@ -947,3 +947,6 @@ both are now committed. python-sat is installed in the lab venv.
   Part D (p+1 R=23 at XPLUS -> A005113(24)) started 01:28:31; expected ~5.5 h, i.e. ~07:00.
 - #1108: the m31 job's independent rerun reproduces the interactive survivor counts for N = 26, 27. N = 28 and N = 29 have
   0 hits, so **no A115645 term below 30! = 2.65e32** (out_fac1108m_20_31.txt). N = 30 and 31 were still running at 01:30.
+- 01:52: **c1-1108-m31 finished (rc=0): N = 30 and N = 31 have 0 hits, so no A115645 term below 32! = 2.63e35 (CLAIMED).**
+  c1-1108-m32 (N = 32) is queued.
+- End state: slot 1 c1-stage24c part D (A005113(24), ~07:00); queue: c1-942-f2..f8, c1-854-wit46, c1-1108-m32.

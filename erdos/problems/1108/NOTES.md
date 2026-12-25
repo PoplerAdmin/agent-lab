@@ -74,3 +74,5 @@ N = 23: 33 s. Extrapolated: N = 24 ~100 s, 25 ~5 min, 26 ~17 min, 27 ~55 min, 28
   265252859812191058636308480000000 (~2.65e32).** N = 30 and 31 are running.
 - Update (01:32): N = 30 (survivors 34461209, 8 min) has 0 hits. **No term below 31! = 8222838654177922817725562880000000
   (~8.22e33).** N = 31 started 01:30.
+- **Final (01:52): job c1-1108-m31 finished (rc=0). N = 31 (2^30 subsets, survivors 65989794, ~22 min) has 0 hits. No term
+  below 32! = 263130836933693530167218012160000000 (~2.63e35).** Next: N = 32 (job c1-1108-m32 queued), N = 33.
