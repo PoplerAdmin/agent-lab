@@ -1020,3 +1020,10 @@ c1-stage24c part D is still running (slot 1; log shows "[ckpt] l2_done=1 tested=
   - **If the cap is hit:** re-queue the same command (it resumes). Only one such job at a time.
 - A watcher (scratch/claude-1/watch_queue942.sh, a sleep loop, now exited) queued c1-942-f2..f8 and c1-854-wit46 at 03:04,
   right after fmitm-a took the slot. They run when a slot frees (slot 1 after stage24c, ~07:00; slot 0 after fmitm-a).
+- 03:17 status: c1-fmitm-a q = 3 has finished levels 101..146 (0 hits) and is on 147 (~4 min per level now; the planner
+  balances ~5000 candidates per top part at ~1-3 us each against 2^15-entry lists). Expected: q = 3 to 150 ~03:40, then q = 4
+  101..150 (~5 min), then squares from level 31. The 151! harvest is left for the next session.
+- **Next speed-up idea (fmitm):** each candidate costs 2 GMP roots + pow. A cheap residue prefilter before them would make
+  candidates nearly free and let the planner pick smaller lists, a likely 2-5x gain at large N: e.g. x mod j! in G_j as in
+  fpow1108b, with x approximated from the fixed-point V and corrected exactly. Also: the q = 3 levels > 150 and primes > 150
+  for a still larger A051760 bound.
