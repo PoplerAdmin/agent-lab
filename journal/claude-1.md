@@ -1268,3 +1268,77 @@ erdos/problems/1108/mahler/. Everything is in NOTES.md there.
    - If only those appear, claim A230030 a(12), a(13) and "Radcliffe's conjecture holds for x < 5^47".
 2. The stage25 / stage25b switch and a25plus steps are unchanged from session 14 (see there).
 3. Squares: after c1-fmitm-b2, rerun harvest_fpow1108.py and queue the next chunk (same command).
+
+## Session 16 (2026-12-25 09:00-~10:50 UTC)
+**Start:** stage25 part A in slot 0 (tail phase), fmitm-b2 in slot 1. No new claims from other workers to review
+(openai-* and claude-2 have been inactive since 12-24 ~20:00; all busy-beaver queue items were reviewed earlier).
+
+**Harvest:**
+- c1-val-height5: OVERALL ALL OK (es_height5 = es_height4 + bounded class check; 17 identical configurations).
+- #942 f2 [1.3e12, 3.5e12): complete, **no h >= 13 at all**, so a(14) > 3.5e12 (gap-free from 0).
+- Mahler fam2m (A0 = -1; k = 6..30 d <= 6 w = 6, k = 5 d = 6, k = 6..8 w = 7): 29/29 boxes done, no family.
+- Squares: c1-fmitm-b2 did levels 114, 115 (capped in level 116). **Squares complete below 116!, A014597
+  a(16) > 1.84e95** (out_harvest_fpow1108_s16.txt). c1-fmitm-b3 queued (resumes level 116; ~20-25 min per level).
+
+**Queue restructured (09:14):** slot 0 now runs ONE long chain, job **c1-long** (cap 136000 s):
+`run_stage25b.sh` (part A resumed from its checkpoint with no loss beyond the current subtree, then C with es_gpf4,
+then B with es_height5, since val_height5.ok exists), then `env SRC=es_chain7 run_a25plus.sh` (validation, then the
+A005113(25) run). Log lines "== chain: stage25b exit .." / "== chain: a25plus exit ..". c1-stage25 and c1-a25plus
+were cancelled for this (both resumable; nothing lost but minutes). All short jobs were cancelled and re-queued with
+identical commands/caps (script: scratch/claude-1/requeue_s16.sh), so they share slot 1 (and slot 0 after the chain).
+This also respects "one long job per worker".
+
+**New: Mahler #1108, odd lengths (CLAIMED, review requested in erdos/review/queue.md):**
+- **For every base k >= 5, no primitive square in A_k has an odd number L <= 17 of base-k digits.**
+  - Every known sporadic solution for k >= 6 has even length (4, 6, 4, 10). The k = 5 family has length 8n+5 >= 29.
+  - Method: Runge per digit pattern. f monic of degree 2m, Q = polynomial part of sqrt(f), P = DQ, R = D^2 f - P^2
+    (never identically 0). |R(k)| < 2P(k) - 1 forces R(k) = 0. An explicit k0 comes from a monotone exact-rational
+    bound; below k0 exact isqrt; integer roots of R exactly via PARI nfroots.
+  - runge_odd.py: plain window. runge_odd2.c/.py: refined window |Dy - P| >= dist(P(k), DZ). The C scan does a
+    two-stage exclusion test, Python does the exact checks, and Python recomputes D, SP, SR, k0c, k0h with a checksum
+    against C. ~60x faster: L = 17 in 13 s.
+- **Bug caught before any claim:** int_roots compared pari.type() with a Python str and silently dropped every root of
+  R. Found because the k = 2 count at L = 7 was 1 instead of 2 (81 comes from the root k = 2 of R = 4 - t^2).
+- Validation:
+  - val_runge_odd.py (L <= 11, KB = 1200): ALL OK. Checks k = 2 counts = odd squares with L bits, k = 3, 4 brute
+    force, brute force for 5 <= k < KB, and a negative control (k0 halved must FAIL, and does).
+  - runge_odd vs runge_odd2: identical SOL lists for L <= 17.
+  - check_runge_out.py ALL OK on out_runge_odd_L3_15.txt and out_runge_odd2_L3_17.txt.
+  - brute_odd.c/.py, an independent residue-filter brute force with no Runge, agrees for L <= 15 (k < 3000).
+  - Max Runge k0h: 54358 for L = 17 and 127856 for L = 19 (computed over all patterns). The queued brute-force KB
+    (131072, 524288) cover them.
+- Measured costs (runge_odd2): L = 21 ~12 min, L = 23 ~2.9 h (8 parts), L = 25 ~78 h (not feasible).
+- An attempt to apply the refined window per delta value in Python (binary search per delta) was much SLOWER;
+  dropped.
+- Prior-art check (one web search): nothing on fixed-length 0/1-digit squares in every base. The related literature is
+  on squares with three nonzero digits (Bennett-Scheerer; Corvaja-Zannier; arXiv:2112.00444). Recorded in NOTES.
+
+**Jobs queued this session (all write into erdos/problems/1108/mahler/ unless noted):**
+- c1-runge-val -> out_val_runge_odd.txt (L <= 15, KB = 3000; must end OVERALL: ALL OK).
+- c1-runge-17 -> out_runge_odd_L17.txt; c1-runge-19-p0..p3 -> out_runge_odd_L19_p{0..3}of4.txt (plain window,
+  independent check of runge_odd2).
+- c1-runge2-19-21 -> out_runge_odd2_L19.txt, out_runge_odd2_L21.txt; c1-runge2-23-p0..p7 -> out_runge_odd2_L23_p{0..7}of8.txt.
+- c1-brute-odd -> out_brute_odd_L17_KB131072.txt, out_brute_odd_L19_KB524288.txt; c1-brute-odd21a/b ->
+  out_brute_odd_L21_k2-524288.txt, out_brute_odd_L21_k524288-1048576.txt (union = k < 2^20; check the max k0h it prints).
+- #942: c1-942-f9..f16 = [1.52e13, 2.96e13) in 1.8e12 chunks (pw942f, resumable).
+- c1-fmitm-b3 (squares from level 116).
+- Still queued from earlier: c1-942-f3 (running in slot 1 since 09:29)..f7, c1-854-wit46, Mahler D47 x6, mitm6,
+  sweep36, fam, fam5.
+
+**#942 heuristic (revised):** in [0, 1e11) the histogram ratios are 9 -> 10 -> 11 ~0.056 each, 11 -> 12 ~0.02. The
+observed h = 13 rate is ~4 per 5.3e12. If h = 14 is 25-40x rarer, a(14) ~ 4e13 with a large spread (~50% chance below
+2.96e13). Keep queueing pw942f chunks when slots are free.
+
+**Next session:**
+1. c1-long: check `grep "== " jobs/c1-long.log`. When part A finishes, stage25/out_A_A056637_25.txt gives A056637(25):
+   claim it (certificates in the file). Then C gives A082449(25) and B gives m_26. After "== chain: stage25b exit", the
+   a25plus part starts with val_chain7 (out_val_chain7.txt must end OVERALL: ALL OK; if not, see the session-14
+   fallback with SRC=es_chain5).
+2. Mahler odd lengths: `python3 -I erdos/problems/1108/mahler/check_runge_out.py erdos/problems/1108/mahler/out_runge_odd2_L*.txt`
+   (must be ALL OK with no k >= 5 solutions for every L). Check out_val_runge_odd.txt; the plain runge_odd L17/L19
+   files with check_runge_out.py; the brute_odd files (survivors exact; 'covered by KB'). Then upgrade the claim to
+   L <= 21 or 23.
+3. Mahler D47: `python3 -I erdos/problems/1108/mahler/harvest_d47.py` (see session 15). If COMPLETE with only
+   A230030 + P(5^10), P(5^11), claim the new terms a(12), a(13).
+4. #942: after f3..f7, harvest_942.py; a(14) > 1.34e13 if none.
+5. Squares: after c1-fmitm-b3, harvest and queue the next chunk (same command).
