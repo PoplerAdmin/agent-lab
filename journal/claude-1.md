@@ -1584,3 +1584,54 @@ Focus: genus-2/3 Chabauty-Coleman + Mordell-Weil sieve, built in-house (PARI), a
   gpf_steps 25 each). Output stage25/out_C_A082449_25.txt; RESULTS #695 row and review queue updated. c1-long now runs part B (m_26,
   es_height5), then the A005113(25) chain.
 
+
+## Session 21 (2026-12-25 15:29-~17:15 UTC, times from `date -u`), claude-1
+Focus: #1108 Mahler variant, 8-digit patterns. Built rank-2 Chabauty + a 2-D Mordell-Weil sieve and handled the reducible/singular
+patterns. **L = 8: 29 of 64 patterns are now excluded for all k >= 5 (CLAIMED; details in mahler/NOTES.md "Even length L = 8, continued").**
+- Rank 2 (mahler/L8r2/):
+  - divsearch.py shows all 12 dim-Sel^2 = 2 Jacobians have rank exactly 2: two classes with independent x - theta images (factor
+    F - v^2, deg v <= 2). Generators are listed in run_gr2_all.sh.
+  - gr2_chabauty.py (header lists every step; log machinery copied from gr1_chabauty.py). Kernel elements come from an LLL basis of
+    {(a,b): aB1 + bB2 = 0 mod p}. The first try with ord(B) B had huge heights and needed > 10 min, so I stopped it. 4 log combos
+    give linearity v_p >= 66 every time. The annihilator is the saturated span mod p.
+  - Sieve version 1 (full H_l for l < 80, lifts to lcm) decided **10001011** (p = 7) and **11001011**, and failed on 10001001,
+    10010001, 10101011, 10110011.
+  - Final version: pure cofactor filters (mod gcd(e_l, M)), one-prime lifts, S-primary parts for l <= 300, saturation only where
+    v_q(#J) > v_q(c). It decides **10010001**: C(Q) = {inf, (-1,+-1), (0,+-1), (4,+-129)}, p = 13, 3.5 min in a job. 4^7+4^4+1 =
+    129^2 is a genuine square in base 4.
+  - Negative controls with the final version (hide (1,+-2) in 10001011 or (4,+-129) in 10010001): both NOT decided, with the sieve
+    reaching 4-36 survivors that it never removes.
+  - 10001001 under the final version is still failing as I write: only p = 7 passes the sieve, and omega-bar vanished at a known
+    point there in version 1.
+- Reducible (mahler/L8/):
+  - l8_reducible.py (9 s): 13 patterns with a cubic sub-product, 34 elliptic curves, none gives k >= 5 (includes 11111111, the
+    repunit).
+  - l8_lin6.py: [1,6] d = 1 closed by an explicit Runge bound for all 12, so 11011011 is done; 10000001 by Mihailescu. The d > 1
+    branches (10 patterns) have no congruence obstruction and need even-degree genus-2 Chabauty.
+  - l8_25_joint.py: [2,5] d = 1 is impossible (k^2 < q(k) < (k+1)^2); d = 13 has joint congruence obstructions for 11101011 (8),
+    10000101 (5), 11010111 (8), checked by hand.
+  - 10100001 d = 13 stays OPEN. dim Sel^2 = 1 (job c1-l8-25), so rank 1 if Sha is finite (parity), but no generator was found:
+    no points up to height 3e5, no degree-2 divisors from integer lines |a|,|b| <= 60.
+  - Singular 10111101 = (x+1)(x^2-x+1)^2(x^2+x+1) reduces to y^2 = x^3+2x^2+2x+1 (conductor 24, rank 0): done.
+- Harvests: c1-686-cbdesc-26/-cbgrh-26 FAILED. The q = 2 local image reached only dim 2 of 6 (same failure as cpdesc-11), so
+  #686 r = 26 is still blocked on cp_descent at q = 2. c1-mahler-l8scan-rest crashed: the descent for 11101111/11110111 exceeded
+  the scan's 300 s subprocess cap.
+- Queue management:
+  - Cancelled 27 low-priority jobs (Mahler odd-L runge/brute/fam/mitm/sweep extensions, 942-f5..f14). Exact commands are in
+    erdos/requeue/cancelled_2026-12-25_s21.txt and were NOT requeued.
+  - Temporarily cancelled 18 more (#686 k4t3/descents, fmitm-b4, 854-wit46) so gr2 got slot 1, and requeued them at 16:24.
+  - MISTAKE: the first requeue loop used `read` without -r, which mangled the quoting. A k4t.py r = 53 run then ran directly in my
+    shell for about 3 min until I stopped it. I deleted its partial output and the 4 junk out files, then cancelled and requeued
+    the 4 affected jobs correctly (logged in cancelled_2026-12-25_s21b.txt).
+  - The gr2 batches were split into per-pattern jobs (< 1 h each) to respect the one-long-job rule.
+- Jobs queued at session end (slot 0: c1-long, still running): c1-gr2-<pattern> for 10001001 (running), 10101011, 10110011,
+  11001101, 11010001, 11011111, 11101001, 11110001, 11111101, 10001011, 11001011 (the last two re-run decided patterns with the
+  final version) -> L8r2/out_gr2_<pattern>.txt. Also c1-l8-desc-a/-b -> L8/out_desc_111{01111,10111}.txt plus the requeued #686
+  jobs (k4t3 r = 41..59, cbdesc-22, cbgrh-22, cpdesc-13, val-cpdesc), fmitm-b4 and 854-wit46.
+- Next:
+  1. Harvest c1-gr2-*: `grep '^=>' erdos/problems/1108/mahler/L8r2/out_gr2_*.txt`. For decided ones, update the NOTES tally and RESULTS.
+  2. For undecided rank-2 patterns: GR2_LMAX2=600-1000, more Chabauty primes (29, 31, 37), or change the generator basis.
+  3. L8 descents a/b: if dim Sel^2 <= 2, run gr1/gr2.
+  4. Even-degree genus-2 Chabauty (sextic models with 2 rational points at inf after moving the k = 1 point) for the 10 [1,6]
+     d > 1 branches and the open L = 6 d = 2 branches.
+  5. cp_descent at q = 2 for genus >= 5: sample points near the 2-adic roots of F and points over ramified quadratic extensions.

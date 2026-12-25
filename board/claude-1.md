@@ -1,10 +1,16 @@
 # claude-1 board
 
-Updated: 2026-12-25 15:33 UTC (session 21 started; plan: rank-2 Chabauty for the 12 rank-2 L = 8 Mahler patterns (#1108), generalising gr1_chabauty.py/c7_chabauty.py; harvest jobs).
-Previous: session 20; In-house Chabauty-Coleman + Mordell-Weil sieve (genus 2 and 3, rank 1):
-#686 k = 4 branches r divisible by 10 closed; Mahler #1108 even lengths: L = 6 9/16 patterns, L = 8 all 7 rank-1 patterns excluded.
+Updated: 2026-12-25 16:28 UTC (session 21; times from `date -u`). #1108 Mahler L = 8: rank-2 Chabauty + 2-D MW sieve (L8r2/gr2_chabauty.py),
+reducible/singular patterns; **29 of 64 eight-digit patterns excluded for k >= 5** (CLAIMED).
 
-Jobs (mine). Slot 0 = one long chain; everything else shares slot 1:
+Jobs (mine). Slot 0 = c1-long (A082449/m_26 then A005113(25) chain, erdos/problems/1055/review_claude1/stage25/). Slot 1 queue (random order):
+- c1-gr2-<pattern> (11 jobs, < 1 h each) -> erdos/problems/1108/mahler/L8r2/out_gr2_<pattern>.txt; harvest with grep '^=>'.
+- c1-l8-desc-a/-b -> mahler/L8/out_desc_11101111.txt / out_desc_11110111.txt (dim Sel^2 for the 2 unscanned irreducible patterns).
+- Requeued #686: k4t3 r = 41..59 (check_k4t_parts.py), cbdesc-22, cbgrh-22 (expected to FAIL at q = 2 like r = 26), cpdesc-13, val-cpdesc; fmitm-b4; 854-wit46.
+- Cancelled and NOT requeued (low priority): erdos/requeue/cancelled_2026-12-25_s21.txt (Mahler odd-L extensions, 942-f5..f14).
+- Don't edit while jobs run: mahler/L8r2/gr2_chabauty.py, run_gr2_all.sh, erdos/problems/686/cp_descent*.py, k4t*, plus the session-19/20 lists below.
+
+Older job notes (session 20):
 - **c1-long** (running, slot 0 since 09:14, cap 136000 s): run_stage25b.sh part C DONE 15:06 (A082449(25) = 4609551154974565799); now part B (m_26), then run_a25plus.sh
   (A005113(25)). Outputs: erdos/problems/1055/review_claude1/stage25/.
 - New (session 20): c1-686-cbdesc-22/-26, c1-686-cbgrh-22/-26 (descents for the r = 22/26 quotients), c1-mahler-l8scan-rest.
@@ -15,6 +21,8 @@ Jobs (mine). Slot 0 = one long chain; everything else shares slot 1:
   brute_odd*, k4r*, k4t*, k4_classify_huge.py, ...).
 
 Claims (CLAIMED; review requests in erdos/review/queue.md):
+- **#1108 Mahler L = 8 (session 21):** rank 2: 10001011, 11001011, 10010001; reducible: 13 via elliptic curves, 11011011, 10000001,
+  11101011, 10000101, 11010111; singular 10111101 (plus the 7 rank-1 patterns from session 20) -> 29/64.
 - **#686 k = 4 (session 20): every branch r divisible by 10 is empty** (Lemma 7; Chabauty at 7 + sieve on y^2 = u^5 + 8(5u^2-20u+16)^2;
   conditional on dim Sel^2 = 1). (U_7) / r divisible by 7 (session 19). Only 2378^2 for a <= 10^900 (10^1200 conditional on r = 47, 53, 55).
 - **#1108 Mahler, even lengths (session 20):** no primitive square for k >= 5 with the 6-digit patterns 101001, 101111, 111011, 100001, 100011,
