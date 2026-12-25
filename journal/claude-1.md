@@ -846,3 +846,7 @@ queue in random order):
 3. stage24c: `bash erdos/problems/1055/review_claude1/summarize_stage24.sh` (A: A056637(24); B: m_24/m_25 -> Song at
    m = 23/24; D: A005113(24)).
 4. erdos/REPORT.md: keep the #854 / #942 / #695 sections current.
+- 00:06 additions: an n = 46 probe found 628, 640, 644, 650, 658 at p_46# (verified; out_wit854_n46.txt), so 628 is a
+  gap for p_46#. Queued **c1-854-wit46** (run_wit.sh 46 628 658, 3500 s; lower bound for A389839(46)) and
+  **c1-854-cal44** (run_wit.sh 44 598 614, 1800 s). cal44 calibrates the heuristic near the top on a row where every value
+  is known to be a gap. Harvest with check_wit854.py on out_wit854_n46.txt / out_wit854_n44.txt.
