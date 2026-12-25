@@ -385,7 +385,10 @@ height 1e7 (PARI hyperellratpoints; a planted integral point of height 123457 is
 20:21 with the 4 gr2t-decided curves added (claimed set = union of the two class outputs, both required to decide): **26 curves,
 0 inconsistencies**. Hand check of the 10010011 p = 5 argument (independent of the Chabauty code): y^2 = x^7 + x^4 + x + 1 over
 F_5 has affine points exactly (0,+-1), (1,+-2), (4,0) plus infinity: 6 points, all reductions of the 6 known rational points
-(f(2) = f(3) = 2 is a non-residue mod 5).
+(f(2) = f(3) = 2 is a non-residue mod 5). **Negative control for this decision** (GR2_DROP_X=1, i.e. (1,+-2) hidden, prime 5
+only): class 0 -> "2 bad AJ classes in H_p ... sieve for p = 5: not conclusive ... NOT decided"
+(L8r2/out_gr2t_10010011_e0_negctl_drop1_p5.txt, 44 s). The class-1 control hit my 55 s interactive cap and is queued as
+c1-gr2t-neg3-e1 (900 s) -> L8r2/out_gr2t_10010011_e1_negctl_drop1_p5.txt (expected: NOT decided).
 
 **L = 8 tally after session 22 (64 patterns): 44 excluded for all k >= 5** (7 rank 1; 10 rank 2; 13 via elliptic curves;
 11011011, 10000001; 3 [2,5] patterns; the singular one; 4 [1,6] patterns via gr1t; 4 [1,6] patterns via gr2t).
