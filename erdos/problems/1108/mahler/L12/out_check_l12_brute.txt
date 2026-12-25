@@ -1,0 +1,2 @@
+red_branches: 198, elliptic curves: 34, overlap: 0, union: 232
+brute force 5 <= k <= 5000: no squares

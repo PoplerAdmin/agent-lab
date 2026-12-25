@@ -1,0 +1,165 @@
+pattern 100000000111: f = (x + 1) * (x^2 + 1) * (x^8 - x^7 + x^4 - x^3 + 1); A = x^3 + x^2 + x + 1, B = x^8 - x^7 + x^4 - x^3 + 1, Res(A, B) = 65
+  d = 1: E = (0, 1, 0, 1, 1), conductor 128, rank 1, integral X: [-1, 0, 1, 7]; k = X/d >= 5: [7]; f(k) square: []
+  d = 5: E = (0, 5, 0, 25, 125), conductor 3200, rank 0, integral X: [-5]; k = X/d >= 5: []; f(k) square: []
+  d = 13: E = (0, 13, 0, 169, 2197), conductor 21632, rank 0, integral X: [-13]; k = X/d >= 5: []; f(k) square: []
+  d = 65: E = (0, 65, 0, 4225, 274625), conductor 540800, rank 1, integral X: [-65, 520]; k = X/d >= 5: [8]; f(k) square: []
+pattern 100000001101: f = (x + 1) * (x^2 - x + 1) * (x^8 - x^5 + x^2 + 1); A = x^3 + 1, B = x^8 - x^5 + x^2 + 1, Res(A, B) = 28
+  d = 1: E = (0, 0, 0, 0, 1), conductor 36, rank 0, integral X: [-1, 0, 2]; k = X/d >= 5: []; f(k) square: []
+  d = 2: E = (0, 0, 0, 0, 8), conductor 576, rank 1, integral X: [-2, 1, 2, 46]; k = X/d >= 5: [23]; f(k) square: []
+  d = 7: E = (0, 0, 0, 0, 343), conductor 7056, rank 1, integral X: [-7, 21]; k = X/d >= 5: []; f(k) square: []
+  d = 14: E = (0, 0, 0, 0, 2744), conductor 28224, rank 1, integral X: [-14, -7, 70]; k = X/d >= 5: [5]; f(k) square: []
+pattern 100000100101: f = (x + 1) * (x^2 + 1) * (x^8 - x^7 + x^4 - x^3 + x^2 - x + 1); A = x^3 + x^2 + x + 1, B = x^8 - x^7 + x^4 - x^3 + x^2 - x + 1, Res(A, B) = 35
+  d = 1: E = (0, 1, 0, 1, 1), conductor 128, rank 1, integral X: [-1, 0, 1, 7]; k = X/d >= 5: [7]; f(k) square: []
+  d = 5: E = (0, 5, 0, 25, 125), conductor 3200, rank 0, integral X: [-5]; k = X/d >= 5: []; f(k) square: []
+  d = 7: E = (0, 7, 0, 49, 343), conductor 6272, rank 1, integral X: [-7, 1]; k = X/d >= 5: []; f(k) square: []
+  d = 35: E = (0, 35, 0, 1225, 42875), conductor 156800, rank 0, integral X: [-35]; k = X/d >= 5: []; f(k) square: []
+pattern 100001000011: f = (x + 1) * (x^2 + 1) * (x^8 - x^7 + x^4 - x^2 + 1); A = x^3 + x^2 + x + 1, B = x^8 - x^7 + x^4 - x^2 + 1, Res(A, B) = 51
+  d = 1: E = (0, 1, 0, 1, 1), conductor 128, rank 1, integral X: [-1, 0, 1, 7]; k = X/d >= 5: [7]; f(k) square: []
+  d = 3: E = (0, 3, 0, 9, 27), conductor 1152, rank 0, integral X: [-3]; k = X/d >= 5: []; f(k) square: []
+  d = 17: E = (0, 17, 0, 289, 4913), conductor 36992, rank 1, integral X: [-17]; k = X/d >= 5: []; f(k) square: []
+  d = 51: E = (0, 51, 0, 2601, 132651), conductor 332928, rank 2, integral X: [-51, 21, 85, 493, 14066157]; k = X/d >= 5: [275807]; f(k) square: []
+pattern 100001110011: f = (x + 1) * (x^2 + x + 1) * (x^8 - 2*x^7 + 2*x^6 - x^5 + x^3 - x + 1); A = x^3 + 2*x^2 + 2*x + 1, B = x^8 - 2*x^7 + 2*x^6 - x^5 + x^3 - x + 1, Res(A, B) = 259
+  d = 1: E = (0, 2, 0, 2, 1), conductor 24, rank 0, integral X: [-1, 0]; k = X/d >= 5: []; f(k) square: []
+  d = 7: E = (0, 14, 0, 98, 343), conductor 2352, rank 0, integral X: [-7]; k = X/d >= 5: []; f(k) square: []
+  d = 37: E = (0, 74, 0, 2738, 50653), conductor 32856, rank 1, integral X: [-37]; k = X/d >= 5: []; f(k) square: []
+  d = 259: E = (0, 518, 0, 134162, 17373979), conductor 3219888, rank 2, integral X: [-259, -111, 17649]; k = X/d >= 5: []; f(k) square: []
+pattern 100011000111: f = (x + 1) * (x^2 + x + 1) * (x^8 - 2*x^7 + 2*x^6 - x^5 + x^4 - x^3 + x^2 - x + 1); A = x^3 + 2*x^2 + 2*x + 1, B = x^8 - 2*x^7 + 2*x^6 - x^5 + x^4 - x^3 + x^2 - x + 1, Res(A, B) = 143
+  d = 1: E = (0, 2, 0, 2, 1), conductor 24, rank 0, integral X: [-1, 0]; k = X/d >= 5: []; f(k) square: []
+  d = 11: E = (0, 22, 0, 242, 1331), conductor 5808, rank 1, integral X: [-11]; k = X/d >= 5: []; f(k) square: []
+  d = 13: E = (0, 26, 0, 338, 2197), conductor 4056, rank 1, integral X: [-13, 39]; k = X/d >= 5: []; f(k) square: []
+  d = 143: E = (0, 286, 0, 40898, 2924207), conductor 981552, rank 1, integral X: [-143]; k = X/d >= 5: []; f(k) square: []
+pattern 100100001001: f = (x + 1) * (x^2 - x + 1) * (x^8 + 1); A = x^3 + 1, B = x^8 + 1, Res(A, B) = 2
+  d = 1: E = (0, 0, 0, 0, 1), conductor 36, rank 0, integral X: [-1, 0, 2]; k = X/d >= 5: []; f(k) square: []
+  d = 2: E = (0, 0, 0, 0, 8), conductor 576, rank 1, integral X: [-2, 1, 2, 46]; k = X/d >= 5: [23]; f(k) square: []
+pattern 100100111111: f = (x + 1) * (x^2 - x + 1) * (x^8 + x^2 + x + 1); A = x^3 + 1, B = x^8 + x^2 + x + 1, Res(A, B) = 14
+  d = 1: E = (0, 0, 0, 0, 1), conductor 36, rank 0, integral X: [-1, 0, 2]; k = X/d >= 5: []; f(k) square: []
+  d = 2: E = (0, 0, 0, 0, 8), conductor 576, rank 1, integral X: [-2, 1, 2, 46]; k = X/d >= 5: [23]; f(k) square: []
+  d = 7: E = (0, 0, 0, 0, 343), conductor 7056, rank 1, integral X: [-7, 21]; k = X/d >= 5: []; f(k) square: []
+  d = 14: E = (0, 0, 0, 0, 2744), conductor 28224, rank 1, integral X: [-14, -7, 70]; k = X/d >= 5: [5]; f(k) square: []
+pattern 101001000001: f = (x + 1) * (x^2 + 1) * (x^8 - x^7 + x^6 - x^5 + x^4 - x + 1); A = x^3 + x^2 + x + 1, B = x^8 - x^7 + x^6 - x^5 + x^4 - x + 1, Res(A, B) = 35
+  d = 1: E = (0, 1, 0, 1, 1), conductor 128, rank 1, integral X: [-1, 0, 1, 7]; k = X/d >= 5: [7]; f(k) square: []
+  d = 5: E = (0, 5, 0, 25, 125), conductor 3200, rank 0, integral X: [-5]; k = X/d >= 5: []; f(k) square: []
+  d = 7: E = (0, 7, 0, 49, 343), conductor 6272, rank 1, integral X: [-7, 1]; k = X/d >= 5: []; f(k) square: []
+  d = 35: E = (0, 35, 0, 1225, 42875), conductor 156800, rank 0, integral X: [-35]; k = X/d >= 5: []; f(k) square: []
+pattern 101001001101: f = (x + 1) * (x^2 - x + 1) * (x^8 + x^6 - x^5 + x^2 + 1); A = x^3 + 1, B = x^8 + x^6 - x^5 + x^2 + 1, Res(A, B) = 35
+  d = 1: E = (0, 0, 0, 0, 1), conductor 36, rank 0, integral X: [-1, 0, 2]; k = X/d >= 5: []; f(k) square: []
+  d = 5: E = (0, 0, 0, 0, 125), conductor 900, rank 0, integral X: [-5]; k = X/d >= 5: []; f(k) square: []
+  d = 7: E = (0, 0, 0, 0, 343), conductor 7056, rank 1, integral X: [-7, 21]; k = X/d >= 5: []; f(k) square: []
+  d = 35: E = (0, 0, 0, 0, 42875), conductor 176400, rank 1, integral X: [-35, 665]; k = X/d >= 5: [19]; f(k) square: []
+pattern 101001011111: f = (x + 1) * (x^2 - x + 1) * (x^2 + 1) * (x^6 - x^3 + x + 1); A = x^3 + 1, B = x^8 + x^6 - x^5 + x^2 + x + 1, Res(A, B) = 52
+  d = 1: E = (0, 0, 0, 0, 1), conductor 36, rank 0, integral X: [-1, 0, 2]; k = X/d >= 5: []; f(k) square: []
+  d = 2: E = (0, 0, 0, 0, 8), conductor 576, rank 1, integral X: [-2, 1, 2, 46]; k = X/d >= 5: [23]; f(k) square: []
+  d = 13: E = (0, 0, 0, 0, 2197), conductor 6084, rank 0, integral X: [-13]; k = X/d >= 5: []; f(k) square: []
+  d = 26: E = (0, 0, 0, 0, 17576), conductor 97344, rank 1, integral X: [-26, 22]; k = X/d >= 5: []; f(k) square: []
+pattern 101011011101: f = (x + 1) * (x^2 - x + 1) * (x^8 + x^6 - x^5 + x^4 + x^2 + 1); A = x^3 + 1, B = x^8 + x^6 - x^5 + x^4 + x^2 + 1, Res(A, B) = 18
+  d = 1: E = (0, 0, 0, 0, 1), conductor 36, rank 0, integral X: [-1, 0, 2]; k = X/d >= 5: []; f(k) square: []
+  d = 2: E = (0, 0, 0, 0, 8), conductor 576, rank 1, integral X: [-2, 1, 2, 46]; k = X/d >= 5: [23]; f(k) square: []
+  d = 3: E = (0, 0, 0, 0, 27), conductor 144, rank 0, integral X: [-3]; k = X/d >= 5: []; f(k) square: []
+  d = 6: E = (0, 0, 0, 0, 216), conductor 576, rank 0, integral X: [-6]; k = X/d >= 5: []; f(k) square: []
+pattern 101100000001: f = (x + 1) * (x^2 - x + 1) * (x^8 + x^6 - x^3 + 1); A = x^3 + 1, B = x^8 + x^6 - x^3 + 1, Res(A, B) = 28
+  d = 1: E = (0, 0, 0, 0, 1), conductor 36, rank 0, integral X: [-1, 0, 2]; k = X/d >= 5: []; f(k) square: []
+  d = 2: E = (0, 0, 0, 0, 8), conductor 576, rank 1, integral X: [-2, 1, 2, 46]; k = X/d >= 5: [23]; f(k) square: []
+  d = 7: E = (0, 0, 0, 0, 343), conductor 7056, rank 1, integral X: [-7, 21]; k = X/d >= 5: []; f(k) square: []
+  d = 14: E = (0, 0, 0, 0, 2744), conductor 28224, rank 1, integral X: [-14, -7, 70]; k = X/d >= 5: [5]; f(k) square: []
+pattern 101100001011: f = (x^3 + x + 1) * (x^8 + 1); A = x^3 + x + 1, B = x^8 + 1, Res(A, B) = 17
+  d = 1: E = (0, 0, 0, 1, 1), conductor 496, rank 1, integral X: [0, 72]; k = X/d >= 5: [72]; f(k) square: []
+  d = 17: E = (0, 0, 0, 289, 4913), conductor 143344, rank 0, integral X: []; k = X/d >= 5: []; f(k) square: []
+pattern 101100100101: f = (x + 1) * (x^2 - x + 1) * (x^8 + x^6 - x^3 + x^2 + 1); A = x^3 + 1, B = x^8 + x^6 - x^3 + x^2 + 1, Res(A, B) = 35
+  d = 1: E = (0, 0, 0, 0, 1), conductor 36, rank 0, integral X: [-1, 0, 2]; k = X/d >= 5: []; f(k) square: []
+  d = 5: E = (0, 0, 0, 0, 125), conductor 900, rank 0, integral X: [-5]; k = X/d >= 5: []; f(k) square: []
+  d = 7: E = (0, 0, 0, 0, 343), conductor 7056, rank 1, integral X: [-7, 21]; k = X/d >= 5: []; f(k) square: []
+  d = 35: E = (0, 0, 0, 0, 42875), conductor 176400, rank 1, integral X: [-35, 665]; k = X/d >= 5: [19]; f(k) square: []
+pattern 101101011011: f = (x + 1) * (x^2 - x + 1) * (x^8 + x^6 + x + 1); A = x^3 + 1, B = x^8 + x^6 + x + 1, Res(A, B) = 14
+  d = 1: E = (0, 0, 0, 0, 1), conductor 36, rank 0, integral X: [-1, 0, 2]; k = X/d >= 5: []; f(k) square: []
+  d = 2: E = (0, 0, 0, 0, 8), conductor 576, rank 1, integral X: [-2, 1, 2, 46]; k = X/d >= 5: [23]; f(k) square: []
+  d = 7: E = (0, 0, 0, 0, 343), conductor 7056, rank 1, integral X: [-7, 21]; k = X/d >= 5: []; f(k) square: []
+  d = 14: E = (0, 0, 0, 0, 2744), conductor 28224, rank 1, integral X: [-14, -7, 70]; k = X/d >= 5: [5]; f(k) square: []
+pattern 101110010001: f = (x + 1) * (x^2 - x + 1) * (x^2 + x + 1) * (x^6 - x^5 + x^4 - x + 1); A = x^3 + 1, B = x^8 + x^6 + x^4 - x^3 + 1, Res(A, B) = 20
+  d = 1: E = (0, 0, 0, 0, 1), conductor 36, rank 0, integral X: [-1, 0, 2]; k = X/d >= 5: []; f(k) square: []
+  d = 2: E = (0, 0, 0, 0, 8), conductor 576, rank 1, integral X: [-2, 1, 2, 46]; k = X/d >= 5: [23]; f(k) square: []
+  d = 5: E = (0, 0, 0, 0, 125), conductor 900, rank 0, integral X: [-5]; k = X/d >= 5: []; f(k) square: []
+  d = 10: E = (0, 0, 0, 0, 1000), conductor 14400, rank 1, integral X: [-10, -6, 65]; k = X/d >= 5: []; f(k) square: []
+pattern 101110110101: f = (x + 1) * (x^2 - x + 1) * (x^8 + x^6 + x^4 - x^3 + x^2 + 1); A = x^3 + 1, B = x^8 + x^6 + x^4 - x^3 + x^2 + 1, Res(A, B) = 18
+  d = 1: E = (0, 0, 0, 0, 1), conductor 36, rank 0, integral X: [-1, 0, 2]; k = X/d >= 5: []; f(k) square: []
+  d = 2: E = (0, 0, 0, 0, 8), conductor 576, rank 1, integral X: [-2, 1, 2, 46]; k = X/d >= 5: [23]; f(k) square: []
+  d = 3: E = (0, 0, 0, 0, 27), conductor 144, rank 0, integral X: [-3]; k = X/d >= 5: []; f(k) square: []
+  d = 6: E = (0, 0, 0, 0, 216), conductor 576, rank 0, integral X: [-6]; k = X/d >= 5: []; f(k) square: []
+pattern 101111000111: f = (x + 1) * (x^2 + 1) * (x^8 - x^7 + x^6 + x^4 - x^3 + 1); A = x^3 + x^2 + x + 1, B = x^8 - x^7 + x^6 + x^4 - x^3 + 1, Res(A, B) = 48
+  d = 1: E = (0, 1, 0, 1, 1), conductor 128, rank 1, integral X: [-1, 0, 1, 7]; k = X/d >= 5: [7]; f(k) square: []
+  d = 2: E = (0, 2, 0, 4, 8), conductor 128, rank 0, integral X: [-2]; k = X/d >= 5: []; f(k) square: []
+  d = 3: E = (0, 3, 0, 9, 27), conductor 1152, rank 0, integral X: [-3]; k = X/d >= 5: []; f(k) square: []
+  d = 6: E = (0, 6, 0, 36, 216), conductor 1152, rank 0, integral X: [-6]; k = X/d >= 5: []; f(k) square: []
+pattern 110000100001: f = (x + 1) * (x^2 + 1) * (x^8 - x^6 + x^4 - x + 1); A = x^3 + x^2 + x + 1, B = x^8 - x^6 + x^4 - x + 1, Res(A, B) = 51
+  d = 1: E = (0, 1, 0, 1, 1), conductor 128, rank 1, integral X: [-1, 0, 1, 7]; k = X/d >= 5: [7]; f(k) square: []
+  d = 3: E = (0, 3, 0, 9, 27), conductor 1152, rank 0, integral X: [-3]; k = X/d >= 5: []; f(k) square: []
+  d = 17: E = (0, 17, 0, 289, 4913), conductor 36992, rank 1, integral X: [-17]; k = X/d >= 5: []; f(k) square: []
+  d = 51: E = (0, 51, 0, 2601, 132651), conductor 332928, rank 2, integral X: [-51, 21, 85, 493, 14066157]; k = X/d >= 5: [275807]; f(k) square: []
+pattern 110000111001: f = (x + 1) * (x^2 + x + 1) * (x^8 - x^7 + x^5 - x^4 + 2*x^2 - 2*x + 1); A = x^3 + 2*x^2 + 2*x + 1, B = x^8 - x^7 + x^5 - x^4 + 2*x^2 - 2*x + 1, Res(A, B) = 245
+  d = 1: E = (0, 2, 0, 2, 1), conductor 24, rank 0, integral X: [-1, 0]; k = X/d >= 5: []; f(k) square: []
+  d = 5: E = (0, 10, 0, 50, 125), conductor 600, rank 0, integral X: [-5]; k = X/d >= 5: []; f(k) square: []
+  d = 7: E = (0, 14, 0, 98, 343), conductor 2352, rank 0, integral X: [-7]; k = X/d >= 5: []; f(k) square: []
+  d = 35: E = (0, 70, 0, 2450, 42875), conductor 58800, rank 1, integral X: [-35]; k = X/d >= 5: []; f(k) square: []
+pattern 110010011111: f = (x + 1) * (x^2 - x + 1) * (x^8 + x^7 - x^5 + x^2 + x + 1); A = x^3 + 1, B = x^8 + x^7 - x^5 + x^2 + x + 1, Res(A, B) = 38
+  d = 1: E = (0, 0, 0, 0, 1), conductor 36, rank 0, integral X: [-1, 0, 2]; k = X/d >= 5: []; f(k) square: []
+  d = 2: E = (0, 0, 0, 0, 8), conductor 576, rank 1, integral X: [-2, 1, 2, 46]; k = X/d >= 5: [23]; f(k) square: []
+  d = 19: E = (0, 0, 0, 0, 6859), conductor 51984, rank 1, integral X: [-19]; k = X/d >= 5: []; f(k) square: []
+  d = 38: E = (0, 0, 0, 0, 54872), conductor 207936, rank 1, integral X: [-38, 1178]; k = X/d >= 5: [31]; f(k) square: []
+pattern 110011100001: f = (x + 1) * (x^2 + x + 1) * (x^8 - x^7 + x^5 - x^3 + 2*x^2 - 2*x + 1); A = x^3 + 2*x^2 + 2*x + 1, B = x^8 - x^7 + x^5 - x^3 + 2*x^2 - 2*x + 1, Res(A, B) = 259
+  d = 1: E = (0, 2, 0, 2, 1), conductor 24, rank 0, integral X: [-1, 0]; k = X/d >= 5: []; f(k) square: []
+  d = 7: E = (0, 14, 0, 98, 343), conductor 2352, rank 0, integral X: [-7]; k = X/d >= 5: []; f(k) square: []
+  d = 37: E = (0, 74, 0, 2738, 50653), conductor 32856, rank 1, integral X: [-37]; k = X/d >= 5: []; f(k) square: []
+  d = 259: E = (0, 518, 0, 134162, 17373979), conductor 3219888, rank 2, integral X: [-259, -111, 17649]; k = X/d >= 5: []; f(k) square: []
+pattern 110100001101: f = (x^3 + x^2 + 1) * (x^8 + 1); A = x^3 + x^2 + 1, B = x^8 + 1, Res(A, B) = 17
+  d = 1: E = (0, 1, 0, 0, 1), conductor 248, rank 1, integral X: [-1, 0, 4]; k = X/d >= 5: []; f(k) square: []
+  d = 17: E = (0, 17, 0, 0, 4913), conductor 71672, rank 0, integral X: []; k = X/d >= 5: []; f(k) square: []
+pattern 110110101101: f = (x + 1) * (x^2 - x + 1) * (x^8 + x^7 + x^2 + 1); A = x^3 + 1, B = x^8 + x^7 + x^2 + 1, Res(A, B) = 14
+  d = 1: E = (0, 0, 0, 0, 1), conductor 36, rank 0, integral X: [-1, 0, 2]; k = X/d >= 5: []; f(k) square: []
+  d = 2: E = (0, 0, 0, 0, 8), conductor 576, rank 1, integral X: [-2, 1, 2, 46]; k = X/d >= 5: [23]; f(k) square: []
+  d = 7: E = (0, 0, 0, 0, 343), conductor 7056, rank 1, integral X: [-7, 21]; k = X/d >= 5: []; f(k) square: []
+  d = 14: E = (0, 0, 0, 0, 2744), conductor 28224, rank 1, integral X: [-14, -7, 70]; k = X/d >= 5: [5]; f(k) square: []
+pattern 111000000001: f = (x + 1) * (x^2 + 1) * (x^8 - x^5 + x^4 - x + 1); A = x^3 + x^2 + x + 1, B = x^8 - x^5 + x^4 - x + 1, Res(A, B) = 65
+  d = 1: E = (0, 1, 0, 1, 1), conductor 128, rank 1, integral X: [-1, 0, 1, 7]; k = X/d >= 5: [7]; f(k) square: []
+  d = 5: E = (0, 5, 0, 25, 125), conductor 3200, rank 0, integral X: [-5]; k = X/d >= 5: []; f(k) square: []
+  d = 13: E = (0, 13, 0, 169, 2197), conductor 21632, rank 0, integral X: [-13]; k = X/d >= 5: []; f(k) square: []
+  d = 65: E = (0, 65, 0, 4225, 274625), conductor 540800, rank 1, integral X: [-65, 520]; k = X/d >= 5: [8]; f(k) square: []
+pattern 111000110001: f = (x + 1) * (x^2 + x + 1) * (x^8 - x^7 + x^6 - x^5 + x^4 - x^3 + 2*x^2 - 2*x + 1); A = x^3 + 2*x^2 + 2*x + 1, B = x^8 - x^7 + x^6 - x^5 + x^4 - x^3 + 2*x^2 - 2*x + 1, Res(A, B) = 143
+  d = 1: E = (0, 2, 0, 2, 1), conductor 24, rank 0, integral X: [-1, 0]; k = X/d >= 5: []; f(k) square: []
+  d = 11: E = (0, 22, 0, 242, 1331), conductor 5808, rank 1, integral X: [-11]; k = X/d >= 5: []; f(k) square: []
+  d = 13: E = (0, 26, 0, 338, 2197), conductor 4056, rank 1, integral X: [-13, 39]; k = X/d >= 5: []; f(k) square: []
+  d = 143: E = (0, 286, 0, 40898, 2924207), conductor 981552, rank 1, integral X: [-143]; k = X/d >= 5: []; f(k) square: []
+pattern 111000111101: f = (x + 1) * (x^2 + 1) * (x^8 - x^5 + x^4 + x^2 - x + 1); A = x^3 + x^2 + x + 1, B = x^8 - x^5 + x^4 + x^2 - x + 1, Res(A, B) = 48
+  d = 1: E = (0, 1, 0, 1, 1), conductor 128, rank 1, integral X: [-1, 0, 1, 7]; k = X/d >= 5: [7]; f(k) square: []
+  d = 2: E = (0, 2, 0, 4, 8), conductor 128, rank 0, integral X: [-2]; k = X/d >= 5: []; f(k) square: []
+  d = 3: E = (0, 3, 0, 9, 27), conductor 1152, rank 0, integral X: [-3]; k = X/d >= 5: []; f(k) square: []
+  d = 6: E = (0, 6, 0, 36, 216), conductor 1152, rank 0, integral X: [-6]; k = X/d >= 5: []; f(k) square: []
+pattern 111001001111: f = (x + 1) * (x^2 - x + 1) * (x^8 + x^7 + x^6 - x^5 - x^4 + x^2 + x + 1); A = x^3 + 1, B = x^8 + x^7 + x^6 - x^5 - x^4 + x^2 + x + 1, Res(A, B) = 62
+  d = 1: E = (0, 0, 0, 0, 1), conductor 36, rank 0, integral X: [-1, 0, 2]; k = X/d >= 5: []; f(k) square: []
+  d = 2: E = (0, 0, 0, 0, 8), conductor 576, rank 1, integral X: [-2, 1, 2, 46]; k = X/d >= 5: [23]; f(k) square: []
+  d = 31: E = (0, 0, 0, 0, 29791), conductor 138384, rank 1, integral X: [-31]; k = X/d >= 5: []; f(k) square: []
+  d = 62: E = (0, 0, 0, 0, 238328), conductor 553536, rank 1, integral X: [-62]; k = X/d >= 5: []; f(k) square: []
+pattern 111100100111: f = (x + 1) * (x^2 - x + 1) * (x^8 + x^7 + x^6 - x^4 - x^3 + x^2 + x + 1); A = x^3 + 1, B = x^8 + x^7 + x^6 - x^4 - x^3 + x^2 + x + 1, Res(A, B) = 62
+  d = 1: E = (0, 0, 0, 0, 1), conductor 36, rank 0, integral X: [-1, 0, 2]; k = X/d >= 5: []; f(k) square: []
+  d = 2: E = (0, 0, 0, 0, 8), conductor 576, rank 1, integral X: [-2, 1, 2, 46]; k = X/d >= 5: [23]; f(k) square: []
+  d = 31: E = (0, 0, 0, 0, 29791), conductor 138384, rank 1, integral X: [-31]; k = X/d >= 5: []; f(k) square: []
+  d = 62: E = (0, 0, 0, 0, 238328), conductor 553536, rank 1, integral X: [-62]; k = X/d >= 5: []; f(k) square: []
+pattern 111110000001: f = (x + 1) * (x^2 - x + 1) * (x^2 + x + 1) * (x^6 - x + 1); A = x^3 + 1, B = x^8 + x^7 + x^6 - x^3 + 1, Res(A, B) = 36
+  d = 1: E = (0, 0, 0, 0, 1), conductor 36, rank 0, integral X: [-1, 0, 2]; k = X/d >= 5: []; f(k) square: []
+  d = 2: E = (0, 0, 0, 0, 8), conductor 576, rank 1, integral X: [-2, 1, 2, 46]; k = X/d >= 5: [23]; f(k) square: []
+  d = 3: E = (0, 0, 0, 0, 27), conductor 144, rank 0, integral X: [-3]; k = X/d >= 5: []; f(k) square: []
+  d = 6: E = (0, 0, 0, 0, 216), conductor 576, rank 0, integral X: [-6]; k = X/d >= 5: []; f(k) square: []
+pattern 111110010011: f = (x + 1) * (x^2 - x + 1) * (x^8 + x^7 + x^6 - x^3 + x + 1); A = x^3 + 1, B = x^8 + x^7 + x^6 - x^3 + x + 1, Res(A, B) = 38
+  d = 1: E = (0, 0, 0, 0, 1), conductor 36, rank 0, integral X: [-1, 0, 2]; k = X/d >= 5: []; f(k) square: []
+  d = 2: E = (0, 0, 0, 0, 8), conductor 576, rank 1, integral X: [-2, 1, 2, 46]; k = X/d >= 5: [23]; f(k) square: []
+  d = 19: E = (0, 0, 0, 0, 6859), conductor 51984, rank 1, integral X: [-19]; k = X/d >= 5: []; f(k) square: []
+  d = 38: E = (0, 0, 0, 0, 54872), conductor 207936, rank 1, integral X: [-38, 1178]; k = X/d >= 5: [31]; f(k) square: []
+pattern 111110100101: f = (x + 1) * (x^2 - x + 1) * (x^2 + 1) * (x^6 + x^5 - x^3 + 1); A = x^3 + 1, B = x^8 + x^7 + x^6 - x^3 + x^2 + 1, Res(A, B) = 52
+  d = 1: E = (0, 0, 0, 0, 1), conductor 36, rank 0, integral X: [-1, 0, 2]; k = X/d >= 5: []; f(k) square: []
+  d = 2: E = (0, 0, 0, 0, 8), conductor 576, rank 1, integral X: [-2, 1, 2, 46]; k = X/d >= 5: [23]; f(k) square: []
+  d = 13: E = (0, 0, 0, 0, 2197), conductor 6084, rank 0, integral X: [-13]; k = X/d >= 5: []; f(k) square: []
+  d = 26: E = (0, 0, 0, 0, 17576), conductor 97344, rank 1, integral X: [-26, 22]; k = X/d >= 5: []; f(k) square: []
+pattern 111111001001: f = (x + 1) * (x^2 - x + 1) * (x^8 + x^7 + x^6 + 1); A = x^3 + 1, B = x^8 + x^7 + x^6 + 1, Res(A, B) = 14
+  d = 1: E = (0, 0, 0, 0, 1), conductor 36, rank 0, integral X: [-1, 0, 2]; k = X/d >= 5: []; f(k) square: []
+  d = 2: E = (0, 0, 0, 0, 8), conductor 576, rank 1, integral X: [-2, 1, 2, 46]; k = X/d >= 5: [23]; f(k) square: []
+  d = 7: E = (0, 0, 0, 0, 343), conductor 7056, rank 1, integral X: [-7, 21]; k = X/d >= 5: []; f(k) square: []
+  d = 14: E = (0, 0, 0, 0, 2744), conductor 28224, rank 1, integral X: [-14, -7, 70]; k = X/d >= 5: [5]; f(k) square: []
+=> patterns treated: ['100000000111', '100000001101', '100000100101', '100001000011', '100001110011', '100011000111', '100100001001', '100100111111', '101001000001', '101001001101', '101001011111', '101011011101', '101100000001', '101100001011', '101100100101', '101101011011', '101110010001', '101110110101', '101111000111', '110000100001', '110000111001', '110010011111', '110011100001', '110100001101', '110110101101', '111000000001', '111000110001', '111000111101', '111001001111', '111100100111', '111110000001', '111110010011', '111110100101', '111111001001']; with a square f(k), k >= 5: []

@@ -1,0 +1,17 @@
+PARI stack size set to 2000000000 bytes, maximum size set to 2000011264
+F = X^9 + X^5 + 1; disc = [907, 1; 428027, 1]
+Phi_i leading terms: ['0', '-2/5*t^5', '-2/3*t^3', '-2*t']
+known affine rational points (naive height <= 1000): [('0', '1'), ('0', '-1'), ('4', '513'), ('4', '-513')] + inf
+base class B = [(0,1) - inf] = (X, 1): x - theta image not a square in L, so B is not in 2J(Q)
+odd part of gcd of #J(F_l), l in [3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41]: 1 (J(Q)[2] = 0 since F is irreducible)
+sieve primes (ord B-bar <= 40000): [(3, 18), (5, 298), (7, 1668), (11, 10672), (13, 122), (19, 18)]
+p = 3: skipped (a known point reduces to a Weierstrass point)
+trying p = 5 (#J = 596, ord B = 298)
+    p = 5: 1K (K = 298B): trace log: x0 = 0 x4 (v_z >= 1/2), precision 95.2, v_p(log) = [1, 1, 2, 2]
+    p = 5: 2K (K = 298B): trace log: x0 = 0 x4 (v_z >= 1/2), precision 95.2, v_p(log) = [1, 1, 2, 2]
+    p = 5: 3K (K = 298B): trace log: x0 = 0 x4 (v_z >= 1/2), precision 95.2, v_p(log) = [1, 1, 2, 2]
+    p = 5: 4K (K = 298B): trace log: x0 = 0 x4 (v_z >= 1/2), precision 95.2, v_p(log) = [1, 1, 2, 2]
+    p = 5: log K / p^1 mod p = [1, 1, 0, 0] (annihilators: a with a . Lbar = 0); linearity v_p >= 99
+    omega-bar nonvanishing at all 5 known reductions: True
+    sieve: modulus 298, primes [5], 5 survivors; odd saturation needed at [149]: [(149, 5)]
+=> C(Q) = {inf} + [('0', '1'), ('0', '-1'), ('4', '513'), ('4', '-513')] (conditional on rank J(Q) <= 1)

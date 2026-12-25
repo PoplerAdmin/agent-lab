@@ -1,0 +1,16 @@
+PARI stack size set to 2000000000 bytes, maximum size set to 2000011264
+F = X^9 + X^7 + 1; disc = [569, 1; 686669, 1]
+Phi_i leading terms: ['0', '-2/5*t^5', '-2/3*t^3', '-4/5*t^5 - 2*t']
+known affine rational points (naive height <= 1000): [('0', '1'), ('0', '-1')] + inf
+base class B = [(0,1) - inf] = (X, 1): x - theta image not a square in L, so B is not in 2J(Q)
+odd part of gcd of #J(F_l), l in [3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41]: 1 (J(Q)[2] = 0 since F is irreducible)
+sieve primes (ord B-bar <= 40000): [(3, 32), (5, 742), (7, 1615), (11, 4806), (13, 19534), (19, 3298), (29, 28219)]
+trying p = 3 (#J = 64, ord B = 32)
+    p = 3: 1K (K = 32B): trace log: x0 = 0 x2 (v_z >= 1) + x0 = 2 x2 (v_z >= 1, F(x0) non-square), precision 116.0, v_p(log) = [1, 1, 1, 1]
+    p = 3: 2K (K = 32B): trace log: x0 = 0 x2 (v_z >= 1) + x0 = 2 x2 (v_z >= 1, F(x0) non-square), precision 116.0, v_p(log) = [1, 1, 1, 1]
+    p = 3: 3K skipped (deg u != 2 (split-pair log implemented for two points only); trace: trace log: Weierstrass x0 = 1 x2 (v_y >= 1/2) + x0 = 2 x2 (v_z >= 1, F(x0) non-square) (precision -1057.0 even at working precision 1920))
+    p = 3: 4K (K = 32B): trace log: x0 = 0 x2 (v_z >= 2) + x0 = 2 x2 (v_z >= 1, F(x0) non-square), precision 116.0, v_p(log) = [1, 1, 1, 1]
+    p = 3: log K / p^1 mod p = [1, 2, 1, 2] (annihilators: a with a . Lbar = 0); linearity v_p >= 116
+    omega-bar nonvanishing at all 3 known reductions: True
+    sieve: modulus 32, primes [3], 3 survivors; odd saturation needed at []: []
+=> C(Q) = {inf} + [('0', '1'), ('0', '-1')] (conditional on rank J(Q) <= 1)

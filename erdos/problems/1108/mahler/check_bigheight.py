@@ -19,6 +19,8 @@ here = __file__.rsplit("/", 1)[0]
 files = {
     "L8r2/out_gr2_{}.txt": ["10001011", "10010001", "10101011", "10110011", "11001011", "11001101", "11010001", "11110001", "11111101"],
     "L8r2/out_gr2_{}_L700.txt": ["10001001", "11101001"],
+    "L8r2/out_gr2_{}.txt#s23": ["11011111"],
+    "L8/out_gr1t_{}_p23.txt": ["10100001"],
     "L8/out_gr1t_{}.txt": ["10110111", "11101101", "11110011", "11111001"],
     "L6/out_gr1t_{}.txt": ["111001"],
     "L8r2/out_gr2t_{pat}_e{e}.txt": ["10001101", "11001111", "10011111", "10010011", "10110001", "11001001"],
@@ -34,7 +36,7 @@ for tmpl, pats in files.items():
             if len(line) != 2:
                 line = []
         else:
-            txt = open(f"{here}/{tmpl.format(pat)}").read()
+            txt = open(f"{here}/{tmpl.split('#')[0].format(pat)}").read()
             line = [ln for ln in txt.splitlines() if ln.startswith("=> C(Q)")]
         if not line:
             print(f"{pat}: no decided line in {tmpl.format(pat)}")

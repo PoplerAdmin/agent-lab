@@ -1,0 +1,34 @@
+pattern 100001: f = [x + 1, 1; x^4 - x^3 + x^2 - x + 1, 1]: OPEN
+  A = x + 1 (Res = 5): d = 1: OPEN; d = 5: OPEN
+  A = x^4 - x^3 + x^2 - x + 1 (Res = 5): d = 1: Runge (s = 8, P = [8, -4, 3], S = [-40, 55], K1 = 8, Kmax = 8); d = 5: OPEN
+pattern 100011: f = [x^2 + x + 1, 1; x^3 - x^2 + 1, 1]: EXCLUDED (via A = x^2 + x + 1, direct check k in [5, 5])
+  A = x^2 + x + 1 (Res = 7): d = 1: Runge (s = 2, P = [2, 1], S = [3], K1 = 3, Kmax = 5); d = 7: obstruction mod 8
+  A = x^3 - x^2 + 1 (Res = 7): d = 1: OPEN; d = 7: obstruction mod 8
+pattern 100111: f = [x + 1, 1; x^4 - x^3 + x^2 + 1, 1]: OPEN
+  A = x + 1 (Res = 4): d = 1: OPEN; d = 2: OPEN
+  A = x^4 - x^3 + x^2 + 1 (Res = 4): d = 1: Runge (s = 8, P = [8, -4, 3], S = [24, 55], K1 = 7, Kmax = 7); d = 2: OPEN
+pattern 101101: f = [x + 1, 1; x^2 - x + 1, 1; x^2 + 1, 1]: OPEN
+  A = x + 1 (Res = 6): d = 1: OPEN; d = 2: OPEN; d = 3: obstruction mod 8; d = 6: OPEN
+  A = x^2 - x + 1 (Res = 3): d = 1: Runge (s = 2, P = [2, -1], S = [3], K1 = 3, Kmax = 5); d = 3: OPEN
+  A = x^2 + 1 (Res = 2): d = 1: Runge (s = 1, P = [1, 0], S = [1], K1 = 3, Kmax = 5); d = 2: OPEN
+  A = x^3 + 1 (Res = 2): d = 1: OPEN; d = 2: OPEN
+  A = x^3 + x^2 + x + 1 (Res = 3): d = 1: OPEN; d = 3: OPEN
+  A = x^4 - x^3 + 2*x^2 - x + 1 (Res = 6): d = 1: Runge (s = 8, P = [8, -4, 7], S = [-8, 15], K1 = 4, Kmax = 5); d = 2: OPEN; d = 3: obstruction mod 8; d = 6: OPEN
+pattern 110001: f = [x^2 + x + 1, 1; x^3 - x + 1, 1]: OPEN
+  A = x^2 + x + 1 (Res = 7): d = 1: Runge (s = 2, P = [2, 1], S = [3], K1 = 3, Kmax = 5); d = 7: OPEN
+  A = x^3 - x + 1 (Res = 7): d = 1: OPEN; d = 7: OPEN
+pattern 110011: f = [x + 1, 1; x^4 + 1, 1]: OPEN
+  A = x + 1 (Res = 2): d = 1: OPEN; d = 2: OPEN
+  A = x^4 + 1 (Res = 2): d = 1: Runge (s = 1, P = [1, 0, 0], S = [0, 1], K1 = 3, Kmax = 5); d = 2: OPEN
+pattern 111001: f = [x + 1, 1; x^4 + x^2 - x + 1, 1]: OPEN
+  A = x + 1 (Res = 4): d = 1: OPEN; d = 2: OPEN
+  A = x^4 + x^2 - x + 1 (Res = 4): d = 1: Runge (s = 2, P = [2, 0, 1], S = [-4, 3], K1 = 4, Kmax = 5); d = 2: OPEN
+pattern 111111: f = [x + 1, 1; x^2 - x + 1, 1; x^2 + x + 1, 1]: EXCLUDED (via A = x^2 + x + 1, direct check k in [5, 5])
+  A = x + 1 (Res = 3): d = 1: OPEN; d = 3: OPEN
+  A = x^2 - x + 1 (Res = 12): d = 1: Runge (s = 2, P = [2, -1], S = [3], K1 = 3, Kmax = 5); d = 2: obstruction mod 8; d = 3: OPEN; d = 6: obstruction mod 8
+  A = x^2 + x + 1 (Res = 4): d = 1: Runge (s = 2, P = [2, 1], S = [3], K1 = 3, Kmax = 5); d = 2: obstruction mod 8
+  A = x^3 + 1 (Res = 4): d = 1: OPEN; d = 2: obstruction mod 8
+  A = x^3 + 2*x^2 + 2*x + 1 (Res = 12): d = 1: OPEN; d = 2: obstruction mod 8; d = 3: OPEN; d = 6: obstruction mod 8
+  A = x^4 + x^2 + 1 (Res = 3): d = 1: Runge (s = 2, P = [2, 0, 1], S = [0, 3], K1 = 3, Kmax = 5); d = 3: OPEN
+=> L = 6: 2 reducible patterns EXCLUDED by Runge/congruence branches: ['100011', '111111']
+=> not closed here: 6: ['100001', '100111', '101101', '110001', '110011', '111001']

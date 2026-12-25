@@ -1,0 +1,15 @@
+PARI stack size set to 2000000000 bytes, maximum size set to 2000011264
+F = X^9 + X^6 + X^3 + X + 1; disc = [227, 1; 1337603, 1]
+Phi_i leading terms: ['0', '-2/5*t^5', '-2/3*t^3', '-2*t']
+known affine rational points (naive height <= 1000): [('0', '1'), ('0', '-1')] + inf
+base class B = [(0,1) - inf] = (X, 1): x - theta image not a square in L, so B is not in 2J(Q)
+odd part of gcd of #J(F_l), l in [3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41]: 1 (J(Q)[2] = 0 since F is irreducible)
+sieve primes (ord B-bar <= 40000): [(3, 75), (5, 374), (7, 1648), (11, 2201), (13, 617), (19, 3130), (53, 38796)]
+trying p = 3 (#J = 75, ord B = 75)
+    p = 3: 1K skipped (deg u != 2 (split-pair log implemented for two points only))
+    p = 3: 2K skipped (deg u != 2 (split-pair log implemented for two points only))
+    p = 3: 3K skipped (deg u != 2 (split-pair log implemented for two points only))
+    p = 3: 4K skipped (deg u != 2 (split-pair log implemented for two points only))
+    p = 3: Chabauty data not obtained
+trying p = 5 (#J = 748, ord B = 374)
+    p = 5: 1K skipped (deg u != 2 (split-pair log implemented for two points only))

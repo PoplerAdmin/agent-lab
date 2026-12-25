@@ -1,0 +1,6 @@
+L = 4: 2 reducible patterns, 0 with a square at k = 3 or 4; EXCLUDED with RB_KMIN=3: 0; violations (a pattern with a k = 3/4 square reported EXCLUDED): []
+L = 6: 8 reducible patterns, 1 with a square at k = 3 or 4; EXCLUDED with RB_KMIN=3: 2; violations (a pattern with a k = 3/4 square reported EXCLUDED): []
+L = 8: 30 reducible patterns, 1 with a square at k = 3 or 4; EXCLUDED with RB_KMIN=3: 13; violations (a pattern with a k = 3/4 square reported EXCLUDED): []
+L = 10: 106 reducible patterns, 1 with a square at k = 3 or 4; EXCLUDED with RB_KMIN=3: 53; violations (a pattern with a k = 3/4 square reported EXCLUDED): []
+L = 12: 410 reducible patterns, 1 with a square at k = 3 or 4; EXCLUDED with RB_KMIN=3: 197; violations (a pattern with a k = 3/4 square reported EXCLUDED): []
+NEGATIVE CONTROL OK

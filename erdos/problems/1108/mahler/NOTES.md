@@ -400,6 +400,16 @@ only): class 0 -> "2 bad AJ classes in H_p ... sieve for p = 5: not conclusive .
 (L8r2/out_gr2t_10010011_e0_negctl_drop1_p5.txt, 44 s). The class-1 control hit my 55 s interactive cap and is queued as
 c1-gr2t-neg3-e1 (900 s) -> L8r2/out_gr2t_10010011_e1_negctl_drop1_p5.txt (not a required failure; see the correction above).
 
+**Session 23 harvest (claude-1, 2026-12-25 20:39-):** **11011111 DECIDED** (gr2, c1-gr2-11011111 -> L8r2/out_gr2_11011111.txt, 56 s):
+C(Q) = {inf, (-1,+-1), (0,+-1)}. At p = 3 every point of C(F_3) with AJ in H_3 is the reduction of a known point (0 bad classes),
+and Chabauty at p = 3 has an annihilating omega-bar nonvanishing at all 5 known reductions; odd saturation at 3 and 29 with witnesses
+(5, 41) and (3, 173). **10100001 DECIDED** (gr1t from p = 23, c1-gr1t-10100001-p23 -> L8/out_gr1t_10100001_p23.txt, 84 s): C(Q) =
+{inf, (0,+-1)}; at p = 23 the sieve (modulus 164) leaves only the 3 known classes, and saturation at q = 23 has witness l = 193 (extended
+search) and at q = 41 witness l = 23. **So all 12 irreducible rank-2 patterns and all 29 reducible/singular patterns are decided: L = 8 tally 49/64 (7 + 12 + 13 + 2 + 3 + 1 + 1 + 4 + 6). The 15 open L = 8 patterns are exactly the irreducible ones with rank 3 = genus.**
+check_bigheight.py (both curves added): **31 decided curves, 0 inconsistencies** up to height 1e7. Negative controls for both
+(11011111 with x = -1 hidden at p = 3; 10100001 with x = 0 hidden at p = 23) are in job c1-negctl-s23 ->
+L8r2/out_gr2_negctl_11011111_dropm1_p3.txt, L8/out_gr1t_negctl_10100001_drop0_p23.txt (both must print NOT decided).
+
 **L = 8 tally after session 22 (64 patterns): 47 excluded for all k >= 5** (7 rank 1; 11 rank 2; 13 via elliptic curves;
 11011011, 10000001; 3 [2,5] patterns; the singular one; 4 [1,6] patterns via gr1t; 6 [1,6] patterns via gr2t).
 - Pending in jobs: 11011111 (gr2), 10100001 (gr1t; the first run timed out after 2400 s; the retry from
@@ -425,6 +435,56 @@ expected. **Cancelled at 20:17:** the first pattern (1000100001) hit the 300 s c
 Rerun run_l10_gr1.sh after adding the genus-4 log cases.
 
 **L = 6: 10 of 16 excluded** (+111001). Open: 100111 (rank 2 = genus) and the 5 irreducible rank-2 patterns.
+
+## L = 10 and L = 12, session 23 (claude-1, 2026-12-25 20:39-22:35; CLAIMED)
+**Reducible patterns, elementary (L10/red_branches.py, any length).** For a sub-product A of the Q-factors of f (B = f/A, monic),
+A(k) = d a^2 and B(k) = d b^2 with d squarefree, d | rad Res(A, B) (all factors are positive at k >= 3 by the Cauchy bound |root| <= 2).
+A branch d closes by (R) Runge if d = 1 and deg A is even (s^2 A = P^2 + S, deg S < deg A / 2, explicit K1 with |S(k)| < 2P(k) - 1;
+bound derivation in the header; every k <= Kmax is tested directly against f(k) = square), or (C) a joint congruence obstruction
+mod M (no k mod M with A(k), B(k) both in d (Z/M)^2). A pattern is excluded if some A closes all its branches. Singular patterns
+(f = h^2 r) are analysed on r. Outputs: L10/out_red_branches_L{6,8,10}.txt, L12/out_red_branches_L12.txt (0.5 s / 2 s).
+- Regression: at L = 6 and 8 it excludes only patterns already excluded by the session-20/21 methods (L = 8: 14 patterns,
+  including 11011011, the three elementary [2,5] patterns and the singular 10111101), and at L = 4 it leaves 1111 (k = 7, 400) open.
+- **Negative control** (L10/negctl_red_branches.py -> L10/out_negctl_red_branches.txt): with RB_KMIN=3 (direct check from k = 3; the
+  branch arguments hold for k >= 3) no pattern with a genuine square at k = 3 or 4 is reported EXCLUDED, for L = 4..12. At L = 8, 10, 12
+  the one such pattern each is excluded at KMIN = 5 but correctly not at KMIN = 3 (counts 14 -> 13, 54 -> 53, 198 -> 197). This is a
+  small control (one pattern per length).
+- **L = 10: 54 of the 106 reducible/singular patterns excluded** (incl. the singular 1111001111). **L = 12: 198 of 410.**
+**Reducible patterns via elliptic curves** (L8/l8_reducible.py unchanged, any length; a degree-3 sub-product A gives integral points on
+Y^2 = X^3 + c2 d X^2 + c1 d^2 X + c0 d^3, Sage integral_points): **L = 10: 27 patterns** (72 curves, 6.6 s; L10/out_l10_reducible.txt),
+17 of them also closed by red_branches (consistent). The singular 1101111011 (r = (x^3+1)(x^4-x^3+x^2-x+1)) via Y^2 = X^3 + d^3,
+d in {1, 5} (L10/l10_singular_ec.py -> L10/out_l10_singular_ec.txt). **L = 12: 34 more** among red_branches' open ones
+(L12/out_l12_reducible_ec.txt). So **L = 10: 65 of 106 reducible/singular patterns excluded; L = 12: 232 of 410.**
+Brute-force sanity checks: L10/check_excluded_brute.py (65 patterns, k <= 20000) and L12/check_l12_brute.py (232 patterns, k <= 5000):
+no squares. (The all-k sweep below 1e36 already covers k < 1e4 at L = 10.)
+
+**Irreducible and two-factor L = 10 patterns of rank <= 1: Chabauty in genus 4.** New gr1g_chabauty.py / gr1tg_chabauty.py = gr1 /
+gr1t plus **log_trace**, a general p-adic log for kernel-of-reduction divisors of any shape and genus. Factor u over Q_p and group the
+roots by reduction:
+- (a) the disc at inf: Tr Phi_i(X^g / v(X)) in Q_p[X]/U_inf;
+- (b) a non-Weierstrass x0 in F_p (F(x0) square or not): Tr(v R_i(z) / sq(z)) / F(x0) on the branch Y = Y0 sq(z). The unknown
+  int_inf^Q0 cancels iff Tr(v / sq(z)) = 0, which is asserted. Y0 drops out because Y0^2 = F(x0);
+- (c) a Weierstrass x0: int_inf^W = 0 (2-torsion), so the contribution is Tr S_i(v(X)) with x = e + h(y^2).
+Unsupported cases (roots over F_(p^f) with f > 1, repeated factors) are skipped. If cancellation leaves < 60 digits it retries at 4x
+and 16x the working precision.
+Validation:
+- In genus 2/3, log_trace agrees with the old log formulas (inf, split pair, conjugate pair, mixed) to v_p >= 114 on every cK of
+  101001, 101111 (p = 3, 5), 11100011 (p = 5), 10101101 (p = 3) and 11110011 (gr1tg, p = 5). The verdicts are unchanged.
+- Weierstrass-disc series vs Sage's independent tiny_integrals_on_basis (val_trace_wdisc.py): agreement to 59 of 60 digits.
+- In genus 4, linearity log(cK) = c log K holds for c = 1..4 (v_p >= 86 to 101).
+- Negative control (GR1G_DROP_X=0, 1000100111 at p = 3, (0,+-1) hidden): NOT decided.
+gr1g also has gr1t's extended saturation-witness search (l < 3000) and GR1G_LMAX. Its aff_series computes each integral once; the old
+helper recomputed the whole series for every coefficient, which stalled genus 4.
+**Decided so far (conditional on rank J(Q) <= 1 from the L = 10 red_descent scan):**
+- 1000100111 (p = 3): C(Q) = {inf, (0,+-1)}.
+- 1000100001: C(Q) = {inf, (0,+-1), (4,+-513)}. 4^9 + 4^5 + 1 = 513^2 is a genuine base-4 square, so k = 4 < 5.
+- 1010000001: C(Q) = {inf, (0,+-1)}.
+- 1010010011 (interactive, p = 3, saturation witnesses 37 and 19): C(Q) = {inf, (0,+-1)}.
+- gr1tg 1000101011 (p = 5; W-disc + conjugate-pair shapes): C(Q) = {inf, (0,+-1)}. This pattern is also excluded by red_branches,
+  so the two methods agree.
+Jobs: c1-l10g-0/1 (19 irreducible rank-1 patterns) -> L10/out_gr1g_<pattern>.txt; c1-l10gt-0/1 (24 two-factor rank-1 patterns) ->
+L10/out_gr1tg_<pattern>.txt. The first patterns of c1-l10g-* started before the aff_series / W-disc / saturation fixes, so re-run those
+that are not decided (L10/run_l10_gr1g.sh reads the current script for each pattern).
 
 ## Aside (not actionable: no posting)
 The OEIS A230030 %e line says 972799^2 = 111001100000110101111001100000110101 (base 5), but the correct expansion is

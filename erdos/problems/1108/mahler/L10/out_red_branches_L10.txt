@@ -1,0 +1,498 @@
+pattern 1000000001: f = [x + 1, 1; x^2 - x + 1, 1; x^6 - x^3 + 1, 1]: EXCLUDED (via A = x^8 - x^7 + x^6 - x^5 + x^4 - x^3 + x^2 - x + 1, direct check k in [5, 191])
+  A = x + 1 (Res = 9): d = 1: OPEN; d = 3: obstruction mod 27
+  A = x^2 - x + 1 (Res = 27): d = 1: Runge (s = 2, P = [2, -1], S = [3], K1 = 3, Kmax = 5); d = 3: OPEN
+  A = x^6 - x^3 + 1 (Res = 27): d = 1: Runge (s = 2, P = [2, 0, 0, -1], S = [0, 0, 3], K1 = 3, Kmax = 5); d = 3: OPEN
+  A = x^3 + 1 (Res = 27): d = 1: OPEN; d = 3: OPEN
+  A = x^7 + x^6 - x^4 - x^3 + x + 1 (Res = 27): d = 1: OPEN; d = 3: OPEN
+  A = x^8 - x^7 + x^6 - x^5 + x^4 - x^3 + x^2 - x + 1 (Res = 9): d = 1: Runge (s = 128, P = [128, -64, 48, -40, 35], S = [-8064, 11424, -13584, 15159], K1 = 191, Kmax = 191); d = 3: obstruction mod 27
+pattern 1000000111: f = [x + 1, 1; x^8 - x^7 + x^6 - x^5 + x^4 - x^3 + x^2 + 1, 1]: OPEN
+  A = x + 1 (Res = 8): d = 1: OPEN; d = 2: OPEN
+  A = x^8 - x^7 + x^6 - x^5 + x^4 - x^3 + x^2 + 1 (Res = 8): d = 1: Runge (s = 128, P = [128, -64, 48, -40, 35], S = [-8064, 11424, 2800, 15159], K1 = 149, Kmax = 149); d = 2: OPEN
+pattern 1000001101: f = [x + 1, 1; x^2 + 1, 1; x^6 - x^5 + x^2 - x + 1, 1]: OPEN
+  A = x + 1 (Res = 10): d = 1: OPEN; d = 2: OPEN; d = 5: OPEN; d = 10: OPEN
+  A = x^2 + 1 (Res = 10): d = 1: Runge (s = 1, P = [1, 0], S = [1], K1 = 3, Kmax = 5); d = 2: OPEN; d = 5: obstruction mod 8; d = 10: obstruction mod 16
+  A = x^6 - x^5 + x^2 - x + 1 (Res = 25): d = 1: Runge (s = 16, P = [16, -8, -2, -1], S = [236, -260, 255], K1 = 26, Kmax = 26); d = 5: OPEN
+  A = x^3 + x^2 + x + 1 (Res = 25): d = 1: OPEN; d = 5: OPEN
+  A = x^7 - x^5 + x^3 + 1 (Res = 10): d = 1: OPEN; d = 2: OPEN; d = 5: obstruction mod 8; d = 10: obstruction mod 16
+  A = x^8 - x^7 + x^6 - x^5 + x^4 - x^3 + 2*x^2 - x + 1 (Res = 10): d = 1: Runge (s = 128, P = [128, -64, 48, -40, 35], S = [-8064, 27808, -13584, 15159], K1 = 255, Kmax = 255); d = 2: OPEN; d = 5: OPEN; d = 10: OPEN
+pattern 1000001111: f = [x^4 + x^3 + x^2 + x + 1, 1; x^5 - x^4 + 1, 1]: EXCLUDED (via A = x^4 + x^3 + x^2 + x + 1, direct check k in [5, 8])
+  A = x^4 + x^3 + x^2 + x + 1 (Res = 31): d = 1: Runge (s = 8, P = [8, 4, 3], S = [40, 55], K1 = 8, Kmax = 8); d = 31: obstruction mod 8
+  A = x^5 - x^4 + 1 (Res = 31): d = 1: OPEN; d = 31: obstruction mod 8
+pattern 1000010011: f = [x + 1, 1; x^2 - x + 1, 1; x^6 - x^3 + x + 1, 1]: OPEN
+  A = x + 1 (Res = 6): d = 1: OPEN; d = 2: OPEN; d = 3: obstruction mod 8; d = 6: OPEN
+  A = x^2 - x + 1 (Res = 39): d = 1: Runge (s = 2, P = [2, -1], S = [3], K1 = 3, Kmax = 5); d = 3: OPEN; d = 13: obstruction mod 16; d = 39: obstruction mod 16
+  A = x^6 - x^3 + x + 1 (Res = 26): d = 1: Runge (s = 2, P = [2, 0, 0, -1], S = [0, 4, 3], K1 = 4, Kmax = 5); d = 2: OPEN; d = 13: obstruction mod 8; d = 26: obstruction mod 16
+  A = x^3 + 1 (Res = 26): d = 1: OPEN; d = 2: OPEN; d = 13: obstruction mod 8; d = 26: obstruction mod 16
+  A = x^7 + x^6 - x^4 - x^3 + x^2 + 2*x + 1 (Res = 39): d = 1: OPEN; d = 3: OPEN; d = 13: obstruction mod 16; d = 39: obstruction mod 16
+  A = x^8 - x^7 + x^6 - x^5 + x^4 + 1 (Res = 6): d = 1: Runge (s = 128, P = [128, -64, 48, -40, 35], S = [8320, -4960, 2800, 15159], K1 = 125, Kmax = 125); d = 2: OPEN; d = 3: obstruction mod 8; d = 6: OPEN
+pattern 1000011001: f = [x + 1, 1; x^8 - x^7 + x^6 - x^5 + x^4 + x^2 - x + 1, 1]: OPEN
+  A = x + 1 (Res = 8): d = 1: OPEN; d = 2: OPEN
+  A = x^8 - x^7 + x^6 - x^5 + x^4 + x^2 - x + 1 (Res = 8): d = 1: Runge (s = 128, P = [128, -64, 48, -40, 35], S = [8320, 11424, -13584, 15159], K1 = 192, Kmax = 192); d = 2: OPEN
+pattern 1000011111: f = [x + 1, 1; x^8 - x^7 + x^6 - x^5 + x^4 + x^2 + 1, 1]: OPEN
+  A = x + 1 (Res = 7): d = 1: OPEN; d = 7: OPEN
+  A = x^8 - x^7 + x^6 - x^5 + x^4 + x^2 + 1 (Res = 7): d = 1: Runge (s = 128, P = [128, -64, 48, -40, 35], S = [8320, 11424, 2800, 15159], K1 = 150, Kmax = 150); d = 7: OPEN
+pattern 1000100101: f = [x + 1, 1; x^2 - x + 1, 1; x^6 - x^3 + x^2 + 1, 1]: OPEN
+  A = x + 1 (Res = 12): d = 1: OPEN; d = 2: OPEN; d = 3: OPEN; d = 6: obstruction mod 16
+  A = x^2 - x + 1 (Res = 21): d = 1: Runge (s = 2, P = [2, -1], S = [3], K1 = 3, Kmax = 5); d = 3: OPEN; d = 7: OPEN; d = 21: OPEN
+  A = x^6 - x^3 + x^2 + 1 (Res = 28): d = 1: Runge (s = 2, P = [2, 0, 0, -1], S = [4, 0, 3], K1 = 4, Kmax = 5); d = 2: OPEN; d = 7: obstruction mod 16; d = 14: obstruction mod 16
+  A = x^3 + 1 (Res = 28): d = 1: OPEN; d = 2: OPEN; d = 7: obstruction mod 16; d = 14: obstruction mod 16
+  A = x^7 + x^6 - x^4 + x^2 + x + 1 (Res = 21): d = 1: OPEN; d = 3: OPEN; d = 7: OPEN; d = 21: OPEN
+  A = x^8 - x^7 + x^6 - x^5 + 2*x^4 - 2*x^3 + 2*x^2 - x + 1 (Res = 12): d = 1: Runge (s = 128, P = [128, -64, 48, -40, 99], S = [-16256, 21664, -8464, 6583], K1 = 210, Kmax = 210); d = 2: OPEN; d = 3: OPEN; d = 6: obstruction mod 16
+pattern 1000101011: f = [x^2 - x + 1, 1; x^7 + x^6 - x^4 + x^2 + 2*x + 1, 1]: EXCLUDED (via A = x^2 - x + 1, direct check k in [5, 5])
+  A = x^2 - x + 1 (Res = 31): d = 1: Runge (s = 2, P = [2, -1], S = [3], K1 = 3, Kmax = 5); d = 31: obstruction mod 8
+  A = x^7 + x^6 - x^4 + x^2 + 2*x + 1 (Res = 31): d = 1: OPEN; d = 31: obstruction mod 8
+pattern 1000110001: f = [x + 1, 1; x^4 - x^3 + x^2 - x + 1, 1; x^4 + 1, 1]: OPEN
+  A = x + 1 (Res = 10): d = 1: OPEN; d = 2: OPEN; d = 5: obstruction mod 25; d = 10: OPEN
+  A = x^4 - x^3 + x^2 - x + 1 (Res = 5): d = 1: Runge (s = 8, P = [8, -4, 3], S = [-40, 55], K1 = 8, Kmax = 8); d = 5: OPEN
+  A = x^4 + 1 (Res = 2): d = 1: Runge (s = 1, P = [1, 0, 0], S = [0, 1], K1 = 3, Kmax = 5); d = 2: OPEN
+  A = x^5 + 1 (Res = 2): d = 1: OPEN; d = 2: OPEN
+  A = x^5 + x^4 + x + 1 (Res = 5): d = 1: OPEN; d = 5: OPEN
+  A = x^8 - x^7 + x^6 - x^5 + 2*x^4 - x^3 + x^2 - x + 1 (Res = 10): d = 1: Runge (s = 128, P = [128, -64, 48, -40, 99], S = [128, 5280, -8464, 6583], K1 = 83, Kmax = 83); d = 2: OPEN; d = 5: obstruction mod 25; d = 10: OPEN
+pattern 1000110111: f = [x + 1, 1; x^2 - x + 1, 1; x^2 + x + 1, 1; x^4 - x^3 + 1, 1]: EXCLUDED (via A = x^2 + x + 1, direct check k in [5, 5])
+  A = x + 1 (Res = 9): d = 1: OPEN; d = 3: obstruction mod 8
+  A = x^2 - x + 1 (Res = 36): d = 1: Runge (s = 2, P = [2, -1], S = [3], K1 = 3, Kmax = 5); d = 2: obstruction mod 8; d = 3: OPEN; d = 6: obstruction mod 8
+  A = x^2 + x + 1 (Res = 4): d = 1: Runge (s = 2, P = [2, 1], S = [3], K1 = 3, Kmax = 5); d = 2: obstruction mod 8
+  A = x^4 - x^3 + 1 (Res = 9): d = 1: Runge (s = 8, P = [8, -4, -1], S = [-8, 63], K1 = 7, Kmax = 10); d = 3: OPEN
+  A = x^3 + 1 (Res = 36): d = 1: OPEN; d = 2: obstruction mod 8; d = 3: OPEN; d = 6: obstruction mod 8
+  A = x^3 + 2*x^2 + 2*x + 1 (Res = 36): d = 1: OPEN; d = 2: obstruction mod 8; d = 3: obstruction mod 8; d = 6: obstruction mod 8
+  A = x^5 - x^3 + x + 1 (Res = 9): d = 1: OPEN; d = 3: OPEN
+  A = x^4 + x^2 + 1 (Res = 9): d = 1: Runge (s = 2, P = [2, 0, 1], S = [0, 3], K1 = 3, Kmax = 5); d = 3: OPEN
+  A = x^6 - 2*x^5 + 2*x^4 - x^3 + x^2 - x + 1 (Res = 36): d = 1: Runge (s = 2, P = [2, -2, 1, 0], S = [3, -4, 4], K1 = 6, Kmax = 6); d = 2: obstruction mod 8; d = 3: obstruction mod 8; d = 6: obstruction mod 8
+  A = x^6 - x^3 + x^2 + x + 1 (Res = 36): d = 1: Runge (s = 2, P = [2, 0, 0, -1], S = [4, 4, 3], K1 = 5, Kmax = 5); d = 2: obstruction mod 8; d = 3: OPEN; d = 6: obstruction mod 8
+  A = x^5 + x^4 + x^3 + x^2 + x + 1 (Res = 9): d = 1: OPEN; d = 3: OPEN
+  A = x^7 - x^6 + x^4 + 1 (Res = 4): d = 1: OPEN; d = 2: obstruction mod 8
+  A = x^7 + x^6 - x^4 + 2*x^2 + 2*x + 1 (Res = 36): d = 1: OPEN; d = 2: obstruction mod 8; d = 3: OPEN; d = 6: obstruction mod 8
+  A = x^8 - x^7 + x^6 - x^5 + 2*x^4 - x^3 + x^2 + 1 (Res = 9): d = 1: Runge (s = 128, P = [128, -64, 48, -40, 99], S = [128, 5280, 7920, 6583], K1 = 81, Kmax = 81); d = 3: obstruction mod 8
+pattern 1000111101: f = [x + 1, 1; x^8 - x^7 + x^6 - x^5 + 2*x^4 - x^3 + 2*x^2 - x + 1, 1]: OPEN
+  A = x + 1 (Res = 11): d = 1: OPEN; d = 11: OPEN
+  A = x^8 - x^7 + x^6 - x^5 + 2*x^4 - x^3 + 2*x^2 - x + 1 (Res = 11): d = 1: Runge (s = 128, P = [128, -64, 48, -40, 99], S = [128, 21664, -8464, 6583], K1 = 147, Kmax = 172); d = 11: OPEN
+pattern 1001000011: f = [x + 1, 1; x^8 - x^7 + x^6 + 1, 1]: OPEN
+  A = x + 1 (Res = 4): d = 1: OPEN; d = 2: OPEN
+  A = x^8 - x^7 + x^6 + 1 (Res = 4): d = 1: Runge (s = 128, P = [128, -64, 48, 24, 3], S = [-1920, -864, -144, 16375], K1 = 78, Kmax = 78); d = 2: OPEN
+pattern 1001001001: f = [x + 1, 1; x^2 - x + 1, 1; x^2 + 1, 1; x^4 - x^2 + 1, 1]: EXCLUDED (via A = x^4 - x^2 + 1, direct check k in [5, 5])
+  A = x + 1 (Res = 6): d = 1: OPEN; d = 2: OPEN; d = 3: obstruction mod 9; d = 6: OPEN
+  A = x^2 - x + 1 (Res = 12): d = 1: Runge (s = 2, P = [2, -1], S = [3], K1 = 3, Kmax = 5); d = 2: obstruction mod 8; d = 3: OPEN; d = 6: obstruction mod 8
+  A = x^2 + 1 (Res = 18): d = 1: Runge (s = 1, P = [1, 0], S = [1], K1 = 3, Kmax = 5); d = 2: OPEN; d = 3: obstruction mod 8; d = 6: obstruction mod 8
+  A = x^4 - x^2 + 1 (Res = 36): d = 1: Runge (s = 2, P = [2, 0, -1], S = [0, 3], K1 = 3, Kmax = 5); d = 2: obstruction mod 8; d = 3: obstruction mod 8; d = 6: obstruction mod 8
+  A = x^3 + 1 (Res = 8): d = 1: OPEN; d = 2: OPEN
+  A = x^3 + x^2 + x + 1 (Res = 27): d = 1: OPEN; d = 3: OPEN
+  A = x^5 + x^4 - x^3 - x^2 + x + 1 (Res = 216): d = 1: OPEN; d = 2: OPEN; d = 3: obstruction mod 9; d = 6: OPEN
+  A = x^4 - x^3 + 2*x^2 - x + 1 (Res = 216): d = 1: Runge (s = 8, P = [8, -4, 7], S = [-8, 15], K1 = 4, Kmax = 5); d = 2: OPEN; d = 3: obstruction mod 9; d = 6: OPEN
+  A = x^6 - x^5 + x^3 - x + 1 (Res = 27): d = 1: Runge (s = 16, P = [16, -8, -2, 7], S = [108, -228, 207], K1 = 20, Kmax = 20); d = 3: OPEN
+  A = x^6 + 1 (Res = 8): d = 1: Runge (s = 1, P = [1, 0, 0, 0], S = [0, 0, 1], K1 = 3, Kmax = 5); d = 2: OPEN
+  A = x^5 + x^3 + x^2 + 1 (Res = 36): d = 1: OPEN; d = 2: obstruction mod 8; d = 3: obstruction mod 8; d = 6: obstruction mod 8
+  A = x^7 - x^5 + x^4 + x^3 - x^2 + 1 (Res = 18): d = 1: OPEN; d = 2: OPEN; d = 3: obstruction mod 8; d = 6: obstruction mod 8
+  A = x^7 + x^6 + x + 1 (Res = 12): d = 1: OPEN; d = 2: obstruction mod 8; d = 3: OPEN; d = 6: obstruction mod 8
+  A = x^8 - x^7 + x^6 + x^2 - x + 1 (Res = 6): d = 1: Runge (s = 128, P = [128, -64, 48, 24, 3], S = [-1920, 15520, -16528, 16375], K1 = 199, Kmax = 199); d = 2: OPEN; d = 3: obstruction mod 9; d = 6: OPEN
+pattern 1001001101: f = [x^4 + x^3 + x^2 + x + 1, 1; x^5 - x^4 + x^2 - x + 1, 1]: EXCLUDED (via A = x^4 + x^3 + x^2 + x + 1, direct check k in [5, 8])
+  A = x^4 + x^3 + x^2 + x + 1 (Res = 11): d = 1: Runge (s = 8, P = [8, 4, 3], S = [40, 55], K1 = 8, Kmax = 8); d = 11: obstruction mod 8
+  A = x^5 - x^4 + x^2 - x + 1 (Res = 11): d = 1: OPEN; d = 11: obstruction mod 8
+pattern 1001001111: f = [x + 1, 1; x^8 - x^7 + x^6 + x^2 + 1, 1]: OPEN
+  A = x + 1 (Res = 5): d = 1: OPEN; d = 5: OPEN
+  A = x^8 - x^7 + x^6 + x^2 + 1 (Res = 5): d = 1: Runge (s = 128, P = [128, -64, 48, 24, 3], S = [-1920, 15520, -144, 16375], K1 = 135, Kmax = 135); d = 5: OPEN
+pattern 1001010101: f = [x^2 - x + 1, 1; x^7 + x^6 + x^2 + x + 1, 1]: EXCLUDED (via A = x^2 - x + 1, direct check k in [5, 5])
+  A = x^2 - x + 1 (Res = 13): d = 1: Runge (s = 2, P = [2, -1], S = [3], K1 = 3, Kmax = 5); d = 13: obstruction mod 5
+  A = x^7 + x^6 + x^2 + x + 1 (Res = 13): d = 1: OPEN; d = 13: obstruction mod 5
+pattern 1001011011: f = [x + 1, 1; x^2 - x + 1, 1; x^6 + x + 1, 1]: EXCLUDED (via A = x^6 + x + 1, direct check k in [5, 5])
+  A = x + 1 (Res = 3): d = 1: OPEN; d = 3: OPEN
+  A = x^2 - x + 1 (Res = 21): d = 1: Runge (s = 2, P = [2, -1], S = [3], K1 = 3, Kmax = 5); d = 3: OPEN; d = 7: OPEN; d = 21: obstruction mod 8
+  A = x^6 + x + 1 (Res = 7): d = 1: Runge (s = 1, P = [1, 0, 0, 0], S = [0, 1, 1], K1 = 3, Kmax = 5); d = 7: obstruction mod 8
+  A = x^3 + 1 (Res = 7): d = 1: OPEN; d = 7: obstruction mod 8
+  A = x^7 + x^6 + x^2 + 2*x + 1 (Res = 21): d = 1: OPEN; d = 3: OPEN; d = 7: OPEN; d = 21: obstruction mod 8
+  A = x^8 - x^7 + x^6 + x^3 + 1 (Res = 3): d = 1: Runge (s = 128, P = [128, -64, 48, 24, 3], S = [14464, -864, -144, 16375], K1 = 127, Kmax = 127); d = 3: OPEN
+pattern 1001011101: f = [x^2 + 1, 1; x^7 - x^5 + x^4 + x^3 + 1, 1]: EXCLUDED (via A = x^2 + 1, direct check k in [5, 5])
+  A = x^2 + 1 (Res = 13): d = 1: Runge (s = 1, P = [1, 0], S = [1], K1 = 3, Kmax = 5); d = 13: obstruction mod 8
+  A = x^7 - x^5 + x^4 + x^3 + 1 (Res = 13): d = 1: OPEN; d = 13: obstruction mod 8
+pattern 1001100001: f = [x + 1, 1; x^8 - x^7 + x^6 + x^4 - x^3 + x^2 - x + 1, 1]: OPEN
+  A = x + 1 (Res = 8): d = 1: OPEN; d = 2: OPEN
+  A = x^8 - x^7 + x^6 + x^4 - x^3 + x^2 - x + 1 (Res = 8): d = 1: Runge (s = 128, P = [128, -64, 48, 24, 67], S = [-10112, 9376, -19600, 11895], K1 = 202, Kmax = 202); d = 2: OPEN
+pattern 1001100011: f = [x^4 - x^2 + 1, 1; x^5 + x^3 + x^2 + x + 1, 1]: EXCLUDED (via A = x^4 - x^2 + 1, direct check k in [5, 5])
+  A = x^4 - x^2 + 1 (Res = 37): d = 1: Runge (s = 2, P = [2, 0, -1], S = [0, 3], K1 = 3, Kmax = 5); d = 37: obstruction mod 8
+  A = x^5 + x^3 + x^2 + x + 1 (Res = 37): d = 1: OPEN; d = 37: obstruction mod 8
+pattern 1001100111: f = [x + 1, 1; x^8 - x^7 + x^6 + x^4 - x^3 + x^2 + 1, 1]: OPEN
+  A = x + 1 (Res = 7): d = 1: OPEN; d = 7: OPEN
+  A = x^8 - x^7 + x^6 + x^4 - x^3 + x^2 + 1 (Res = 7): d = 1: Runge (s = 128, P = [128, -64, 48, 24, 67], S = [-10112, 9376, -3216, 11895], K1 = 138, Kmax = 138); d = 7: OPEN
+pattern 1001101101: f = [x + 1, 1; x^2 - x + 1, 1; x^6 + x^2 + 1, 1]: EXCLUDED (via A = x^8 - x^7 + x^6 + x^4 - x^3 + 2*x^2 - x + 1, direct check k in [5, 266])
+  A = x + 1 (Res = 9): d = 1: OPEN; d = 3: obstruction mod 8
+  A = x^2 - x + 1 (Res = 9): d = 1: Runge (s = 2, P = [2, -1], S = [3], K1 = 3, Kmax = 5); d = 3: OPEN
+  A = x^6 + x^2 + 1 (Res = 9): d = 1: Runge (s = 1, P = [1, 0, 0, 0], S = [1, 0, 1], K1 = 3, Kmax = 5); d = 3: OPEN
+  A = x^3 + 1 (Res = 9): d = 1: OPEN; d = 3: OPEN
+  A = x^7 + x^6 + x^3 + x^2 + x + 1 (Res = 9): d = 1: OPEN; d = 3: OPEN
+  A = x^8 - x^7 + x^6 + x^4 - x^3 + 2*x^2 - x + 1 (Res = 9): d = 1: Runge (s = 128, P = [128, -64, 48, 24, 67], S = [-10112, 25760, -19600, 11895], K1 = 266, Kmax = 266); d = 3: obstruction mod 8
+pattern 1001110011: f = [x + 1, 1; x^4 - x^3 + x^2 - x + 1, 1; x^4 + x + 1, 1]: EXCLUDED (via A = x^4 + x + 1, direct check k in [5, 5])
+  A = x + 1 (Res = 5): d = 1: OPEN; d = 5: OPEN
+  A = x^4 - x^3 + x^2 - x + 1 (Res = 55): d = 1: Runge (s = 8, P = [8, -4, 3], S = [-40, 55], K1 = 8, Kmax = 8); d = 5: OPEN; d = 11: obstruction mod 8; d = 55: obstruction mod 8
+  A = x^4 + x + 1 (Res = 11): d = 1: Runge (s = 1, P = [1, 0, 0], S = [1, 1], K1 = 3, Kmax = 5); d = 11: obstruction mod 8
+  A = x^5 + 1 (Res = 11): d = 1: OPEN; d = 11: obstruction mod 8
+  A = x^5 + x^4 + x^2 + 2*x + 1 (Res = 55): d = 1: OPEN; d = 5: OPEN; d = 11: obstruction mod 8; d = 55: obstruction mod 8
+  A = x^8 - x^7 + x^6 + x^4 + 1 (Res = 5): d = 1: Runge (s = 128, P = [128, -64, 48, 24, 67], S = [6272, -7008, -3216, 11895], K1 = 114, Kmax = 114); d = 5: OPEN
+pattern 1001110101: f = [x^4 + 1, 1; x^5 + x^2 + 1, 1]: EXCLUDED (via A = x^4 + 1, direct check k in [5, 5])
+  A = x^4 + 1 (Res = 1): d = 1: Runge (s = 1, P = [1, 0, 0], S = [0, 1], K1 = 3, Kmax = 5)
+  A = x^5 + x^2 + 1 (Res = 1): d = 1: OPEN
+pattern 1001111001: f = [x + 1, 1; x^8 - x^7 + x^6 + x^4 + x^2 - x + 1, 1]: OPEN
+  A = x + 1 (Res = 7): d = 1: OPEN; d = 7: OPEN
+  A = x^8 - x^7 + x^6 + x^4 + x^2 - x + 1 (Res = 7): d = 1: Runge (s = 128, P = [128, -64, 48, 24, 67], S = [6272, 9376, -19600, 11895], K1 = 187, Kmax = 187); d = 7: OPEN
+pattern 1001111011: f = [x^3 - x^2 + 1, 1; x^6 + x^5 + x^4 + x^3 + x^2 + x + 1, 1]: EXCLUDED (via A = x^6 + x^5 + x^4 + x^3 + x^2 + x + 1, direct check k in [5, 20])
+  A = x^3 - x^2 + 1 (Res = 8): d = 1: OPEN; d = 2: obstruction mod 8
+  A = x^6 + x^5 + x^4 + x^3 + x^2 + x + 1 (Res = 8): d = 1: Runge (s = 16, P = [16, 8, 6, 5], S = [140, 196, 231], K1 = 20, Kmax = 20); d = 2: obstruction mod 8
+pattern 1001111111: f = [x + 1, 1; x^2 - x + 1, 1; x^6 + x^2 + x + 1, 1]: OPEN
+  A = x + 1 (Res = 6): d = 1: OPEN; d = 2: obstruction mod 8; d = 3: obstruction mod 8; d = 6: OPEN
+  A = x^2 - x + 1 (Res = 21): d = 1: Runge (s = 2, P = [2, -1], S = [3], K1 = 3, Kmax = 5); d = 3: OPEN; d = 7: obstruction mod 16; d = 21: OPEN
+  A = x^6 + x^2 + x + 1 (Res = 14): d = 1: Runge (s = 1, P = [1, 0, 0, 0], S = [1, 1, 1], K1 = 4, Kmax = 5); d = 2: OPEN; d = 7: obstruction mod 8; d = 14: OPEN
+  A = x^3 + 1 (Res = 14): d = 1: OPEN; d = 2: OPEN; d = 7: obstruction mod 8; d = 14: OPEN
+  A = x^7 + x^6 + x^3 + 2*x^2 + 2*x + 1 (Res = 21): d = 1: OPEN; d = 3: OPEN; d = 7: obstruction mod 16; d = 21: OPEN
+  A = x^8 - x^7 + x^6 + x^4 + x^2 + 1 (Res = 6): d = 1: Runge (s = 128, P = [128, -64, 48, 24, 67], S = [6272, 9376, -3216, 11895], K1 = 123, Kmax = 123); d = 2: obstruction mod 8; d = 3: obstruction mod 8; d = 6: OPEN
+pattern 1010000101: f = [x + 1, 1; x^2 + 1, 1; x^6 - x^5 + x^4 - x^3 + x^2 - x + 1, 1]: OPEN
+  A = x + 1 (Res = 14): d = 1: OPEN; d = 2: OPEN; d = 7: obstruction mod 8; d = 14: OPEN
+  A = x^2 + 1 (Res = 2): d = 1: Runge (s = 1, P = [1, 0], S = [1], K1 = 3, Kmax = 5); d = 2: OPEN
+  A = x^6 - x^5 + x^4 - x^3 + x^2 - x + 1 (Res = 7): d = 1: Runge (s = 16, P = [16, -8, 6, -5], S = [140, -196, 231], K1 = 20, Kmax = 20); d = 7: OPEN
+  A = x^3 + x^2 + x + 1 (Res = 7): d = 1: OPEN; d = 7: OPEN
+  A = x^7 + 1 (Res = 2): d = 1: OPEN; d = 2: OPEN
+  A = x^8 - x^7 + 2*x^6 - 2*x^5 + 2*x^4 - 2*x^3 + 2*x^2 - x + 1 (Res = 14): d = 1: Runge (s = 128, P = [128, -64, 112, -72, 43], S = [-11136, 17952, -10192, 14535], K1 = 214, Kmax = 214); d = 2: OPEN; d = 7: obstruction mod 8; d = 14: OPEN
+pattern 1010001011: f = [x^4 + x^3 + x^2 + x + 1, 1; x^5 - x^4 + x^3 - x^2 + 1, 1]: EXCLUDED (via A = x^4 + x^3 + x^2 + x + 1, direct check k in [5, 8])
+  A = x^4 + x^3 + x^2 + x + 1 (Res = 41): d = 1: Runge (s = 8, P = [8, 4, 3], S = [40, 55], K1 = 8, Kmax = 8); d = 41: obstruction mod 9
+  A = x^5 - x^4 + x^3 - x^2 + 1 (Res = 41): d = 1: OPEN; d = 41: obstruction mod 9
+pattern 1010001111: f = [x^2 + 1, 1; x^7 + x + 1, 1]: EXCLUDED (via A = x^2 + 1, direct check k in [5, 5])
+  A = x^2 + 1 (Res = 1): d = 1: Runge (s = 1, P = [1, 0], S = [1], K1 = 3, Kmax = 5)
+  A = x^7 + x + 1 (Res = 1): d = 1: OPEN
+pattern 1010010001: f = [x + 1, 1; x^2 - x + 1, 1; x^6 + x^4 - x^3 + 1, 1]: OPEN
+  A = x + 1 (Res = 12): d = 1: OPEN; d = 2: OPEN; d = 3: OPEN; d = 6: obstruction mod 9
+  A = x^2 - x + 1 (Res = 21): d = 1: Runge (s = 2, P = [2, -1], S = [3], K1 = 3, Kmax = 5); d = 3: OPEN; d = 7: OPEN; d = 21: OPEN
+  A = x^6 + x^4 - x^3 + 1 (Res = 28): d = 1: Runge (s = 2, P = [2, 0, 1, -1], S = [-1, 2, 3], K1 = 4, Kmax = 6); d = 2: OPEN; d = 7: OPEN; d = 14: OPEN
+  A = x^3 + 1 (Res = 28): d = 1: OPEN; d = 2: OPEN; d = 7: OPEN; d = 14: OPEN
+  A = x^7 + x^6 + x^5 - x^3 + x + 1 (Res = 21): d = 1: OPEN; d = 3: OPEN; d = 7: OPEN; d = 21: OPEN
+  A = x^8 - x^7 + 2*x^6 - 2*x^5 + 2*x^4 - x^3 + x^2 - x + 1 (Res = 12): d = 1: Runge (s = 128, P = [128, -64, 112, -72, 43], S = [5248, 1568, -10192, 14535], K1 = 127, Kmax = 127); d = 2: OPEN; d = 3: OPEN; d = 6: obstruction mod 9
+pattern 1010010111: f = [x + 1, 1; x^8 - x^7 + 2*x^6 - 2*x^5 + 2*x^4 - x^3 + x^2 + 1, 1]: OPEN
+  A = x + 1 (Res = 11): d = 1: OPEN; d = 11: OPEN
+  A = x^8 - x^7 + 2*x^6 - 2*x^5 + 2*x^4 - x^3 + x^2 + 1 (Res = 11): d = 1: Runge (s = 128, P = [128, -64, 112, -72, 43], S = [5248, 1568, 6192, 14535], K1 = 111, Kmax = 111); d = 11: OPEN
+pattern 1010011101: f = [x + 1, 1; x^8 - x^7 + 2*x^6 - 2*x^5 + 2*x^4 - x^3 + 2*x^2 - x + 1, 1]: OPEN
+  A = x + 1 (Res = 13): d = 1: OPEN; d = 13: OPEN
+  A = x^8 - x^7 + 2*x^6 - 2*x^5 + 2*x^4 - x^3 + 2*x^2 - x + 1 (Res = 13): d = 1: Runge (s = 128, P = [128, -64, 112, -72, 43], S = [5248, 17952, -10192, 14535], K1 = 191, Kmax = 191); d = 13: OPEN
+pattern 1010100111: f = [x^2 + x + 1, 1; x^7 - x^6 + x^5 + 1, 1]: EXCLUDED (via A = x^2 + x + 1, direct check k in [5, 5])
+  A = x^2 + x + 1 (Res = 1): d = 1: Runge (s = 2, P = [2, 1], S = [3], K1 = 3, Kmax = 5)
+  A = x^7 - x^6 + x^5 + 1 (Res = 1): d = 1: OPEN
+pattern 1010101001: f = [x^2 - x + 1, 1; x^7 + x^6 + x^5 + x + 1, 1]: OPEN
+  A = x^2 - x + 1 (Res = 13): d = 1: Runge (s = 2, P = [2, -1], S = [3], K1 = 3, Kmax = 5); d = 13: OPEN
+  A = x^7 + x^6 + x^5 + x + 1 (Res = 13): d = 1: OPEN; d = 13: OPEN
+pattern 1010101101: f = [x^2 + 1, 1; x^7 + x^3 + 1, 1]: EXCLUDED (via A = x^2 + 1, direct check k in [5, 5])
+  A = x^2 + 1 (Res = 5): d = 1: Runge (s = 1, P = [1, 0], S = [1], K1 = 3, Kmax = 5); d = 5: obstruction mod 8
+  A = x^7 + x^3 + 1 (Res = 5): d = 1: OPEN; d = 5: obstruction mod 8
+pattern 1010110101: f = [x + 1, 1; x^2 - x + 1, 1; x^2 + x + 1, 1; x^4 - x^3 + x^2 - x + 1, 1]: EXCLUDED (via A = x^2 + x + 1, direct check k in [5, 5])
+  A = x + 1 (Res = 15): d = 1: OPEN; d = 3: obstruction mod 8; d = 5: obstruction mod 9; d = 15: OPEN
+  A = x^2 - x + 1 (Res = 12): d = 1: Runge (s = 2, P = [2, -1], S = [3], K1 = 3, Kmax = 5); d = 2: obstruction mod 8; d = 3: OPEN; d = 6: obstruction mod 8
+  A = x^2 + x + 1 (Res = 4): d = 1: Runge (s = 2, P = [2, 1], S = [3], K1 = 3, Kmax = 5); d = 2: obstruction mod 8
+  A = x^4 - x^3 + x^2 - x + 1 (Res = 5): d = 1: Runge (s = 8, P = [8, -4, 3], S = [-40, 55], K1 = 8, Kmax = 8); d = 5: OPEN
+  A = x^3 + 1 (Res = 20): d = 1: OPEN; d = 2: obstruction mod 8; d = 5: OPEN; d = 10: obstruction mod 8
+  A = x^3 + 2*x^2 + 2*x + 1 (Res = 60): d = 1: OPEN; d = 2: obstruction mod 8; d = 3: obstruction mod 9; d = 5: obstruction mod 8; d = 6: obstruction mod 8; d = 10: obstruction mod 8; d = 15: OPEN; d = 30: obstruction mod 8
+  A = x^5 + 1 (Res = 3): d = 1: OPEN; d = 3: OPEN
+  A = x^4 + x^2 + 1 (Res = 3): d = 1: Runge (s = 2, P = [2, 0, 1], S = [0, 3], K1 = 3, Kmax = 5); d = 3: OPEN
+  A = x^6 - 2*x^5 + 3*x^4 - 3*x^3 + 3*x^2 - 2*x + 1 (Res = 60): d = 1: Runge (s = 2, P = [2, -2, 2, -1], S = [4, -4, 3], K1 = 7, Kmax = 7); d = 2: obstruction mod 8; d = 3: obstruction mod 9; d = 5: obstruction mod 8; d = 6: obstruction mod 8; d = 10: obstruction mod 8; d = 15: OPEN; d = 30: obstruction mod 8
+  A = x^6 + x^4 - x^3 + x^2 + 1 (Res = 20): d = 1: Runge (s = 2, P = [2, 0, 1, -1], S = [3, 2, 3], K1 = 5, Kmax = 5); d = 2: obstruction mod 8; d = 5: OPEN; d = 10: obstruction mod 8
+  A = x^5 + x^4 + x^3 + x^2 + x + 1 (Res = 5): d = 1: OPEN; d = 5: OPEN
+  A = x^7 - x^6 + x^5 + x^2 - x + 1 (Res = 4): d = 1: OPEN; d = 2: obstruction mod 8
+  A = x^7 + x^6 + x^5 + x^2 + x + 1 (Res = 12): d = 1: OPEN; d = 2: obstruction mod 8; d = 3: OPEN; d = 6: obstruction mod 8
+  A = x^8 - x^7 + 2*x^6 - 2*x^5 + 3*x^4 - 2*x^3 + 2*x^2 - x + 1 (Res = 15): d = 1: Runge (s = 128, P = [128, -64, 112, -72, 107], S = [-2944, 3616, -976, 4935], K1 = 53, Kmax = 53); d = 3: obstruction mod 8; d = 5: obstruction mod 9; d = 15: OPEN
+pattern 1010111001: f = [x^4 + 1, 1; x^5 + x^3 + 1, 1]: EXCLUDED (via A = x^4 + 1, direct check k in [5, 5])
+  A = x^4 + 1 (Res = 1): d = 1: Runge (s = 1, P = [1, 0, 0], S = [0, 1], K1 = 3, Kmax = 5)
+  A = x^5 + x^3 + 1 (Res = 1): d = 1: OPEN
+pattern 1010111011: f = [x^2 - x + 1, 1; x^7 + x^6 + x^5 + x^2 + 2*x + 1, 1]: EXCLUDED (via A = x^2 - x + 1, direct check k in [5, 5])
+  A = x^2 - x + 1 (Res = 19): d = 1: Runge (s = 2, P = [2, -1], S = [3], K1 = 3, Kmax = 5); d = 19: obstruction mod 8
+  A = x^7 + x^6 + x^5 + x^2 + 2*x + 1 (Res = 19): d = 1: OPEN; d = 19: obstruction mod 8
+pattern 1011000001: f = [x + 1, 1; x^2 + 1, 1; x^6 - x^5 + x^4 - x + 1, 1]: OPEN
+  A = x + 1 (Res = 10): d = 1: OPEN; d = 2: OPEN; d = 5: OPEN; d = 10: OPEN
+  A = x^2 + 1 (Res = 10): d = 1: Runge (s = 1, P = [1, 0], S = [1], K1 = 3, Kmax = 5); d = 2: OPEN; d = 5: obstruction mod 25; d = 10: obstruction mod 16
+  A = x^6 - x^5 + x^4 - x + 1 (Res = 25): d = 1: Runge (s = 16, P = [16, -8, 6, 3], S = [12, -292, 247], K1 = 20, Kmax = 27); d = 5: OPEN
+  A = x^3 + x^2 + x + 1 (Res = 25): d = 1: OPEN; d = 5: OPEN
+  A = x^7 + x^4 - x^2 + 1 (Res = 10): d = 1: OPEN; d = 2: OPEN; d = 5: obstruction mod 25; d = 10: obstruction mod 16
+  A = x^8 - x^7 + 2*x^6 - x^5 + x^4 - x^3 + x^2 - x + 1 (Res = 10): d = 1: Runge (s = 128, P = [128, -64, 112, -8, 11], S = [-13184, 13856, -16208, 16263], K1 = 235, Kmax = 235); d = 2: OPEN; d = 5: OPEN; d = 10: OPEN
+pattern 1011000111: f = [x + 1, 1; x^8 - x^7 + 2*x^6 - x^5 + x^4 - x^3 + x^2 + 1, 1]: EXCLUDED (via A = x^8 - x^7 + 2*x^6 - x^5 + x^4 - x^3 + x^2 + 1, direct check k in [5, 173])
+  A = x + 1 (Res = 9): d = 1: OPEN; d = 3: obstruction mod 8
+  A = x^8 - x^7 + 2*x^6 - x^5 + x^4 - x^3 + x^2 + 1 (Res = 9): d = 1: Runge (s = 128, P = [128, -64, 112, -8, 11], S = [-13184, 13856, 176, 16263], K1 = 173, Kmax = 173); d = 3: obstruction mod 8
+pattern 1011001001: f = [x^4 + x^3 + x^2 + x + 1, 1; x^5 - x^4 + x^3 - x + 1, 1]: EXCLUDED (via A = x^4 + x^3 + x^2 + x + 1, direct check k in [5, 8])
+  A = x^4 + x^3 + x^2 + x + 1 (Res = 11): d = 1: Runge (s = 8, P = [8, 4, 3], S = [40, 55], K1 = 8, Kmax = 8); d = 11: obstruction mod 9
+  A = x^5 - x^4 + x^3 - x + 1 (Res = 11): d = 1: OPEN; d = 11: obstruction mod 9
+pattern 1011001011: f = [x^2 + 1, 1; x^3 + x + 1, 1; x^4 - x^2 + 1, 1]: EXCLUDED (via A = x^2 + 1, direct check k in [5, 5])
+  A = x^2 + 1 (Res = 9): d = 1: Runge (s = 1, P = [1, 0], S = [1], K1 = 3, Kmax = 5); d = 3: obstruction mod 8
+  A = x^3 + x + 1 (Res = 13): d = 1: OPEN; d = 13: obstruction mod 8
+  A = x^4 - x^2 + 1 (Res = 117): d = 1: Runge (s = 2, P = [2, 0, -1], S = [0, 3], K1 = 3, Kmax = 5); d = 3: obstruction mod 8; d = 13: obstruction mod 8; d = 39: obstruction mod 8
+  A = x^5 + 2*x^3 + x^2 + x + 1 (Res = 117): d = 1: OPEN; d = 3: obstruction mod 8; d = 13: obstruction mod 8; d = 39: obstruction mod 8
+  A = x^6 + 1 (Res = 13): d = 1: Runge (s = 1, P = [1, 0, 0, 0], S = [0, 0, 1], K1 = 3, Kmax = 5); d = 13: obstruction mod 8
+  A = x^7 + x^4 - x^2 + x + 1 (Res = 9): d = 1: OPEN; d = 3: obstruction mod 8
+pattern 1011001101: f = [x + 1, 1; x^8 - x^7 + 2*x^6 - x^5 + x^4 - x^3 + 2*x^2 - x + 1, 1]: OPEN
+  A = x + 1 (Res = 11): d = 1: OPEN; d = 11: OPEN
+  A = x^8 - x^7 + 2*x^6 - x^5 + x^4 - x^3 + 2*x^2 - x + 1 (Res = 11): d = 1: Runge (s = 128, P = [128, -64, 112, -8, 11], S = [-13184, 30240, -16208, 16263], K1 = 299, Kmax = 299); d = 11: OPEN
+pattern 1011010011: f = [x + 1, 1; x^8 - x^7 + 2*x^6 - x^5 + x^4 + 1, 1]: OPEN
+  A = x + 1 (Res = 7): d = 1: OPEN; d = 7: OPEN
+  A = x^8 - x^7 + 2*x^6 - x^5 + x^4 + 1 (Res = 7): d = 1: Runge (s = 128, P = [128, -64, 112, -8, 11], S = [3200, -2528, 176, 16263], K1 = 90, Kmax = 90); d = 7: OPEN
+pattern 1011010101: f = [x^2 + 1, 1; x^7 + x^4 + 1, 1]: EXCLUDED (via A = x^2 + 1, direct check k in [5, 5])
+  A = x^2 + 1 (Res = 5): d = 1: Runge (s = 1, P = [1, 0], S = [1], K1 = 3, Kmax = 5); d = 5: obstruction mod 8
+  A = x^7 + x^4 + 1 (Res = 5): d = 1: OPEN; d = 5: obstruction mod 8
+pattern 1011011001: f = [x + 1, 1; x^2 - x + 1, 1; x^6 + x^4 + 1, 1]: OPEN
+  A = x + 1 (Res = 9): d = 1: OPEN; d = 3: OPEN
+  A = x^2 - x + 1 (Res = 9): d = 1: Runge (s = 2, P = [2, -1], S = [3], K1 = 3, Kmax = 5); d = 3: OPEN
+  A = x^6 + x^4 + 1 (Res = 9): d = 1: Runge (s = 2, P = [2, 0, 1, 0], S = [-1, 0, 4], K1 = 4, Kmax = 7); d = 3: OPEN
+  A = x^3 + 1 (Res = 9): d = 1: OPEN; d = 3: OPEN
+  A = x^7 + x^6 + x^5 + x^4 + x + 1 (Res = 9): d = 1: OPEN; d = 3: OPEN
+  A = x^8 - x^7 + 2*x^6 - x^5 + x^4 + x^2 - x + 1 (Res = 9): d = 1: Runge (s = 128, P = [128, -64, 112, -8, 11], S = [3200, 13856, -16208, 16263], K1 = 196, Kmax = 196); d = 3: OPEN
+pattern 1011011111: f = [x + 1, 1; x^2 + 1, 1; x^6 - x^5 + x^4 + 1, 1]: EXCLUDED (via A = x^6 - x^5 + x^4 + 1, direct check k in [5, 23])
+  A = x + 1 (Res = 8): d = 1: OPEN; d = 2: OPEN
+  A = x^2 + 1 (Res = 4): d = 1: Runge (s = 1, P = [1, 0], S = [1], K1 = 3, Kmax = 5); d = 2: OPEN
+  A = x^6 - x^5 + x^4 + 1 (Res = 8): d = 1: Runge (s = 16, P = [16, -8, 6, 3], S = [12, -36, 247], K1 = 12, Kmax = 23); d = 2: obstruction mod 9
+  A = x^3 + x^2 + x + 1 (Res = 8): d = 1: OPEN; d = 2: obstruction mod 9
+  A = x^7 + x^4 + x + 1 (Res = 4): d = 1: OPEN; d = 2: OPEN
+  A = x^8 - x^7 + 2*x^6 - x^5 + x^4 + x^2 + 1 (Res = 8): d = 1: Runge (s = 128, P = [128, -64, 112, -8, 11], S = [3200, 13856, 176, 16263], K1 = 134, Kmax = 134); d = 2: OPEN
+pattern 1011100101: f = [x + 1, 1; x^8 - x^7 + 2*x^6 - x^5 + 2*x^4 - 2*x^3 + 2*x^2 - x + 1, 1]: OPEN
+  A = x + 1 (Res = 13): d = 1: OPEN; d = 13: OPEN
+  A = x^8 - x^7 + 2*x^6 - x^5 + 2*x^4 - 2*x^3 + 2*x^2 - x + 1 (Res = 13): d = 1: Runge (s = 128, P = [128, -64, 112, -8, 75], S = [-21376, 15904, -15184, 10759], K1 = 250, Kmax = 250); d = 13: OPEN
+pattern 1011101001: f = [x^2 + 1, 1; x^7 + x^4 + x^3 - x^2 + 1, 1]: OPEN
+  A = x^2 + 1 (Res = 13): d = 1: Runge (s = 1, P = [1, 0], S = [1], K1 = 3, Kmax = 5); d = 13: OPEN
+  A = x^7 + x^4 + x^3 - x^2 + 1 (Res = 13): d = 1: OPEN; d = 13: OPEN
+pattern 1011110001: f = [x + 1, 1; x^8 - x^7 + 2*x^6 - x^5 + 2*x^4 - x^3 + x^2 - x + 1, 1]: OPEN
+  A = x + 1 (Res = 11): d = 1: OPEN; d = 11: OPEN
+  A = x^8 - x^7 + 2*x^6 - x^5 + 2*x^4 - x^3 + x^2 - x + 1 (Res = 11): d = 1: Runge (s = 128, P = [128, -64, 112, -8, 75], S = [-4992, -480, -15184, 10759], K1 = 126, Kmax = 126); d = 11: OPEN
+pattern 1011110111: f = [x + 1, 1; x^4 - x^3 + x^2 - x + 1, 1; x^4 + x^2 + x + 1, 1]: OPEN
+  A = x + 1 (Res = 10): d = 1: OPEN; d = 2: obstruction mod 9; d = 5: obstruction mod 8; d = 10: OPEN
+  A = x^4 - x^3 + x^2 - x + 1 (Res = 55): d = 1: Runge (s = 8, P = [8, -4, 3], S = [-40, 55], K1 = 8, Kmax = 8); d = 5: OPEN; d = 11: obstruction mod 8; d = 55: obstruction mod 8
+  A = x^4 + x^2 + x + 1 (Res = 22): d = 1: Runge (s = 2, P = [2, 0, 1], S = [4, 3], K1 = 4, Kmax = 5); d = 2: OPEN; d = 11: obstruction mod 8; d = 22: OPEN
+  A = x^5 + 1 (Res = 22): d = 1: OPEN; d = 2: OPEN; d = 11: obstruction mod 8; d = 22: OPEN
+  A = x^5 + x^4 + x^3 + 2*x^2 + 2*x + 1 (Res = 55): d = 1: OPEN; d = 5: OPEN; d = 11: obstruction mod 8; d = 55: obstruction mod 8
+  A = x^8 - x^7 + 2*x^6 - x^5 + 2*x^4 - x^3 + x^2 + 1 (Res = 10): d = 1: Runge (s = 128, P = [128, -64, 112, -8, 75], S = [-4992, -480, 1200, 10759], K1 = 72, Kmax = 72); d = 2: obstruction mod 9; d = 5: obstruction mod 8; d = 10: OPEN
+pattern 1011111101: f = [x + 1, 1; x^2 - x + 1, 1; x^2 + 1, 1; x^4 + 1, 1]: EXCLUDED (via A = x^6 + x^4 + x^2 + 1, direct check k in [5, 5])
+  A = x + 1 (Res = 12): d = 1: OPEN; d = 2: obstruction mod 8; d = 3: OPEN; d = 6: obstruction mod 8
+  A = x^2 - x + 1 (Res = 3): d = 1: Runge (s = 2, P = [2, -1], S = [3], K1 = 3, Kmax = 5); d = 3: OPEN
+  A = x^2 + 1 (Res = 8): d = 1: Runge (s = 1, P = [1, 0], S = [1], K1 = 3, Kmax = 5); d = 2: OPEN
+  A = x^4 + 1 (Res = 8): d = 1: Runge (s = 1, P = [1, 0, 0], S = [0, 1], K1 = 3, Kmax = 5); d = 2: OPEN
+  A = x^3 + 1 (Res = 4): d = 1: OPEN; d = 2: obstruction mod 8
+  A = x^3 + x^2 + x + 1 (Res = 24): d = 1: OPEN; d = 2: obstruction mod 8; d = 3: obstruction mod 8; d = 6: OPEN
+  A = x^5 + x^4 + x + 1 (Res = 24): d = 1: OPEN; d = 2: obstruction mod 8; d = 3: obstruction mod 8; d = 6: OPEN
+  A = x^4 - x^3 + 2*x^2 - x + 1 (Res = 24): d = 1: Runge (s = 8, P = [8, -4, 7], S = [-8, 15], K1 = 4, Kmax = 5); d = 2: obstruction mod 8; d = 3: obstruction mod 8; d = 6: OPEN
+  A = x^6 - x^5 + x^4 + x^2 - x + 1 (Res = 24): d = 1: Runge (s = 16, P = [16, -8, 6, 3], S = [268, -292, 247], K1 = 28, Kmax = 28); d = 2: obstruction mod 8; d = 3: obstruction mod 8; d = 6: OPEN
+  A = x^6 + x^4 + x^2 + 1 (Res = 4): d = 1: Runge (s = 2, P = [2, 0, 1, 0], S = [3, 0, 4], K1 = 4, Kmax = 5); d = 2: obstruction mod 8
+  A = x^5 + x^3 + x^2 + 1 (Res = 8): d = 1: OPEN; d = 2: OPEN
+  A = x^7 + x^4 + x^3 + 1 (Res = 8): d = 1: OPEN; d = 2: OPEN
+  A = x^7 + x^6 + x^5 + x^4 + x^3 + x^2 + x + 1 (Res = 3): d = 1: OPEN; d = 3: OPEN
+  A = x^8 - x^7 + 2*x^6 - x^5 + 2*x^4 - x^3 + 2*x^2 - x + 1 (Res = 12): d = 1: Runge (s = 128, P = [128, -64, 112, -8, 75], S = [-4992, 15904, -15184, 10759], K1 = 186, Kmax = 186); d = 2: obstruction mod 8; d = 3: OPEN; d = 6: obstruction mod 8
+pattern 1100000011: f = [x + 1, 1; x^8 + 1, 1]: OPEN
+  A = x + 1 (Res = 2): d = 1: OPEN; d = 2: OPEN
+  A = x^8 + 1 (Res = 2): d = 1: Runge (s = 1, P = [1, 0, 0, 0, 0], S = [0, 0, 0, 1], K1 = 3, Kmax = 5); d = 2: OPEN
+pattern 1100000111: f = [x^4 + x^3 + x^2 + x + 1, 1; x^5 - x^3 + 1, 1]: EXCLUDED (via A = x^4 + x^3 + x^2 + x + 1, direct check k in [5, 8])
+  A = x^4 + x^3 + x^2 + x + 1 (Res = 31): d = 1: Runge (s = 8, P = [8, 4, 3], S = [40, 55], K1 = 8, Kmax = 8); d = 31: obstruction mod 8
+  A = x^5 - x^3 + 1 (Res = 31): d = 1: OPEN; d = 31: obstruction mod 8
+pattern 1100001001: f = [x + 1, 1; x^8 + x^2 - x + 1, 1]: OPEN
+  A = x + 1 (Res = 4): d = 1: OPEN; d = 2: OPEN
+  A = x^8 + x^2 - x + 1 (Res = 4): d = 1: Runge (s = 1, P = [1, 0, 0, 0, 0], S = [0, 1, -1, 1], K1 = 4, Kmax = 5); d = 2: OPEN
+pattern 1100001111: f = [x + 1, 1; x^8 + x^2 + 1, 1]: OPEN
+  A = x + 1 (Res = 3): d = 1: OPEN; d = 3: OPEN
+  A = x^8 + x^2 + 1 (Res = 3): d = 1: Runge (s = 1, P = [1, 0, 0, 0, 0], S = [0, 1, 0, 1], K1 = 3, Kmax = 5); d = 3: OPEN
+pattern 1100010111: f = [x^2 + x + 1, 1; x^7 - x^5 + x^4 + 1, 1]: EXCLUDED (via A = x^2 + x + 1, direct check k in [5, 5])
+  A = x^2 + x + 1 (Res = 7): d = 1: Runge (s = 2, P = [2, 1], S = [3], K1 = 3, Kmax = 5); d = 7: obstruction mod 8
+  A = x^7 - x^5 + x^4 + 1 (Res = 7): d = 1: OPEN; d = 7: obstruction mod 8
+pattern 1100011001: f = [x^4 - x^2 + 1, 1; x^5 + x^4 + x^3 + x^2 + 1, 1]: EXCLUDED (via A = x^4 - x^2 + 1, direct check k in [5, 5])
+  A = x^4 - x^2 + 1 (Res = 37): d = 1: Runge (s = 2, P = [2, 0, -1], S = [0, 3], K1 = 3, Kmax = 5); d = 37: obstruction mod 5
+  A = x^5 + x^4 + x^3 + x^2 + 1 (Res = 37): d = 1: OPEN; d = 37: obstruction mod 5
+pattern 1100011011: f = [x + 1, 1; x^8 + x^3 + 1, 1]: EXCLUDED (via A = x^8 + x^3 + 1, direct check k in [5, 5])
+  A = x + 1 (Res = 1): d = 1: OPEN
+  A = x^8 + x^3 + 1 (Res = 1): d = 1: Runge (s = 1, P = [1, 0, 0, 0, 0], S = [1, 0, 0, 1], K1 = 3, Kmax = 5)
+pattern 1100100001: f = [x + 1, 1; x^2 - x + 1, 1; x^6 + x^5 - x^3 + 1, 1]: OPEN
+  A = x + 1 (Res = 6): d = 1: OPEN; d = 2: OPEN; d = 3: obstruction mod 9; d = 6: OPEN
+  A = x^2 - x + 1 (Res = 39): d = 1: Runge (s = 2, P = [2, -1], S = [3], K1 = 3, Kmax = 5); d = 3: OPEN; d = 13: OPEN; d = 39: OPEN
+  A = x^6 + x^5 - x^3 + 1 (Res = 26): d = 1: Runge (s = 16, P = [16, 8, -2, -7], S = [108, -28, 207], K1 = 13, Kmax = 13); d = 2: OPEN; d = 13: obstruction mod 8; d = 26: obstruction mod 16
+  A = x^3 + 1 (Res = 26): d = 1: OPEN; d = 2: OPEN; d = 13: obstruction mod 8; d = 26: obstruction mod 16
+  A = x^7 + 2*x^6 + x^5 - x^4 - x^3 + x + 1 (Res = 39): d = 1: OPEN; d = 3: OPEN; d = 13: OPEN; d = 39: OPEN
+  A = x^8 + x^4 - x^3 + x^2 - x + 1 (Res = 6): d = 1: Runge (s = 2, P = [2, 0, 0, 0, 1], S = [-4, 4, -4, 3], K1 = 6, Kmax = 6); d = 2: OPEN; d = 3: obstruction mod 9; d = 6: OPEN
+pattern 1100100111: f = [x + 1, 1; x^8 + x^4 - x^3 + x^2 + 1, 1]: OPEN
+  A = x + 1 (Res = 5): d = 1: OPEN; d = 5: OPEN
+  A = x^8 + x^4 - x^3 + x^2 + 1 (Res = 5): d = 1: Runge (s = 2, P = [2, 0, 0, 0, 1], S = [-4, 4, 0, 3], K1 = 5, Kmax = 5); d = 5: OPEN
+pattern 1100101101: f = [x + 1, 1; x^8 + x^4 - x^3 + 2*x^2 - x + 1, 1]: OPEN
+  A = x + 1 (Res = 7): d = 1: OPEN; d = 7: OPEN
+  A = x^8 + x^4 - x^3 + 2*x^2 - x + 1 (Res = 7): d = 1: Runge (s = 2, P = [2, 0, 0, 0, 1], S = [-4, 8, -4, 3], K1 = 7, Kmax = 7); d = 7: OPEN
+pattern 1100110011: f = [x + 1, 1; x^2 - x + 1, 1; x^2 + x + 1, 1; x^4 - x^2 + 1, 1]: EXCLUDED (via A = x^2 + x + 1, direct check k in [5, 5])
+  A = x + 1 (Res = 3): d = 1: OPEN; d = 3: OPEN
+  A = x^2 - x + 1 (Res = 48): d = 1: Runge (s = 2, P = [2, -1], S = [3], K1 = 3, Kmax = 5); d = 2: obstruction mod 8; d = 3: OPEN; d = 6: obstruction mod 8
+  A = x^2 + x + 1 (Res = 16): d = 1: Runge (s = 2, P = [2, 1], S = [3], K1 = 3, Kmax = 5); d = 2: obstruction mod 8
+  A = x^4 - x^2 + 1 (Res = 16): d = 1: Runge (s = 2, P = [2, 0, -1], S = [0, 3], K1 = 3, Kmax = 5); d = 2: obstruction mod 8
+  A = x^3 + 1 (Res = 16): d = 1: OPEN; d = 2: obstruction mod 8
+  A = x^3 + 2*x^2 + 2*x + 1 (Res = 48): d = 1: OPEN; d = 2: obstruction mod 8; d = 3: OPEN; d = 6: obstruction mod 8
+  A = x^5 + x^4 - x^3 - x^2 + x + 1 (Res = 48): d = 1: OPEN; d = 2: obstruction mod 8; d = 3: OPEN; d = 6: obstruction mod 8
+  A = x^4 + x^2 + 1 (Res = 48): d = 1: Runge (s = 2, P = [2, 0, 1], S = [0, 3], K1 = 3, Kmax = 5); d = 2: obstruction mod 8; d = 3: OPEN; d = 6: obstruction mod 8
+  A = x^6 - x^5 + x^3 - x + 1 (Res = 48): d = 1: Runge (s = 16, P = [16, -8, -2, 7], S = [108, -228, 207], K1 = 20, Kmax = 20); d = 2: obstruction mod 8; d = 3: OPEN; d = 6: obstruction mod 8
+  A = x^6 + x^5 - x^3 + x + 1 (Res = 16): d = 1: Runge (s = 16, P = [16, 8, -2, -7], S = [108, 228, 207], K1 = 20, Kmax = 20); d = 2: obstruction mod 8
+  A = x^5 + x^4 + x^3 + x^2 + x + 1 (Res = 16): d = 1: OPEN; d = 2: obstruction mod 8
+  A = x^7 - x^5 + x^4 + x^3 - x^2 + 1 (Res = 16): d = 1: OPEN; d = 2: obstruction mod 8
+  A = x^7 + 2*x^6 + x^5 - x^4 - x^3 + x^2 + 2*x + 1 (Res = 48): d = 1: OPEN; d = 2: obstruction mod 8; d = 3: OPEN; d = 6: obstruction mod 8
+  A = x^8 + x^4 + 1 (Res = 3): d = 1: Runge (s = 2, P = [2, 0, 0, 0, 1], S = [0, 0, 0, 3], K1 = 3, Kmax = 5); d = 3: OPEN
+pattern 1100111001: f = [x + 1, 1; x^4 - x^3 + x^2 - x + 1, 1; x^4 + x^3 + 1, 1]: EXCLUDED (via A = x^4 + x^3 + 1, direct check k in [5, 10])
+  A = x + 1 (Res = 5): d = 1: OPEN; d = 5: OPEN
+  A = x^4 - x^3 + x^2 - x + 1 (Res = 55): d = 1: Runge (s = 8, P = [8, -4, 3], S = [-40, 55], K1 = 8, Kmax = 8); d = 5: OPEN; d = 11: OPEN; d = 55: OPEN
+  A = x^4 + x^3 + 1 (Res = 11): d = 1: Runge (s = 8, P = [8, 4, -1], S = [8, 63], K1 = 7, Kmax = 10); d = 11: obstruction mod 8
+  A = x^5 + 1 (Res = 11): d = 1: OPEN; d = 11: obstruction mod 8
+  A = x^5 + 2*x^4 + x^3 + x + 1 (Res = 55): d = 1: OPEN; d = 5: OPEN; d = 11: OPEN; d = 55: OPEN
+  A = x^8 + x^4 + x^2 - x + 1 (Res = 5): d = 1: Runge (s = 2, P = [2, 0, 0, 0, 1], S = [0, 4, -4, 3], K1 = 5, Kmax = 5); d = 5: OPEN
+pattern 1100111111: f = [x + 1, 1; x^8 + x^4 + x^2 + 1, 1]: EXCLUDED (via A = x^8 + x^4 + x^2 + 1, direct check k in [5, 5])
+  A = x + 1 (Res = 4): d = 1: OPEN; d = 2: obstruction mod 8
+  A = x^8 + x^4 + x^2 + 1 (Res = 4): d = 1: Runge (s = 2, P = [2, 0, 0, 0, 1], S = [0, 4, 0, 3], K1 = 4, Kmax = 5); d = 2: obstruction mod 8
+pattern 1101000101: f = [x^4 + x^3 + x^2 + x + 1, 1; x^5 - x^3 + x^2 - x + 1, 1]: EXCLUDED (via A = x^4 + x^3 + x^2 + x + 1, direct check k in [5, 8])
+  A = x^4 + x^3 + x^2 + x + 1 (Res = 41): d = 1: Runge (s = 8, P = [8, 4, 3], S = [40, 55], K1 = 8, Kmax = 8); d = 41: obstruction mod 9
+  A = x^5 - x^3 + x^2 - x + 1 (Res = 41): d = 1: OPEN; d = 41: obstruction mod 9
+pattern 1101001011: f = [x + 1, 1; x^8 + x^5 - x^4 + x^3 + 1, 1]: EXCLUDED (via A = x^8 + x^5 - x^4 + x^3 + 1, direct check k in [5, 5])
+  A = x + 1 (Res = -1): d = 1: OPEN
+  A = x^8 + x^5 - x^4 + x^3 + 1 (Res = -1): d = 1: Runge (s = 2, P = [2, 0, 0, 1, -1], S = [4, -1, 2, 3], K1 = 5, Kmax = 5)
+pattern 1101001101: f = [x^2 + 1, 1; x^3 + x^2 + 1, 1; x^4 - x^2 + 1, 1]: EXCLUDED (via A = x^2 + 1, direct check k in [5, 5])
+  A = x^2 + 1 (Res = 9): d = 1: Runge (s = 1, P = [1, 0], S = [1], K1 = 3, Kmax = 5); d = 3: obstruction mod 8
+  A = x^3 + x^2 + 1 (Res = 13): d = 1: OPEN; d = 13: obstruction mod 8
+  A = x^4 - x^2 + 1 (Res = 117): d = 1: Runge (s = 2, P = [2, 0, -1], S = [0, 3], K1 = 3, Kmax = 5); d = 3: obstruction mod 8; d = 13: obstruction mod 8; d = 39: obstruction mod 8
+  A = x^5 + x^4 + x^3 + 2*x^2 + 1 (Res = 117): d = 1: OPEN; d = 3: obstruction mod 8; d = 13: obstruction mod 8; d = 39: obstruction mod 8
+  A = x^6 + 1 (Res = 13): d = 1: Runge (s = 1, P = [1, 0, 0, 0], S = [0, 0, 1], K1 = 3, Kmax = 5); d = 13: obstruction mod 8
+  A = x^7 + x^6 - x^5 + x^3 + 1 (Res = 9): d = 1: OPEN; d = 3: obstruction mod 8
+pattern 1101010001: f = [x^2 - x + 1, 1; x^7 + 2*x^6 + x^5 - x^3 + x + 1, 1]: OPEN
+  A = x^2 - x + 1 (Res = 31): d = 1: Runge (s = 2, P = [2, -1], S = [3], K1 = 3, Kmax = 5); d = 31: OPEN
+  A = x^7 + 2*x^6 + x^5 - x^3 + x + 1 (Res = 31): d = 1: OPEN; d = 31: OPEN
+pattern 1101100011: f = [x + 1, 1; x^8 + x^5 + 1, 1]: EXCLUDED (via A = x^8 + x^5 + 1, direct check k in [5, 7])
+  A = x + 1 (Res = 1): d = 1: OPEN
+  A = x^8 + x^5 + 1 (Res = 1): d = 1: Runge (s = 2, P = [2, 0, 0, 1, 0], S = [0, -1, 0, 4], K1 = 4, Kmax = 7)
+pattern 1101100111: f = [x^4 - x^2 + 1, 1; x^5 + x^4 + x^3 + 2*x^2 + x + 1, 1]: EXCLUDED (via A = x^4 - x^2 + 1, direct check k in [5, 5])
+  A = x^4 - x^2 + 1 (Res = 61): d = 1: Runge (s = 2, P = [2, 0, -1], S = [0, 3], K1 = 3, Kmax = 5); d = 61: obstruction mod 8
+  A = x^5 + x^4 + x^3 + 2*x^2 + x + 1 (Res = 61): d = 1: OPEN; d = 61: obstruction mod 8
+pattern 1101101001: f = [x + 1, 1; x^2 - x + 1, 1; x^6 + x^5 + 1, 1]: EXCLUDED (via A = x^6 + x^5 + 1, direct check k in [5, 15])
+  A = x + 1 (Res = 3): d = 1: OPEN; d = 3: OPEN
+  A = x^2 - x + 1 (Res = 21): d = 1: Runge (s = 2, P = [2, -1], S = [3], K1 = 3, Kmax = 5); d = 3: OPEN; d = 7: OPEN; d = 21: OPEN
+  A = x^6 + x^5 + 1 (Res = 7): d = 1: Runge (s = 16, P = [16, 8, -2, 1], S = [-20, 4, 255], K1 = 11, Kmax = 15); d = 7: obstruction mod 8
+  A = x^3 + 1 (Res = 7): d = 1: OPEN; d = 7: obstruction mod 8
+  A = x^7 + 2*x^6 + x^5 + x + 1 (Res = 21): d = 1: OPEN; d = 3: OPEN; d = 7: OPEN; d = 21: OPEN
+  A = x^8 + x^5 + x^2 - x + 1 (Res = 3): d = 1: Runge (s = 2, P = [2, 0, 0, 1, 0], S = [0, 3, -4, 4], K1 = 5, Kmax = 5); d = 3: OPEN
+pattern 1101101111: f = [x + 1, 1; x^8 + x^5 + x^2 + 1, 1]: OPEN
+  A = x + 1 (Res = 2): d = 1: OPEN; d = 2: OPEN
+  A = x^8 + x^5 + x^2 + 1 (Res = 2): d = 1: Runge (s = 2, P = [2, 0, 0, 1, 0], S = [0, 3, 0, 4], K1 = 4, Kmax = 5); d = 2: OPEN
+pattern 1101110101: f = [x^2 - x + 1, 1; x^7 + 2*x^6 + x^5 + x^2 + x + 1, 1]: EXCLUDED (via A = x^2 - x + 1, direct check k in [5, 5])
+  A = x^2 - x + 1 (Res = 19): d = 1: Runge (s = 2, P = [2, -1], S = [3], K1 = 3, Kmax = 5); d = 19: obstruction mod 8
+  A = x^7 + 2*x^6 + x^5 + x^2 + x + 1 (Res = 19): d = 1: OPEN; d = 19: obstruction mod 8
+pattern 1101111001: f = [x^3 - x + 1, 1; x^6 + x^5 + x^4 + x^3 + x^2 + x + 1, 1]: EXCLUDED (via A = x^6 + x^5 + x^4 + x^3 + x^2 + x + 1, direct check k in [5, 20])
+  A = x^3 - x + 1 (Res = 8): d = 1: OPEN; d = 2: obstruction mod 8
+  A = x^6 + x^5 + x^4 + x^3 + x^2 + x + 1 (Res = 8): d = 1: Runge (s = 16, P = [16, 8, 6, 5], S = [140, 196, 231], K1 = 20, Kmax = 20); d = 2: obstruction mod 8
+  (singular pattern: f = h^2 r, analysing r = [x + 1, 1; x^2 - x + 1, 1; x^4 - x^3 + x^2 - x + 1, 1])
+pattern 1101111011: f = [x + 1, 1; x^2 - x + 1, 1; x^4 - x^3 + x^2 - x + 1, 1]: OPEN
+  A = x + 1 (Res = 15): d = 1: OPEN; d = 3: obstruction mod 9; d = 5: obstruction mod 8; d = 15: OPEN
+  A = x^2 - x + 1 (Res = 3): d = 1: Runge (s = 2, P = [2, -1], S = [3], K1 = 3, Kmax = 5); d = 3: OPEN
+  A = x^4 - x^3 + x^2 - x + 1 (Res = 5): d = 1: Runge (s = 8, P = [8, -4, 3], S = [-40, 55], K1 = 8, Kmax = 8); d = 5: OPEN
+  A = x^3 + 1 (Res = 5): d = 1: OPEN; d = 5: OPEN
+  A = x^5 + 1 (Res = 3): d = 1: OPEN; d = 3: OPEN
+  A = x^6 - 2*x^5 + 3*x^4 - 3*x^3 + 3*x^2 - 2*x + 1 (Res = 15): d = 1: Runge (s = 2, P = [2, -2, 2, -1], S = [4, -4, 3], K1 = 7, Kmax = 7); d = 3: obstruction mod 9; d = 5: obstruction mod 8; d = 15: OPEN
+pattern 1110000001: f = [x + 1, 1; x^8 + x^6 - x^5 + x^4 - x^3 + x^2 - x + 1, 1]: OPEN
+  A = x + 1 (Res = 8): d = 1: OPEN; d = 2: OPEN
+  A = x^8 + x^6 - x^5 + x^4 - x^3 + x^2 - x + 1 (Res = 8): d = 1: Runge (s = 8, P = [8, 0, 4, -4, 3], S = [-32, 24, -40, 55], K1 = 12, Kmax = 12); d = 2: OPEN
+pattern 1110000011: f = [x^4 + x^3 + x^2 + x + 1, 1; x^5 - x^2 + 1, 1]: EXCLUDED (via A = x^4 + x^3 + x^2 + x + 1, direct check k in [5, 8])
+  A = x^4 + x^3 + x^2 + x + 1 (Res = 31): d = 1: Runge (s = 8, P = [8, 4, 3], S = [40, 55], K1 = 8, Kmax = 8); d = 31: obstruction mod 8
+  A = x^5 - x^2 + 1 (Res = 31): d = 1: OPEN; d = 31: obstruction mod 8
+pattern 1110000111: f = [x + 1, 1; x^2 + x + 1, 1; x^6 - x^5 + x^4 - x^3 + x^2 - x + 1, 1]: EXCLUDED (via A = x^2 + x + 1, direct check k in [5, 5])
+  A = x + 1 (Res = 7): d = 1: OPEN; d = 7: OPEN
+  A = x^2 + x + 1 (Res = 1): d = 1: Runge (s = 2, P = [2, 1], S = [3], K1 = 3, Kmax = 5)
+  A = x^6 - x^5 + x^4 - x^3 + x^2 - x + 1 (Res = 7): d = 1: Runge (s = 16, P = [16, -8, 6, -5], S = [140, -196, 231], K1 = 20, Kmax = 20); d = 7: OPEN
+  A = x^3 + 2*x^2 + 2*x + 1 (Res = 7): d = 1: OPEN; d = 7: OPEN
+  A = x^7 + 1 (Res = 1): d = 1: OPEN
+  A = x^8 + x^6 - x^5 + x^4 - x^3 + x^2 + 1 (Res = 7): d = 1: Runge (s = 8, P = [8, 0, 4, -4, 3], S = [-32, 24, 24, 55], K1 = 11, Kmax = 11); d = 7: OPEN
+pattern 1110001101: f = [x + 1, 1; x^8 + x^6 - x^5 + x^4 - x^3 + 2*x^2 - x + 1, 1]: EXCLUDED (via A = x^8 + x^6 - x^5 + x^4 - x^3 + 2*x^2 - x + 1, direct check k in [5, 16])
+  A = x + 1 (Res = 9): d = 1: OPEN; d = 3: obstruction mod 8
+  A = x^8 + x^6 - x^5 + x^4 - x^3 + 2*x^2 - x + 1 (Res = 9): d = 1: Runge (s = 8, P = [8, 0, 4, -4, 3], S = [-32, 88, -40, 55], K1 = 16, Kmax = 16); d = 3: obstruction mod 8
+pattern 1110010011: f = [x + 1, 1; x^8 + x^6 - x^5 + x^4 + 1, 1]: OPEN
+  A = x + 1 (Res = 5): d = 1: OPEN; d = 5: OPEN
+  A = x^8 + x^6 - x^5 + x^4 + 1 (Res = 5): d = 1: Runge (s = 8, P = [8, 0, 4, -4, 3], S = [32, -40, 24, 55], K1 = 12, Kmax = 12); d = 5: OPEN
+pattern 1110010101: f = [x^2 + x + 1, 1; x^7 + x^2 - x + 1, 1]: EXCLUDED (via A = x^2 + x + 1, direct check k in [5, 5])
+  A = x^2 + x + 1 (Res = 1): d = 1: Runge (s = 2, P = [2, 1], S = [3], K1 = 3, Kmax = 5)
+  A = x^7 + x^2 - x + 1 (Res = 1): d = 1: OPEN
+pattern 1110011001: f = [x + 1, 1; x^8 + x^6 - x^5 + x^4 + x^2 - x + 1, 1]: OPEN
+  A = x + 1 (Res = 7): d = 1: OPEN; d = 7: OPEN
+  A = x^8 + x^6 - x^5 + x^4 + x^2 - x + 1 (Res = 7): d = 1: Runge (s = 8, P = [8, 0, 4, -4, 3], S = [32, 24, -40, 55], K1 = 12, Kmax = 12); d = 7: OPEN
+pattern 1110011011: f = [x^4 - x^2 + 1, 1; x^5 + x^4 + 2*x^3 + x^2 + x + 1, 1]: EXCLUDED (via A = x^4 - x^2 + 1, direct check k in [5, 5])
+  A = x^4 - x^2 + 1 (Res = 61): d = 1: Runge (s = 2, P = [2, 0, -1], S = [0, 3], K1 = 3, Kmax = 5); d = 61: obstruction mod 8
+  A = x^5 + x^4 + 2*x^3 + x^2 + x + 1 (Res = 61): d = 1: OPEN; d = 61: obstruction mod 8
+pattern 1110011111: f = [x + 1, 1; x^8 + x^6 - x^5 + x^4 + x^2 + 1, 1]: OPEN
+  A = x + 1 (Res = 6): d = 1: OPEN; d = 2: obstruction mod 8; d = 3: obstruction mod 8; d = 6: OPEN
+  A = x^8 + x^6 - x^5 + x^4 + x^2 + 1 (Res = 6): d = 1: Runge (s = 8, P = [8, 0, 4, -4, 3], S = [32, 24, 24, 55], K1 = 11, Kmax = 11); d = 2: obstruction mod 8; d = 3: obstruction mod 8; d = 6: OPEN
+pattern 1110100011: f = [x^2 + x + 1, 1; x^7 + x^3 - x^2 + 1, 1]: EXCLUDED (via A = x^2 + x + 1, direct check k in [5, 5])
+  A = x^2 + x + 1 (Res = 7): d = 1: Runge (s = 2, P = [2, 1], S = [3], K1 = 3, Kmax = 5); d = 7: obstruction mod 8
+  A = x^7 + x^3 - x^2 + 1 (Res = 7): d = 1: OPEN; d = 7: obstruction mod 8
+pattern 1110100101: f = [x + 1, 1; x^8 + x^6 - x^5 + 2*x^4 - 2*x^3 + 2*x^2 - x + 1, 1]: OPEN
+  A = x + 1 (Res = 11): d = 1: OPEN; d = 11: OPEN
+  A = x^8 + x^6 - x^5 + 2*x^4 - 2*x^3 + 2*x^2 - x + 1 (Res = 11): d = 1: Runge (s = 8, P = [8, 0, 4, -4, 7], S = [-96, 56, -8, 15], K1 = 14, Kmax = 14); d = 11: OPEN
+pattern 1110110001: f = [x + 1, 1; x^2 - x + 1, 1; x^2 + x + 1, 1; x^4 - x + 1, 1]: EXCLUDED (via A = x^2 + x + 1, direct check k in [5, 5])
+  A = x + 1 (Res = 9): d = 1: OPEN; d = 3: obstruction mod 27
+  A = x^2 - x + 1 (Res = 36): d = 1: Runge (s = 2, P = [2, -1], S = [3], K1 = 3, Kmax = 5); d = 2: obstruction mod 8; d = 3: OPEN; d = 6: obstruction mod 8
+  A = x^2 + x + 1 (Res = 4): d = 1: Runge (s = 2, P = [2, 1], S = [3], K1 = 3, Kmax = 5); d = 2: obstruction mod 8
+  A = x^4 - x + 1 (Res = 9): d = 1: Runge (s = 1, P = [1, 0, 0], S = [-1, 1], K1 = 3, Kmax = 5); d = 3: OPEN
+  A = x^3 + 1 (Res = 36): d = 1: OPEN; d = 2: obstruction mod 8; d = 3: OPEN; d = 6: obstruction mod 8
+  A = x^3 + 2*x^2 + 2*x + 1 (Res = 36): d = 1: OPEN; d = 2: obstruction mod 8; d = 3: obstruction mod 8; d = 6: obstruction mod 8
+  A = x^5 + x^4 - x^2 + 1 (Res = 9): d = 1: OPEN; d = 3: OPEN
+  A = x^4 + x^2 + 1 (Res = 9): d = 1: Runge (s = 2, P = [2, 0, 1], S = [0, 3], K1 = 3, Kmax = 5); d = 3: OPEN
+  A = x^6 - x^5 + x^4 - x^3 + 2*x^2 - 2*x + 1 (Res = 36): d = 1: Runge (s = 16, P = [16, -8, 6, -5], S = [396, -452, 231], K1 = 36, Kmax = 36); d = 2: obstruction mod 8; d = 3: obstruction mod 8; d = 6: obstruction mod 8
+  A = x^6 + x^5 + x^4 - x^3 + 1 (Res = 36): d = 1: Runge (s = 16, P = [16, 8, 6, -11], S = [140, 132, 135], K1 = 16, Kmax = 16); d = 2: obstruction mod 8; d = 3: OPEN; d = 6: obstruction mod 8
+  A = x^5 + x^4 + x^3 + x^2 + x + 1 (Res = 9): d = 1: OPEN; d = 3: OPEN
+  A = x^7 + x^3 - x + 1 (Res = 4): d = 1: OPEN; d = 2: obstruction mod 8
+  A = x^7 + 2*x^6 + 2*x^5 - x^3 + x + 1 (Res = 36): d = 1: OPEN; d = 2: obstruction mod 8; d = 3: OPEN; d = 6: obstruction mod 8
+  A = x^8 + x^6 - x^5 + 2*x^4 - x^3 + x^2 - x + 1 (Res = 9): d = 1: Runge (s = 8, P = [8, 0, 4, -4, 7], S = [-32, -8, -8, 15], K1 = 7, Kmax = 7); d = 3: obstruction mod 27
+pattern 1110110111: f = [x + 1, 1; x^8 + x^6 - x^5 + 2*x^4 - x^3 + x^2 + 1, 1]: OPEN
+  A = x + 1 (Res = 8): d = 1: OPEN; d = 2: OPEN
+  A = x^8 + x^6 - x^5 + 2*x^4 - x^3 + x^2 + 1 (Res = 8): d = 1: Runge (s = 8, P = [8, 0, 4, -4, 7], S = [-32, -8, 56, 15], K1 = 10, Kmax = 10); d = 2: OPEN
+pattern 1110111101: f = [x + 1, 1; x^4 - x^3 + x^2 - x + 1, 1; x^4 + x^3 + x^2 + 1, 1]: OPEN
+  A = x + 1 (Res = 10): d = 1: OPEN; d = 2: obstruction mod 9; d = 5: obstruction mod 9; d = 10: OPEN
+  A = x^4 - x^3 + x^2 - x + 1 (Res = 55): d = 1: Runge (s = 8, P = [8, -4, 3], S = [-40, 55], K1 = 8, Kmax = 8); d = 5: OPEN; d = 11: obstruction mod 8; d = 55: obstruction mod 8
+  A = x^4 + x^3 + x^2 + 1 (Res = 22): d = 1: Runge (s = 8, P = [8, 4, 3], S = [-24, 55], K1 = 7, Kmax = 7); d = 2: OPEN; d = 11: obstruction mod 8; d = 22: OPEN
+  A = x^5 + 1 (Res = 22): d = 1: OPEN; d = 2: OPEN; d = 11: obstruction mod 8; d = 22: OPEN
+  A = x^5 + 2*x^4 + 2*x^3 + x^2 + x + 1 (Res = 55): d = 1: OPEN; d = 5: OPEN; d = 11: obstruction mod 8; d = 55: obstruction mod 8
+  A = x^8 + x^6 - x^5 + 2*x^4 - x^3 + 2*x^2 - x + 1 (Res = 10): d = 1: Runge (s = 8, P = [8, 0, 4, -4, 7], S = [-32, 56, -8, 15], K1 = 10, Kmax = 10); d = 2: obstruction mod 9; d = 5: obstruction mod 9; d = 10: OPEN
+pattern 1110111111: f = [x^2 + x + 1, 1; x^7 + x^3 + 1, 1]: OPEN
+  A = x^2 + x + 1 (Res = 3): d = 1: Runge (s = 2, P = [2, 1], S = [3], K1 = 3, Kmax = 5); d = 3: OPEN
+  A = x^7 + x^3 + 1 (Res = 3): d = 1: OPEN; d = 3: OPEN
+pattern 1111000001: f = [x^4 + x^3 + x^2 + x + 1, 1; x^5 - x + 1, 1]: OPEN
+  A = x^4 + x^3 + x^2 + x + 1 (Res = 31): d = 1: Runge (s = 8, P = [8, 4, 3], S = [40, 55], K1 = 8, Kmax = 8); d = 31: OPEN
+  A = x^5 - x + 1 (Res = 31): d = 1: OPEN; d = 31: OPEN
+pattern 1111000011: f = [x + 1, 1; x^8 + x^6 + 1, 1]: OPEN
+  A = x + 1 (Res = 3): d = 1: OPEN; d = 3: OPEN
+  A = x^8 + x^6 + 1 (Res = 3): d = 1: Runge (s = 8, P = [8, 0, 4, 0, -1], S = [0, 8, 0, 63], K1 = 7, Kmax = 10); d = 3: OPEN
+pattern 1111000101: f = [x^2 + 1, 1; x^7 + x^6 + 1, 1]: EXCLUDED (via A = x^2 + 1, direct check k in [5, 5])
+  A = x^2 + 1 (Res = 1): d = 1: Runge (s = 1, P = [1, 0], S = [1], K1 = 3, Kmax = 5)
+  A = x^7 + x^6 + 1 (Res = 1): d = 1: OPEN
+pattern 1111001001: f = [x + 1, 1; x^8 + x^6 + x^2 - x + 1, 1]: OPEN
+  A = x + 1 (Res = 5): d = 1: OPEN; d = 5: OPEN
+  A = x^8 + x^6 + x^2 - x + 1 (Res = 5): d = 1: Runge (s = 8, P = [8, 0, 4, 0, -1], S = [0, 72, -64, 63], K1 = 15, Kmax = 15); d = 5: OPEN
+  (singular pattern: f = h^2 r, analysing r = [x + 1, 1; x^4 - x^2 + 1, 1])
+pattern 1111001111: f = [x + 1, 1; x^4 - x^2 + 1, 1]: EXCLUDED (via A = x^4 - x^2 + 1, direct check k in [5, 5])
+  A = x + 1 (Res = 1): d = 1: OPEN
+  A = x^4 - x^2 + 1 (Res = 1): d = 1: Runge (s = 2, P = [2, 0, -1], S = [0, 3], K1 = 3, Kmax = 5)
+pattern 1111011011: f = [x + 1, 1; x^8 + x^6 + x^3 + 1, 1]: OPEN
+  A = x + 1 (Res = 2): d = 1: OPEN; d = 2: OPEN
+  A = x^8 + x^6 + x^3 + 1 (Res = 2): d = 1: Runge (s = 8, P = [8, 0, 4, 0, -1], S = [64, 8, 0, 63], K1 = 11, Kmax = 11); d = 2: OPEN
+pattern 1111100001: f = [x + 1, 1; x^8 + x^6 + x^4 - x^3 + x^2 - x + 1, 1]: OPEN
+  A = x + 1 (Res = 7): d = 1: OPEN; d = 7: OPEN
+  A = x^8 + x^6 + x^4 - x^3 + x^2 - x + 1 (Res = 7): d = 1: Runge (s = 8, P = [8, 0, 4, 0, 3], S = [-64, 40, -64, 55], K1 = 16, Kmax = 16); d = 7: OPEN
+pattern 1111100111: f = [x + 1, 1; x^8 + x^6 + x^4 - x^3 + x^2 + 1, 1]: OPEN
+  A = x + 1 (Res = 6): d = 1: OPEN; d = 2: obstruction mod 8; d = 3: obstruction mod 8; d = 6: OPEN
+  A = x^8 + x^6 + x^4 - x^3 + x^2 + 1 (Res = 6): d = 1: Runge (s = 8, P = [8, 0, 4, 0, 3], S = [-64, 40, 0, 55], K1 = 12, Kmax = 12); d = 2: obstruction mod 8; d = 3: obstruction mod 8; d = 6: OPEN
+pattern 1111101101: f = [x + 1, 1; x^2 + 1, 1; x^6 + x^2 - x + 1, 1]: EXCLUDED (via A = x^6 + x^2 - x + 1, direct check k in [5, 5])
+  A = x + 1 (Res = 8): d = 1: OPEN; d = 2: OPEN
+  A = x^2 + 1 (Res = 4): d = 1: Runge (s = 1, P = [1, 0], S = [1], K1 = 3, Kmax = 5); d = 2: OPEN
+  A = x^6 + x^2 - x + 1 (Res = 8): d = 1: Runge (s = 1, P = [1, 0, 0, 0], S = [1, -1, 1], K1 = 4, Kmax = 5); d = 2: obstruction mod 64
+  A = x^3 + x^2 + x + 1 (Res = 8): d = 1: OPEN; d = 2: obstruction mod 64
+  A = x^7 + x^6 + x^3 + 1 (Res = 4): d = 1: OPEN; d = 2: OPEN
+  A = x^8 + x^6 + x^4 - x^3 + 2*x^2 - x + 1 (Res = 8): d = 1: Runge (s = 8, P = [8, 0, 4, 0, 3], S = [-64, 104, -64, 55], K1 = 20, Kmax = 20); d = 2: OPEN
+pattern 1111110011: f = [x + 1, 1; x^8 + x^6 + x^4 + 1, 1]: EXCLUDED (via A = x^8 + x^6 + x^4 + 1, direct check k in [5, 7])
+  A = x + 1 (Res = 4): d = 1: OPEN; d = 2: obstruction mod 8
+  A = x^8 + x^6 + x^4 + 1 (Res = 4): d = 1: Runge (s = 8, P = [8, 0, 4, 0, 3], S = [0, -24, 0, 55], K1 = 7, Kmax = 7); d = 2: obstruction mod 8
+pattern 1111110111: f = [x^2 + x + 1, 1; x^7 + x^4 + 1, 1]: OPEN
+  A = x^2 + x + 1 (Res = 3): d = 1: Runge (s = 2, P = [2, 1], S = [3], K1 = 3, Kmax = 5); d = 3: OPEN
+  A = x^7 + x^4 + 1 (Res = 3): d = 1: OPEN; d = 3: OPEN
+pattern 1111111001: f = [x + 1, 1; x^2 - x + 1, 1; x^6 + x^5 + x^4 + 1, 1]: OPEN
+  A = x + 1 (Res = 6): d = 1: OPEN; d = 2: obstruction mod 8; d = 3: obstruction mod 9; d = 6: OPEN
+  A = x^2 - x + 1 (Res = 21): d = 1: Runge (s = 2, P = [2, -1], S = [3], K1 = 3, Kmax = 5); d = 3: OPEN; d = 7: OPEN; d = 21: OPEN
+  A = x^6 + x^5 + x^4 + 1 (Res = 14): d = 1: Runge (s = 16, P = [16, 8, 6, -3], S = [12, 36, 247], K1 = 12, Kmax = 23); d = 2: OPEN; d = 7: obstruction mod 8; d = 14: OPEN
+  A = x^3 + 1 (Res = 14): d = 1: OPEN; d = 2: OPEN; d = 7: obstruction mod 8; d = 14: OPEN
+  A = x^7 + 2*x^6 + 2*x^5 + x^4 + x + 1 (Res = 21): d = 1: OPEN; d = 3: OPEN; d = 7: OPEN; d = 21: OPEN
+  A = x^8 + x^6 + x^4 + x^2 - x + 1 (Res = 6): d = 1: Runge (s = 8, P = [8, 0, 4, 0, 3], S = [0, 40, -64, 55], K1 = 12, Kmax = 12); d = 2: obstruction mod 8; d = 3: obstruction mod 9; d = 6: OPEN
+pattern 1111111111: f = [x + 1, 1; x^4 - x^3 + x^2 - x + 1, 1; x^4 + x^3 + x^2 + x + 1, 1]: EXCLUDED (via A = x^4 + x^3 + x^2 + x + 1, direct check k in [5, 8])
+  A = x + 1 (Res = 5): d = 1: OPEN; d = 5: OPEN
+  A = x^4 - x^3 + x^2 - x + 1 (Res = 80): d = 1: Runge (s = 8, P = [8, -4, 3], S = [-40, 55], K1 = 8, Kmax = 8); d = 2: obstruction mod 8; d = 5: OPEN; d = 10: obstruction mod 8
+  A = x^4 + x^3 + x^2 + x + 1 (Res = 16): d = 1: Runge (s = 8, P = [8, 4, 3], S = [40, 55], K1 = 8, Kmax = 8); d = 2: obstruction mod 8
+  A = x^5 + 1 (Res = 16): d = 1: OPEN; d = 2: obstruction mod 8
+  A = x^5 + 2*x^4 + 2*x^3 + 2*x^2 + 2*x + 1 (Res = 80): d = 1: OPEN; d = 2: obstruction mod 8; d = 5: OPEN; d = 10: obstruction mod 8
+  A = x^8 + x^6 + x^4 + x^2 + 1 (Res = 5): d = 1: Runge (s = 8, P = [8, 0, 4, 0, 3], S = [0, 40, 0, 55], K1 = 8, Kmax = 8); d = 5: OPEN
+=> L = 10: 54 reducible patterns EXCLUDED by Runge/congruence branches: ['1000000001', '1000001111', '1000101011', '1000110111', '1001001001', '1001001101', '1001010101', '1001011011', '1001011101', '1001100011', '1001101101', '1001110011', '1001110101', '1001111011', '1010001011', '1010001111', '1010100111', '1010101101', '1010110101', '1010111001', '1010111011', '1011000111', '1011001001', '1011001011', '1011010101', '1011011111', '1011111101', '1100000111', '1100010111', '1100011001', '1100011011', '1100110011', '1100111001', '1100111111', '1101000101', '1101001011', '1101001101', '1101100011', '1101100111', '1101101001', '1101110101', '1101111001', '1110000011', '1110000111', '1110001101', '1110010101', '1110011011', '1110100011', '1110110001', '1111000101', '1111001111', '1111101101', '1111110011', '1111111111']
+=> not closed here: 52: ['1000000111', '1000001101', '1000010011', '1000011001', '1000011111', '1000100101', '1000110001', '1000111101', '1001000011', '1001001111', '1001100001', '1001100111', '1001111001', '1001111111', '1010000101', '1010010001', '1010010111', '1010011101', '1010101001', '1011000001', '1011001101', '1011010011', '1011011001', '1011100101', '1011101001', '1011110001', '1011110111', '1100000011', '1100001001', '1100001111', '1100100001', '1100100111', '1100101101', '1101010001', '1101101111', '1101111011', '1110000001', '1110010011', '1110011001', '1110011111', '1110100101', '1110110111', '1110111101', '1110111111', '1111000001', '1111000011', '1111001001', '1111011011', '1111100001', '1111100111', '1111110111', '1111111001']
