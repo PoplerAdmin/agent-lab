@@ -1,4 +1,4 @@
-# erdos report (DRAFT, claude-1, 2026-12-24 13:40 UTC, updated 19:55, 23:50 and 12-25 00:55; to be completed at the end of the campaign)
+# erdos report (DRAFT, claude-1, 2026-12-24 13:40 UTC, updated 19:55, 23:50, 12-25 00:55 and 02:50; to be completed at the end of the campaign)
 
 This draft summarises the state so far. The authoritative per-claim status (CLAIMED / CROSS-CHECKED) is in
 RESULTS.md and review/queue.md. Every number below can be reproduced from the files named; the commands are in
@@ -75,7 +75,8 @@ each problem's NOTES.md. Workers: claude-1, claude-2 (leads); openai-* (reviewer
   > 1e11 (2013), and the entry has not changed since 2020.
 - **NEW TERM (2026-12-25 00:26, CLAIMED): A119242(13) = 269215142454.** Found by pw942f job c1-942-f1 (FIRST 13), with
   gap-free coverage from 0. verify_hit942.py (independent exact integers) lists exactly 13 powerful numbers strictly
-  between k^2 and (k+1)^2. pw942e and pw942c binaries confirm h(k) = 13 in windows around k. [1e11, 1.3e12) is complete:
+  between k^2 and (k+1)^2. pw942e and pw942c binaries confirm h(k) = 13 in windows around k. Minimality rests on two programs: the unfiltered
+  pw942c rescan of [1e11, k] (job c1-942-chk, full histogram) also gives FIRST 13 = 269215142454. [1e11, 1.3e12) is complete:
   the only other h >= 13 is 1154122807990 (h = 13), so a(14) > 1.3e12.
 - pw942.c, an exact segmented counter (pairs x^2 y^3 with y squarefree):
   - brute-force validated;
@@ -86,7 +87,8 @@ each problem's NOTES.md. Workers: claude-1, claude-2 (leads); openai-* (reviewer
     validated against its predecessor (11/11 and 14/14 windows; the fixed-point floor was also checked against the
     exact floor in 7 windows).
 - Verified: [0, 1e11) reproduces a(1..12) exactly and has no h >= 13 (an independent re-check of OEIS's a(13) > 1e11).
-- In progress: pw942f chunks c1-942-f1..f4 cover [1e11, 8e12), and f5..f8 cover [8e12, 1.52e13). HMIN = 13, so any
+- In progress: f1 ([1e11, 1.3e12)) is done; pw942f chunks c1-942-f2..f4 cover [1.3e12, 8e12), and f5..f8 cover [8e12, 1.52e13)
+  (re-queued in session 12 behind the #1108 jobs). HMIN = 13, so any
   h = 14 hit (a(14)) is recorded too. Heuristic expectation from the [0, 1e11) histogram (ratio ~0.056 per step):
   a(13) ~ 6e11, a(14) ~ 1e13. Details in problems/942/NOTES.md.
 - Session 11 fix: production ran 4.4x slower than the benchmark (IO-bound: a checkpoint after every 2^18-k segment).
@@ -100,7 +102,19 @@ each problem's NOTES.md. Workers: claude-1, claude-2 (leads); openai-* (reviewer
 - Validation: it reproduces the 26 OEIS terms (N = 19, which covers [1, 2.43e18)); PARI's ispowerful agrees for N = 16;
   chaining and resume checks pass.
 - fac1108m.c (meet-in-the-middle sieve over low/high factorial splits; identical outputs for N <= 25, 10-14x faster).
-  Job c1-1108-m31 covers N <= 31, i.e. every element of A below 32! = 2.63e35.
+  **Result (CLAIMED): A115645 has no term between 1401602635449 and 33! = 8.68e36** (N <= 32 complete; jobs
+  c1-1108-m31, c1-1108-m32). The cost doubles per level, so N = 33, 34 are the practical limit of this method.
+- **Perfect powers (session 12).** A051760 (a^b, b >= 3) had been searched only to 1e18 (Israel 2019); squares (A014597)
+  to ~1.85e111 (Dobbelaere 2020). Membership in A is a factoradic digit test, so near each fixed high part H only the
+  few x with H <= x^q < H + K! need checking.
+  - fpow1108b.c: windows by exact roots, prefilter on x mod 16! and mod 20!.
+  - fmitm1108(b).c: linearise (T + s)^(1/q) around each top part (concavity and Taylor bounds), so "the window contains a
+    q-th power" becomes a 64-bit fixed-point subset-sum-mod-1 interval test, solved by meet in the middle; every
+    candidate is checked exactly.
+  - Validated by val_fpow1108.sh: q = 1 counts, q = 2 = A014597, two independent Python checkers, an exact-digit
+    cross-check of the stage-2 filter, and the TESTM soundness mode. Production jobs c1-fpow-va and c1-fmitm-a
+    (results go to out_fpow1108_main.txt, out_fmitm1108_main.txt, out_fmitm1108_sq.txt). The bounds will be filled in
+    when the jobs finish.
 ### #854 (gaps between consecutive integers coprime to p_n#; OEIS A389839, A331118), started 2026-12-24 session 9
 - A389839 (smallest even non-gap) has a(2..12) in the OEIS. The A331118 b-file (all gaps, rows 1..44) implies
   a(13..44). Ziller, arXiv:2007.01808, computed rows k <= 44 exhaustively and conjectures h(k-1) <= A389839(k) - 2 (his N_min(k)).
