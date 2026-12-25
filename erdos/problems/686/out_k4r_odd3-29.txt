@@ -1,0 +1,14 @@
+r=3 part 0/1: D=2^4, h=2, plain bound B = 13 (n < 2); KSUM e=4 h=2 n in [0, 2) candidates 0; rem roots s=n^2+5n+5 below B: []; solutions (n, m): []; verify: 2 exclusions re-checked exactly, 0 wrong
+r=5 part 0/1: D=2^6, h=3, plain bound B = 25 (n < 3); KSUM e=6 h=3 n in [0, 3) candidates 1; rem roots s=n^2+5n+5 below B: []; solutions (n, m): []; verify: 2 exclusions re-checked exactly, 0 wrong
+r=7 part 0/1: D=2^10, h=4, plain bound B = 709 (n < 25); KSUM e=10 h=4 n in [0, 25) candidates 1; rem roots s=n^2+5n+5 below B: []; solutions (n, m): []; verify: 24 exclusions re-checked exactly, 0 wrong
+r=9 part 0/1: D=2^12, h=5, plain bound B = 4830 (n < 68); KSUM e=12 h=5 n in [0, 68) candidates 3; rem roots s=n^2+5n+5 below B: []; solutions (n, m): []; verify: 65 exclusions re-checked exactly, 0 wrong
+r=11 part 0/1: D=2^15, h=6, plain bound B = 65712 (n < 254); KSUM e=15 h=6 n in [0, 254) candidates 4; rem roots s=n^2+5n+5 below B: []; solutions (n, m): []; verify: 250 exclusions re-checked exactly, 0 wrong
+r=13 part 0/1: D=2^17, h=7, plain bound B = 450191 (n < 669); KSUM e=17 h=7 n in [0, 669) candidates 4; rem roots s=n^2+5n+5 below B: []; solutions (n, m): []; verify: 665 exclusions re-checked exactly, 0 wrong
+r=15 part 0/1: D=2^22, h=8, plain bound B = 24915094 (n < 4990); KSUM e=22 h=8 n in [0, 4990) candidates 10; rem roots s=n^2+5n+5 below B: []; solutions (n, m): []; verify: 4980 exclusions re-checked exactly, 0 wrong
+r=17 part 0/1: D=2^24, h=9, plain bound B = 174100823 (n < 13193); KSUM e=24 h=9 n in [0, 13193) candidates 12; rem roots s=n^2+5n+5 below B: []; solutions (n, m): []; verify: 13181 exclusions re-checked exactly, 0 wrong
+r=19 part 0/1: D=2^27, h=10, plain bound B = 2456345959 (n < 49560); KSUM e=27 h=10 n in [0, 49560) candidates 19; rem roots s=n^2+5n+5 below B: []; solutions (n, m): []; verify: 49541 exclusions re-checked exactly, 0 wrong
+r=21 part 0/1: D=2^29, h=11, plain bound B = 17478466988 (n < 132204); KSUM e=29 h=11 n in [0, 132204) candidates 35; rem roots s=n^2+5n+5 below B: []; solutions (n, m): []; verify: 132169 exclusions re-checked exactly, 0 wrong
+r=23 part 0/1: D=2^33, h=12, plain bound B = 501359803504 (n < 708066); KSUM e=33 h=12 n in [0, 708066) candidates 42; rem roots s=n^2+5n+5 below B: []; solutions (n, m): []; verify: 708024 exclusions re-checked exactly, 0 wrong
+r=25 part 0/1: D=2^35, h=13, plain bound B = 3620338637991 (n < 1902717); KSUM e=35 h=13 n in [0, 1902717) candidates 73; rem roots s=n^2+5n+5 below B: []; solutions (n, m): []
+r=27 part 0/1: D=2^38, h=14, plain bound B = 52610302143912 (n < 7253294); KSUM e=38 h=14 n in [0, 7253294) candidates 99; rem roots s=n^2+5n+5 below B: []; solutions (n, m): []
+r=29 part 0/1: D=2^40, h=15, plain bound B = 384389821137675 (n < 19605860); KSUM e=40 h=15 n in [0, 19605860) candidates 146; rem roots s=n^2+5n+5 below B: []; solutions (n, m): []
