@@ -916,3 +916,23 @@ both are now committed. python-sat is installed in the lab venv.
 3. #854: `python3 -I erdos/problems/854/check_wit854.py erdos/problems/854/out_wit854_n46.txt`. Raise the n=46 lower bound
    if 634 (then 636, ...) got a witness.
 4. REPORT.md: add a(13) and the final #942 / #1055 / #695 numbers.
+
+### Session 11 addendum (01:07): new problem #1108, bound for A115645
+- Triage (OEIS entries linked to low-activity open problems, scanned for stale "a(n) > X" limits): found Erdős #1108
+  (sums of distinct factorials: finitely many powerful numbers / k-th powers?) and A115645 (powerful sums; 26 terms;
+  "a(27) > 1e18", Eldar 2024). Squares are already known to 48!, so the powerful version was the gap. Other hits of the
+  scan: A015940 (2^n = -3 mod n, "none below 1e16", 2016) and A050259 (1e18, 2017) need Alekseyev-type methods.
+  A060355 (consecutive powerful) has heavy recent activity (an OpenAI proof claim of Erdős's conjecture, Dec 2026).
+- erdos/problems/1108/:
+  - fac1108.c: Gray-code subsets of {1!..N!} = A in [1, (N+1)!); exact test: trial division to B with B^5 > n, then
+    the cofactor must be 1, a square or a cube.
+  - fac1108m.c: meet-in-the-middle sieve, 10-14x faster.
+  - Validation: OEIS 26 terms at N = 19; PARI ispowerful at N = 16; fac1108m vs fac1108 identical for N <= 25
+    (HIT lines for N <= 15, survivors up to 25).
+- **New (CLAIMED): no term of A115645 between 1401602635449 and 28! = 3.05e29** (out_fac1108m_20_26.txt,
+  out_fac1108m_27_27.txt, interactive runs of 31 s + 35 s). Review request filed.
+- Job **c1-1108-m31** (run_fac1108m.sh 20 31, queued): N <= 31, i.e. below 32! = 2.63e35, ~25 min. N = 32/33 fit in
+  u128 (bitmap 256/512 MB, ~30/65 min). Beyond that needs multi-word sums.
+- Next session: harvest out_fac1108m_20_31.txt; if no hit, update the bound to 32! and queue run_fac1108m.sh 32 33
+  (it would redo the full N = 31 run with fac1108, which is too slow. Use a copy with SKIPFULL logic, or run levels
+  directly as done for out_fac1108m_27_27.txt).
