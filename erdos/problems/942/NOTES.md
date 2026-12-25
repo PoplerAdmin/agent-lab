@@ -151,3 +151,9 @@ Jobs c1-942-ev and c1-942-e2 failed at once (rc 126) because run_942e.sh was not
   coverage for h >= 13 is now gap-free on [0, 1.3e12), and a(14) > 1.3e12.
 - c1-942-chk (pw942c re-scan of [1e11, 269215142455)) started 00:44:58, ~9.1e7 k/s, expected done ~01:16.
   f2..f8 (pw942f, [1.3e12, 1.52e13), HMIN = 13: a(14) search) are requeued after it.
+- Provenance (01:03): the first f1 segment used pw942f sha ea3280046fee8bea, which is the file of commit e2003e5 ("pw942f
+  fixed-point, validated 14/14"). The resumed segment used 596b4ae614588081 (commit 59a828a; checkpoint condition
+  only). Re-validation of 596b4a against pw942e, 3 of the val_942f.sh cases: [7.8e10, 7.815e10) H=12 NS=10 lg=19,
+  [1e12, 1e12+2e8) H=8 NS=6 lg=19 and [3e11, 3e11+8e7) H=9 NS=4 lg=16 all PASS. Sorted-BIG hashes d2c65bd75c71c9e9,
+  f6289a53afea9478 and 676d6268a186bc9c and the candidate counts match pw942e, and the first two hashes match the
+  session-10 lines in out_val_942f.txt.
