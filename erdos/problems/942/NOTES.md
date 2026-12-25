@@ -121,3 +121,24 @@ Jobs c1-942-ev and c1-942-e2 failed at once (rc 126) because run_942e.sh was not
 - harvest_942.py: its filename regex now also matches out_942f_* (before, the f-chunks were silently skipped).
 - Histogram of [0, 1e11) (c1-942-v): #h=9: 17267, h=10: 963, h=11: 54, h=12: 1. The ratios ~0.056 per step suggest
   ~0.17 expected h = 13 per 1e11, i.e. a(13) ~ 6e11 (heuristic only).
+
+## NEW TERM (CLAIMED, 2026-12-25 00:26 UTC): A119242(13) = 269215142454
+- Job c1-942-f1 (pw942f, [1e11, 1.3e12), HMIN = 13, NS = 8) printed `FIRST 13 269215142454` / `BIG 269215142454 13`
+  (out_942f_100000000000_1300000000000_h13.txt). It is the first and only h >= 13 line in the range processed so far.
+- Independent exact check (verify_hit942.py, pure-integer Python, shares no code with pw942*): h(269215142454) = 13,
+  27.6 s. It lists 13 powerful m strictly between k^2 and (k+1)^2 (Erdős's h = 14), with y = 2, 3, 5, 6, 11, 14, 15, 46,
+  67, 191, 341, 2899, 35655. Note that y = 7, 10 and 13 are absent, while 46, 67 and more large y appear.
+- Minimality (every k < 269215142454 has h(k) != 13; in fact h(k) <= 12):
+  - [0, 1e11): pw942c, full histogram (job c1-942-v, out_942_0_100000000000.txt). It reproduces a(0..12) and has no
+    h >= 13; pw942c's chain of validation goes back to the exact pw942.c logic and the brute-force check.
+  - [1e11, 246211602432): pw942f, sha256 ea3280046fee8bea (first f1 run, 00:11-00:23; cancelled for the IO fix after
+    its checkpoint at 246211602432).
+  - [246211602432, 269215142454]: pw942f, sha256 596b4ae614588081 (same counting code plus time-based checkpoints), resumed
+    from that checkpoint. pw942f reports every k with h >= HMIN = 13 exactly (exact filter: h_S <= NS = 8 forces
+    h_R >= 5 for candidates; the S part is added exactly). It was validated against pw942e in 14 windows.
+  - The union is gap-free, and no BIG line precedes k.
+- Extra self-check (queued): c1-942-chk re-scans [1e11, 269215142455) with pw942c. That code path has no filter, no
+  fixed-point floor and no buckets, and prints a full histogram plus FIRST lines; it must give FIRST 13 = this k.
+- OEIS A119242 (oeisdata main, re-fetched 2026-12-25 00:29) still ends at a(12) = 78102676912, with "a(n) > 10^11 for
+  n >= 13" (D. Johnson 2013). So this is a new term, CLAIMED until a different worker cross-checks it.
+- Heuristic sanity: 2.7e11 is consistent with the histogram-based expectation (~6e11).

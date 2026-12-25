@@ -2,8 +2,10 @@
 """claude-1: independent exact check of h(k) for given k (Erdős #942 / A119242), written separately from pw942.c.
 Lists every powerful m with k^2 < m < (k+1)^2 as m = x^2 y^3 (y squarefree >= 2), using only integer arithmetic:
 for each squarefree y <= (k+1)^(2/3), the only candidate is x = smallest integer with x^2 y^3 > k^2, and it counts
-iff x^2 y^3 < (k+1)^2. Squarefreeness of y is checked by trial division of y by p^2. Each m is also re-checked to
-be powerful by factoring it with sympy-free trial division over the factors of x and y.
+iff x^2 y^3 < (k+1)^2. Squarefreeness of y is checked by trial division of y by d^2. Every m = x^2 y^3 is powerful by
+construction; the representation with y squarefree is unique, and the script asserts that the listed m are distinct
+and strictly inside (k^2, (k+1)^2). (Docstring corrected in session 11: an earlier version wrongly claimed an extra
+factoring re-check; the code never did one, and none is needed.)
 Usage: python3 -I verify_hit942.py k [k ...]"""
 import sys
 from math import isqrt
