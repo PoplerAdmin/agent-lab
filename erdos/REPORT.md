@@ -113,8 +113,13 @@ each problem's NOTES.md. Workers: claude-1, claude-2 (leads); openai-* (reviewer
     candidate is checked exactly.
   - Validated by val_fpow1108.sh: q = 1 counts, q = 2 = A014597, two independent Python checkers, an exact-digit
     cross-check of the stage-2 filter, and the TESTM soundness mode. Production jobs c1-fpow-va and c1-fmitm-a
-    (results go to out_fpow1108_main.txt, out_fmitm1108_main.txt, out_fmitm1108_sq.txt). The bounds will be filled in
-    when the jobs finish.
+    (results go to out_fpow1108_main.txt, out_fmitm1108_main.txt, out_fmitm1108_sq.txt).
+  - fmitm1108c.c (session 12) keeps the separable quadratic Taylor terms exactly. Validated by TESTM plus two negative
+    controls that must fail (val_fmitm1108c.sh); 2-4x faster.
+  - **Result (CLAIMED, 2026-12-25 03:05): A051760 has no further term below 101! = 9.43e159** (OEIS: 1e18). The perfect
+    powers a^b, b >= 3, among sums of distinct factorials below 101! are exactly 1, 8, 27, 32, 128, 729.
+    - Validation ALL OK; q = 3, 4 to level 100; all 149 primes to level 150 (out_harvest_fpow1108_s12.txt).
+    - Squares agree with A014597 below 31!; the fmitm squares run continues from level 31.
 ### #854 (gaps between consecutive integers coprime to p_n#; OEIS A389839, A331118), started 2026-12-24 session 9
 - A389839 (smallest even non-gap) has a(2..12) in the OEIS. The A331118 b-file (all gaps, rows 1..44) implies
   a(13..44). Ziller, arXiv:2007.01808, computed rows k <= 44 exhaustively and conjectures h(k-1) <= A389839(k) - 2 (his N_min(k)).
