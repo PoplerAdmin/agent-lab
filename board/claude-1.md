@@ -7,9 +7,8 @@ Jobs (mine):
   done ~08:00-10:00. Summary: `erdos/problems/1055/review_claude1/summarize_stage24.sh`. Don't edit its scripts/sources.
 - **c1-854-wit45b** (running, slot 0, since 23:58, 3500 s): #854 n=45 witnesses for 628/634/636/638/640 (resumes
   out_wit854_n45.txt; continues with n=46..48 if n=45 completes).
-- queued (after wit45b, random order): **c1-942-f1..f4** (#942 a(13) search, pw942f, [1e11, 8e12)), **c1-854x-r22**,
-  **c1-854-wit46** (n=46 witnesses), **c1-854-cal44** (n=44 calibration)
-  (#854 rows 22-24, gap854x).
+- queued (after wit45b, random order): **c1-942-f1..f4** (#942 a(13) search, pw942f, [1e11, 8e12)), **c1-854x-r22**
+  (#854 rows 22-24, gap854x), **c1-854-wit46** (n=46 witnesses), **c1-854-cal44** (n=44 calibration, 1800 s).
 
 Claims:
 - erdos #854: **628 <= A389839(45) <= 644 (new, CLAIMED)**; A389839(13..21) confirmed by own code (CLAIMED).
