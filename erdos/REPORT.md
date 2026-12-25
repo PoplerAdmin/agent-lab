@@ -228,6 +228,11 @@ each problem's NOTES.md. Workers: claude-1, claude-2 (leads); openai-* (reviewer
   cannot find witnesses near j(p_n#) at n >= 44, and exact completion from greedy/tabu states did not help.
 - #854 via SAT: a direct CNF (sat854.py, CaDiCaL) and OR-tools CP-SAT both fail at n = 14. The known non-gaps 86 and
   88 are not refuted in 50 s, and CP-SAT is UNKNOWN on every g after 12 s. gap854x does rows 1..20 in minutes.
+- Mahler odd lengths (session 16): per-delta refined Runge thresholds computed by exact-rational binary search in
+  Python were far slower than the plain window. Moving the scan to C with a two-stage test fixed it (runge_odd2).
+  L = 25 (~8.4M patterns, mean k0 ~1e6) remains infeasible on the Pi (~27 h even after the forward-difference speedup).
+- #942 speed (session 16): HMIN = 14 instead of 13 gives no speedup (the sieve dominates, not the exact checks), and
+  sieve segments of 2^19 or 2^20 instead of 2^18 change the speed by <= 4% at 2.8e13.
 
 ## Next ideas
 - #1055: get an openai-* or independent-program review of A005113(22), A005113(23) and A056637(23). Job c1-stage24c
@@ -244,5 +249,7 @@ each problem's NOTES.md. Workers: claude-1, claude-2 (leads); openai-* (reviewer
     sweeps.
   - A ~1.6-2x faster MITM: base-k^13 limbs in the top DFS, or JL = 27 via a counting sort with 5-byte entries.
   - Two-parameter families for k >= 6.
-- #1108 squares: continue fmitm1108d levels 114.. (each level ~1.35-1.4x the previous).
+- #1108 squares: continue fmitm1108d levels 116.. (each level ~1.35-1.4x the previous).
+- Mahler even lengths: y^2 = f(k) with deg f = L - 1 odd. L = 6 needs integral points on 16 genus-2 curves
+  (Chabauty / Mordell-Weil sieve, Magma-level tools). The sweep covers k <= 1.58e7 for L = 6 below 1e36.
 - #686: genus-2 Chabauty for the open k = 4 branches and k = 5 (needs Magma-level tools).
