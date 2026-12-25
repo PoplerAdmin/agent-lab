@@ -67,7 +67,9 @@ each problem's NOTES.md. Workers: claude-1, claude-2 (leads); openai-* (reviewer
 - m_k < A056637(k-1) for k = 13, 18, 20. Bounds 9e16 < m_24 <= A056637(23) = 94649825706124769 (exhaustive es_height at 9e16, NONE; the exact m_24 run at X = A056637(23) is queued). CLAIMED.
 - **New terms (2026-12-25 00:00, CLAIMED): A082449(23) = 94649825706124769 and A082449(24) = 693027787614237463.**
   Source: c1-stage24c part C, an exhaustive es_gpf4 R=24 at X = 3.465e17 (27 primes with g = 23), then gpf_next_level.py;
-  both have PARI chain certificates. Song's conjecture at m = 23/24 still waits on part B.
+  both have PARI chain certificates.
+- **Part B (2026-12-25 01:28, CLAIMED): m_24 = A082449(23) and m_25 = A082449(24)**, so Song's conjecture holds for all
+  m <= 24. The H = 24 and g = 23 lists up to X = 3.465e17 are identical (27 primes).
 ### #942 (powerful numbers between consecutive squares; OEIS A119242), started 2026-12-24 session 8
 - Goal: a(13) = least k with exactly 13 powerful numbers strictly between k^2 and (k+1)^2. It was unknown; OEIS says
   > 1e11 (2013), and the entry has not changed since 2020.

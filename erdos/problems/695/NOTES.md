@@ -207,3 +207,13 @@ Empirical check: check_lemma.c computes both quantities by exact tables for all 
   > ... > 5 > 2.
 - Consequence for Song's conjecture at m = 23 and 24: it holds iff m_24 = 94649825706124769 and
   m_25 = 693027787614237463. Part B of c1-stage24c (es_height4 24 at the same X) decides both.
+
+## Stage-24 part B (job c1-stage24c, 2026-12-25 00:02-01:28, 5171 s): m_24 and m_25, Song's conjecture for m <= 24
+- es_height4 R=24 at X = 346513893807118731 (exhaustive; validated variant, out_val_height4.txt): 27 primes with H = 24 <= X,
+  MIN = **m_24 = 94649825706124769**. height_pari.py certifies all 27 chains. Next level up to 2X+1 = 693027787614237463:
+  exactly one prime with H = 25, so **m_25 = 693027787614237463**. Output: out_height_m24_m25_X346513893807118731.txt.
+- These equal A082449(23) and A082449(24) from part C (es_gpf4, an independent search organised by the gpf iteration).
+  So **Jianing Song's conjecture (least prime with H - 1 = m is A082449(m)) holds for every m <= 24** (previously
+  m <= 22 by us; the OEIS entry says m <= 13). CLAIMED.
+- Consistency: the sorted H = 24 list (part B) and the g = 23 list (part C) up to X are identical (27 primes, md5 14b0d888...),
+  and gpf_steps.py gives gpf_steps(p) = H(p) - 1 = 23 for each.
