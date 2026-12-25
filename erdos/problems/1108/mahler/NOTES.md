@@ -262,6 +262,7 @@ every step). The p-adic log machinery is copied verbatim from gr1_chabauty.py. N
   the other 4 tried (candidate explosion). The final version (cofactor filters + smooth part for l <= 300) also decides
   10010001: C(Q) = {inf, (-1,+-1), (0,+-1), (4,+-129)} (p = 13; sieve modulus 990; saturation at 3, 5, 11). Note 4^7 + 4^4 + 1 =
   129^2 is a genuine square in base 4, which is outside k >= 5.
+- SOUNDNESS FIX (16:30): cofactor filters (c > 1) are now used only at l where the odd part of H_l (or c_s H_l) is the full odd part of J(F_l) (or of its S-part); otherwise the table of c AJ(Q) can miss the reduction of a rational point. In the pre-fix 10010001 run (out_gr2_10010001_prefix.txt) every used filter satisfies this except possibly the smooth prime l = 71 (c = 20). So **10010001 is PROVISIONAL until job c1-gr2-10010001 (fixed script) finishes**. Version-1 runs (10001011, 11001011) used no cofactors and are unaffected.
 - Negative controls (GR2_DROP_X hides known points; a sound run must NOT decide): version 1 on 10001011 without x = 1 -> NOT
   decided (out_gr2_negctl_10001011_drop1.txt). The final version's controls (10001011 drop x = 1, 10010001 drop x = 4) are in job
   c1-gr2-neg.
@@ -295,7 +296,7 @@ every step). The p-adic log machinery is copied verbatim from gr1_chabauty.py. N
   (L8/l8_singular.py -> out_l8_singular.txt).
 - 11101111 and 11110111 (irreducible): cp_descent took more than the scan's 300 s cap (the job c1-mahler-l8scan-rest crashed on
   the TimeoutExpired). Requeue command: erdos/requeue/cancelled_2026-12-25_s21b.txt (c1-l8-desc-rest).
-**L = 8 tally after session 21 (64 patterns): 29 excluded for all k >= 5.**
+**L = 8 tally after session 21 (64 patterns): 29 excluded for all k >= 5 (28 + 10010001 provisional, see the soundness fix).**
 - Excluded: 7 rank 1; 3 rank 2 (10001011, 11001011, 10010001); 13 via elliptic curves; 2 of the [1,6] patterns (11011011,
   10000001); 3 of the [2,5] patterns; the singular one.
 - Pending: 9 rank-2 patterns in jobs c1-gr2-c/-d.
