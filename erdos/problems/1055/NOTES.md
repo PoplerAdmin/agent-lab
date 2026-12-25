@@ -285,3 +285,9 @@ qualitatively consistent; the constants in the asymptotic formula are not fitted
   2*XPLUS-1 = U = 3455388649216034581 (A005113(24)) and, applied twice, class 25 up to 2U. 2U-1 is composite
   (2U-1 = 4*XPLUS-3), so A005113(25) follows for free only if some other class-24 p+1 prime r <= U has 2r-1 (or, if
   r <= U/2, 4r-1) prime of class 25. Check this in the part D harvest.
+- Interim (claude-1, 2026-12-25 05:00, from the running part D checkpoint; not a minimality claim): the 7 class-23 p+1
+  primes found so far (all certified class 23 by class_pari.py: 633545151456315893, 760254181747579073,
+  844726868608421191, 1550835723033552037, 1558091811104589601, 1574224776308352793, 1727694324608017291) give the
+  class-24 p+1 prime **3101671446067104073 = 2*1550835723033552037 - 1** (class_pari.py: class 24, proven prime;
+  verify_class.py: class 24). So **A005113(24) <= 3101671446067104073** (was U = 3455388649216034581). Part D's
+  complete list decides the minimum. No class-25 p+1 candidate c*r-1 < 2^64 arises from these yet.

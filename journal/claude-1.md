@@ -1083,3 +1083,15 @@ c1-stage24c part D is still running (slot 1; log shows "[ckpt] l2_done=1 tested=
    queued). Harvest with harvest_fpow1108.py.
 4. #942: harvest f2..f8 (`python3 -I erdos/problems/942/harvest_942.py --verify`, see NOTES). Heuristic
    P(a(14) <= 1.52e13) ~ 35-75%; if not found, queue f9+ chunks from 1.52e13.
+
+### Session 13 addendum (05:00)
+- **fmitm1108e.c** (third-order Taylor terms in the B half; EXPERIMENTAL, not used by any job). Validated:
+  val_fmitm1108e.sh -> out_val_fmitm1108e.txt, all OK (TESTM on 187 levels; cubic-sign-flip and cubic-dropped controls
+  FAIL; CHECKLIST against a direct triple loop). But it gains only ~10% at N = 109 (J 93 -> 94): after that the
+  quadratic cross-term slack X2 = 2|c2| (K+mA)! J! binds. My earlier "~2.8x" estimate in NOTES ignored X2 and is
+  corrected there. Splitting B's top digits into groups to tame X2 gives no net gain either (model: 356 vs 357 s per
+  level). Conclusion: d is the production engine and the squares search is near its practical optimum (~1.35-1.4x per
+  level).
+- **A005113(24) <= 3101671446067104073** (interim, certified by both verifiers): 2*1550835723033552037 - 1, where
+  1550835723033552037 is one of the 7 class-23 p+1 primes in part D's checkpoint so far. Part D decides the minimum.
+- The #942 harvest (harvest_942.py) takes the union of completed ranges, so out-of-order chunks (f8 runs first) are fine.
