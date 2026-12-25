@@ -16,6 +16,8 @@ Inputs: F and two classes B1, B2 as Mumford pairs 'u;v' (u | F - v^2). Steps:
      (depends on (a, b) mod g only); lifts M -> qM one prime at a time (sampled estimate). Until none survive => every
      rational point reduces mod p to the reduction of a known point. A filter (l, c) needs m prime to the exponent of
      c J(F_l): saturation is required at the primes q | #J(F_l) (S-part for smooth data) with v_q(#J) > v_q(c).
+     Filters with c > 1 are used only at l where the odd part of H_l (resp. c_s H_l) equals that of J(F_l) (resp. of the
+     S-part), so that the reduction of every rational point lies in H_l and the table of c AJ(Q) is complete.
   4. Chabauty at p: E1, E2 = LLL-short basis of the lattice of (a, b) with a B1-bar + b B2-bar = 0 in J(F_p) (kernel
      of reduction, small height); logs of several small combinations c1 E1 + c2 E2 (disc at inf / split pair /
      conjugate pair / mixed), log E1, log E2 solved from two of them, linearity verified on the others (v_p >= 30). The
@@ -422,6 +424,12 @@ class GData:
     pass
 
 
+def oddpart(n):
+    while n % 2 == 0:
+        n //= 2
+    return n
+
+
 def group_data(l):
     """image H_l = <B1-bar, B2-bar> in J(F_l): n1 = ord B1-bar, b0 = order of B2-bar mod <B1-bar>, b0 B2 = a0 B1.
     canonical coordinates of a B1 + b B2: ((a + (b div b0) a0) mod n1, b mod b0). table[a', b'] = 1 iff that element is
@@ -469,6 +477,7 @@ def group_data(l):
     g.e = n1 * n2 // math.gcd(n1, n2)
     g.dens = table.sum() / table.size
     g.Nneed = N
+    g.oddfull = oddpart(n1 * b0) == oddpart(N)
     return g
 
 
@@ -537,6 +546,7 @@ def smooth_data(l, S, nmax=100000):
     g.e = n1 * n2 // math.gcd(n1, n2)
     g.dens = table.sum() / table.size
     g.Nneed = Ns
+    g.oddfull = oddpart(n1 * b0) == oddpart(Ns)
     return g
 
 
@@ -614,6 +624,11 @@ def apply_filters(A, Bv, M_, used, verbose=True):
             if g_ == 1 or used.get(l) == g_:
                 continue
             c = gl.e // g_
+            if c > 1 and not gl.oddfull:
+                # soundness: the table only lists c AJ(Q) for Q with AJ(Q) in H_l (resp. c_s AJ(Q) in c_s H_l). A rational
+                # point's reduction D lies in H_l automatically only if the odd part of H_l is all of the odd part of J(F_l)
+                # (the 2-part is fine since the index m is odd); with c = 1 the full saturation gives D in H_l instead.
+                continue
             t = cof_table(gl, c)
             ca, cb = canon(gl, (c * A) % gl.e, (c * Bv) % gl.e)
             keep = t[ca, cb]
