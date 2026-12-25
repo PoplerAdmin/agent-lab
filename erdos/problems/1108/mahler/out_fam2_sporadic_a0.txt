@@ -1,0 +1,9 @@
+# fam2.c sha256 5410954e4e32509e 2026-12-25T06:54:02Z
+# fam2 7 7 1 6 8 20
+done k=7 d=1..6 w=8 leaves(last d)=18482992
+# fam2 12 12 1 6 7 521
+done k=12 d=1..6 w=7 leaves(last d)=42272
+# fam2 72 72 1 5 5 611
+done k=72 d=1..5 w=5 leaves(last d)=240
+# fam2 8 8 1 4 11 11677
+done k=8 d=1..4 w=11 leaves(last d)=10728

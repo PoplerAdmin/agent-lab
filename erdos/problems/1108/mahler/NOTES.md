@@ -73,6 +73,10 @@ convention (0 in S) and also drops the trivial 1+k (max S > 2).
      (w = coefficient-width bound: the c_i used to determine the a_i are < k^w.)
    - Job **c1-mahler-fam**: k = 6..30 with d <= 6, w = 6 and k = 6..8 with d <= 6, w = 7
      (out_fam_k6-30_d6_w6__k6-8_d6_w7.txt).
+   - **Families anchored at a sporadic solution** (fam2.c = fam.c with constant term a_0 = A0, identical for A0 = 1;
+     out_fam2_sporadic_a0.txt): none for k = 7, a_0 = 20 (d <= 6, w = 8); k = 12, a_0 = 521 (d <= 6, w = 7);
+     k = 72, a_0 = 611 (d <= 5, w = 5); k = 8, a_0 = 11677 (d <= 4, w = 11). By reversal, a_0 = 1 with a sporadic
+     top coefficient a_d is already covered by fam.c, whose top choices are all squares in A_k below k^w.
    - Crude heuristic: #families ~ (4/k)^(wd), so for k >= 6 large families are very unlikely. A family with small
      coefficients would already have appeared in result 2 for the swept bases.
 
