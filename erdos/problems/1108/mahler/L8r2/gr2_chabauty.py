@@ -6,13 +6,16 @@ positions changed).
 Inputs: F and two classes B1, B2 as Mumford pairs 'u;v' (u | F - v^2). Steps:
   1. B1, B2, B1+B2 have non-square x - theta images in L = Q[t]/F => independent in J(Q)/2J(Q); with dim Sel^2 = 2:
      rank J(Q) = 2 and G = <B1, B2> has odd index m. Odd torsion excluded by gcd #J(F_l).
-  2. For good primes l < 80: H_l = <B1-bar, B2-bar> enumerated (canonical coordinates), and the set of (a, b) with
-     a B1-bar + b B2-bar = [Q - inf], Q in C(F_l).
+  2. For good primes l < GR2_LMAX (default 80): H_l = <B1-bar, B2-bar> enumerated (canonical coordinates), and the set of
+     (a, b) with a B1-bar + b B2-bar = [Q - inf], Q in C(F_l). For GR2_LMAX <= l <= GR2_LMAX2 (env; default off): the
+     same for the S-primary part only (c = #J(F_l)/S-part; c B1, c B2, c AJ(Q)), S = {2..13} + primes of e_p.
   3. If m is prime to #J(F_l) for every used l (checked in step 6), every rational point Q has
      [Q - inf]-bar = a B1-bar + b B2-bar in all J(F_l) with ONE pair (a, b) in Z^2 (multiply by m^-1 mod the exponents).
-     Sieve: (a, b) whose image at the Chabauty prime p is AJ of a point of C(F_p) that is NOT the reduction of a known
-     rational point are lifted/filtered with the other l until none survive => every rational point reduces mod p to the
-     reduction of a known point.
+     Sieve: (a, b) mod M whose image at the Chabauty prime p is AJ of a point of C(F_p) that is NOT the reduction of a
+     known rational point. Pure filters: at l, with g = gcd(e_l, M), c = e_l/g, require c(a B1 + b B2) in c AJ(C(F_l))
+     (depends on (a, b) mod g only); lifts M -> qM one prime at a time (sampled estimate). Until none survive => every
+     rational point reduces mod p to the reduction of a known point. A filter (l, c) needs m prime to the exponent of
+     c J(F_l): saturation is required at the primes q | #J(F_l) (S-part for smooth data) with v_q(#J) > v_q(c).
   4. Chabauty at p: E1, E2 = LLL-short basis of the lattice of (a, b) with a B1-bar + b B2-bar = 0 in J(F_p) (kernel
      of reduction, small height); logs of several small combinations c1 E1 + c2 E2 (disc at inf / split pair /
      conjugate pair / mixed), log E1, log E2 solved from two of them, linearity verified on the others (v_p >= 30). The
@@ -20,11 +23,12 @@ Inputs: F and two classes B1, B2 as Mumford pairs 'u;v' (u | F - v^2). Steps:
   5. At each known point's reduction Q-bar (affine, non-Weierstrass, or inf; all distinct mod p) some annihilating
      omega-bar is nonvanishing iff w(Q-bar) not in Vbar (w = (1, x0, ..., x0^(g-1)) or (0, ..., 0, 1) at inf). Then that
      disc holds at most one rational point (Strassmann, p >= 3).
-  6. Odd saturation: for every odd prime q | #J(F_l), l used in the sieve: two primes l', l'' with v_q(#J) = 1 whose
+  6. Odd saturation: for every odd prime q required in step 3: two primes l', l'' with v_q(#J) = 1 whose
      functionals (a, b) -> (#J/q)(a B1 + b B2) have different kernel lines in F_q^2 => q does not divide m.
 Output: C(Q) = {inf} + known points (PARI hyperellratpoints, height <= 1000), conditional on dim Sel^2 = 2 (certified
 descent run separately: ../L8/l8_scan.py -> erdos/problems/686/cp_descent.py poly mode with bnfcertify).
-Usage: gr2_chabauty.py 'F(X)' 'u1;v1' 'u2;v2' [p1,p2,... [M]]
+Usage: [GR2_LMAX=60 GR2_LMAX2=300] gr2_chabauty.py 'F(X)' 'u1;v1' 'u2;v2' [p1,p2,... [M]]
+Negative control: GR2_DROP_X=x1,x2 hides the known points with these x (the run must then NOT decide).
 """
 import math
 import sys
@@ -360,6 +364,7 @@ def log_mixed(Dd, p):
 
 # ======================= rank-2 part (new in gr2_chabauty.py) =======================
 import numpy as np
+import os
 
 CMAX = 400000  # cap on Jacobian operations per sieve prime
 
@@ -395,6 +400,11 @@ print("=> B1, B2 independent in J(Q)/2J(Q); with dim Sel^2 = 2 and J(Q)[2] = 0: 
       " and G = <B1, B2> has odd index m in J(Q)")
 rp = pari.hyperellratpoints(FQ, 1000)
 known = [(pari(P[0]), pari(P[1])) for P in rp]
+import os
+if os.environ.get("GR2_DROP_X"):  # NEGATIVE CONTROL ONLY: pretend the points with these x are unknown (the run must then fail)
+    drop = [pari(t) for t in os.environ["GR2_DROP_X"].split(",")]
+    known = [(x, y) for x, y in known if x not in drop]
+    print(f"NEGATIVE CONTROL: known points with x in {[str(t) for t in drop]} hidden; a correct run must NOT decide C(Q)")
 print("known affine rational points (naive height <= 1000):", [(str(x), str(y)) for x, y in known], "+ inf")
 assert all(y != 0 for x, y in known)
 
@@ -458,6 +468,7 @@ def group_data(l):
     g.l, g.N, g.J, g.B1l, g.B2l, g.n1, g.n2, g.b0, g.a0, g.table, g.who = l, N, J, B1l, B2l, n1, n2, b0, a0, table, who
     g.e = n1 * n2 // math.gcd(n1, n2)
     g.dens = table.sum() / table.size
+    g.Nneed = N
     return g
 
 
@@ -466,7 +477,7 @@ def canon(g, a, b):
     return (a + q * g.a0) % g.n1, b % g.b0
 
 
-SIEVE_L = [l for l in good_l if l < 80]
+SIEVE_L = [l for l in good_l if l < int(os.environ.get("GR2_LMAX", "80"))]
 data = {}
 for l in SIEVE_L:
     g = group_data(l)
@@ -477,6 +488,76 @@ for l in SIEVE_L:
     print(f"  l = {l}: #J = {g.N}, ord B1 = {g.n1}, ord B2 = {g.n2}, |H| = {g.n1 * g.b0}, exponent {g.e}, "
           f"AJ hits {int(g.table.sum())}, density {g.dens:.4f}", flush=True)
 SIEVE = sorted(data)
+
+
+def smooth_data(l, S, nmax=100000):
+    """S-primary part only: c = #J(F_l) / (S-part); the filter uses c B1, c B2 and c AJ(Q). Valid under saturation at the
+    primes of S dividing #J(F_l) (stored in Nneed)."""
+    J = jac_mod(l)
+    N = nJ(l)
+    Ns = 1
+    for q in S:
+        while N % (Ns * q) == 0 and (N // Ns) % q == 0:
+            Ns *= q
+    if Ns < 40:
+        return None
+    c = N // Ns
+    B1l = J.mul(c, J.reduce(*reduce_mod(B1, l)))
+    B2l = J.mul(c, J.reduce(*reduce_mod(B2, l)))
+    n1 = order(J, B1l, Ns)
+    n2 = order(J, B2l, Ns)
+    if n1 > nmax or n1 * n2 < 40:
+        return None
+    d1 = {}
+    P = J.ZERO
+    for a in range(n1):
+        d1[J.key(P)] = a
+        P = J.add(P, B1l)
+    T = J.ZERO
+    b0 = a0 = None
+    for b in range(1, n2 + 1):
+        T = J.add(T, B2l)
+        if J.key(T) in d1:
+            b0, a0 = b, d1[J.key(T)]
+            break
+    if n1 * b0 < 40 or b0 > 3000:
+        return None
+    table = np.zeros((n1, b0), dtype=bool)
+    nB2 = J.neg(B2l)
+    for Q in ["inf"] + curve_points(l):
+        T = J.ZERO if Q == "inf" else J.mul(c, J.reduce(pari(f"Mod(1,{l})*(X-{Q[0]})"), pari.Pol(pari(f"Mod({Q[1]},{l})"), "X")))
+        for b in range(b0):
+            k = J.key(T)
+            if k in d1:
+                table[d1[k], b] = True
+                break
+            T = J.add(T, nB2)
+    g = GData()
+    g.l, g.N, g.J, g.B1l, g.B2l, g.n1, g.n2, g.b0, g.a0, g.table, g.who = l, N, J, B1l, B2l, n1, n2, b0, a0, table, {}
+    g.e = n1 * n2 // math.gcd(n1, n2)
+    g.dens = table.sum() / table.size
+    g.Nneed = Ns
+    return g
+
+
+LMAX2 = int(os.environ.get("GR2_LMAX2", "0"))
+if LMAX2:
+    Sset = {2, 3, 5, 7, 11, 13}
+    for p_ in PRIMES:
+        if p_ in data:
+            Sset |= set(int(q) for q in pari.factor(data[p_].e)[0])
+    Sset = sorted(Sset)
+    nsm = 0
+    for l in good_l:
+        if l < int(os.environ.get("GR2_LMAX", "80")) or l > LMAX2:
+            continue
+        g = smooth_data(l, Sset)
+        if g is None:
+            continue
+        data[("s", l)] = g
+        nsm += 1
+    print(f"smooth-part sieve data (S = {Sset}): {nsm} primes l in [{os.environ.get('GR2_LMAX', '80')}, {LMAX2}]", flush=True)
+    SIEVE = sorted(data, key=lambda k: (0, k) if isinstance(k, int) else (1, k[1]))
 
 
 def known_keys(p):
@@ -509,14 +590,54 @@ def known_keys(p):
     return tgt, "ok"
 
 
-def sieve_for(p, tgt, maxcand=12 * 10**6, maxmod=10**6):
+EFFECTIVE = set()
+
+
+def cof_table(gl, c):
+    """table of canon(c * AJ(Q)), Q in C(F_l) (inf included), in the canonical coordinates of H_l"""
+    t = np.zeros((gl.n1, gl.b0), dtype=bool)
+    ca, cb = np.nonzero(gl.table)
+    a2, b2 = canon(gl, (c * ca).astype(np.int64), (c * cb).astype(np.int64))
+    t[a2, b2] = True
+    return t
+
+
+def apply_filters(A, Bv, M_, used, verbose=True):
+    """pure filters (no lift): for every l, with g = gcd(e_l, M) and c = e_l / g, a candidate (a, b) mod M must satisfy
+    c (a B1 + b B2) in c AJ(C(F_l)); this depends only on (a, b) mod g, which divides M."""
+    changed = True
+    while changed and len(A):
+        changed = False
+        for l in SIEVE:
+            gl = data[l]
+            g_ = math.gcd(gl.e, M_)
+            if g_ == 1 or used.get(l) == g_:
+                continue
+            c = gl.e // g_
+            t = cof_table(gl, c)
+            ca, cb = canon(gl, (c * A) % gl.e, (c * Bv) % gl.e)
+            keep = t[ca, cb]
+            used[l] = g_
+            if not keep.all():
+                A, Bv = A[keep], Bv[keep]
+                changed = True
+                EFFECTIVE.add((l, c))
+                if verbose:
+                    print(f"      filter l = {l} (mod gcd(e_l, M) = {g_}): {len(A)} left", flush=True)
+                if not len(A):
+                    break
+    return A, Bv
+
+
+def sieve_for(p, tgt, maxcand=6 * 10**6, maxmod=10**9):
     """bad candidates: (a, b) mod M whose image at p is AJ of a point of C(F_p) that is NOT the reduction of a known point.
-    Lift to lcm(M, e_l) and filter with the AJ table at l. Success = no bad candidate survives."""
+    Pure filters with cofactors (apply_filters) and lifts of M by one prime at a time (chosen by a sampled estimate).
+    Success = no bad candidate survives. Every l whose filter removed something is recorded in 'used'."""
     g = data[p]
     bad = [c for c in zip(*np.nonzero(g.table)) if (int(c[0]), int(c[1])) not in tgt]
     print(f"    sieve at p = {p}: {len(bad)} bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)")
     if not bad:
-        return p, [p]
+        return p, [(p, 1)]
     M_ = g.e
     A, Bv = [], []
     for (aa, bb) in bad:
@@ -530,41 +651,43 @@ def sieve_for(p, tgt, maxcand=12 * 10**6, maxmod=10**6):
     Bv = np.array(Bv, dtype=np.int64)
     ca, cb = canon(g, A, Bv)
     assert g.table[ca, cb].all()
-    use = [p]
-    tried = set()
+    used = {p: g.e}
+    EFFECTIVE.clear()
     print(f"      start: modulus {M_}, {len(A)} bad candidates")
+    A, Bv = apply_filters(A, Bv, M_, used)
+    rng = np.random.default_rng(1)
     while len(A) > 0:
+        qs = sorted(set(int(q) for l in SIEVE for q in pari.factor(data[l].e)[0]
+                        if data[l].e % (int(q) ** (int(pari.valuation(M_, int(q))) + 1)) == 0))
         best = None
-        for l in SIEVE:
-            if l in use or l in tried:
+        for q in qs:
+            newM = M_ * q
+            if newM > maxmod or len(A) * q * q > maxcand:
                 continue
-            gl = data[l]
-            new = M_ * gl.e // math.gcd(M_, gl.e)
-            f = new // M_
-            if new > maxmod or len(A) * f * f > maxcand:
-                continue
-            est = len(A) * f * f * gl.dens
+            idx = rng.choice(len(A), size=min(len(A), 300), replace=False)
+            sa, sb = A[idx], Bv[idx]
+            ii, jj = np.meshgrid(np.arange(q), np.arange(q), indexing="ij")
+            sa = (sa[:, None] + M_ * ii.reshape(1, -1)).reshape(-1)
+            sb = (sb[:, None] + M_ * jj.reshape(1, -1)).reshape(-1)
+            u2 = dict(used)
+            keepeff = set(EFFECTIVE)
+            sa, sb = apply_filters(sa, sb, newM, u2, verbose=False)
+            EFFECTIVE.clear()
+            EFFECTIVE.update(keepeff)
+            est = len(A) * len(sa) / len(idx)
             if best is None or est < best[0]:
-                best = (est, l, new)
+                best = (est, q)
         if best is None:
-            print(f"      stuck: {len(A)} candidates mod {M_}, no admissible prime")
+            print(f"      stuck: {len(A)} candidates mod {M_}, no admissible lift")
             return None
-        est, l, new = best
-        gl = data[l]
-        f = new // M_
-        if f > 1:
-            ii, jj = np.meshgrid(np.arange(f), np.arange(f), indexing="ij")
-            A = (A[:, None] + M_ * ii.reshape(1, -1)).reshape(-1)
-            Bv = (Bv[:, None] + M_ * jj.reshape(1, -1)).reshape(-1)
-        ca, cb = canon(gl, A, Bv)
-        keep = gl.table[ca, cb]
-        if f == 1 and keep.all():
-            tried.add(l)  # no progress (information not used); skip it from now on
-            continue
-        A, Bv = A[keep], Bv[keep]
-        M_ = new
-        use.append(l)
-        print(f"      + l = {l} (exponent {gl.e}): modulus {M_}, {len(A)} bad candidates left", flush=True)
+        est, q = best
+        ii, jj = np.meshgrid(np.arange(q), np.arange(q), indexing="ij")
+        A = (A[:, None] + M_ * ii.reshape(1, -1)).reshape(-1)
+        Bv = (Bv[:, None] + M_ * jj.reshape(1, -1)).reshape(-1)
+        M_ = M_ * q
+        print(f"      lift by {q}: modulus {M_}, {len(A)} candidates (estimate after filters {est:.0f})", flush=True)
+        A, Bv = apply_filters(A, Bv, M_, used)
+    use = sorted(EFFECTIVE | {(p, 1)}, key=str)
     return M_, use
 
 
@@ -735,12 +858,15 @@ for _, p, tgt, (mod, use) in sorted(cands):
     print(f"    some annihilating omega-bar is nonvanishing at each of the {len(tgt)} known reductions: {nz}")
     if not nz:
         continue
-    if use == [p] and data[p].n1 * data[p].b0 == data[p].N:
+    if use == [(p, 1)] and data[p].n1 * data[p].b0 == data[p].N:
         print("    no bad class and H_p = J(F_p): every point of C(F_p) is the reduction of a known rational point, so the"
               " Mordell-Weil group is not needed for the disc argument; no saturation needed")
         need = []
     else:
-        need = sorted(set(q for l in use for q in map(int, pari.factor(data[l].N)[0])) - {2})
+        # a filter at l with cofactor c only sees c J(F_l): m must be invertible modulo its exponent, so saturation is
+        # needed at the primes q | Nneed_l with v_q(Nneed_l) > v_q(c) (conservative: c kills the q-part otherwise)
+        need = sorted(set(q for (l, c) in use for q in map(int, pari.factor(data[l].Nneed)[0])
+                          if int(pari.valuation(data[l].Nneed, q)) > int(pari.valuation(c, q))) - {2})
     sat = {q: saturated_at(q) for q in need}
     print(f"    odd saturation needed at {need}: {sat}")
     if all(sat[q] is not None for q in need):

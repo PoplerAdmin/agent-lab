@@ -1,0 +1,24 @@
+PARI stack size set to 2000000000 bytes, maximum size set to 2000011264
+F = X^7 + X^6 + X^4 + 1; disc = [-1, 1; 1291, 1; 1733, 1]
+Phi_i leading terms: ['-2/5*t^5', '-4/5*t^5 - 2/3*t^3', '-2/5*t^5 - 2/3*t^3 - 2*t']
+B1 = (X, 1)
+B2 = (X - 1, 2)
+x - theta images of B1, B2, B1+B2 (Mumford rep), img(B1)*img(B2) squares in L? [False, False, False, False]
+=> B1, B2 independent in J(Q)/2J(Q); with dim Sel^2 = 2 and J(Q)[2] = 0: J(Q)/2J(Q) = <B1, B2>, rank J(Q) = 2, and G = <B1, B2> has odd index m in J(Q)
+known affine rational points (naive height <= 1000): [('0', '1'), ('0', '-1'), ('1', '2'), ('1', '-2')] + inf
+odd part of gcd of #J(F_l), l in [3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41]: 1 (J(Q)[2] = 0 since F is irreducible)
+  l = 3: #J = 45, ord B1 = 45, ord B2 = 9, |H| = 45, exponent 45, AJ hits 5, density 0.1111
+  l = 5: #J = 194, ord B1 = 194, ord B2 = 97, |H| = 194, exponent 194, AJ hits 7, density 0.0361
+  l = 7: #J = 635, ord B1 = 635, ord B2 = 635, |H| = 635, exponent 635, AJ hits 11, density 0.0173
+  l = 11: #J = 1092, ord B1 = 546, ord B2 = 182, |H| = 1092, exponent 546, AJ hits 10, density 0.0092
+  l = 13: #J = 1933, ord B1 = 1933, ord B2 = 1933, |H| = 1933, exponent 1933, AJ hits 11, density 0.0057
+  l = 17: #J = 5683, ord B1 = 5683, ord B2 = 5683, |H| = 5683, exponent 5683, AJ hits 21, density 0.0037
+  l = 19: #J = 6440, ord B1 = 1610, ord B2 = 644, |H| = 6440, exponent 3220, AJ hits 18, density 0.0028
+  l = 23: #J = 13468, ord B1 = 1924, ord B2 = 13468, |H| = 13468, exponent 13468, AJ hits 27, density 0.0020
+  l = 29: #J = 26284, ord B1 = 13142, ord B2 = 26284, |H| = 26284, exponent 26284, AJ hits 31, density 0.0012
+  l = 31: #J = 34398, ord B1 = 11466, ord B2 = 17199, |H| = 34398, exponent 34398, AJ hits 37, density 0.0011
+  l = 37: #J = 41892, ord B1 = 6982, ord B2 = 41892, |H| = 41892, exponent 41892, AJ hits 31, density 0.0007
+  l = 41: #J = 82296, ord B1 = 82296, ord B2 = 10287, |H| = 82296, exponent 82296, AJ hits 48, density 0.0006
+  l = 43: #J = 66040, ord B1 = 66040, ord B2 = 33020, |H| = 66040, exponent 66040, AJ hits 36, density 0.0005
+  l = 47: #J = 148576, ord B1 = 9286, ord B2 = 9286, |H| = 18572, exponent 9286, AJ hits 16, density 0.0009
+  l = 53: #J = 148032, ord B1 = 18504, ord B2 = 4626, |H| = 37008, exponent 18504, AJ hits 20, density 0.0005

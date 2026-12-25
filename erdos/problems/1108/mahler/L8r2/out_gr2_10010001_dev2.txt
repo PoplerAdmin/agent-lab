@@ -1,0 +1,46 @@
+PARI stack size set to 2000000000 bytes, maximum size set to 2000011264
+F = X^7 + X^4 + 1; disc = [-1, 1; 5, 1; 41, 1; 4051, 1]
+Phi_i leading terms: ['-2/5*t^5', '-2/3*t^3', '-2*t']
+B1 = (X + 1, 1)
+B2 = (X, 1)
+x - theta images of B1, B2, B1+B2 (Mumford rep), img(B1)*img(B2) squares in L? [False, False, False, False]
+=> B1, B2 independent in J(Q)/2J(Q); with dim Sel^2 = 2 and J(Q)[2] = 0: J(Q)/2J(Q) = <B1, B2>, rank J(Q) = 2, and G = <B1, B2> has odd index m in J(Q)
+known affine rational points (naive height <= 1000): [('-1', '1'), ('-1', '-1'), ('0', '1'), ('0', '-1'), ('4', '129'), ('4', '-129')] + inf
+odd part of gcd of #J(F_l), l in [3, 7, 11, 13, 17, 19, 23, 29, 31, 37, 43, 47]: 1 (J(Q)[2] = 0 since F is irreducible)
+  l = 3: #J = 42, ord B1 = 21, ord B2 = 14, |H| = 42, exponent 42, AJ hits 6, density 0.1429
+  l = 7: #J = 511, ord B1 = 7, ord B2 = 73, |H| = 511, exponent 511, AJ hits 11, density 0.0215
+  l = 11: #J = 1287, ord B1 = 1287, ord B2 = 1287, |H| = 1287, exponent 1287, AJ hits 11, density 0.0085
+  l = 13: #J = 2970, ord B1 = 990, ord B2 = 165, |H| = 2970, exponent 990, AJ hits 17, density 0.0057
+  l = 17: #J = 6754, ord B1 = 3377, ord B2 = 6754, |H| = 6754, exponent 6754, AJ hits 24, density 0.0036
+  l = 19: #J = 6237, ord B1 = 6237, ord B2 = 6237, |H| = 6237, exponent 6237, AJ hits 19, density 0.0030
+  l = 23: #J = 9337, ord B1 = 9337, ord B2 = 9337, |H| = 9337, exponent 9337, AJ hits 17, density 0.0018
+  l = 29: #J = 35064, ord B1 = 3896, ord B2 = 35064, |H| = 35064, exponent 35064, AJ hits 40, density 0.0011
+  l = 31: #J = 28260, ord B1 = 942, ord B2 = 942, |H| = 2826, exponent 942, AJ hits 8, density 0.0028
+  l = 37: #J = 66244, ord B1 = 33122, ord B2 = 33122, |H| = 66244, exponent 33122, AJ hits 47, density 0.0007
+  l = 43: #J = 93268, ord B1 = 46634, ord B2 = 14, |H| = 93268, exponent 46634, AJ hits 52, density 0.0006
+  l = 47: #J = 104640, ord B1 = 26160, ord B2 = 1090, |H| = 52320, exponent 26160, AJ hits 26, density 0.0005
+  l = 53: #J = 159360, ord B1 = 9960, ord B2 = 39840, |H| = 79680, exponent 39840, AJ hits 36, density 0.0005
+  l = 59: #J = 187289, ord B1 = 187289, ord B2 = 187289, |H| = 187289, exponent 187289, AJ hits 55, density 0.0003
+smooth-part sieve data (S = [2, 3, 5, 7, 11, 13]): 23 primes l in [60, 300]
+sieve for p = 13 (#J = 2970, ord B1 = 990, ord B2 = 165, |H_p| = 2970, 17 points of C(F_p) with AJ in H_p)
+    sieve at p = 13: 10 bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)
+      start: modulus 990, 3300 bad candidates
+      filter l = 3 (mod gcd(e_l, M) = 6): 1980 left
+      filter l = 11 (mod gcd(e_l, M) = 99): 180 left
+      filter l = 17 (mod gcd(e_l, M) = 22): 110 left
+      filter l = 19 (mod gcd(e_l, M) = 99): 30 left
+      filter l = 47 (mod gcd(e_l, M) = 30): 14 left
+      filter l = 53 (mod gcd(e_l, M) = 30): 6 left
+      filter l = ('s', 71) (mod gcd(e_l, M) = 30): 2 left
+      filter l = ('s', 103) (mod gcd(e_l, M) = 110): 0 left
+Chabauty at p = 13 (sieve modulus 990, primes [(('s', 103), 2), (('s', 71), 20), (11, 13), (13, 1), (17, 307), (19, 63), (3, 7), (47, 872), (53, 1328)])
+    p = 13: short kernel vectors (a, b) with a B1 + b B2 = 0 mod p: [(36, 3), (-18, 81)]
+    p = 13: 1E1 + 0E2 = 36B1 + 3B2: inf-disc point (v_t = 1) + conjugate pair over F_13^2 above x = 11 (v(z) = 1.0), precision 119.0, v_p(log) = [1, 1, 2]
+    p = 13: 0E1 + 1E2 = -18B1 + 81B2: ['1/3', '1/3', '1/3'], precision 63.6, v_p(log) = [2, 1, 1]
+    p = 13: 1E1 + 1E2 = 18B1 + 84B2: inf-disc point (v_t = 1) + conjugate pair over F_13^2 above x = 3 (v(z) = 1.0), precision 119.0, v_p(log) = [1, 1, 1]
+    p = 13: 1E1 + -1E2 = 54B1 + -78B2: inf-disc point (v_t = 1) + pair in disc x = 6 mod 13 (v_z = 1, 1), precision 119.0, v_p(log) = [1, 1, 1]
+    p = 13: log E1, log E2 from combos (0, 1), (1, -1); linearity on 2 further combos: v_p >= 66
+    p = 13: reduction of the saturated span of log J(Q) mod p: [[1, 11, 0], [0, 5, 4]]
+    some annihilating omega-bar is nonvanishing at each of the 7 known reductions: True
+    odd saturation needed at [3, 5, 11]: {3: (3, 53), 5: (13, 47), 11: (11, 13)}
+=> C(Q) = {inf} + [('-1', '1'), ('-1', '-1'), ('0', '1'), ('0', '-1'), ('4', '129'), ('4', '-129')] (conditional on rank J(Q) <= 2, i.e. dim Sel^2 = 2)

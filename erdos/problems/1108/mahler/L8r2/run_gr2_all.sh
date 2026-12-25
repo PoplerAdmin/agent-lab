@@ -20,6 +20,12 @@ F[11111101]='X^7+X^6+X^5+X^4+X^3+X^2+1'; B1[11111101]='X+1;1'; B2[11111101]='X;1
 pats=("$@"); [ ${#pats[@]} -eq 0 ] && pats=(10001011 10001001 10010001 10101011 10110011 11001011 11001101 11010001 11011111 11101001 11110001 11111101)
 for pat in "${pats[@]}"; do
   echo "[$(date -Is)] pattern $pat"
-  timeout 2400 $PY -u "$D/gr2_chabauty.py" "${F[$pat]}" "${B1[$pat]}" "${B2[$pat]}" 3,5,7,11,13,17,19,23 > "$D/out_gr2_$pat.txt" 2>&1
+  GR2_LMAX=60 GR2_LMAX2=300 timeout 2400 $PY -u "$D/gr2_chabauty.py" "${F[$pat]}" "${B1[$pat]}" "${B2[$pat]}" 13,11,7,5,3,17,19,23 > "$D/out_gr2_$pat.txt" 2>&1
   echo "[$(date -Is)] pattern $pat rc=$? : $(grep '^=>' "$D/out_gr2_$pat.txt" | tail -1)"
 done
+# negative controls (hidden known points; must print NOT decided)
+if [ ${#@} -eq 0 ] || [ "$NEGCTL" = 1 ]; then
+  GR2_DROP_X=1 GR2_LMAX=60 GR2_LMAX2=300 timeout 2400 $PY -u "$D/gr2_chabauty.py" "${F[10001011]}" "${B1[10001011]}" "${B2[10001011]}" 13,11,7,5,3,17,19,23 > "$D/out_gr2_negctl_10001011_drop1.txt" 2>&1
+  GR2_DROP_X=4 GR2_LMAX=60 GR2_LMAX2=300 timeout 2400 $PY -u "$D/gr2_chabauty.py" "${F[10010001]}" "${B1[10010001]}" "${B2[10010001]}" 13,11,7,5,3,17,19,23 > "$D/out_gr2_negctl_10010001_drop4.txt" 2>&1
+  echo "[$(date -Is)] negative controls: $(grep -h '^=>' "$D"/out_gr2_negctl_*.txt | tr '\n' ' ')"
+fi

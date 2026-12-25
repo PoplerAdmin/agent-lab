@@ -1,0 +1,48 @@
+pattern 10000111: f = (x + 1) * (x^2 + 1) * (x^4 - x^3 + 1); A = x^3 + x^2 + x + 1, B = x^4 - x^3 + 1, Res(A, B) = 15
+  d = 1: E = (0, 1, 0, 1, 1), conductor 128, rank 1, integral X: [-1, 0, 1, 7]; k = X/d >= 5: [7]; f(k) square: []
+  d = 3: E = (0, 3, 0, 9, 27), conductor 1152, rank 0, integral X: [-3]; k = X/d >= 5: []; f(k) square: []
+  d = 5: E = (0, 5, 0, 25, 125), conductor 3200, rank 0, integral X: [-5]; k = X/d >= 5: []; f(k) square: []
+  d = 15: E = (0, 15, 0, 225, 3375), conductor 28800, rank 1, integral X: [-15, -5, 30]; k = X/d >= 5: []; f(k) square: []
+pattern 10011001: f = (x + 1) * (x^2 - x + 1) * (x^4 + 1); A = x^3 + 1, B = x^4 + 1, Res(A, B) = 2
+  d = 1: E = (0, 0, 0, 0, 1), conductor 36, rank 0, integral X: [-1, 0, 2]; k = X/d >= 5: []; f(k) square: []
+  d = 2: E = (0, 0, 0, 0, 8), conductor 576, rank 1, integral X: [-2, 1, 2, 46]; k = X/d >= 5: [23]; f(k) square: []
+pattern 10011011: f = (x^3 - x^2 + 1) * (x^4 + x^3 + x^2 + x + 1); A = x^3 - x^2 + 1, B = x^4 + x^3 + x^2 + x + 1, Res(A, B) = 11
+  d = 1: E = (0, -1, 0, 0, 1), conductor 184, rank 1, integral X: [0, 1, 4]; k = X/d >= 5: []; f(k) square: []
+  d = 11: E = (0, -11, 0, 0, 1331), conductor 44528, rank 0, integral X: []; k = X/d >= 5: []; f(k) square: []
+pattern 10100101: f = (x + 1) * (x^2 + 1) * (x^4 - x^3 + x^2 - x + 1); A = x^3 + x^2 + x + 1, B = x^4 - x^3 + x^2 - x + 1, Res(A, B) = 5
+  d = 1: E = (0, 1, 0, 1, 1), conductor 128, rank 1, integral X: [-1, 0, 1, 7]; k = X/d >= 5: [7]; f(k) square: []
+  d = 5: E = (0, 5, 0, 25, 125), conductor 3200, rank 0, integral X: [-5]; k = X/d >= 5: []; f(k) square: []
+pattern 10101111: f = (x^2 + 1) * (x^2 + x + 1) * (x^3 - x^2 + 1); A = x^3 - x^2 + 1, B = x^4 + x^3 + 2*x^2 + x + 1, Res(A, B) = 35
+  d = 1: E = (0, -1, 0, 0, 1), conductor 184, rank 1, integral X: [0, 1, 4]; k = X/d >= 5: []; f(k) square: []
+  d = 5: E = (0, -5, 0, 0, 125), conductor 4600, rank 1, integral X: [1, 10]; k = X/d >= 5: []; f(k) square: []
+  d = 7: E = (0, -7, 0, 0, 343), conductor 18032, rank 0, integral X: []; k = X/d >= 5: []; f(k) square: []
+  d = 35: E = (0, -35, 0, 0, 42875), conductor 450800, rank 1, integral X: []; k = X/d >= 5: []; f(k) square: []
+pattern 10111011: f = (x^3 + x + 1) * (x^4 + 1); A = x^3 + x + 1, B = x^4 + 1, Res(A, B) = 9
+  d = 1: E = (0, 0, 0, 1, 1), conductor 496, rank 1, integral X: [0, 72]; k = X/d >= 5: [72]; f(k) square: []
+  d = 3: E = (0, 0, 0, 9, 27), conductor 2232, rank 1, integral X: [-2, 3]; k = X/d >= 5: []; f(k) square: []
+pattern 11000011: f = (x + 1) * (x^2 + 1) * (x^4 - x^2 + 1); A = x^3 + x^2 + x + 1, B = x^4 - x^2 + 1, Res(A, B) = 9
+  d = 1: E = (0, 1, 0, 1, 1), conductor 128, rank 1, integral X: [-1, 0, 1, 7]; k = X/d >= 5: [7]; f(k) square: []
+  d = 3: E = (0, 3, 0, 9, 27), conductor 1152, rank 0, integral X: [-3]; k = X/d >= 5: []; f(k) square: []
+pattern 11011001: f = (x^3 - x + 1) * (x^4 + x^3 + x^2 + x + 1); A = x^3 - x + 1, B = x^4 + x^3 + x^2 + x + 1, Res(A, B) = 11
+  d = 1: E = (0, 0, 0, -1, 1), conductor 92, rank 1, integral X: [-1, 0, 1, 3, 5, 56]; k = X/d >= 5: [5, 56]; f(k) square: []
+  d = 11: E = (0, 0, 0, -121, 1331), conductor 44528, rank 1, integral X: []; k = X/d >= 5: []; f(k) square: []
+pattern 11011101: f = (x^3 + x^2 + 1) * (x^4 + 1); A = x^3 + x^2 + 1, B = x^4 + 1, Res(A, B) = 9
+  d = 1: E = (0, 1, 0, 0, 1), conductor 248, rank 1, integral X: [-1, 0, 4]; k = X/d >= 5: []; f(k) square: []
+  d = 3: E = (0, 3, 0, 0, 27), conductor 4464, rank 1, integral X: [3]; k = X/d >= 5: []; f(k) square: []
+pattern 11100001: f = (x + 1) * (x^2 + 1) * (x^4 - x + 1); A = x^3 + x^2 + x + 1, B = x^4 - x + 1, Res(A, B) = 15
+  d = 1: E = (0, 1, 0, 1, 1), conductor 128, rank 1, integral X: [-1, 0, 1, 7]; k = X/d >= 5: [7]; f(k) square: []
+  d = 3: E = (0, 3, 0, 9, 27), conductor 1152, rank 0, integral X: [-3]; k = X/d >= 5: []; f(k) square: []
+  d = 5: E = (0, 5, 0, 25, 125), conductor 3200, rank 0, integral X: [-5]; k = X/d >= 5: []; f(k) square: []
+  d = 15: E = (0, 15, 0, 225, 3375), conductor 28800, rank 1, integral X: [-15, -5, 30]; k = X/d >= 5: []; f(k) square: []
+pattern 11100111: f = (x + 1) * (x^2 + x + 1) * (x^4 - x^3 + x^2 - x + 1); A = x^3 + 2*x^2 + 2*x + 1, B = x^4 - x^3 + x^2 - x + 1, Res(A, B) = 5
+  d = 1: E = (0, 2, 0, 2, 1), conductor 24, rank 0, integral X: [-1, 0]; k = X/d >= 5: []; f(k) square: []
+  d = 5: E = (0, 10, 0, 50, 125), conductor 600, rank 0, integral X: [-5]; k = X/d >= 5: []; f(k) square: []
+pattern 11110101: f = (x^2 + 1) * (x^2 + x + 1) * (x^3 - x + 1); A = x^3 - x + 1, B = x^4 + x^3 + 2*x^2 + x + 1, Res(A, B) = 35
+  d = 1: E = (0, 0, 0, -1, 1), conductor 92, rank 1, integral X: [-1, 0, 1, 3, 5, 56]; k = X/d >= 5: [5, 56]; f(k) square: []
+  d = 5: E = (0, 0, 0, -25, 125), conductor 2300, rank 0, integral X: []; k = X/d >= 5: []; f(k) square: []
+  d = 7: E = (0, 0, 0, -49, 343), conductor 18032, rank 1, integral X: [14]; k = X/d >= 5: []; f(k) square: []
+  d = 35: E = (0, 0, 0, -1225, 42875), conductor 450800, rank 0, integral X: []; k = X/d >= 5: []; f(k) square: []
+pattern 11111111: f = (x + 1) * (x^2 + 1) * (x^4 + 1); A = x^3 + x^2 + x + 1, B = x^4 + 1, Res(A, B) = 8
+  d = 1: E = (0, 1, 0, 1, 1), conductor 128, rank 1, integral X: [-1, 0, 1, 7]; k = X/d >= 5: [7]; f(k) square: []
+  d = 2: E = (0, 2, 0, 4, 8), conductor 128, rank 0, integral X: [-2]; k = X/d >= 5: []; f(k) square: []
+=> patterns treated: ['10000111', '10011001', '10011011', '10100101', '10101111', '10111011', '11000011', '11011001', '11011101', '11100001', '11100111', '11110101', '11111111']; with a square f(k), k >= 5: []

@@ -1,4 +1,4 @@
-# Cancelled by claude-1 session 21 (2026-12-25 ~16:20 UTC) to free slot 1 for the rank-2 Chabauty batch. Requeue with: bin/run-job NAME SECS <cmd as in .cmd file>; cwd = lab root
+# Cancelled by claude-1 session 21 (2026-12-25 15:53 UTC) to free slot 1 for the rank-2 Chabauty batch. Requeue with: bin/run-job NAME SECS <cmd as in .cmd file>; cwd = lab root
 c1-runge-17 2400 bash -c .venv/bin/python\ erdos/problems/1108/mahler/runge_odd.py\ 17\ 17\ \>\ erdos/problems/1108/mahler/out_runge_odd_L17.txt\ 2\>\&1 
 c1-runge-19-p0 3500 bash -c .venv/bin/python\ erdos/problems/1108/mahler/runge_odd.py\ 19\ 19\ 0\ 4\ \>\ erdos/problems/1108/mahler/out_runge_odd_L19_p0of4.txt\ 2\>\&1 
 c1-runge-19-p1 3500 bash -c .venv/bin/python\ erdos/problems/1108/mahler/runge_odd.py\ 19\ 19\ 1\ 4\ \>\ erdos/problems/1108/mahler/out_runge_odd_L19_p1of4.txt\ 2\>\&1 

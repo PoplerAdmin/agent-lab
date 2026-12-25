@@ -1,0 +1,70 @@
+PARI stack size set to 2000000000 bytes, maximum size set to 2000011264
+F = X^7 + X^4 + 1; disc = [-1, 1; 5, 1; 41, 1; 4051, 1]
+Phi_i leading terms: ['-2/5*t^5', '-2/3*t^3', '-2*t']
+B1 = (X + 1, 1)
+B2 = (X, 1)
+x - theta images of B1, B2, B1+B2 (Mumford rep), img(B1)*img(B2) squares in L? [False, False, False, False]
+=> B1, B2 independent in J(Q)/2J(Q); with dim Sel^2 = 2 and J(Q)[2] = 0: J(Q)/2J(Q) = <B1, B2>, rank J(Q) = 2, and G = <B1, B2> has odd index m in J(Q)
+known affine rational points (naive height <= 1000): [('-1', '1'), ('-1', '-1'), ('0', '1'), ('0', '-1'), ('4', '129'), ('4', '-129')] + inf
+odd part of gcd of #J(F_l), l in [3, 7, 11, 13, 17, 19, 23, 29, 31, 37, 43, 47]: 1 (J(Q)[2] = 0 since F is irreducible)
+  l = 3: #J = 42, ord B1 = 21, ord B2 = 14, |H| = 42, exponent 42, AJ hits 6, density 0.1429
+  l = 7: #J = 511, ord B1 = 7, ord B2 = 73, |H| = 511, exponent 511, AJ hits 11, density 0.0215
+  l = 11: #J = 1287, ord B1 = 1287, ord B2 = 1287, |H| = 1287, exponent 1287, AJ hits 11, density 0.0085
+  l = 13: #J = 2970, ord B1 = 990, ord B2 = 165, |H| = 2970, exponent 990, AJ hits 17, density 0.0057
+  l = 17: #J = 6754, ord B1 = 3377, ord B2 = 6754, |H| = 6754, exponent 6754, AJ hits 24, density 0.0036
+  l = 19: #J = 6237, ord B1 = 6237, ord B2 = 6237, |H| = 6237, exponent 6237, AJ hits 19, density 0.0030
+  l = 23: #J = 9337, ord B1 = 9337, ord B2 = 9337, |H| = 9337, exponent 9337, AJ hits 17, density 0.0018
+  l = 29: #J = 35064, ord B1 = 3896, ord B2 = 35064, |H| = 35064, exponent 35064, AJ hits 40, density 0.0011
+  l = 31: #J = 28260, ord B1 = 942, ord B2 = 942, |H| = 2826, exponent 942, AJ hits 8, density 0.0028
+  l = 37: #J = 66244, ord B1 = 33122, ord B2 = 33122, |H| = 66244, exponent 33122, AJ hits 47, density 0.0007
+  l = 43: #J = 93268, ord B1 = 46634, ord B2 = 14, |H| = 93268, exponent 46634, AJ hits 52, density 0.0006
+  l = 47: #J = 104640, ord B1 = 26160, ord B2 = 1090, |H| = 52320, exponent 26160, AJ hits 26, density 0.0005
+  l = 53: #J = 159360, ord B1 = 9960, ord B2 = 39840, |H| = 79680, exponent 39840, AJ hits 36, density 0.0005
+  l = 59: #J = 187289, ord B1 = 187289, ord B2 = 187289, |H| = 187289, exponent 187289, AJ hits 55, density 0.0003
+  l = 61: #J = 194800, ord B1 = 48700, ord B2 = 24350, |H| = 97400, exponent 48700, AJ hits 30, density 0.0003
+  l = 67: #J = 311704, ord B1 = 155852, ord B2 = 155852, |H| = 311704, exponent 155852, AJ hits 69, density 0.0002
+  l = 71: #J = 366000, ord B1 = 915, ord B2 = 12200, |H| = 36600, exponent 36600, AJ hits 17, density 0.0005
+  l = 73: #J = 505368, ord B1 = 42114, ord B2 = 42114, |H| = 126342, exponent 42114, AJ hits 23, density 0.0002
+  l = 79: #J = 474200, ord B1 = 237100, ord B2 = 59275, |H| = 237100, exponent 237100, AJ hits 44, density 0.0002
+p = 3: skipped (a known point reduces to a Weierstrass point)
+sieve for p = 7 (#J = 511, ord B1 = 7, ord B2 = 73, |H_p| = 511, 11 points of C(F_p) with AJ in H_p)
+    sieve at p = 7: 4 bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)
+      start: modulus 511, 2044 bad candidates
+      + l = 3 (exponent 42): modulus 3066, 10512 bad candidates left
+      stuck: 10512 candidates mod 3066, no admissible prime
+    sieve for p = 7: not conclusive
+sieve for p = 11 (#J = 1287, ord B1 = 1287, ord B2 = 1287, |H_p| = 1287, 11 points of C(F_p) with AJ in H_p)
+    sieve at p = 11: 4 bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)
+      start: modulus 1287, 5148 bad candidates
+      + l = 13 (exponent 990): modulus 12870, 2860 bad candidates left
+      + l = 3 (exponent 42): modulus 90090, 23660 bad candidates left
+      + l = 19 (exponent 6237): modulus 810810, 11700 bad candidates left
+      stuck: 11700 candidates mod 810810, no admissible prime
+    sieve for p = 11: not conclusive
+sieve for p = 13 (#J = 2970, ord B1 = 990, ord B2 = 165, |H_p| = 2970, 17 points of C(F_p) with AJ in H_p)
+    sieve at p = 13: 10 bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)
+      start: modulus 990, 3300 bad candidates
+      + l = 11 (exponent 1287): modulus 12870, 4680 bad candidates left
+      + l = 3 (exponent 42): modulus 90090, 24570 bad candidates left
+      + l = 19 (exponent 6237): modulus 810810, 7020 bad candidates left
+      stuck: 7020 candidates mod 810810, no admissible prime
+    sieve for p = 13: not conclusive
+sieve for p = 17 (#J = 6754, ord B1 = 3377, ord B2 = 6754, |H_p| = 6754, 24 points of C(F_p) with AJ in H_p)
+    sieve at p = 17: 17 bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)
+      start: modulus 6754, 114818 bad candidates
+      stuck: 114818 candidates mod 6754, no admissible prime
+    sieve for p = 17: not conclusive
+sieve for p = 19 (#J = 6237, ord B1 = 6237, ord B2 = 6237, |H_p| = 6237, 19 points of C(F_p) with AJ in H_p)
+    sieve at p = 19: 12 bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)
+      start: modulus 6237, 74844 bad candidates
+      + l = 3 (exponent 42): modulus 12474, 42768 bad candidates left
+      + l = 13 (exponent 990): modulus 62370, 7020 bad candidates left
+      + l = 11 (exponent 1287): modulus 810810, 12870 bad candidates left
+      stuck: 12870 candidates mod 810810, no admissible prime
+    sieve for p = 19: not conclusive
+sieve for p = 23 (#J = 9337, ord B1 = 9337, ord B2 = 9337, |H_p| = 9337, 17 points of C(F_p) with AJ in H_p)
+    sieve at p = 23: 10 bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)
+      start: modulus 9337, 93370 bad candidates
+      stuck: 93370 candidates mod 9337, no admissible prime
+    sieve for p = 23: not conclusive
+=> NOT decided by this run

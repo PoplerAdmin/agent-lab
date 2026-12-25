@@ -1,0 +1,23 @@
+pattern 10001111: factor degrees [7]; dim Sel^2 = 1; rational x (height <= 300): ['0']; integral k >= 5: []
+pattern 10011111: factor degrees [1, 6]; dim Sel^2 = -; rational x (height <= 300): ['-1', '0']; integral k >= 5: []
+pattern 10101111: factor degrees [2, 2, 3]; dim Sel^2 = -; rational x (height <= 300): ['0']; integral k >= 5: []
+pattern 10111111: factor degrees [7]; dim Sel^2 = 3; rational x (height <= 300): ['0']; integral k >= 5: []
+pattern 11001111: factor degrees [1, 6]; dim Sel^2 = -; rational x (height <= 300): ['-1', '0']; integral k >= 5: []
+pattern 11011111: factor degrees [7]; dim Sel^2 = 2; rational x (height <= 300): ['-1', '0']; integral k >= 5: []
+Traceback (most recent call last):
+  File "/root/workspace/projects/agent-lab/erdos/problems/1108/mahler/L8/l8_scan.py", line 34, in <module>
+    out = subprocess.run([sys.executable, desc, "poly", str(f).replace(" ", ""), "1"], capture_output=True, text=True, timeout=300)
+  File "/root/.local/share/uv/python/cpython-3.14.9-linux-aarch64-gnu/lib/python3.14/subprocess.py", line 557, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.local/share/uv/python/cpython-3.14.9-linux-aarch64-gnu/lib/python3.14/subprocess.py", line 1221, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.local/share/uv/python/cpython-3.14.9-linux-aarch64-gnu/lib/python3.14/subprocess.py", line 2154, in _communicate
+    self._check_timeout(endtime, orig_timeout, stdout, stderr)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.local/share/uv/python/cpython-3.14.9-linux-aarch64-gnu/lib/python3.14/subprocess.py", line 1268, in _check_timeout
+    raise TimeoutExpired(
+    ...<2 lines>...
+            stderr=b''.join(stderr_seq) if stderr_seq else None)
+subprocess.TimeoutExpired: Command '['/root/workspace/projects/agent-lab/.venv/bin/python', '/root/workspace/projects/agent-lab/erdos/problems/1108/mahler/L8/../../../686/cp_descent.py', 'poly', 'X^7+X^6+X^5+X^3+X^2+X+1', '1']' timed out after 300 seconds
