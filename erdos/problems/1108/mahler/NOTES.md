@@ -164,7 +164,23 @@ convention (0 in S) and also drops the trivial 1+k (max S > 2).
     out_runge_odd2_L23_p{0..7}of8.txt.
   - Harvest: `python3 -I erdos/problems/1108/mahler/check_runge_out.py <files>` (ALL OK and 'k>=5 solutions: none' per
     L; it reports INCOMPLETE if a part is missing).
-  - L = 25 would be ~10x the cost of L = 23 (~20-25 h): not queued.
+  - L = 25 would be ~10x the cost of L = 23 (~20-25 h): not queued. (Measured: 128 patterns of L = 25 take 4.3 s,
+    i.e. ~78 h for all 8.4M. L = 23 is the practical limit.)
+- **brute_odd.c + brute_odd.py: independent brute force, no Runge.**
+  - For every pattern of length L and every 2 <= k < KB, f(k) must be a square mod 64 and mod every prime 3..113.
+    Two half-pattern lookup tables are built per k. Survivors are checked exactly in Python.
+  - It also prints the maximum Runge threshold k0h over the patterns. When KB >= that maximum, the brute force alone
+    covers the whole region where the Runge scripts use direct checks. Beyond it, only the Runge inequality and the
+    roots of R remain.
+  - out_brute_odd_L5_15_KB3000.txt: identical counts to runge_odd for every odd L <= 15 (k = 2, 3, 4 and none for
+    5 <= k < 3000; KB covers every k0h).
+  - Job c1-brute-odd: L = 17 with KB = 131072 and L = 19 with KB = 524288 -> out_brute_odd_L17_KB131072.txt,
+    out_brute_odd_L19_KB524288.txt. Check the 'covered by KB' flag.
+- Prior-art check for the odd-length result (one web search, 2026-12-25 09:35; not exhaustive): nothing found that
+  treats 0/1-digit squares of fixed length in every base. Related work is on squares with few NONZERO digits:
+  Bennett-Scheerer, "Squares with three nonzero digits" (bases 2, 3, 4, 5, 8, 16; personal.math.ubc.ca/~bennett/BeSche.pdf),
+  which cites Corvaja-Zannier (all but finitely many come from polynomial identities), and arXiv:2112.00444 "Squares
+  with three digits". Lehmer-Mahler-van der Poorten (Math. Comp. 46, 1986) treat the 0/1 set itself, not squares.
 - Combined with the sweep (all k <= 1.58e7 below 1e36, job c1-mahler-sweep36), the open cases for "no new primitive
   square with <= 15 digits" would be the even lengths L = 6, 8, ..., 14 with k^(L-1) > 1e36. That needs integral
   points on hyperelliptic curves of genus >= 2 (y^2 = quintic for L = 6), out of reach here.
