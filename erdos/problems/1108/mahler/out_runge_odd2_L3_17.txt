@@ -1,0 +1,58 @@
+# runge_odd2.py L=3 part 0/1
+# CSUM L=3 part 0/1 patterns 2 scanned 0 candidates 0 hash dd1c50ef3a7db3e5
+# python: patterns 2 hash dd1c50ef3a7db3e5 -> CSUM MATCH
+L=3 part 0/1: patterns 2, candidates 0, root-only solutions 0; solutions k=2: 0 (not listed), k=3: 0, k=4: 0, k>=5: 0
+# runge_odd2.py L=5 part 0/1
+# CSUM L=5 part 0/1 patterns 8 scanned 6 candidates 4 hash 4ec44ccdc5fe9f63
+# python: patterns 8 hash 4ec44ccdc5fe9f63 -> CSUM MATCH
+SOL 5 3 11111 11
+L=5 part 0/1: patterns 8, candidates 4, root-only solutions 0; solutions k=2: 1 (not listed), k=3: 1, k=4: 0, k>=5: 0
+# runge_odd2.py L=7 part 0/1
+# CSUM L=7 part 0/1 patterns 32 scanned 56 candidates 22 hash f70f2eb801ab766f
+# python: patterns 32 hash f70f2eb801ab766f -> CSUM MATCH
+SOL 7 3 1011011 29
+L=7 part 0/1: patterns 32, candidates 22, root-only solutions 2; solutions k=2: 2 (not listed), k=3: 1, k=4: 0, k>=5: 0
+# runge_odd2.py L=9 part 0/1
+# CSUM L=9 part 0/1 patterns 128 scanned 2378 candidates 126 hash 15f030b2bddfc54c
+# python: patterns 128 hash 15f030b2bddfc54c -> CSUM MATCH
+SOL 9 3 100110011 83
+L=9 part 0/1: patterns 128, candidates 126, root-only solutions 2; solutions k=2: 3 (not listed), k=3: 1, k=4: 0, k>=5: 0
+# runge_odd2.py L=11 part 0/1
+# CSUM L=11 part 0/1 patterns 512 scanned 17343 candidates 737 hash 2531310d5885af3a
+# python: patterns 512 hash 2531310d5885af3a -> CSUM MATCH
+SOL 11 3 10111011101 262
+SOL 11 3 10001100011 245
+SOL 11 4 11101010101 1175
+L=11 part 0/1: patterns 512, candidates 737, root-only solutions 4; solutions k=2: 7 (not listed), k=3: 2, k=4: 1, k>=5: 0
+# runge_odd2.py L=13 part 0/1
+# CSUM L=13 part 0/1 patterns 2048 scanned 333127 candidates 5033 hash 847fa62cd438303a
+# python: patterns 2048 hash 847fa62cd438303a -> CSUM MATCH
+SOL 13 3 1000011000011 731
+SOL 13 3 1111011010011 889
+SOL 13 4 1101110101101 4617
+L=13 part 0/1: patterns 2048, candidates 5033, root-only solutions 3; solutions k=2: 13 (not listed), k=3: 2, k=4: 1, k>=5: 0
+# runge_odd2.py L=15 part 0/1
+# CSUM L=15 part 0/1 patterns 8192 scanned 2456038 candidates 18845 hash 77e2595085b899c4
+# python: patterns 8192 hash 77e2595085b899c4 -> CSUM MATCH
+SOL 15 3 110010000001001 2537
+SOL 15 3 101011011101001 2323
+SOL 15 3 100110101011001 2242
+SOL 15 3 110110100101101 2573
+SOL 15 3 100000110000011 2189
+SOL 15 3 111011011111011 2644
+SOL 15 3 111100000111111 2662
+SOL 15 4 110101101001101 18441
+SOL 15 4 111011101111101 18807
+L=15 part 0/1: patterns 8192, candidates 18845, root-only solutions 7; solutions k=2: 27 (not listed), k=3: 7, k=4: 2, k>=5: 0
+# runge_odd2.py L=17 part 0/1
+# CSUM L=17 part 0/1 patterns 32768 scanned 190459234 candidates 122089 hash 12caed55cd432fc0
+# python: patterns 32768 hash 12caed55cd432fc0 -> CSUM MATCH
+SOL 17 3 11010110010010001 7696
+SOL 17 3 10101100001010001 6967
+SOL 17 3 10111101010100101 7082
+SOL 17 3 10010011111010101 6688
+SOL 17 3 10000001100000011 6563
+SOL 17 3 11111111001100111 8035
+SOL 17 3 10110011010111111 7036
+SOL 17 4 11010011010001101 73737
+L=17 part 0/1: patterns 32768, candidates 122089, root-only solutions 7; solutions k=2: 53 (not listed), k=3: 7, k=4: 1, k>=5: 0

@@ -140,9 +140,31 @@ convention (0 in S) and also drops the trivial 1+k (max S > 2).
   family P(5^n)^2 has odd length 8n+5 (first at L = 29); 972799^2 and 3051273374^2 have lengths 18 and 28.
   - Jobs: c1-runge-17 -> out_runge_odd_L17.txt; c1-runge-19-p0..p3 (L = 19 in 4 parts by pattern index mod 4) ->
     out_runge_odd_L19_p{0..3}of4.txt. L = 19 counts as done only when all 4 parts have their 'L=19 part' summary line.
-  - To reach L >= 21: only k with small delta(k) = dist(P(k), DZ) need a direct check, since |Dy - P| >= delta(k),
-    so the window is delta(2P - delta). Solving P(k) = r (mod D) for small |r| by Hensel lifting would visit only those
-    k, instead of all k < k0.
+    These plain-window runs are kept as an independent check of runge_odd2 at L = 17, 19.
+- **runge_odd2.c + runge_odd2.py (refined window, ~60x faster at L = 17).**
+  - Idea: if y^2 = f(k) and R(k) != 0, then e = Dy - P(k) is a nonzero integer with e = -P(k) (mod D). So
+    |e| >= dl(k) := dist(P(k), DZ), taken as D when D | P(k), and |R(k)| >= dl(2P(k) - dl). The proof (both signs
+    of e) is in the C header.
+  - Since D is a power of 2, dl(k) costs one wrapping u64 Horner evaluation plus a mask.
+  - The C program scans k < k0h, where k0h is the plain-window threshold from the same monotone h-bound in exact
+    integers with ceilings. A k is skipped if the crude test dl*(2Dk - 2SP - D) > SR holds, or the exact-coefficient
+    h-test for dl(2P - dl) -+ R passes. Otherwise it is printed as a candidate.
+  - Python (runge_odd2.py) does the exact part: isqrt at every candidate, plus all integer roots of R via PARI (R(k) = 0
+    is never excluded by the window). It recomputes D, SP, SR, k0c, k0h per pattern; the checksum must equal the C
+    CSUM ("CSUM MATCH"). Every |P_i|, |R_i| is checked against the __int128 limits.
+- **Validation of runge_odd2:**
+  - Its SOL lists equal runge_odd.py's for every odd L <= 17 (L <= 15 against out_runge_odd_L3_15.txt; L = 17
+    against an earlier crude-bound version of runge_odd2).
+  - check_runge_out.py on out_runge_odd2_L3_17.txt: ALL OK. It checks the k = 2 counts = odd squares with L bits,
+    that k = 3, 4 equal brute force over all digit strings, that every SOL is recomputed, and part coverage.
+- **Result (out_runge_odd2_L3_17.txt, CLAIMED): for every base k >= 5, no primitive square in A_k has an odd number
+  L <= 17 of base-k digits.**
+  - Cost: L = 17 takes 13 s; 1/16 of L = 21 takes 45 s, so L = 21 ~12 min and L = 23 ~2-2.5 h.
+  - Jobs: c1-runge2-19-21 -> out_runge_odd2_L19.txt, out_runge_odd2_L21.txt; c1-runge2-23-p0..p7 ->
+    out_runge_odd2_L23_p{0..7}of8.txt.
+  - Harvest: `python3 -I erdos/problems/1108/mahler/check_runge_out.py <files>` (ALL OK and 'k>=5 solutions: none' per
+    L; it reports INCOMPLETE if a part is missing).
+  - L = 25 would be ~10x the cost of L = 23 (~20-25 h): not queued.
 - Combined with the sweep (all k <= 1.58e7 below 1e36, job c1-mahler-sweep36), the open cases for "no new primitive
   square with <= 15 digits" would be the even lengths L = 6, 8, ..., 14 with k^(L-1) > 1e36. That needs integral
   points on hyperelliptic curves of genus >= 2 (y^2 = quintic for L = 6), out of reach here.
