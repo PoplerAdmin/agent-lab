@@ -1439,3 +1439,9 @@ observed h = 13 rate is ~4 per 5.3e12. If h = 14 is 25-40x rarer, a(14) ~ 4e13 w
   so **a(14) > 5.8e12** (harvest_942.py coverage [0, 5.8e12) and [1.34e13, 1.52e13)). The scheduler then started the
   [2.0e13, 2.12e13) chunk (random order). For the 2.2e12-wide f4 at ~7e12, 3123 s at 4.6e12 suggests ~3200-3300 s,
   close to its 3500 s cap. pw942f resumes from its checkpoint, so if it is capped, rerun the same command.
+- 10:23 assessment (negative, no code): would the k4t 2-adic tree help the Mahler odd-length scan (runge_odd2.c)? For 40
+  random patterns, log2 D has median 16 and max 16 at L = 19, and median 19 at L = 23, while the k-ranges go up to
+  k0h ~ 1.3e5 ~ 2^17. The tree can prune only at levels j <= e, so it would gain little over the existing delta-window
+  scan. It pays off only when D >> T(k) over most of the range, as in #686 (D = 2^46..2^80). Not pursued.
+- End of session 16 (10:24). Running: c1-long (slot 0, A082449(25)/m_26 then the A005113(25) chain) and the [2.0e13, 2.12e13)
+  #942 chunk (slot 1). 59 jobs queued. All my paths are committed.
