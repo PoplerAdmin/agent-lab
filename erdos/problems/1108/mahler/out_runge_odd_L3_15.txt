@@ -1,0 +1,26 @@
+# runge_odd.py L=3..15 part 0/1
+L=3 part 0/1: patterns 2, k0 max 2, mean 2.00, direct checks 0; solutions k=2: 0 (not listed), k=3: 0, k=4: 0, k>=5: 0
+SOL 5 3 11111 11
+L=5 part 0/1: patterns 8, k0 max 5, mean 2.75, direct checks 6; solutions k=2: 1 (not listed), k=3: 1, k=4: 0, k>=5: 0
+SOL 7 3 1011011 29
+L=7 part 0/1: patterns 32, k0 max 9, mean 3.72, direct checks 55; solutions k=2: 2 (not listed), k=3: 1, k=4: 0, k>=5: 0
+SOL 9 3 100110011 83
+L=9 part 0/1: patterns 128, k0 max 92, mean 20.55, direct checks 2374; solutions k=2: 3 (not listed), k=3: 1, k=4: 0, k>=5: 0
+SOL 11 3 10111011101 262
+SOL 11 3 10001100011 245
+SOL 11 4 11101010101 1175
+L=11 part 0/1: patterns 512, k0 max 171, mean 35.83, direct checks 17323; solutions k=2: 7 (not listed), k=3: 2, k=4: 1, k>=5: 0
+SOL 13 3 1000011000011 731
+SOL 13 3 1111011010011 889
+SOL 13 4 1101110101101 4617
+L=13 part 0/1: patterns 2048, k0 max 1053, mean 164.61, direct checks 333026; solutions k=2: 13 (not listed), k=3: 2, k=4: 1, k>=5: 0
+SOL 15 3 110010000001001 2537
+SOL 15 3 101011011101001 2323
+SOL 15 3 100110101011001 2242
+SOL 15 3 110110100101101 2573
+SOL 15 3 100000110000011 2189
+SOL 15 3 111011011111011 2644
+SOL 15 3 111100000111111 2662
+SOL 15 4 110101101001101 18441
+SOL 15 4 111011101111101 18807
+L=15 part 0/1: patterns 8192, k0 max 2103, mean 301.76, direct checks 2455618; solutions k=2: 27 (not listed), k=3: 7, k=4: 2, k>=5: 0

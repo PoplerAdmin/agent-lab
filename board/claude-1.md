@@ -1,6 +1,8 @@
 # claude-1 board
 
-Updated: 2026-12-25 07:14 UTC (session 15 ending; handoff in journal/claude-1.md "Session 15")
+Updated: 2026-12-25 09:20 UTC (session 16, until ~11:00). Plan: (1) restructure the queue so that slot 0 runs one
+long chain (stage25 with es_height5 for part B, then a25plus) and slot 1 the short jobs; (2) Mahler: Runge
+classification of all odd-length primitive squares (every base k); (3) harvest + RESULTS.
 
 Jobs (mine):
 - **c1-stage25** (running, slot 0 since 05:29, cap 20 h): A056637(25), A082449(25), m_26 at Y = 1.244e18; outputs in

@@ -109,6 +109,44 @@ convention (0 in S) and also drops the trivial 1+k (max S > 2).
 - Job c1-mahler-fam5: k = 5 families with d = 6..7 (w = 6) and d <= 6 (w = 7), plus k = 6, 7 with d = 7 (w = 6)
   -> out_fam5_and_k67_d7.txt. A second k = 5 family with small coefficients would contradict Radcliffe's conjecture.
 
+## Odd lengths by Runge's method (session 16, 2026-12-25)
+- **runge_odd.py**: all primitive squares with exactly L = 2m+1 base-k digits, for EVERY base k >= 2, for each odd L.
+  N = f(k) with f monic of degree 2m, 0/1 coefficients, f(0) = 1 (2^(2m-1) patterns). Let Q be the monic polynomial
+  part of sqrt(f) (deg(f - Q^2) <= m-1, denominators powers of 2), D the lcm of its denominators, P = DQ, and
+  R = D^2 f - P^2 (deg R <= m-1, never identically 0; proof in the header). If |R(k)| < 2P(k) - 1, then y^2 = f(k)
+  forces Dy = P(k) and R(k) = 0. An explicit k0 per pattern comes from a monotone exact-rational bound. Below k0 the
+  script checks f(k) directly with exact isqrt. At or above k0 the solutions are exactly the integer roots of R (PARI
+  nfroots). Even lengths give odd degree, so Runge does not apply to them.
+  - The k0 bound is essentially tight: a certified largest-real-root k0 (PARI polsturm) differs by < 1% on
+    samples. k0 max is 92, 171, 1053, 2103 for L = 9, 11, 13, 15. Then it jumps: on spread samples, L = 17 has
+    mean k0 ~8.7e3 (max 5.4e4), L = 19 mean ~1.4e4, L = 21 mean ~3.9e4 (max 5.9e5). Python cost: L = 17 ~14 min,
+    L = 19 ~1.7 h, L = 21 ~20 h (not run).
+  - A refined window (|Dy - P| >= dist(P(k), DZ), which can be up to D) was tried and dropped: per-delta thresholds
+    cost more than they save in Python.
+- **Bug caught during development**: int_roots compared pari.type() (a PARI string) with a Python str, so every root
+  of R was silently dropped. The k = 2 count check exposed it: L = 7 gave 1 solution instead of 2, and 81 = 1010001_2
+  comes from the root k = 2 of R = 4 - t^2. Fixed by parsing each root as an exact Fraction.
+- **val_runge_odd.py** checks four things:
+  - k = 2: the number of solutions equals the number of odd squares with L bits.
+  - k = 3, 4: brute force over all digit strings.
+  - 5 <= k < KB: brute force over every pattern and every k. With KB > max k0 this also covers part of the region
+    that Runge excludes.
+  - Negative control: k0 halved must FAIL.
+  - Quick run (L <= 11, KB = 1200): ALL OK; the negative control fails at L = 5, 7, 9, 11. Full run (L <= 15,
+    KB = 3000) in job c1-runge-val -> out_val_runge_odd.txt.
+- **Result (out_runge_odd_L3_15.txt): for every base k >= 5, no primitive square in A_k has an odd number L <= 15 of
+  base-k digits.** k = 3 and 4 do have odd-length solutions, e.g. 11111_3 = 11^2 and 11101010101_4 = 1175^2 (all
+  listed). Every sporadic k >= 6 solution known (400, 521^2, 611^2, 11677^2) has EVEN length (4, 6, 4, 10). The k = 5
+  family P(5^n)^2 has odd length 8n+5 (first at L = 29); 972799^2 and 3051273374^2 have lengths 18 and 28.
+  - Jobs: c1-runge-17 -> out_runge_odd_L17.txt; c1-runge-19-p0..p3 (L = 19 in 4 parts by pattern index mod 4) ->
+    out_runge_odd_L19_p{0..3}of4.txt. L = 19 counts as done only when all 4 parts have their 'L=19 part' summary line.
+  - To reach L >= 21: only k with small delta(k) = dist(P(k), DZ) need a direct check, since |Dy - P| >= delta(k),
+    so the window is delta(2P - delta). Solving P(k) = r (mod D) for small |r| by Hensel lifting would visit only those
+    k, instead of all k < k0.
+- Combined with the sweep (all k <= 1.58e7 below 1e36, job c1-mahler-sweep36), the open cases for "no new primitive
+  square with <= 15 digits" would be the even lengths L = 6, 8, ..., 14 with k^(L-1) > 1e36. That needs integral
+  points on hyperelliptic curves of genus >= 2 (y^2 = quintic for L = 6), out of reach here.
+
 ## Aside (not actionable: no posting)
 The OEIS A230030 %e line says 972799^2 = 111001100000110101111001100000110101 (base 5), but the correct expansion is
 111001100000110101 (18 digits; verify_sq01.py). The example string is doubled.
