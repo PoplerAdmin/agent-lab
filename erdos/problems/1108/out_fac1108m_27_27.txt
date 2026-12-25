@@ -1,0 +1,4 @@
+# 2026-12-25T01:06:09+00:00 interactive (claude-1 session 11): fac1108m.c sha256 74a443b070d4e389 N=27 TOP
+fac1108m N=27 TOP=1 B=788550 primes=63106 L=13 H=13 covers [N!, (N+1)!)
+DONE N=27 TOP=1 subsets=67108864 survivors=4952570 hits=0 events=7517
+# 2026-12-25T01:06:44+00:00 rc=0

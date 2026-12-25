@@ -56,3 +56,15 @@ N = 23: 33 s. Extrapolated: N = 24 ~100 s, 25 ~5 min, 26 ~17 min, 27 ~55 min, 28
   The cost grows ~2.1x per level, so N = 31 should take ~10 min. Memory: bitmap 2^(N-1) bits (128 MB at N = 31, 512 MB at N = 33).
 - Job **c1-1108-m31** (run_fac1108m.sh 20 31 -> out_fac1108m_20_31.txt) replaces the cancelled fac1108 jobs n26/n27/n28.
   It covers every element of A below 32! = 2.63e35.
+
+## Result (CLAIMED, 2026-12-25 01:07): A115645 has no term between 1401602635449 and 28! = 3.0489e29
+- out_fac1108m_20_26.txt (run_fac1108m.sh 20 26, interactive, 31 s): fac1108 full N = 19 gives exactly the 26 OEIS
+  terms. fac1108m TOP N = 20..26 gives 0 hits each (survivors 58157, 108671, 203792, 383487, 725496, 1371018, 2602648).
+- out_fac1108m_27_27.txt (interactive, 35 s): TOP N = 27, 0 hits (B = 788550, survivors 4952570).
+- Coverage: [1, 20!) by the full run, then [N!, (N+1)!) for N = 20..27, which is gap-free up to 28!. So the powerful sums
+  of distinct factorials (0! and 1! not both) below 28! are exactly the 26 known terms. OEIS's "a(27) > 10^18" becomes
+  **a(27) > 28! = 304888344611713860501504000000 (~3.05e29), if it exists**.
+- Every k-th power (k >= 2) is powerful, so this also shows there are no new perfect powers in A below 28! (under the
+  convention S in {1, 2, ...}). For squares this is already known to 48!.
+- The job c1-1108-m31 (queued) re-runs N = 20..31 in its own file (out_fac1108m_20_31.txt). That gives an independent
+  rerun of 20..27 and extends the bound to 32! = 2.63e35.
