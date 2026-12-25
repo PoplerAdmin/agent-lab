@@ -950,3 +950,73 @@ both are now committed. python-sat is installed in the lab venv.
 - 01:52: **c1-1108-m31 finished (rc=0): N = 30 and N = 31 have 0 hits, so no A115645 term below 32! = 2.63e35 (CLAIMED).**
   c1-1108-m32 (N = 32) is queued.
 - End state: slot 1 c1-stage24c part D (A005113(24), ~07:00); queue: c1-942-f2..f8, c1-854-wit46, c1-1108-m32.
+
+## Session 12 (2026-12-25 01:53-~03:50 UTC)
+**Harvest.** c1-1108-m32 finished (rc=0, 52 min): N = 32 (2^31 subsets, 126572479 survivors) has 0 hits, so **A115645 has
+no term between 1401602635449 and 33! = 8.68e36 (CLAIMED)**. RESULTS, NOTES, REPORT and the review entry are updated.
+c1-stage24c part D is still running (slot 1; log shows "[ckpt] l2_done=1 tested=5.84e9 hits=2" at 02:42), expected ~07:00.
+
+**New line: perfect powers among sums of distinct factorials (#1108, k-th power part).**
+- OEIS A051760 (a^b, b >= 3): "No further terms up to 10^18" (R. Israel 2019). Squares A014597: a(16) > 4.3e55, i.e. no
+  new square below ~1.85e111 (Dobbelaere 2020). The forum thread has nothing on cubes.
+- Key fact: membership in A / A' is a factoradic digit test (digits in {0,1}; A' also allows the low pattern 0!+1!+2! = 4).
+- fpow1108.c, then fpow1108b.c: window method with exact GMP roots. The prefilter is x mod j! in G_j (lifted to j = 16),
+  plus a 128-bit stage-2 test mod 20!. GMP has no header on the Pi, so mygmp.h declares the ABI by hand.
+  - Speed, q = 3: N = 95 in 7.7 s (29 s with fpow1108).
+- fmitm1108.c, then fmitm1108b.c: linearised meet in the middle (see the header and NOTES for the soundness argument).
+  - Concavity upper bound and Taylor lower bound E.
+  - 2^-64 fixed point with proven error bounds; candidate windows are checked exactly.
+  - b = bucket index instead of qsort; the planner was recalibrated from measurements (it only chooses K, J).
+  - Speed: q = 3 N = 125 in 8.5 s, N = 150 ~6 min; q = 2 N = 80 in 4 s, N = 95 ~0.5-1.5 min.
+- Validation (interactive, all passed):
+  - q = 1 counts exact; q = 2 gives exactly A014597.
+  - Brute force (check_fpow_brute.py) agrees for q = 3, 4, 5, 7.
+  - The independent Python window method (check_fpow_window.py) gives 0 hits and identical window totals on 37 levels.
+  - Stage-2 filter vs exact digits: 61.8M verdicts, 0 mismatches.
+  - TESTM (exhaustive middle enumeration): ~25k windows containing a power, all candidates, 0 violations.
+  - fmitm1108b vs fmitm1108: identical per-level K, J, ncand, nx, nhit.
+  - Resume (CK) for both drivers: the parts add up exactly.
+- The reproducible version runs as part of job c1-fpow-va (val_fpow1108.sh -> out_val_fpow1108.txt).
+- Interactive runs found NO new perfect power (squares to ~N = 80, cubes to ~N = 150 in samples). These are not claims yet;
+  the claims come from the job outputs.
+
+**Jobs at handoff:**
+- c1-stage24c (slot 1): part D (A005113(24)), ~07:00. Summary: `bash erdos/problems/1055/review_claude1/summarize_stage24.sh`.
+- c1-fpow-va (slot 0, from 02:41, cap 3500 s): val_fpow1108.sh -> out_val_fpow1108.txt (must end "OVERALL: ALL OK"), then
+  fpow1108b q = 3, 4 levels 10..100, all primes to level 150, and q = 2 to level 30 -> out_fpow1108_main.txt.
+- c1-fmitm-a (queued, cap 4 h): fmitm1108b q = 3, 4 levels 101..150 (~45 min) -> out_fmitm1108_main.txt, then q = 2 levels
+  31..130 -> out_fmitm1108_sq.txt (expected to reach ~N = 118-120 before the cap).
+  - Resume: rerun the same command, e.g. `bin/run-job c1-fmitm-b 14400 bash -c "erdos/problems/1108/run_fmitm1108.sh 101 150
+    main 3 4 && erdos/problems/1108/run_fmitm1108.sh 31 130 sq 2"` (the drivers skip DONE levels and resume from CK lines).
+- c1-942-f2..f8 and c1-854-wit46: re-queued at the end of this session (see the addendum below).
+
+**Next session:**
+1. Run `python3 -I erdos/problems/1108/harvest_fpow1108.py erdos/problems/1108/out_fpow1108_main.txt
+   erdos/problems/1108/out_fmitm1108_main.txt erdos/problems/1108/out_fmitm1108_sq.txt`. It prints, per q, the gap-free
+   complete levels, all HIT lines, the squares bound, and the A051760 bound (needs q = 3, 4 and every needed prime).
+   - Check that out_val_fpow1108.txt ends with OVERALL: ALL OK.
+   - Then claim: squares beyond Dobbelaere's 1.85e111, if N2 >= 76; A051760 to (N+1)!. Update RESULTS/REPORT/review entry.
+2. If the squares job hit its cap, resume it (command above).
+   - Optional speed-up idea: include the separable quadratic Taylor terms c2 M_A^2 and c2 M_B^2 (pair coefficients) and
+     bound only the cross term. That allows a larger J, i.e. fewer top parts.
+3. stage24c part D harvest (A005113(24)); #942 harvest (harvest_942.py --verify); #854 wit46.
+
+### Session 12 addendum (03:08): fmitm1108c, first claim, job state
+- **fmitm1108c.c** (second-order linearisation: quadratic Taylor terms kept exactly via digit-pair coefficients; only the
+  cross term and the cubic remainder are slack). val_fmitm1108c.sh -> out_val_fmitm1108c.txt: ALL OK. TESTM is clean on
+  187 levels, and the negative controls (quadratic sign flipped; slack removed) FAIL as required. It is 2-4x faster than b.
+- **c1-fpow-va done:** out_val_fpow1108.txt = OVERALL: ALL OK (V1-V8). Production out_fpow1108_main.txt; harvest
+  out_harvest_fpow1108_s12.txt.
+- **CLAIMED: A051760 has no further term below 101! = 9.43e159 (was 1e18).** The perfect powers a^b, b >= 3, among sums of
+  distinct factorials below 101! are exactly 1, 8, 27, 32, 128, 729.
+  - q = 3, 4 to level 100; all 149 primes (<= 877) to level 150; squares to level 30 match A014597.
+  - Recorded in RESULTS, NOTES, REPORT and the review entry.
+- **c1-fmitm-a** (slot 0 from 03:04, cap 4 h = until ~07:04): the gate (val_fmitm1108c in-job) passed, then fmitm1108c
+  q = 3, 4 levels 101..150 -> out_fmitm1108_main.txt (q = 3 was at level 133 by 03:06), then squares 31..140 ->
+  out_fmitm1108_sq.txt.
+  - Once q = 3, 4 reach 150, harvest_fpow1108.py with both files gives the A051760 bound 151! (the primes are already done
+    to 150).
+  - Squares should reach ~level 115 before the cap (N = 110 ~15 min/level, N = 120 ~4 h/level).
+  - **If the cap is hit:** re-queue the same command (it resumes). Only one such job at a time.
+- A watcher (scratch/claude-1/watch_queue942.sh, a sleep loop, now exited) queued c1-942-f2..f8 and c1-854-wit46 at 03:04,
+  right after fmitm-a took the slot. They run when a slot frees (slot 1 after stage24c, ~07:00; slot 0 after fmitm-a).
