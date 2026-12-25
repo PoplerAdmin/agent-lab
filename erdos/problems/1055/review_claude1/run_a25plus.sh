@@ -8,8 +8,10 @@
 # 24, c >= 2 even, so r <= (B+1)/2 <= 2Y; and r+1 = c'*q with q class 23, q <= (2Y+1)/2, i.e. q <= Y. So the COMPLETE
 # class-23 list up to Y gives, via next_level_es.py (R=23, X=Y: class 24 up to 2Y; then R=24, X=2Y: class 25 up to
 # 4Y >= B), the complete class-25 list up to B, whose minimum is A005113(25).
-# Y ~ 6.2e18 > 2^62 needs es_chain5.c (es_chain4.c extended to X <= 9.2e18; validated by val_chain5.sh, marker
-# val_chain5.ok, required; the script runs val_chain5.sh first if the marker is missing).
+# Y ~ 6.2e18 > 2^62 needs es_chain5.c (es_chain4.c extended to X <= 9.2e18) or es_chain6.c (= es_chain5 with a 2.2x
+# faster bounded class check; identical output and DFS order, so checkpoints are interchangeable). Env SRC selects it
+# (default es_chain6). Validation by val_chain5.sh (SRC=...), marker val_chain5.ok / val_chain6.ok, required; the script
+# runs the validation first if the marker is missing.
 # Consistency check: the class-23 HITs <= 1727694324608017291 must equal job c1-stage24c part D's complete list
 # (es_chain4 at that X), and the two es_target class-23 primes 2237329551703317131, 3979372173040751141 must be HITs.
 # Expected run time ~20 h (part D took ~5.5 h at X = 1.73e18; linear scaling). Checkpointed; rerun the same command
@@ -17,6 +19,7 @@
 # Usage (from lab root): bin/run-job c1-a25plus SECS [env B=...] erdos/problems/1055/review_claude1/run_a25plus.sh
 set -u
 B=${B:-24813371568536832583}
+SRC=${SRC:-es_chain6}
 D=erdos/problems/1055/review_claude1
 OUT=${OUT:-$D/stage25}
 PY=.venv/bin/python
@@ -27,21 +30,22 @@ mkdir -p $SC $OUT
 Y=$($PY -c "B=$B; print(-(-B//4))")
 Y2=$($PY -c "print(2*$Y)")
 $PY -c "assert 4*$Y >= $B and $Y <= 9200000000000000000" || { echo "Y out of range"; exit 1; }
-if [ "${SKIPV:-0}" != 1 ] && [ ! -e $SC/val_chain5.ok ]; then
-  echo "== val_chain5.sh (validation gate) $(date -Is)"
-  $D/val_chain5.sh > $D/out_val_chain5.txt 2>&1
-  tail -1 $D/out_val_chain5.txt
+MK=val_${SRC#es_}.ok
+if [ "${SKIPV:-0}" != 1 ] && [ ! -e $SC/$MK ]; then
+  echo "== val_chain5.sh SRC=$SRC (validation gate) $(date -Is)"
+  SRC=$SRC $D/val_chain5.sh > $D/out_val_${SRC#es_}.txt 2>&1
+  tail -1 $D/out_val_${SRC#es_}.txt
 fi
-[ "${SKIPV:-0}" = 1 ] || [ -e $SC/val_chain5.ok ] || { echo "validation marker val_chain5.ok missing: es_chain5 not validated, stopping"; exit 1; }
-echo "== a25plus start $(date -Is)  B=$B Y=$Y LVL=$L ($(cat $SC/val_chain5.ok 2>/dev/null))"
-echo "es_chain5.c sha256 $(sha256sum $D/es_chain5.c | cut -c1-16)"
+[ "${SKIPV:-0}" = 1 ] || [ -e $SC/$MK ] || { echo "validation marker $MK missing: $SRC not validated, stopping"; exit 1; }
+echo "== a25plus start $(date -Is)  B=$B Y=$Y LVL=$L SRC=$SRC ($(cat $SC/$MK 2>/dev/null))"
+echo "$SRC.c sha256 $(sha256sum $D/$SRC.c | cut -c1-16)"
 $PY $D/class_pari.py 1 $B | tail -2
 lst() { sed -n 's/.*: \[\([0-9, ]*\)\].*/\1/p' | tr -d ','; }
-gcc -O3 -march=native -o $SC/p_es_chain5 $D/es_chain5.c || exit 1
-CK=$SC/c1_a25p_chain5_R${L}_s1_Y$Y.ck
+gcc -O3 -march=native -o $SC/p_a25_$SRC $D/$SRC.c || exit 1
+CK=$SC/c1_a25p_R${L}_s1_Y$Y.ck
 if [ ! -e $CK.fin ]; then
   t0=$(date +%s)
-  $SC/p_es_chain5 1 $L $Y 134217728 $CK > $CK.out
+  $SC/p_a25_$SRC 1 $L $Y 134217728 $CK > $CK.out
   rc=$?
   grep -v '^HIT' $CK.out
   echo "this run: $(( $(date +%s) - t0 )) s, rc=$rc"
@@ -51,7 +55,7 @@ fi
 Q=$(grep '^HIT' $CK.out | awk '{print $2}' | sort -un | tr '\n' ' ')
 F=$OUT/out_P_A005113_25.txt
 {
-  echo "# a25plus (claude-1, $(date -Is)): es_chain5 p+1 R=$L at Y=$Y, then two free levels up to 4Y >= B=$B"
+  echo "# a25plus (claude-1, $(date -Is)): $SRC p+1 R=$L at Y=$Y, then two free levels up to 4Y >= B=$B"
   grep -v '^HIT' $CK.out
   echo "class-$L primes <= Y (sorted, unique): $Q"
   if [ $L = 23 ]; then
