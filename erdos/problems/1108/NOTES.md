@@ -76,3 +76,51 @@ N = 23: 33 s. Extrapolated: N = 24 ~100 s, 25 ~5 min, 26 ~17 min, 27 ~55 min, 28
   (~8.22e33).** N = 31 started 01:30.
 - **Final (01:52): job c1-1108-m31 finished (rc=0). N = 31 (2^30 subsets, survivors 65989794, ~22 min) has 0 hits. No term
   below 32! = 263130836933693530167218012160000000 (~2.63e35).** Next: N = 32 (job c1-1108-m32 queued), N = 33.
+
+## Perfect powers x^q among sums of distinct factorials (session 12, 2026-12-25 02:00-)
+**Gap found.** OEIS A051760 (a^b with b >= 3 that are sums of distinct factorials: 1, 8, 27, 32, 128, 729) says only
+"No further terms up to 10^18" (R. Israel, Jan 2019; oeisdata, fetched 2026-12-25). Squares are far better covered:
+A014597 (x with x^2 a sum of distinct factorials) "a(16) > 4.3*10^55 if it exists" (B. Dobbelaere, Sep 2020), i.e.
+no new square below ~1.85e111 (between 75! and 76!). Our powerful search (fac1108m, 32!) already covers all perfect
+powers to 32!, but a dedicated method goes much further, because the q-th powers near H are very sparse.
+
+**Membership is a digit test.** Factoradic digits are unique: n in A <=> every digit d_k in {0,1}; n in A' (0! and 1!
+distinct, the A051760/A025494 convention) <=> d_k in {0,1} for k >= 3 and (d_1, d_2) in {(0,0),(1,0),(0,1),(1,1),(0,2)}
+(the only new low value is 0!+1!+2! = 4 = 2*2!). Every exponent b >= 3 reduces to q in {3, 4} or an odd prime q >= 5
+(a^b = (a^(b/q))^q), and q-th powers with 2^q >= (N1+1)! do not occur, so the list "3 4 P" is complete.
+
+**fpow1108.c / fpow1108b.c (window method).** Level N (n in [N!, (N+1)!)): n = H + m with H = N! + sum_{k=K}^{N-1}
+e_k k! (2^(N-K) values) and m < K!. For each H the x with H <= x^q < H + K! form a window [ceil H^(1/q),
+floor (H+K!-1)^(1/q)] (mpz_root, exact). Prefilter: H = 0 mod j! (K >= j), so x mod j! must be in G_j = {r : r^q mod j!
+has admissible digits 1..j-1}; fpow1108 uses j = 10, fpow1108b lifts G_10 digit by digit to j = 16 (|G_16| = 14.6M for
+q = 3) plus a stage-2 test of digits j..19 of x^q mod 20! in 128-bit arithmetic. Survivors get the exact GMP digit
+test. GMP: no gmp.h on the Pi, so mygmp.h declares the documented ABI and links /usr/lib/aarch64-linux-gnu/libgmp.so.10.
+
+**fmitm1108.c (linearised meet in the middle).** Split n = T + M + L (top digits J..N, middle K..J-1, low < K!).
+With y0 = T^(1/q), c = 1/(q y0^(q-1)), u = y0 + cM, w = cK!: concavity gives (T+s)^(1/q) <= y0 + cs, Taylor gives
+>= y0 + cs - E with E = (q-1)/(2q^2) (J!)^2 T^(1/q-2). So a q-th power in [T+M, T+M+K!) forces frac(u + w) <= w + E.
+In 2^-64 fixed point this is a subset-sum-mod-1 interval condition over the middle digits, solved by meet in the
+middle (sort the low-half sums, scan an interval for each high-half sum). All rounding errors are bounded (< 2 units per
+term, from Y = floor(y0 2^96); proof in the header) and absorbed by widening the interval by 2(m+2)+2 units on each side.
+Every candidate gets the exact window test. Cost per level about 2^(N-J) * 2^(m/2) instead of 2^(N-K).
+
+**Validation (val_fpow1108.sh -> out_val_fpow1108.txt, job c1-fpow-val).**
+- V1 q = 1 (every element of A' is a hit): level counts are exactly 5*2^(N-3), N = 10..18, also with a resume offset.
+- V2 q = 2: exactly A014597's x >= 2 (3, 5, 11, 12, 27, 29, 71, 72, 213, 215, 603, 635, 1917, 1183893), plus x = 2
+  (4 = 0!+1!+2!, A' only) up to 46!.
+- V3 check_fpow_brute.py (every x, Python, no shared code) gives identical hit lists: q = 3 (to 20!), 4 (24!), 5 (28!), 7 (34!).
+- V4 check_fpow_window.py (independent Python window method, every x tested, no prefilter): 0 hits, and the total window
+  length per level is identical to fpow1108b's for the same K (interactive run: q = 3, levels 10..46, 37/37 equal).
+- V5 stage-2 filter vs exact GMP digits: 61.8M verdicts compared for q = 3, N = 20..92 (interactive), 0 mismatches.
+- V7 fmitm TESTM (every middle part enumerated exactly): every window that contains a q-th power is a candidate.
+  Interactive runs: q = 2 (N = 20..48), 3 (30..64), 4 (40..76), 5 (50..84), 7 (60..90), 20,452 windows with a power,
+  0 violations; also forced splits near the error limits.
+- Resume (CK line) checked for both drivers: the counts of the two parts add up exactly to the uninterrupted run.
+
+**Speed (one core).** fpow1108b q = 3: N = 95 7.7 s (fpow1108: 29 s), N = 110 ~190 s. fmitm q = 3: N = 110 2.3 s,
+N = 118 7 s, N = 130 ~46 s. fmitm q = 2: N = 76 6 s, N = 95 ~8 min, N = 105 ~78 min (sorting dominates; radix sort is
+the next optimisation).
+
+**Jobs (queued 02:30):** c1-fpow-val (validation); c1-fpow-a (fpow1108b: q = 3, 4 to level 100, all primes 5..~1000
+to level 150, q = 2 to level 30 -> out_fpow1108_main.txt); c1-fmitm-a (fmitm: q = 3, 4 levels 101..150 ->
+out_fmitm1108_main.txt, then q = 2 levels 31..130 -> out_fmitm1108_sq.txt; 4 h cap, resumable with the same command).

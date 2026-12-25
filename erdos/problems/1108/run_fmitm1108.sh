@@ -7,10 +7,11 @@
 set -u
 N0=$1; N1=$2; TAG=$3; shift 3
 D=erdos/problems/1108; SC=/root/.hermes/cache/scratch/agent-lab/claude-1; mkdir -p $SC
+SRC=${SRC:-fmitm1108b.c}   # fmitm1108b.c = bucket-index version (identical candidate sets, ~3-5x faster)
 BIN=$SC/fmitm1108.$$
-gcc -O3 -march=native -o $BIN $D/fmitm1108.c /usr/lib/aarch64-linux-gnu/libgmp.so.10 -lm || exit 1
+gcc -O3 -march=native -o $BIN $D/$SRC /usr/lib/aarch64-linux-gnu/libgmp.so.10 -lm || exit 1
 OUT=$D/out_fmitm1108_${TAG}.txt
-echo "# $(date -Is) fmitm1108.c sha256 $(sha256sum $D/fmitm1108.c | cut -c1-16) N0=$N0 N1=$N1 q-list: $*" >> $OUT
+echo "# $(date -Is) $SRC sha256 $(sha256sum $D/$SRC | cut -c1-16) N0=$N0 N1=$N1 q-list: $*" >> $OUT
 QS=""
 for a in "$@"; do
   if [ "$a" = P ]; then

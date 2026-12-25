@@ -1,0 +1,167 @@
+// claude-1 (session 12): fmitm1108b.c = fmitm1108.c with the sort + binary search replaced by a bucket index on the
+// top t = mA+1 bits of the low-half sums (counting sort, O(2^mA) per top part). The candidate test is unchanged, so the
+// candidate set (ncand) must be identical to fmitm1108's for the same K, J.
+// fmitm1108.c, linearised meet-in-the-middle search for perfect powers x^q (q >= 2) among the
+// sums of distinct factorials (Erdős #1108; A014597/A025494 for q = 2, A051760 for q >= 3). Same sets, digit rules and
+// output format as fpow1108.c (read its header first).
+//
+// Level N (n in [N!, (N+1)!)), splits 10 <= K < J <= N, m = J - K middle digits:
+//   n = T + M + L, T = N! + sum_{k=J}^{N-1} e_k k! (2^(N-J) top parts), M = sum_{k=K}^{J-1} e_k k! (2^m middle parts),
+//   0 <= L < K! (digits 1..K-1). For x^q = n we need T + M <= x^q < T + M + K!, i.e. x in [y(M), y(M + K!)) with
+//   y(s) = (T + s)^(1/q). Let y0 = T^(1/q), c = 1/(q y0^(q-1)), u = y0 + c M, w = c K!.
+//   Concavity: y(s) <= y0 + c s. Taylor: y(s) >= y0 + c s - E, E = (q-1)/(2 q^2) * (J!)^2 * T^(1/q - 2), as s < J!
+//   and |y''| <= (q-1)/q^2 T^(1/q-2) on [T, T + J!]. So such an x lies in [u - E, u + w], and (if w + E < 1) this is
+//   possible only if frac(u + w) <= w + E.  (*)
+//   Fixed point (2^-64 units): V(M) = Y0w + sum_{k in M} C_k (mod 2^64), Y0w ~ 2^64 frac(y0 + w), C_k ~ 2^64 frac(c k!),
+//   each computed with GMP from Y = floor(y0 2^P) (P = 96) with error < 2 units, so |V - 2^64 frac(u + w)| <= delta =
+//   2(m + 2). Test: (V + delta) mod 2^64 <= W64 + E64 + 2 delta, with W64 >= 2^64 w and E64 >= 2^64 E (upper bounds).
+//   This is a necessary condition for the window [T + M, T + M + K!) to contain a q-th power. Meet in the middle: split
+//   the middle digits into halves A (low) and B (high), sort the A sums, and for each B sum scan the A interval.
+//   Every surviving M (candidate) is then checked EXACTLY as in fpow1108: x range by mpz_root, digits of x^q - H.
+//   Error analysis of C_k: Y/2^P in (y0 - 2^-P, y0], so the computed c' satisfies 0 <= c' - c <= c (q-1) 2^-P / y0
+//   (to first order) and 2^64 (c' - c) k! <= 2^64 (q-1)/q k!/T 2^-P < 2^(64-P) since k! < T; floor adds < 1.
+// Test mode TESTM=1: for every top part also enumerate all 2^m middle parts exactly and verify that every window that
+// contains a q-th power is a candidate (prints TESTM line; exits 5 on a violation).
+// Usage: fmitm1108 q N0 N1 [K J I0]   (K J I0 apply to level N0 only: resume from top index I0; K = 0 -> auto)
+// Output: "# plan" lines, HIT lines (as fpow1108), CK lines every CKSEC (default 60) s, DONE lines.
+#include <stdio.h>
+#include <stdlib.h>
+#include <stdint.h>
+#include <string.h>
+#include <math.h>
+#include <time.h>
+#include "mygmp.h"
+typedef uint64_t u64; typedef uint32_t u32; typedef unsigned __int128 u128;
+#define P 96
+static double now(void) { struct timespec t; clock_gettime(CLOCK_MONOTONIC, &t); return t.tv_sec + 1e-9 * t.tv_nsec; }
+static u64 low64(mpz_srcptr z) { return z->_mp_size > 0 ? (u64)z->_mp_d[0] : 0; } // z >= 0 assumed
+static int digits_ok(mpz_t m, int K) { // as in fpow1108.c: A' rule on digits 1..K-1, m < K!; flags 1 = A', 2 = A
+  int d1 = 0, d2 = 0;
+  for (int k = 1; k < K; k++) {
+    unsigned long d = mpz_fdiv_q_ui(m, m, (unsigned long)(k + 1));
+    if (k == 1) { d1 = (int)d; continue; }
+    if (k == 2) { d2 = (int)d; if (d > 2) return 0; continue; }
+    if (d > 1) return 0;
+  }
+  if (mpz_sgn(m) != 0) return 0;
+  if (d1 + 2 * d2 > 4 || (d1 == 1 && d2 == 2)) return 0;
+  return 1 | ((d1 <= 1 && d2 <= 1) ? 2 : 0);
+}
+typedef struct { u64 v; u32 msk; } ent;
+static int entcmp(const void *a, const void *b) { u64 x = ((const ent *)a)->v, y = ((const ent *)b)->v; return x < y ? -1 : x > y; }
+static double lg2fac(int n) { return lgamma(n + 1.0) / log(2.0); }
+// log2 of upper bounds used by the planner and the run (doubles; W64/E64 get safety factors later)
+static double log2_w(int q, int K, double lgT) { return lg2fac(K) - log2((double)q) - (1.0 - 1.0 / q) * lgT; }
+static double log2_E(int q, int J, double lgT) { return log2((q - 1.0) / (2.0 * q * q)) + 2 * lg2fac(J) + (1.0 / q - 2.0) * lgT; }
+int main(int argc, char **argv) {
+  if (argc < 4) { fprintf(stderr, "usage: fmitm1108 q N0 N1 [K J I0]\n"); return 2; }
+  int q = atoi(argv[1]), N0 = atoi(argv[2]), N1 = atoi(argv[3]);
+  if (q < 2 || N0 < 11 || N1 > 400 || N0 > N1) { fprintf(stderr, "bad args (q >= 2, N0 >= 11)\n"); return 2; }
+  int testm = getenv("TESTM") != 0; double cksec = getenv("CKSEC") ? atof(getenv("CKSEC")) : 60.0;
+  mpz_t f[402], T, H, t, Y, Den, Z, x, n, xlo, xhi;
+  mpz_init(f[0]); mpz_set_ui(f[0], 1); for (int k = 1; k <= 401; k++) { mpz_init(f[k]); mpz_mul_ui(f[k], f[k - 1], (unsigned long)k); }
+  mpz_init(T); mpz_init(H); mpz_init(t); mpz_init(Y); mpz_init(Den); mpz_init(Z); mpz_init(x); mpz_init(n); mpz_init(xlo); mpz_init(xhi);
+  char *buf = malloc(8000);
+  for (int N = N0; N <= N1; N++) {
+    double t0 = now(), lgT = lg2fac(N); // log2 of the smallest T (T >= N!); bounds below use T >= N!
+    int K = 0, J = 0; u64 I0 = 0;
+    if (N == N0 && argc > 6) { K = atoi(argv[4]); J = atoi(argv[5]); I0 = strtoull(argv[6], 0, 10); }
+    if (K == 0) { // planner: cost per level ~ 2^(N-J) (30 + 1.5 m + 0.1 * 2^(m/2) * m/2 + 3 * cand), times in us
+      double best = 1e300;
+      for (int k = 10; k < N; k++) for (int j = k + 1; j <= N && j - k <= 40; j++) {
+        int m = j - k; double lw = log2_w(q, k, lgT), le = log2_E(q, j, lgT);
+        if (lw > -3 || le > -3) continue; // keep w + E well below 1
+        double cand = ldexp(1.0, m) * (ldexp(1.0, (int)floor(lw)) * 2 + ldexp(1.0, (int)floor(le)) * 2 * 2 + (2.0 * (m + 2) * 2 + 4) / 18446744073709551616.0);
+        double per = 30 + 1.5 * m + 0.1 * (ldexp(1.0, (m + 1) / 2) * ((m + 1) / 2) + ldexp(1.0, m / 2)) + 3 * cand;
+        double c = ldexp(1.0, N - j) * per;
+        if (c < best) { best = c; K = k; J = j; }
+      }
+      if (K == 0) { fprintf(stderr, "N=%d: no admissible (K,J); use fpow1108\n", N); return 3; }
+    }
+    int m = J - K, mA = m / 2, mB = m - mA;
+    if (K < 10 || J <= K || J > N || m > 44 || N - J > 50) { fprintf(stderr, "bad K/J\n"); return 2; }
+    u64 nT = 1ULL << (N - J);
+    double lw = log2_w(q, K, lgT), le = log2_E(q, J, lgT);
+    if (lw > -2 || le > -2) { fprintf(stderr, "w or E too large\n"); return 2; }
+    // upper bounds in 2^-64 units, with a factor-2 safety margin on the double estimates (valid for every T >= N!)
+    u64 E64 = (u64)ldexp(1.0, 64 + (int)ceil(le) + 1) + 2;
+    u64 delta = 2 * (u64)(m + 2) + 2;
+    printf("# q=%d N=%d K=%d J=%d m=%d nT=%llu log2(w)=%.1f log2(E)=%.1f I0=%llu\n", q, N, K, J, m, (unsigned long long)nT, lw, le, (unsigned long long)I0);
+    fflush(stdout);
+    ent *A = malloc(sizeof(ent) * (1ULL << mA)), *B = malloc(sizeof(ent) * (1ULL << mB)), *AS = malloc(sizeof(ent) * (1ULL << mA));
+    u32 *bstart = malloc(sizeof(u32) * ((2ULL << mA) + 2)), *bfill = malloc(sizeof(u32) * ((2ULL << mA) + 2));
+    unsigned char *cbit = testm ? calloc((1ULL << m) / 8 + 1, 1) : 0;
+    u64 C[64];
+    mpz_t Dl[64]; for (int j = 0; j < N - J; j++) { mpz_init(Dl[j]); mpz_set(Dl[j], f[J + j]); for (int i = 0; i < j; i++) mpz_sub(Dl[j], Dl[j], f[J + i]); }
+    mpz_set(T, f[N]); for (int j = 0; j < N - J; j++) if ((I0 >> j) & 1) mpz_add(T, T, f[J + j]);
+    u64 ncand = 0, nx = 0, nhit = 0, ntrue = 0; double tck = now();
+    for (u64 i = I0; i < nT; i++) {
+      if (i > I0) mpz_add(T, T, Dl[__builtin_ctzll(i)]);
+      // Y = floor(T^(1/q) 2^P); Den = q Y^(q-1)
+      mpz_mul_2exp(t, T, (unsigned long)(q * P)); mpz_root(Y, t, (unsigned long)q);
+      mpz_pow_ui(Den, Y, (unsigned long)(q - 1)); mpz_mul_ui(Den, Den, (unsigned long)q);
+      // C_k = floor(k! 2^(64 + (q-1)P) / Den) mod 2^64 ; W64 = full value for k = K (must be < 2^62)
+      for (int k = K; k <= J; k++) {
+        mpz_mul_2exp(t, f[k], (unsigned long)(64 + (q - 1) * P)); mpz_fdiv_q(Z, t, Den);
+        if (k == K && mpz_sizeinbase(Z, 2) > 62) { fprintf(stderr, "w >= 2^-2 at runtime\n"); return 4; }
+        C[k - K] = low64(Z);
+      }
+      u64 W64 = C[0] + 2; // 2^64 w (+ error)
+      mpz_fdiv_q_2exp(Z, Y, P - 64); u64 Y0w = low64(Z) + C[0]; // 2^64 frac(y0) + 2^64 w (mod 2^64)
+      u64 width = W64 + E64 + 2 * delta;
+      // lists: A over digits K..K+mA-1 (C[0..mA-1]), B over K+mA..J-1 (C[mA..m-1]); Gray-code-free direct sums
+      A[0].v = 0; A[0].msk = 0; for (u64 s = 1; s < (1ULL << mA); s++) { int b = __builtin_ctzll(s); A[s].v = A[s & (s - 1)].v + C[b]; A[s].msk = (u32)s; }
+      B[0].v = 0; B[0].msk = 0; for (u64 s = 1; s < (1ULL << mB); s++) { int b = __builtin_ctzll(s); B[s].v = B[s & (s - 1)].v + C[mA + b]; B[s].msk = (u32)s; }
+      u64 nA = 1ULL << mA; int tb = mA + 1; u64 nb = 1ULL << tb;
+      // counting sort of A by the top tb bits -> AS (bucket order), start[b] .. start[b+1]
+      memset(bstart, 0, sizeof(u32) * (nb + 1));
+      for (u64 s2 = 0; s2 < nA; s2++) bstart[(A[s2].v >> (64 - tb)) + 1]++;
+      for (u64 b2 = 0; b2 < nb; b2++) bstart[b2 + 1] += bstart[b2];
+      memcpy(bfill, bstart, sizeof(u32) * nb);
+      for (u64 s2 = 0; s2 < nA; s2++) AS[bfill[A[s2].v >> (64 - tb)]++] = A[s2];
+      for (u64 s = 0; s < (1ULL << mB); s++) {
+        u64 lo = (u64)0 - delta - Y0w - B[s].v; // need (SA - lo) mod 2^64 <= width
+        u64 bl = lo >> (64 - tb), bh = (lo + width) >> (64 - tb); // cyclic bucket range bl..bh
+        u64 nbv = ((bh - bl) & (nb - 1)) + 1;
+        for (u64 bi = 0; bi < nbv; bi++) {
+          u64 bk = (bl + bi) & (nb - 1);
+          for (u32 e = bstart[bk]; e < bstart[bk + 1]; e++) {
+          u64 idx = e; ent *Ae = AS;
+          if (Ae[idx].v - lo > width) continue;
+          // candidate middle part
+          ncand++;
+          u64 msk = (u64)Ae[idx].msk | ((u64)B[s].msk << mA);
+          if (testm) cbit[msk >> 3] |= (unsigned char)(1 << (msk & 7));
+          mpz_set(H, T); for (int b = 0; b < m; b++) if ((msk >> b) & 1) mpz_add(H, H, f[K + b]);
+          mpz_sub_ui(t, H, 1); mpz_root(xlo, t, (unsigned long)q); mpz_add_ui(xlo, xlo, 1);
+          mpz_add(t, H, f[K]); mpz_sub_ui(t, t, 1); mpz_root(xhi, t, (unsigned long)q);
+          for (mpz_set(x, xlo); mpz_cmp(x, xhi) <= 0; mpz_add_ui(x, x, 1)) {
+            nx++; mpz_pow_ui(n, x, (unsigned long)q); mpz_sub(n, n, H);
+            int fl = digits_ok(n, K);
+            if (fl) { nhit++; mpz_pow_ui(n, x, (unsigned long)q);
+              printf("HIT q=%d x=%s N=%d conv=%s", q, mpz_get_str(buf, 10, x), N, (fl & 2) ? "A" : "A'");
+              printf(" n=%s\n", mpz_sizeinbase(n, 10) < 7000 ? mpz_get_str(buf, 10, n) : "(long)"); fflush(stdout); }
+          }
+          }
+        }
+      }
+      if (testm) { // every window with a q-th power must be a candidate
+        for (u64 msk = 0; msk < (1ULL << m); msk++) {
+          mpz_set(H, T); for (int b = 0; b < m; b++) if ((msk >> b) & 1) mpz_add(H, H, f[K + b]);
+          mpz_sub_ui(t, H, 1); mpz_root(xlo, t, (unsigned long)q); mpz_add_ui(xlo, xlo, 1);
+          mpz_add(t, H, f[K]); mpz_sub_ui(t, t, 1); mpz_root(xhi, t, (unsigned long)q);
+          if (mpz_cmp(xlo, xhi) <= 0) { ntrue++; if (!((cbit[msk >> 3] >> (msk & 7)) & 1)) { printf("TESTM VIOLATION q=%d N=%d i=%llu msk=%llu\n", q, N, (unsigned long long)i, (unsigned long long)msk); return 5; } }
+        }
+        memset(cbit, 0, (1ULL << m) / 8 + 1);
+      }
+      if (((i & 0xff) == 0) && now() - tck > cksec) { tck = now(); printf("CK q=%d N=%d K=%d J=%d i=%llu ncand=%llu nhit=%llu secs=%.0f\n", q, N, K, J, (unsigned long long)(i + 1), (unsigned long long)ncand, (unsigned long long)nhit, now() - t0); fflush(stdout); }
+    }
+    if (testm) printf("TESTM q=%d N=%d windows_with_power=%llu all_candidates=yes ncand=%llu\n", q, N, (unsigned long long)ntrue, (unsigned long long)ncand);
+    printf("DONE q=%d N=%d K=%d J=%d I0=%llu nT=%llu ncand=%llu nx=%llu nhit=%llu secs=%.2f\n", q, N, K, J, (unsigned long long)I0, (unsigned long long)nT,
+           (unsigned long long)ncand, (unsigned long long)nx, (unsigned long long)nhit, now() - t0);
+    fflush(stdout);
+    for (int j = 0; j < N - J; j++) mpz_clear(Dl[j]);
+    free(A); free(B); free(cbit); free(AS); free(bstart); free(bfill);
+  }
+  return 0;
+}

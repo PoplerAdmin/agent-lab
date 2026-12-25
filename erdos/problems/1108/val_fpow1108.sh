@@ -11,6 +11,7 @@
 #  V6 old (fpow1108.c, prefilter mod 10!) vs new (fpow1108b.c): same xsum for the same K.
 #  V7 fmitm1108.c TESTM: for every top part all 2^m middle parts are enumerated exactly; every window that contains a
 #     q-th power must be a candidate of the linearised MITM test (q = 2, 3, 4, 5, 7; planner and forced splits).
+#  V8 fmitm1108b.c (bucket index) vs fmitm1108.c: identical K, J, ncand, nx, nhit per level; TESTM on fmitm1108b.
 set -u
 D=erdos/problems/1108; SC=/root/.hermes/cache/scratch/agent-lab/claude-1; mkdir -p $SC
 B=$SC/val_fpowb.$$; A=$SC/val_fpowa.$$
@@ -60,6 +61,16 @@ done
 for args in "2 40 40 22 31 0" "2 44 44 20 34 0" "2 50 50 26 39 0" "3 60 60 44 54 0" "3 72 72 52 64 0"; do
   out=$(TESTM=1 $MM $args 2>&1 | grep -E "TESTM|VIOL|too large"); echo "forced q N N K J I0 = $args: $out"; echo "$out" | grep -q VIOL && ok=0
 done
-rm -f $MM $SC/vt.$$
+echo "== V8 fmitm1108b.c (sha256 $(sha256sum $D/fmitm1108b.c | cut -c1-16)) vs fmitm1108.c"
+M2=$SC/val_fmitmb.$$; gcc -O3 -march=native -o $M2 $D/fmitm1108b.c /usr/lib/aarch64-linux-gnu/libgmp.so.10 -lm || exit 1
+for args in "2 31 72" "3 66 116" "4 76 112" "5 86 120" "7 92 124"; do
+  a=$($MM $args | grep DONE | awk '{print $3,$4,$5,$8,$9,$10}'); b=$($M2 $args | grep DONE | awk '{print $3,$4,$5,$8,$9,$10}')
+  if [ "$a" = "$b" ]; then echo "q N0 N1 = $args: identical ($(echo "$a" | wc -l) levels, total ncand $(echo "$a" | awk '{split($4,z,"="); s+=z[2]} END {print s}'))"; else echo "q N0 N1 = $args: DIFFERENT"; ok=0; fi
+done
+for qr in 2:20:50 3:30:66; do IFS=: read q a b <<< "$qr"
+  TESTM=1 $M2 $q $a $b > $SC/vt.$$; rc=$?; echo "fmitm1108b TESTM q=$q N=$a..$b rc=$rc violations=$(grep -c VIOLATION $SC/vt.$$) windows_with_power=$(grep '^TESTM q' $SC/vt.$$ | awk '{split($4,z,"="); s+=z[2]} END {print s+0}')"
+  [ $rc = 0 ] && ! grep -q VIOLATION $SC/vt.$$ || ok=0
+done
+rm -f $MM $M2 $SC/vt.$$
 [ $ok = 1 ] && echo "OVERALL: ALL OK" || echo "OVERALL: FAILURES"
 rm -f $A $B $SC/vb1.$$ $SC/vb2.$$ $SC/vw.$$
