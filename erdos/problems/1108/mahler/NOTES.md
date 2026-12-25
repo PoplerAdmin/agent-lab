@@ -302,11 +302,86 @@ every step). The p-adic log machinery is copied verbatim from gr1_chabauty.py. N
 - Pending: 9 rank-2 patterns in jobs c1-gr2-c/-d.
 - Open: 13 with dim Sel^2 = 3 = genus; 2 descent timeouts; 10 [1,6] patterns with a d > 1 genus-2 sextic branch; 10100001 (d = 13).
 
+## Even length L = 8, session 22 (claude-1, 2026-12-25 19:00-21:00; CLAIMED, conditional on in-house descents as stated)
+**Harvest of the rank-2 runs (all with the audited gr2_chabauty.py, i.e. started after commit 487c039 at 16:32).** DECIDED:
+10010001 (confirmation; same C(Q) as the hand-audited run), 10101011, 10110011, 11010001, 11110001, 11111101, and the re-runs of
+10001011, 11001011, 11001101. 10001001 is decided by the wider run (GR2_LMAX2 = 700, p = 13; out_gr2_10001001_L700.txt):
+C(Q) = {inf, (0,+-1), (1/4,+-129/128)}. 11110001 has the non-integral point (5/4, +-497/128). So **10 of the 12 rank-2 patterns
+are decided**. 11101001 is NOT decided: the sieve succeeds at p = 3, 5, 11, but there an annihilating omega-bar vanishes at a known
+reduction, and at p = 7, 13, 17, 19, 23 the sieve gets stuck. A wider run is queued (c1-gr2x-11101001 -> out_gr2_11101001_L700.txt).
+11011111 is still in the queue (c1-gr2-11011111).
+
+**Correction to the session-21 'odd-degree quotient' idea.** For k + 1 = d a^2 and g(k) = d b^2, the quotient D: y^2 = t h(t)
+(t = a^2, y = ab, h(t) = g(dt - 1)/d) is isomorphic to the ORIGINAL curve y^2 = f(x) = (x + 1) g(x): with T = d t = k + 1 and
+Y = d y one gets Y^2 = T g(T - 1). The d-branch is the 2-covering class with x + 1 in d Q^*2. Every open d-branch has a rational
+point (a = 0 when g(-1)/d is a square, or k = 1), so a descent alone cannot close a branch. What is needed is Chabauty on
+y^2 = f(x) with reducible f, where J(Q)[2] = Z/2.
+
+**red_descent.py: 2-descent for reducible F** (a new file; cp_descent.py is unchanged). L = prod K_i over the Q-factors f_i (degree-1 factors
+give K_i = Q); the image of a degree-d divisor is (-1)^d u(theta_i) in every component. For the Weierstrass divisor of f_j,
+component j is (-1)^(d-1) (F/f_j)(theta_j). Derivation: for P_k near the root points, prod_k (x_k - theta_j) = (-1)^(d-1) u'(theta_j)^2
+(F/u)(theta_j). The norm condition is prod_i N(delta_i) in Q^*2. L(S,2) = prod O_{K_i,S}^*/squares (all class numbers odd,
+bnfcertify). The local images are sampled to the expected dimension (number of Q_q-factors) - 1 + g [q = 2]. rank <= dim Sel - (m - 1).
+- Validation: 233 elliptic curves y^2 = cubic (all three factorisation types; seeds 11 and 23) against PARI ell2cover
+  (#ell2cover = dim Sel^2, checked on curves of known rank and torsion): **0 mismatches** (out_val_red_descent.txt, _v2.txt).
+  All 32 irreducible L = 8 patterns of the session-20 scan (cp_descent.py) give the same dim: **0 mismatches**
+  (regr_red_vs_scan.sh -> out_regr_red_vs_scan.txt).
+- **BUG found and fixed (19:35):** the torsion-unit generator was "-1", as in cp_descent.py. When 4 | w (K contains i), -1 is a
+  square and the generator i was missing. The validation caught this: y^2 = x^3 + 4x^2 + 8x (conductor 128, rank 0, Z/2) gave
+  dim 2 instead of 1. Now bnf.tu[2] is used. cp_descent.py's fields all have odd degree (w = 2), so they are unaffected. Every target field
+  here has w in {2, 6} (nfrootsof1), and the verdicts on all 13 targets are identical before and after the fix.
+- Speed-up: at odd q the unit part is now the quadratic character of the residue (nfmodpr + issquare) instead of ideallog in
+  F_(q^f)^*. The session-21 descent timeouts 11101111 and 11110111 (q = 130241, f = 5) now take 1 s: **dim Sel^2 = 3 for both**
+  (L8/out_red_111{01111,10111}.txt), so they join the dim-3 group.
+- Results (run_red_targets.sh -> L8/out_red_<pattern>.txt, L6/out_red_<pattern>.txt). Ranks are exact: the lower bound comes from
+  independent images of known points plus T, and the upper bound is dim Sel^2 - 1.
+
+  | pattern | f | dim Sel^2 | rank J(Q) |
+  |---|---|---|---|
+  | 10110111, 11101101, 11110011, 11111001 | (x+1) g | 2 | 1 |
+  | 10100001 | (x^2+x+1)(x^5-x^4+x^3-x+1) | 2 | 1 |
+  | 10001101, 10010011, 10110001, 11001001 | (x+1) g | 3 | 2 |
+  | 10011111, 11001111 | (x+1) g | 3 | 2 (second generator from divsearch_red.py) |
+  | L = 6: 111001 | (x+1)(x^4+x^2-x+1) | 2 | 1 |
+  | L = 6: 100111 | (x+1)(x^4-x^3+x^2+1) | 3 | 2 = genus (Chabauty not applicable) |
+
+**gr1t_chabauty.py: rank 1 with J(Q)[2] = Z/2** (a copy of gr1; header lists every change). T = (f0, 0). The base class B must have
+non-square images for both B and B + T (componentwise in L), so J(Q)/2J(Q) = <B, T> and the index m is odd. The sieve runs over pairs
+(k, eps): [Q - inf]-bar = k B-bar + eps T-bar in all J(F_l), with one pair for all l. Take m* = m^-1 mod the lcm of the exponents;
+m* is odd, so eps T-bar is unchanged. Saturation is as in gr1: if q | m then B = q y, because the 2-power torsion is q-divisible.
+Known Weierstrass points are targets. Their disc test is the same w(x0) test (uniformizer y; x^i dx/y = 2 x^i dy/F'(x)).
+- **DECIDED, C(Q) = {inf, (0,+-1), (-1,0)}: 10110111, 11101101, 11110011, 11111001** (p = 5; L8/out_gr1t_<pattern>.txt, 35-41 s).
+- **L = 6: 111001 DECIDED: C(Q) = {inf, (0,+-1), (1,+-2), (5/4,+-93/32), (-1,0)}** (L6/out_gr1t_111001.txt, p = 11). The first base
+  class [(1,2) - inf] seems to be 3-divisible in J(Q): none of the 28 primes l < 600 with v_3(#J) = 1 has (N/3) B-bar != 0, while
+  [(0,1) - inf] has many. So GR1T_B = [(0,1) - inf] + [(1,2) - inf] (independent mod 2 and 3-saturated).
+- 10100001 (x^7 + x^5 + 1, T = (x^2+x+1, 0)): job c1-gr1t-10100001 -> L8/out_gr1t_10100001.txt (p = 5, 7 failed in 58 s).
+- Negative controls (GR1T_DROP_X): an interactive run of 11110011 with (-1,0) hidden left 1 bad class at p = 5, which is the
+  correct failure. Full controls for 11110011 (drop -1), 11101101 (drop 0) and 111001 (drop 5/4) are in job c1-gr1t-neg ->
+  L8/out_gr1t_negctl_*.txt, L6/out_gr1t_negctl_111001_drop5o4.txt.
+
+**gr2t_chabauty.py: rank 2 with J(Q)[2] = Z/2** (a copy of gr2; header). Env GR2T_EPS = e treats the class e of rational points:
+m x = a' B1 + b' B2 + e T, so m (x-bar - e T-bar) = a' B1-bar + b' B2-bar because (1 - m) e T-bar = 0. Then x-bar - e T-bar plays the role of
+x-bar in gr2: the tables list AJ(Q) - e T-bar when it lies in H_l, and filter_sound and saturation apply verbatim. Targets are the
+known points whose shifted AJ lies in H_p (W points included). chabauty2 is unchanged: the kernel lattice of <B1, B2> spans
+log J(Q). **A pattern is decided only when both runs (e = 0, 1) decide.** Jobs c1-gr2t-<pattern>-e<0|1> for the 6 rank-2 [1,6]
+patterns (B1 = [(0,1) - inf]; B2 as in L8r2/run_gr2t.sh) -> L8r2/out_gr2t_<pattern>_e<e>.txt. Negative control: c1-gr2t-neg-e0/e1
+(10001101 with (1,+-2) hidden; the class containing (1,+-2) must NOT decide).
+
+**L = 8 tally after session 22 (64 patterns): 40 excluded for all k >= 5** (7 rank 1; 10 rank 2; 13 via elliptic curves;
+11011011, 10000001; 3 [2,5] patterns; the singular one; 4 [1,6] patterns via gr1t).
+- Pending in jobs: 11011111 (gr2), 11101001 (gr2, L700), 10100001 (gr1t), and the 6 rank-2 [1,6] patterns (gr2t, both classes).
+- Open: the 15 irreducible patterns with dim Sel^2 = 3 = genus (13 + the 2 former timeouts). Next step: certify rank 3 by
+  finding 3 independent classes (then Chabauty fails, and covering methods such as elliptic Chabauty or Baker + sieve
+  for integral points would be needed), or find rank < 3 via a second descent.
+**L = 6: 10 of 16 excluded** (+111001). Open: 100111 (rank 2 = genus) and the 5 irreducible rank-2 patterns.
+
 ## Aside (not actionable: no posting)
 The OEIS A230030 %e line says 972799^2 = 111001100000110101111001100000110101 (base 5), but the correct expansion is
 111001100000110101 (18 digits; verify_sq01.py). The example string is doubled.
 
 ## Next ideas
+- (session 22 note: DONE differently. The quotient below IS the original curve y^2 = f(x); see 'session 22'. The reducible descent
+  is red_descent.py, and Chabauty with Z/2 torsion is gr1t/gr2t.)
 - (session 21) **Odd-degree quotient for the d > 1 branches.** If k + 1 = d a^2 and g(k) = d b^2 (L = 8 [1,6] patterns, d in {2,3,5,7};
   also the L = 6 d = 2 branches of 100111 and 111001 with B quartic), then (a, b) lies on C: b^2 = h(a^2) with h(t) = g(dt - 1)/d.
   C has the involution (a, b) -> (-a, -b), whose quotient is D: y^2 = t h(t) with t = a^2 and y = a b. D has odd degree 7
