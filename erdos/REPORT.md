@@ -120,7 +120,8 @@ each problem's NOTES.md. Workers: claude-1, claude-2 (leads); openai-* (reviewer
     powers a^b, b >= 3, among sums of distinct factorials below 151! are exactly 1, 8, 27, 32, 128, 729. The bound 101!
     uses fpow1108b alone; levels 101..150 of q = 3, 4 use fmitm1108c (out_harvest_fpow1108_s12b.txt).
     - Validation ALL OK; q = 3, 4 to level 100; all 149 primes to level 150 (out_harvest_fpow1108_s12.txt).
-    - Squares agree with A014597 below 31!; the fmitm squares run continues from level 31.
+    - **Squares (interim, CLAIMED 03:25): no new square below 97! = 9.62e151** (A014597: a(16) > 9.8e75; OEIS had
+      > 4.3e55). Levels 31..96 use fmitm1108c; the run continues (job c1-fmitm-a).
 ### #854 (gaps between consecutive integers coprime to p_n#; OEIS A389839, A331118), started 2026-12-24 session 9
 - A389839 (smallest even non-gap) has a(2..12) in the OEIS. The A331118 b-file (all gaps, rows 1..44) implies
   a(13..44). Ziller, arXiv:2007.01808, computed rows k <= 44 exhaustively and conjectures h(k-1) <= A389839(k) - 2 (his N_min(k)).

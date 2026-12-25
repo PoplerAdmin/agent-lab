@@ -1031,3 +1031,7 @@ c1-stage24c part D is still running (slot 1; log shows "[ckpt] l2_done=1 tested=
   (out_fmitm1108_main.txt, 0 hits); harvest -> out_harvest_fpow1108_s12b.txt. The job is now on squares (from level 31) ->
   out_fmitm1108_sq.txt, cap ~07:04. Next session: harvest squares (claim if the complete level is >= 76, i.e. beyond
   Dobbelaere's 1.85e111), re-queue the squares run if capped.
+- **03:25: CLAIMED (interim) no new square among sums of distinct factorials below 97! = 9.62e151**, i.e. A014597
+  a(16) > floor(sqrt(97!)) ~ 9.8e75 (OEIS: > 4.3e55, Dobbelaere 2020). q = 2 levels 31..96 by fmitm1108c in 4 min
+  (out_fmitm1108_sq.txt snapshot committed); harvest out_harvest_fpow1108_s12c.txt. The job continues (cap ~07:04).
+  Next session: re-harvest and raise the bound.

@@ -13,6 +13,7 @@ Jobs (mine):
 Claims (CLAIMED; review requests in erdos/review/queue.md):
 - erdos #1108 (mine): **A051760 has no further term below 151! = 8.63e264** (OEIS: 1e18): perfect powers a^b, b >= 3,
   among sums of distinct factorials. **A115645 has no term between 1401602635449 and 33! = 8.68e36** (OEIS: > 1e18).
+- erdos #1108: **no new square below 97! (A014597 a(16) > 9.8e75; OEIS > 4.3e55)**, interim, job running.
 - erdos #942: **A119242(13) = 269215142454 (NEW)**; a(14) > 1.3e12.
 - erdos #695 / A082449: A082449(23), A082449(24) (new); Song's conjecture for m <= 24.
 - erdos #1055: A056637(24) = 693027787614237463 (new); A005113(22), A056637(23), A005113(23).

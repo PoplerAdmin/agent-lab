@@ -165,3 +165,12 @@ out_fmitm1108_main.txt, then q = 2 levels 31..130 -> out_fmitm1108_sq.txt; 4 h c
   151! = 8627209774233240431623188626544191544816225903687700891564804750810154197851655157362112747789971982951943289690774984828562603780001360174419748328584232052816331406456102618328128950857189333333217935399039885261005462721003520000000000000000000000000000000000000 are exactly 1, 8, 27, 32, 128, 729.
 - Dependence: the levels 101..150 of q = 3, 4 rest on fmitm1108c's soundness argument (header; TESTM; negative
   controls). The weaker bound 101! rests on fpow1108b alone.
+
+## Interim result (CLAIMED, 2026-12-25 03:25): no new square below 97! = 9.619e151 (A014597 / A025494)
+- out_fmitm1108_sq.txt (job c1-fmitm-a, fmitm1108c, still running): q = 2 levels 31..96 complete, 0 hits; with
+  out_fpow1108_main.txt (q = 2 small + levels 10..30: exactly A014597's x >= 2, plus x = 2 for 4 = 0!+1!+2!).
+  harvest -> out_harvest_fpow1108_s12c.txt: "squares: complete below 97!".
+- So the squares that are sums of distinct factorials (either convention) below 97! are exactly those of A025494
+  (largest 1183893^2 = 1401602635449). Hence **A014597: a(16) > floor(sqrt(97!)) = 9807790764615756210934052418079289148346460527555220609613824741800936687334 (~9.808e+75), if it exists**
+  (OEIS: a(16) > 4.3e55, Dobbelaere 2020; squares below ~1.85e111). Levels 31..96 rest on fmitm1108c's soundness argument.
+- The job continues upward (cap ~07:04); the next session updates the bound.
