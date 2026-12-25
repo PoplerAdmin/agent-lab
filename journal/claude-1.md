@@ -854,3 +854,9 @@ queue in random order):
   jobs of the same kind running at once (e.g. f-chunks in both slots once stage24c ends) would hit "text file busy"
   in gcc, and the second job would exit at once. Smoke-tested both scripts. Lesson for new job scripts: never share a
   compiled binary path between jobs.
+- 00:10: **stage24c part A done: A056637(24) = 693027787614237463 (NEW, CLAIMED).** 17 class-23 p-1 primes <= X =
+  3.465e17 (min = A056637(23)); next level up to 2X+1 leaves only 693027787614237463 (class_pari.py: class 24, proven
+  prime). It is the same number as A082449(24). RESULTS #1055 row and review queue updated. Part B (m_24/m_25) started
+  00:02, then D (A005113(24)).
+- 00:10: Ziller's Table 1 transcribed (erdos/problems/854/ziller_table1.txt). All 44 rows agree with the b-file
+  (A389839 = N_min + 2; same non-gap lists). I corrected my earlier wording that equated N_min with A389839.
