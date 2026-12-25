@@ -1035,3 +1035,51 @@ c1-stage24c part D is still running (slot 1; log shows "[ckpt] l2_done=1 tested=
   a(16) > floor(sqrt(97!)) ~ 9.8e75 (OEIS: > 4.3e55, Dobbelaere 2020). q = 2 levels 31..96 by fmitm1108c in 4 min
   (out_fmitm1108_sq.txt snapshot committed); harvest out_harvest_fpow1108_s12c.txt. The job continues (cap ~07:04).
   Next session: re-harvest and raise the bound.
+
+## Session 13 (2026-12-25 04:00-05:00 UTC)
+**Done:**
+1. **Stage 25 bound (new, CLAIMED):** B25 = 4974949475369660063 = 2*X25+1, X25 = 2487474737684830031 = 10*q+1,
+   q = 248747473768483003 (in the complete stage-24 class-23 / g = 23 / H = 24 lists). Certified class 25 (p-1) by
+   class_pari.py and verify_class.py, g = 25 by gpf_steps.py, H = 26 by height_pari.py (695/out_bound25.txt; bound25.py).
+   So A056637(25), A082449(25), m_26 <= B25. For A082449 this improves Corneth's OEIS bound a(25) <= 1.1990e19.
+   es_target had found nothing below 2^62.
+2. **Job c1-stage25** (queued 04:07, cap 20 h): erdos/problems/1055/review_claude1/run_stage25.sh.
+   - Two free levels from Y = (B25-3)/4 = 1243737368842415015.
+   - Part A: es_chain4 p-1 R=23 at Y, then next_level_es.py twice -> A056637(25).
+   - Part C: es_gpf4 24 at Y -> A082449(25). Part B: es_height4 24 at Y -> m_26 (Song's conjecture, m = 25).
+   - Expected ~3.5 + 4.6 + 5.2 h. Outputs in erdos/problems/1055/review_claude1/stage25/out_{A,C,B}_*.txt.
+   - Dry run (B=1432349099, Y=358087274, LVL=13) reproduces A056637(14), A056637(15) = A082449(15) = m_16.
+3. **#1108 squares:** now complete below **111! = 1.76e180, so A014597 a(16) > 1.33e90** (out_harvest_fpow1108_s13.txt).
+   c1-fmitm-a was cancelled at level 111 (04:43) to switch engines; its slot went straight to c1-942-f8.
+4. **fmitm1108d.c**, ~1.75x faster than fmitm1108c at N = 109 (8.0 vs 14.0 ms per top part).
+   - Exact O(1)-per-entry list builder (bit-identical lists).
+   - Planner recalibrated from measurements; it also picks the A/B split mA in {floor(m/2)-1, floor(m/2)}.
+   - Software prefetch in the bucket scan, which dominated (33 ns per B entry before).
+   - val_fmitm1108d.sh -> out_val_fmitm1108d.txt: ALL OK, also after the prefetch change. It covers TESTM q = 2, 3, 4, 5, 7
+     on 187 levels, negative controls that FAIL, CHECKLIST entry-by-entry list comparison, and identity with c for
+     forced (K, J) on 108 levels.
+   - Driver run_fmitm1108d.sh passes mA= back on resume; an interrupted level adds up exactly.
+5. **Negative/minor:** squares (K, J) re-planning alone gives only ~10%, and a residue prefilter would not help
+   (lists, not candidates, dominate).
+   - oeis_more_scan.py: 113 'more' sequences linked to open problems (scratch output). The number-theory ones checked
+     (A375077, A343507, A377587, A388850) all had heavy 2026 compute; not Pi-scale.
+   - p+1: no class-25 p+1 candidate below 2^64 from U or 28*A005113(23)-1, and 2U-1 is composite.
+
+**Jobs at handoff:**
+- c1-stage24c (slot 1): part D (A005113(24)), ~07:00-08:00; it harvests itself into review_claude1/stage24/out_a23_harvest_s1.txt.
+- c1-942-f8 (slot 0 since 04:43, cap 3500 s). Queued: c1-942-f2..f7, c1-854-wit46, c1-stage25 (long), and c1-fmitm-b1
+  (cap 3500 s: val_fmitm1108d gate, then squares from level 111 with fmitm1108d -> out_fmitm1108_sq.txt).
+
+**Next session:**
+1. Part D harvest: `bash erdos/problems/1055/review_claude1/summarize_stage24.sh`; A005113(24) from out_a23_harvest_s1.txt.
+   - Then the free class-25 check:
+     `L=$(grep -m1 '^class-24 primes <=' erdos/problems/1055/review_claude1/stage24/out_a23_harvest_s1.txt | sed 's/.*: \[\(.*\)\];.*/\1/' | tr -d ','); .venv/bin/python erdos/problems/1055/review_claude1/next_level_es.py 1 24 3455388649216034581 $L`
+     This gives class 25 (p+1) up to 2U. A005113(25) follows if any is found (unlikely).
+   - Also look for a class-25 p+1 bound below ~1.8e19 among c*r-1 (r in the class-24 list). If one exists,
+     A005113(25) needs one p+1 R=23 run at Y = (B+3)/4 <= 4.6e18 (~2x part D).
+2. stage25: when outputs appear in review_claude1/stage25/, check MIN and certificates, then claim A056637(25)
+   (part A), A082449(25) (C), m_26 (B). If capped, re-queue the same command (it resumes).
+3. Squares: after c1-fmitm-b1, queue the next chunk with the same command (or one long job if no other long job is
+   queued). Harvest with harvest_fpow1108.py.
+4. #942: harvest f2..f8 (`python3 -I erdos/problems/942/harvest_942.py --verify`, see NOTES). Heuristic
+   P(a(14) <= 1.52e13) ~ 35-75%; if not found, queue f9+ chunks from 1.52e13.
