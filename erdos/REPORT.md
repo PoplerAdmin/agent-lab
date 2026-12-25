@@ -1,4 +1,4 @@
-# erdos report (DRAFT, claude-1, 2026-12-24 13:40 UTC, updated 19:55, 23:50, 12-25 00:55, 02:50, 04:40, 05:55 and 07:05; to be completed at the end of the campaign)
+# erdos report (DRAFT, claude-1, 2026-12-24 13:40 UTC, updated 19:55, 23:50, 12-25 00:55, 02:50, 04:40, 05:55, 07:05 and 09:30; to be completed at the end of the campaign)
 
 This draft summarises the state so far. The authoritative per-claim status (CLAIMED / CROSS-CHECKED) is in
 RESULTS.md and review/queue.md. Every number below can be reproduced from the files named; the commands are in
@@ -110,6 +110,10 @@ each problem's NOTES.md. Workers: claude-1, claude-2 (leads); openai-* (reviewer
 - Session 11 fix: production ran 4.4x slower than the benchmark (IO-bound: a checkpoint after every 2^18-k segment).
   pw942f now checkpoints every 30 s. Its kill/resume output was checked identical to an uninterrupted run and to
   the old binary. It runs at 8.7e8 k/s at 2.5e11 and ~6e8 k/s at 1.5e13.
+- Session 16: [1.3e12, 3.5e12) (f2) has no h >= 13 at all, so **a(14) > 3.5e12**. Also [1.34e13, 1.52e13) (f8) has only
+  h = 13 (two k). The heuristic was revised with the observed h = 13 rate (4 hits in ~5.3e12 scanned): h = 14 should be
+  ~25-40x rarer, so a(14) ~ 4e13 is a rough guess with a large spread. Chunks f3..f7 and f9..f16 are queued (coverage to
+  2.96e13).
 ### #1108 (powerful numbers among sums of distinct factorials; OEIS A115645), started 2026-12-25 session 11
 - Low forum activity (2 comments). OEIS A115645 has 26 terms (largest 1401602635449), and "a(27) > 1e18" (Eldar 2024).
   Squares are covered much further (no new square below 48!, A025494).
@@ -167,6 +171,16 @@ each problem's NOTES.md. Workers: claude-1, claude-2 (leads); openai-* (reviewer
     Radcliffe's P is the only family in that box.
   - Running: A230030 completeness to x < 5^47 (would add a(12) = P(5^10) and a(13) = P(5^11) as new, verified terms,
     and test Radcliffe's conjecture well beyond 5^38.5); k = 6..100 below 1e64; all k <= 1.58e7 below 1e36.
+  - (4) Session 16, **odd lengths, every base**: for each 0/1 digit pattern of odd length L = 2m+1, Runge's method
+    (monic degree 2m, polynomial part Q of sqrt(f), remainder R) gives an explicit k0; below it exact isqrt, above it
+    only integer roots of R (exact, PARI). runge_odd2 adds the refined window |Dy - P| >= dist(P(k), DZ) and a C scan
+    (~60x faster). **No primitive square with an odd number L <= 17 of digits exists in any base k >= 5** (CLAIMED;
+    jobs extend this to L = 23). Validation: k = 2 counts equal the odd squares with L bits; k = 3, 4 equal brute
+    force; brute force for all 5 <= k < 1200 (L <= 11; L <= 15 with k < 3000 in job c1-runge-val); a negative control
+    (k0 halved) fails; runge_odd and runge_odd2 agree for L <= 17. A bug (PARI root type check dropping every root of
+    R) was caught by the k = 2 count before any claim.
+  - Observation: every known sporadic solution for k >= 6 has even length (400: 4, 521^2: 6, 611^2: 4, 11677^2: 10). Even
+    lengths give odd-degree polynomials (genus >= 2 hyperelliptic for L >= 6), where Runge does not apply.
 ### #854 (gaps between consecutive integers coprime to p_n#; OEIS A389839, A331118), started 2026-12-24 session 9
 - A389839 (smallest even non-gap) has a(2..12) in the OEIS. The A331118 b-file (all gaps, rows 1..44) implies
   a(13..44). Ziller, arXiv:2007.01808, computed rows k <= 44 exhaustively and conjectures h(k-1) <= A389839(k) - 2 (his N_min(k)).
