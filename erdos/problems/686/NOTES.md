@@ -187,7 +187,7 @@ k = 2 is solved exactly (factorisations of a^2 - 1). k = 3..6 use cf_search to h
         Also fixed a variable-shadowing bug in k4r.py: the rem-root loop reassigned n0, the range start that --verify
         uses. It could only bite when rem has a qualifying integer root below B. No recorded run had one (all report
         "rem roots ... []"), and the scan itself never used the shadowed value.
-    - **Session 16, 10:00-10:15: k4t.c + k4t.py, a 2-adic tree replaces the linear scan. r = 37 CLOSED (CLAIMED); r = 31
+    - **Session 16, 10:00-10:08: k4t.c + k4t.py, a 2-adic tree replaces the linear scan. r = 37 CLOSED (CLAIMED); r = 31
       and 35 re-closed independently of the float test.**
       - Necessary condition: a solution with rem(s) != 0 and lead*s - SP >= D has dl(n) <= |R|/P <= T*(n) = SR/(lead*s - SP),
         since |R| >= dl(2P - dl) >= dl*P (dl <= D <= P) and |R| <= SR s^(h-1), P >= s^(h-1)(lead s - SP). T* is decreasing
@@ -203,7 +203,7 @@ k = 2 is solved exactly (factorisations of a^2 - 1). k = 3..6 use cf_search to h
         candidate. Negative control (SR/1e6) FAILs, with 4/7/12 missing at r = 15/19/21. The part split for r = 31
         (4 residue classes mod 4) gives candidate counts summing to the unsplit 376.
       - Results (out_k4t_r31_35_37.txt): r = 31, 35, 37: no solutions.
-      - **10:25, tighter bound (now the default; the first version is kept as --crude).** T**(n) = Ra(s)/Pb(s) with
+      - **~10:11, tighter bound (now the default; the first version is kept as --crude).** T**(n) = Ra(s)/Pb(s) with
         Ra = sum |R_i| s^i >= |R| and Pb = lead s^h - sum_{i<h} |P_i| s^i <= P. Ra/s^(h-1) is decreasing and Pb/s^(h-1)
         increasing, so "Pb >= D and Ra <= 2^k Pb" is monotone in n. Asymptotically T** ~ |R_{h-1}|/(lead s), against
         SR/(lead s) before (SR/|R_{h-1}| = 20, 35, 89, 157 at r = 31, 37, 47, 53).
@@ -216,7 +216,7 @@ k = 2 is solved exactly (factorisations of a^2 - 1). k = 3..6 use cf_search to h
         - c1-686-k4t-47-49 -> out_k4t_r47_49_1024parts.txt (1024 part lines per r);
         - c1-686-k4t-53a/b/c -> out_k4t_r53_p{0-1365,1366-2731,2732-4095}of4096.txt.
 
-        10:35: k4t.c now passes f(rho) down to the left child (same rho): 15-17% faster. The raw candidate lines and node
+        ~10:15: k4t.c now passes f(rho) down to the left child (same rho): 15-17% faster. The raw candidate lines and node
         counts are identical to the previous binary on 10 inputs (r = 15..35, 47 part 5/1024, 53 parts 0-3/4096). The outputs
         were regenerated with it (out_k4t_r41.txt is from the previous binary, per its sha header; job c1-686-k4t-41-43 re-runs r = 41).
         Tight calibration from single parts: r = 43 ~9e8 nodes, 47 ~7e9, 49 ~1.4e10, 53 ~6.7e10 (~1.5 h), 55 ~2.1e11 (~4.7 h,

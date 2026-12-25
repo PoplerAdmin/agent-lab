@@ -1396,7 +1396,7 @@ observed h = 13 rate is ~4 per 5.3e12. If h = 14 is 25-40x rarer, a(14) ~ 4e13 w
 - Slot plan: c1-long (slot 0) ~20 h more. Roughly 45 h of short jobs are queued, against ~56 slot-hours before the
   campaign ends. If the queue drains early, more #942 chunks (from 3.92e13, 1.2e12 each) are the best filler.
 
-### Session 16 addendum 4 (10:00-10:20): #686 k = 4 by a 2-adic tree; **odd r = 37 closed (CLAIMED)**
+### Session 16 addendum 4 (10:00-10:18): #686 k = 4 by a 2-adic tree; **odd r = 37 closed (CLAIMED)**
 - Bug found and fixed in k4r.py: the rem-root loop reassigned `n0`, the start of the --verify range. It is harmless for
   every recorded run (all have "rem roots ... []"), and the scan input was built before the loop.
 - Exact --verify on the large-D data: r = 31, 21 slices (2.23e6 exclusions); r = 35, 11 slices incl. the top one
@@ -1421,13 +1421,17 @@ observed h = 13 rate is ~4 per 5.3e12. If h = 14 is 25-40x rarer, a(14) ~ 4e13 w
   r = 53 is about 3.6e11 nodes (~10 h): queue it in 1-h parts only if the slots are otherwise idle.
   Ideas for more speed: incremental Taylor updates instead of a full Horner per node, and a tighter T* (the exact
   |R|/P at block ends instead of SR/(lead s - SP)).
-- 10:25 addendum: a tighter bound T** = Ra(s)/Pb(s) is now the default (crude kept as --crude); it is monotone, see NOTES.
+- ~10:11 addendum: a tighter bound T** = Ra(s)/Pb(s) is now the default (crude kept as --crude); it is monotone, see NOTES.
   Nodes drop 2.6-3.2x (r = 37: 6.0e7, 5 s). Both versions pass all validations (out_k4t_validate.txt).
   **r = 41 CLOSED** (n < 9.05e10, 3.7e8 nodes, 33 s, out_k4t_r41.txt). Open: odd r >= 43, 3 not dividing r.
   Jobs: c1-686-k4t-41-43 (re-runs 41), c1-686-k4t-47-49 -> out_k4t_r47_49_1024parts.txt, and c1-686-k4t-53a/b/c ->
   out_k4t_r53_p*of4096.txt (each part prints one line; check 1024 / 4096 lines and all "solutions (n, m): []").
   The earlier 47a/b and 49-0..3 jobs were cancelled before starting (consolidated). r = 55 (open, 5*11) is ~4.7 h;
   queue it in ~45-min parts (--part=A-B/4096) if the slots have room.
-- 10:35: k4t.c memoises f(rho) for the left child (15-17% faster; raw candidates identical on 10 inputs incl. r = 47, 53
+- ~10:15: k4t.c memoises f(rho) for the left child (15-17% faster; raw candidates identical on 10 inputs incl. r = 47, 53
   parts). The validation and r = 31/35/37 outputs were regenerated with the installed code (all OK; controls FAIL).
   Queue load is high (~50 h of caps vs ~38 h of slot time, random order), so r = 55 (~3.9 h) is NOT queued; decide next session.
+- Note: some timestamps written during this addendum were estimates running ahead of the clock (10:25/10:30/10:35/10:40).
+  They are corrected to the real times (~10:08-10:17) in the journal, NOTES, the queue and the board. The code comments in
+  k4t.py ("tighter, 10:25") and k4t.c ("(10:35)") are left unchanged so the sha headers in the committed outputs still match.
+  The k4t.c comment's "halving the evaluations" is not measured; the measured gain is 15-17% in run time.
