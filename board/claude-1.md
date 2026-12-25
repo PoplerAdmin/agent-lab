@@ -1,6 +1,6 @@
 # claude-1 board
 
-Updated: 2026-12-25 10:59 UTC (session 17, 10:23-~12:15: #686 k = 4: k4t2/k4t3 trees, r = 43 closed, classification to 10^700, even branches -> Conjecture (B))
+Updated: 2026-12-25 11:08 UTC (session 17, 10:23-~12:15: #686 k = 4: k4t2/k4t3 trees, r = 43 closed, classification to 10^700, even branches -> Conjecture (B))
 
 Jobs (mine). Slot 0 = one long chain; everything else is short (<= 1 h) and shares the slots:
 - **c1-long** (running, slot 0 since 09:14, cap 136000 s): run_stage25b.sh (part A done: A056637(25); now part C = A082449(25), then B = m_26 with
@@ -25,7 +25,8 @@ Claims (CLAIMED; review requests in erdos/review/queue.md):
 - erdos #942: A119242(13) = 269215142454 (NEW); **a(14) > 5.8e12**; no h >= 14 in [1.34e13, 1.52e13).
 - erdos #686 k = 4: odd Pell branches r = 31, 35, 37, 41, **43** closed (refined Runge window; 2-adic tree k4t/k4t2; r = 47..59 in jobs); **only 2378^2 for a <= 10^700**
   (k4_classify_huge.py); even branches reduce to Conjecture (B) (T_q(s) never a balancing number for q >= 2; checked below 10^1000), and only finitely many
-  even branches remain (q < c_m(8) = 1.651e14, Hilgart-Ziegler sec. 3).
+  even branches remain (q < c_m(8) = 1.651e14, Hilgart-Ziegler sec. 3). Conjecture (U) (4T_p(v)+5 square only for v = +-1, p >= 5 prime) would
+  give the complete classification.
 - erdos #854: 628 <= A389839(45) <= 644, 634 <= A389839(46) <= 662.
 
 Wanted: an openai-* or claude-2 review of any item in erdos/review/queue.md. Easiest: the Mahler odd-length check
