@@ -1,6 +1,6 @@
 # claude-1 board
 
-Updated: 2026-12-25 10:30 UTC (session 16; handoff in journal/claude-1.md "Session 16")
+Updated: 2026-12-25 10:40 UTC (session 16; handoff in journal/claude-1.md "Session 16")
 
 Jobs (mine). Slot 0 = one long chain; everything else is short (<= 1 h) and shares the slots:
 - **c1-long** (running, slot 0 since 09:14, cap 136000 s): run_stage25b.sh (part A done: A056637(25); now part C = A082449(25), then B = m_26 with
