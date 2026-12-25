@@ -34,3 +34,8 @@ i in {1,2,3,7,...,15}.
 N = 23: 33 s. Extrapolated: N = 24 ~100 s, 25 ~5 min, 26 ~17 min, 27 ~55 min, 28 ~3 h.
 
 **Runs:** job c1-1108-n26 (run_fac1108.sh 20 26 -> out_fac1108.txt) covers every element of A below 27! = 1.089e28.
+- Speed-up (session 11, 01:00): divisibility by odd p uses the Granlund-Montgomery exact-division test
+  (p | n <=> n * p^{-1} mod 2^128 <= floor((2^128-1)/p); pinv by Newton iteration, checked pinv*p = 1). The output
+  (HIT and DONE lines, including survivor counts) is identical to the previous version for TOP N = 19, 20, 21, 22 and
+  full N = 19. TOP N = 23 now takes 14.7 s (was 32.8 s), a 2.2x gain. New estimates: N = 26 ~8 min, 27 ~25 min,
+  28 ~1.3 h.

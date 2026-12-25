@@ -47,8 +47,16 @@ int main(int argc, char **argv) {
   for (u64 i = 2; i <= B; i++) { if (comp[i]) continue; P[np++] = i; for (u64 k = i * i; k <= B; k += i) comp[k] = 1; }
   // per prime: 2^64 mod p and 2^64 mod p^2 (p^2 < 2^64 since B < 2^32)
   if (B >= 4294967296ull) { fprintf(stderr, "B too large\n"); return 2; }
-  u64 *t64 = malloc(sizeof(u64) * np);
-  for (size_t i = 0; i < np; i++) t64[i] = (u64)(((u128)1 << 64) % P[i]);
+  // divisibility by odd p via the Granlund-Montgomery exact-division test (session 11 speed-up):
+  //   p | n  <=>  (n * pinv mod 2^128) <= floor((2^128 - 1) / p),  pinv = p^{-1} mod 2^128 (p odd).
+  // (n -> n*pinv is a bijection of Z/2^128; it maps the multiples q*p, 0 <= q <= floor((2^128-1)/p), to q.)
+  u128 *pinv = malloc(sizeof(u128) * np), *plim = malloc(sizeof(u128) * np);
+  for (size_t i = 0; i < np; i++) {
+    u128 p = P[i], x = p;                       // Newton: x = x*(2 - p*x) doubles the correct low bits; p*p = 1 mod 8
+    for (int k = 0; k < 7; k++) x *= 2 - p * x;
+    pinv[i] = x; plim[i] = ~(u128)0 / p;
+    if (P[i] > 2 && pinv[i] * p != 1) { fprintf(stderr, "pinv fail\n"); return 3; }
+  }
   printf("fac1108 N=%d B=%llu primes=%zu covers [1, (N+1)!) = [1, %.6Le)\n", N, (unsigned long long)B, np, top); fflush(stdout);
   u64 hits = 0, survivors = 0;
   int NB = TOP ? N - 1 : N;                 // free bits: factorials 1..NB
@@ -68,11 +76,11 @@ int main(int argc, char **argv) {
     int b = __builtin_ctzll(it); u64 mask = 1ull << b;
     if (gray & mask) { s -= f[b + 1]; } else { s += f[b + 1]; } gray ^= mask;
     }
-    u128 n = s, m = n; u64 hi = (u64)(n >> 64), lo = (u64)n; int ok = 1;
+    u128 n = s, m = n; u64 lo = (u64)n; int ok = 1;
     for (size_t i = 0; i < np; i++) {
       u64 p = P[i];
-      u64 r = hi ? ((hi % p) * t64[i] + (lo % p)) % p : lo % p;   // (p-1)^2 + (p-1) < 2^64
-      if (r) continue;
+      if (p == 2) { if (lo & 1) continue; }
+      else if (n * pinv[i] > plim[i]) continue;   // p does not divide n
       u64 p2 = p * p;
       if (m % p2 != 0) { ok = 0; break; }       // exponent exactly 1 (m still contains every factor p of n)
       while (m % p == 0) m /= p;
