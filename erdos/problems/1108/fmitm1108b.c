@@ -66,13 +66,14 @@ int main(int argc, char **argv) {
     double t0 = now(), lgT = lg2fac(N); // log2 of the smallest T (T >= N!); bounds below use T >= N!
     int K = 0, J = 0; u64 I0 = 0;
     if (N == N0 && argc > 6) { K = atoi(argv[4]); J = atoi(argv[5]); I0 = strtoull(argv[6], 0, 10); }
-    if (K == 0) { // planner: cost per level ~ 2^(N-J) (30 + 1.5 m + 0.1 * 2^(m/2) * m/2 + 3 * cand), times in us
+    if (K == 0) { // planner (measured 2026-12-25, fmitm1108b): per top part ~6 + 0.4 m + 0.012 (2^mA + 2^mB) us,
+      // per candidate ~1.2 us; candidates per top ~ 2^m (w + 2^(ceil(log2 E) + 1)). Affects speed only, not soundness.
       double best = 1e300;
       for (int k = 10; k < N; k++) for (int j = k + 1; j <= N && j - k <= 40; j++) {
         int m = j - k; double lw = log2_w(q, k, lgT), le = log2_E(q, j, lgT);
         if (lw > -3 || le > -3) continue; // keep w + E well below 1
-        double cand = ldexp(1.0, m) * (ldexp(1.0, (int)floor(lw)) * 2 + ldexp(1.0, (int)floor(le)) * 2 * 2 + (2.0 * (m + 2) * 2 + 4) / 18446744073709551616.0);
-        double per = 30 + 1.5 * m + 0.1 * (ldexp(1.0, (m + 1) / 2) * ((m + 1) / 2) + ldexp(1.0, m / 2)) + 3 * cand;
+        double cand = ldexp(1.0, m) * (exp2(lw) + exp2(ceil(le) + 1.0) + (2.0 * (m + 2) * 2 + 8) / 18446744073709551616.0);
+        double per = 6 + 0.4 * m + 0.012 * (ldexp(1.0, (m + 1) / 2) + ldexp(1.0, m / 2)) + 1.2 * cand;
         double c = ldexp(1.0, N - j) * per;
         if (c < best) { best = c; K = k; J = j; }
       }

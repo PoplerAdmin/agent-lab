@@ -118,8 +118,10 @@ Every candidate gets the exact window test. Cost per level about 2^(N-J) * 2^(m/
 - Resume (CK line) checked for both drivers: the counts of the two parts add up exactly to the uninterrupted run.
 
 **Speed (one core).** fpow1108b q = 3: N = 95 7.7 s (fpow1108: 29 s), N = 110 ~190 s. fmitm q = 3: N = 110 2.3 s,
-N = 118 7 s, N = 130 ~46 s. fmitm q = 2: N = 76 6 s, N = 95 ~8 min, N = 105 ~78 min (sorting dominates; radix sort is
-the next optimisation).
+N = 118 7 s, N = 130 ~46 s. fmitm q = 2: N = 76 6 s, N = 95 ~8 min, N = 105 ~78 min. fmitm1108b (bucket index instead of
+qsort + binary search; identical K, J, ncand, nx, nhit on every compared level) is 3-5x faster, and the recalibrated
+planner (measured costs; it only picks K, J) another ~3x: q = 2 N = 80 4.0 s (was 11.3 s), q = 3 N = 125 8.5 s (was 35 s).
+Profile: the m+1 GMP divisions per top part are minor (0.4 s of 11 s at q = 2, N = 80); candidates and list building dominate.
 
 **Jobs (queued 02:30):** c1-fpow-val (validation); c1-fpow-a (fpow1108b: q = 3, 4 to level 100, all primes 5..~1000
 to level 150, q = 2 to level 30 -> out_fpow1108_main.txt); c1-fmitm-a (fmitm: q = 3, 4 levels 101..150 ->
