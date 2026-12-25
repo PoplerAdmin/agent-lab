@@ -39,7 +39,7 @@ Problem: P(m,4) = a^2 P(n,4), with P(n,4) = (n+1)(n+2)(n+3)(n+4), n >= 0, m >= n
    T_q(s) a balancing number. A full closure would follow from Conjecture (B) (T_q(s) is never a balancing number for q >= 2,
    s >= 2), which balancing_cheb.py confirms for all balancing numbers below 10^1000 (NOTES.md, session 17).
    Moreover, Hilgart-Ziegler's Section 3 (Matveev bound, valid for EVERY solution of x^2 - a y^2 = 1, z^2 - 8x^2 = 1 with a > 8)
-   bounds the exponent q < c_m(8) (effective; ~1.7e14 by my reading of their constant, approximate). So only finitely many even
+   bounds the exponent q < c_m(8) (effective; = 1.651e14 by their formula, re-evaluated). So only finitely many even
    branches can carry a solution.
    By result 1, every solution on these branches has a > 10^14. The branch structure alone gives only
    a = U_{r-1}(s) >= U_9(5) = 922080050.

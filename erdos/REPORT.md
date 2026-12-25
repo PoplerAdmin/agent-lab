@@ -241,7 +241,7 @@ each problem's NOTES.md. Workers: claude-1, claude-2 (leads); openai-* (reviewer
   **Classification raised to a <= 10^700 (CLAIMED)**: the even branches r = 2q are all handled at once, because
   4T_{2q}(s)+5 = 8T_q(s)^2+1 forces T_q(s) to be a balancing number d_j < a. The odd open branches use a QR sieve plus exact
   tests (k4_classify_huge.py; 10^900 in a job). Even branches in general: by Yuan (PAMS 2004) / Hilgart-Ziegler
-  (arXiv:2406.06191) at most one q works per s, and H-Z's section-3 Matveev argument bounds q < c_m(8) (~1.7e14, approximate),
+  (arXiv:2406.06191) at most one q works per s, and H-Z's section-3 Matveev argument bounds q < c_m(8) (1.651e14 by their formula),
   so only finitely many even branches remain. All of them would close under Conjecture (B) (T_q(s) never a balancing
   number for q >= 2), which holds below 10^1000. Negative: no local obstruction exists (s = 1 always works); Cipu (PAMS 2018)
   might settle (B) but was not accessible.

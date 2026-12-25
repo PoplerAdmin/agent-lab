@@ -1490,3 +1490,5 @@ classification raised from 10^120 to 10^700, and a reduction of ALL even branche
     prints CLOSED only if one modulus's parts are all present and no line reports a solution. Tested on complete and incomplete part sets.
   - Job c1-686-bal3000 -> out_balancing_cheb_E3000.txt (Conjecture (B) up to 10^3000).
   - Literature still missing: Cipu, Proc. AMS 146 (2018) 983-992 (AMS returns 403; no preprint found).
+  - ~11:05: the H-Z constant is now exact. c_mat = Matveev C(3) C0 = 1.9248e10 (the '42' in the PDF text is a garbled '4^2'). It reproduces
+    their b = 24 value (3.344e14 vs 3.345e14) and gives **c_m(8) = 1.651e14**: every even-branch solution has q < 1.66e14.
