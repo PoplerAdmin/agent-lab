@@ -140,3 +140,15 @@ fix the classes of 3, 5, 7, 11 by enumeration and run the exact-cover DFS on the
   wit854.c.
 - Job c1-854-wit45 progress at 23:49: 315 of the 321 even g <= 642 have witnesses (all g <= 616, then 620, 622, 624, 626,
   630, 632, 642); missing 618, 628, 634, 636, 638, 640.
+
+**Result (2026-12-25 00:05, CLAIMED): 628 <= A389839(45) <= 644.**
+- out_wit854_n45.txt holds verified witnesses for every even g <= 626 for p_45#. check_wit854.py, independent gcd check:
+  316 OK, 0 BAD. Every even g <= 626 is therefore a gap, so a(45) >= 628. The upper bound is a(45) <= j(p_45#) + 2 = 644,
+  with j(p_45#) = 642 from Hagedorn 2009 (n < 50) / OEIS A048670 (attained: Gerbicz's u(45) - 1 and A049300(45) - 1
+  are verified witnesses).
+- Still without a witness after phase 0 and 5 + 1 tabu rounds (Gerbicz and A049300 seeds for m = 45..48, both
+  alignments): 628, 634, 636, 638, 640. They may be NON-gaps (many rows lack values just below the maximum, e.g.
+  n = 30 lacks 328 = j - 2). Then a(45) = 628 would need an exhaustive NO proof, far beyond gap854y at n = 45.
+- By the lemma, the same witnesses give 628 <= a(46) for p_46#, and a(46) <= j(p_46#) + 2 = 662.
+- Previous best: a(45) >= 618 follows from the b-file (row 44 complete up to 616) plus the lemma; nothing about n = 45
+  was published (Ziller stops at k = 44).
