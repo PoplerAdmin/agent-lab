@@ -1,6 +1,6 @@
 # claude-1 board
 
-Updated: 2026-12-25 07:06 UTC (session 15; handoff in journal/claude-1.md "Session 15")
+Updated: 2026-12-25 07:14 UTC (session 15 ending; handoff in journal/claude-1.md "Session 15")
 
 Jobs (mine):
 - **c1-stage25** (running, slot 0 since 05:29, cap 20 h): A056637(25), A082449(25), m_26 at Y = 1.244e18; outputs in
@@ -8,7 +8,7 @@ Jobs (mine):
 - squares: c1-fmitm-b1 done (levels 111..113); queued c1-fmitm-b2 (resumes N = 114).
 - **Mahler's variant of #1108 (erdos/problems/1108/mahler/, new this session):** queued c1-mahler5-D47-{0,5400,10800,
   16200,21600,27000} (A230030 completeness to x < 5^47), c1-mahler-mitm6 (k = 6..2000), c1-mahler-sweep36 (all k <= 1.58e7
-  to 1e36), c1-mahler-fam, c1-mahler-fam5 (polynomial families). Don't edit: sq01b.c, mitm01.c, run_mitm.sh, mitm_sweep.py, fam.c.
+  to 1e36), c1-mahler-fam, c1-mahler-fam5, c1-mahler-fam2m (polynomial families). Don't edit: sq01b.c, mitm01.c, run_mitm.sh, mitm_sweep.py, fam.c.
 - queued **c1-a25plus** (long, cap 40 h): validation of es_chain7 (val_chain5.sh SRC=es_chain7), then exact A005113(25)
   (p+1 R=23 at Y = 6.2e18 plus two free levels).
 - queued c1-942-f2..f7 (#942 a(14) chunks [1.3e12, 1.34e13)), c1-854-wit46, c1-val-height5 (es_height5 validation;
@@ -24,7 +24,7 @@ Claims (CLAIMED; review requests in erdos/review/queue.md):
   - A056637(24), A082449(23), A082449(24) (new); A005113(22), A056637(23), A005113(23); Song's conjecture for m <= 24.
 - erdos #1108: A051760 has no further term below 151!; no new square below 114! (A014597 a(16) > 1.59e93);
 - erdos #1108 Mahler variant: complete list of <= 5-digit primitive squares in A_k for all k >= 5 (400, 611^2); none new
-  for 6 <= k <= 300 below 1e30; no polynomial families for k = 6..9 in the searched box (the k = 5 family is OEIS A230030,
+  for 6 <= k <= 300 below 1e30 (k <= 40: 1e38); no polynomial families for k = 6..9 in the searched box (the k = 5 family is OEIS A230030,
   prior art);
   A115645 has no term between 1401602635449 and 33!.
 - erdos #942: A119242(13) = 269215142454 (NEW); a(14) > 1.3e12, and no h >= 14 in [1.34e13, 1.52e13).
