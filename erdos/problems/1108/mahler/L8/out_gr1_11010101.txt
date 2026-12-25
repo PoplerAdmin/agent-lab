@@ -6,17 +6,21 @@ base class B = [(0,1) - inf] = (X, 1): x - theta image not a square in L, so B i
 odd part of gcd of #J(F_l), l in [3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41]: 1 (J(Q)[2] = 0 since F is irreducible)
 sieve primes (ord B-bar <= 40000): [(3, 12), (5, 14), (7, 15), (11, 1956), (13, 608), (17, 3106), (19, 659), (23, 6502), (29, 10258), (31, 7535), (43, 17386), (79, 18867), (83, 6135), (89, 16489)]
 trying p = 3 (#J = 24, ord B = 12)
-    p = 3: 1K skipped (deg u != 2 (split-pair log implemented for two points only))
-    p = 3: 2K skipped (deg u != 2 (split-pair log implemented for two points only))
-    p = 3: 3K skipped (deg u != 2 (split-pair log implemented for two points only))
-    p = 3: 4K skipped (deg u != 2 (split-pair log implemented for two points only))
+    p = 3: 1K skipped (pair part: reductions [(2, 0), (2, 0)] not a non-Weierstrass pair Q, iota Q)
+    p = 3: 2K skipped (pair part: reductions [(2, 0), (2, 0)] not a non-Weierstrass pair Q, iota Q)
+    p = 3: 3K skipped (pair part: F(x0) mod p is not a non-square unit (x0 = 2))
+    p = 3: 4K skipped (pair part: reductions [(2, 0), (2, 0)] not a non-Weierstrass pair Q, iota Q)
     p = 3: Chabauty data not obtained
 trying p = 5 (#J = 84, ord B = 14)
-    p = 5: 1K skipped (deg u != 2 (split-pair log implemented for two points only))
-    p = 5: 2K skipped (deg u != 2 (split-pair log implemented for two points only))
-    p = 5: 3K skipped (deg u != 2 (split-pair log implemented for two points only))
-    p = 5: 4K skipped (deg u != 2 (split-pair log implemented for two points only))
-    p = 5: Chabauty data not obtained
+    p = 5: 1K (K = 14B): inf-disc point (v_t = 1) + conjugate pair over F_5^2 above x = 3 (v(z) = 1.0), precision 119.0, v_p(log) = [1, 1, 1]
+    p = 5: 2K (K = 14B): inf-disc point (v_t = 1) + conjugate pair over F_5^2 above x = 3 (v(z) = 1.0), precision 119.0, v_p(log) = [1, 1, 1]
+    p = 5: 3K (K = 14B): inf-disc point (v_t = 1) + conjugate pair over F_5^2 above x = 3 (v(z) = 1.0), precision 119.0, v_p(log) = [1, 1, 1]
+    p = 5: 4K (K = 14B): inf-disc point (v_t = 1) + conjugate pair over F_5^2 above x = 3 (v(z) = 1.0), precision 119.0, v_p(log) = [1, 1, 1]
+    p = 5: log K / p^1 mod p = [3, 4, 4] (annihilators: a with a . Lbar = 0); linearity v_p >= 119
+    omega-bar nonvanishing at all 3 known reductions: True
+      sieve step: + l = 43 (ord 17386), modulus 121702, 20 survivors, 1 bad classes
+      sieve step: + l = 3 (ord 12), modulus 730212, 40 survivors, 1 bad classes
+    sieve for p = 5: not conclusive
 trying p = 7 (#J = 240, ord B = 15)
     p = 7: 1K (K = 15B): ['1/3', '1/3', '1/3'], precision 63.0, v_p(log) = [2, 1, 2]
     p = 7: 2K (K = 15B): ['1/3', '1/3', '1/3'], precision 63.0, v_p(log) = [2, 1, 2]

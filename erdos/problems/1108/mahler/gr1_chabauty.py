@@ -243,6 +243,11 @@ def aff_series(p, x0):
     return _affser[key]
 
 
+def modp(c, p):
+    """residue mod p of a p-integral rational or p-adic number (truncate only p-adics: on a t_FRAC it is the integer part)"""
+    return int(pari.lift(pari.Mod(pari.truncate(c) if str(pari.type(c)) == "t_PADIC" else c, p)))
+
+
 def log_conj_pair(Dd, p):
     """D = [P1 + P2 - 2 inf] with u irreducible over Q_p, u = (X - x0)^2 mod p, F(x0) a non-square unit mod p:
     P1, P2 are conjugate over the unramified quadratic extension, P2-bar = iota P1-bar (a point over F_{p^2} above
@@ -251,7 +256,7 @@ def log_conj_pair(Dd, p):
     (S_0 = 0, S_1 = 1, S_m = -b S_(m-1) - c S_(m-2)): R_i(z1) - R_i(z2) = w sum_m c_im S_m. Arithmetic in
     Q_p[w]/(w^2 - Delta); the result must lie in Q_p (checked)."""
     u, v = Dd
-    ub = [int(pari.lift(pari.Mod(pari.polcoef(u, i, "X"), p))) for i in range(3)]
+    ub = [modp(pari.polcoef(u, i, "X"), p) for i in range(3)]
     x0 = None
     for xx in range(p):
         if all(int(pari.lift(pari.Mod(pari.polcoef(pari(f"(X-{xx})^2"), i, "X"), p))) == ub[i] for i in range(3)):
@@ -426,6 +431,43 @@ def sieve_for(p, keys, maxmod=3 * 10**6):
         print(f"      sieve step: + l = {best[2]} (ord {data[best[2]][1]}), modulus {mod}, {len(cand)} survivors, {nbad(cand)} bad classes")
 
 
+def log_mixed(Dd, p):
+    """deg u = 3 (genus 3): one point in the disc at inf plus two affine points. On a genus-3 hyperelliptic curve
+    L(3 inf) = <1, x>, so a kernel element of degree 3 reduces to inf + Q-bar + iota Q-bar. Factor u over Q_p (Newton
+    polygon): the root with v_p(x) < 0 contributes Phi(t), t = x^g/y; the quadratic factor u2 of the other two roots, with
+    v2 = v mod u2, is a pair handled by the split-pair / conjugate-pair logs."""
+    u, v = Dd
+    if int(pari.poldegree(u)) != 3:
+        return None, "deg u != 3"
+    fac = pari.factorpadic(u, p, PP)
+    lin_inf, rest = None, pari.Pol(pari(1) + pari(f"O({p}^{PP})"), "X")
+    for j in range(int(pari.matsize(fac)[0])):
+        fj = fac[0][j]
+        for _ in range(int(fac[1][j])):
+            if int(pari.poldegree(fj)) == 1:
+                x = -pari.polcoef(fj, 0) / pari.polcoef(fj, 1)
+                if x != 0 and int(pari.valuation(x, p)) < 0 and lin_inf is None:
+                    lin_inf = x
+                    continue
+            rest = rest * fj
+    if lin_inf is None or int(pari.poldegree(rest)) != 2:
+        return None, "not (one point at inf) + (two affine points)"
+    rest = rest / pari.pollead(rest)
+    y_inf = pari.subst(v, "X", lin_inf)
+    t = lin_inf ** G / y_inf
+    vt = int(pari.valuation(t, p))
+    assert vt >= 1
+    out_inf = [evalser(cPhi[i], t) for i in range(G)]
+    v2 = v % rest
+    res, info = log_affine_pair((rest, v2), p)
+    if res is None:
+        return None, "pair part: " + info
+    out = [out_inf[i] + res[0][i] for i in range(G)]
+    tail = min(m * vt - math.log(m, p) for m in range(MM + 1, 50 * MM))
+    prec = min(int(pari.padicprec(x, p)) for x in out)
+    return (out, min(tail, prec, res[1])), f"inf-disc point (v_t = {vt}) + {info}"
+
+
 def chabauty(p, cmax=4):
     np_ = data[p][1]
     K = JQ.mul(np_, B)
@@ -435,6 +477,8 @@ def chabauty(p, cmax=4):
         res, info = log_inf(Kc, p)
         if res is None:
             res, info = log_affine_pair(Kc, p)
+        if res is None and int(pari.poldegree(Kc[0])) == 3:
+            res, info = log_mixed(Kc, p)
         if res is not None:
             elems[c] = res
             print(f"    p = {p}: {c}K (K = {np_}B): {info}, precision {res[1]:.1f}, v_p(log) = {[int(pari.valuation(x, p)) for x in res[0]]}")

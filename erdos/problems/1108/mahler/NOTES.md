@@ -224,14 +224,20 @@ points of height <= 1000).
 - L8/l8_scan.py (out_l8_scan_p*.txt; 61 of 64 patterns, the last 3 in job c1-mahler-l8scan-rest -> out_l8_scan_job_p{3,7}of8.txt;
   the committed p3of8/p7of8 files are partial interactive runs): 28 reducible, 1 singular, and among the irreducible ones dim Sel^2
   = 1 for 7, = 2 for 12, = 3 for 13. So 19 genus-3 Jacobians have rank < 3 (Chabauty applicable).
-- gr1_chabauty.py (any genus, rank 1; generalises L6/g2r1_chabauty.py; regression: same verdict for x^5+x^3+1) decides 5 of the 7
-  rank-1 patterns (outputs L8/out_gr1_<pattern>.txt, 9-17 s each). In each case C(Q) = inf + the points of height <= 1000:
+- gr1_chabauty.py (any genus, rank 1; generalises L6/g2r1_chabauty.py; regression: same verdict for x^5+x^3+1) decides **all 7
+  rank-1 patterns** (outputs L8/out_gr1_<pattern>.txt, 9-55 s each). In each case C(Q) = inf + the points of height <= 1000:
   - 11000001 (x^7+x^6+1): {inf, (-1,+-1), (0,+-1)} (p = 3, sieve l = 3, 31);
-  - 10111001, 10101101, 11010101, 10100111: {inf, (0,+-1)} (p = 7, 5, 7, 3).
-  So **no base k >= 5 has an 8-digit primitive square with these 5 patterns**.
-- Not decided: 11100011 and 10001111 (rank-1 too). Their kernel elements are degree-3 divisors with points in different discs, and
-  only all-at-inf, split-pair and conjugate-pair logs are implemented. Next: logs of mixed divisors (sum over points with a
-  p-adic base point per affine disc), and the rank-2 genus-3 patterns via the C7-style two-element annihilator.
+  - 10111001, 10101101, 11010101, 10100111, 11100011, 10001111: {inf, (0,+-1)} (p = 7, 5, 7, 3, 5, 5).
+  So **no base k >= 5 has an 8-digit primitive square with any of these 7 patterns**.
+- For 11100011 and 10001111 the kernel elements have degree 3. On a genus-3 hyperelliptic curve L(3 inf) = <1, x>, so they reduce
+  to inf + Q-bar + iota Q-bar. log_mixed factors u over Q_p and adds Phi(t) for the inf-disc root to the pair tiny integral. This
+  is a real cross-check of the two log formulas: the split between the two parts differs between cK's (v_z = (1,1), (3,1), (1,2)),
+  yet log(cK) = c log K holds to v_5 >= 118.
+- Bug found and fixed during the session: in log_conj_pair, pari.truncate was applied to RATIONAL coefficients (it takes the integer
+  part, not the p-adic residue). A wrong x0 cannot give a silent wrong log (the exact checks v(b), v(c) >= 1 and the branch checks
+  would fail), but it crashed the genus-2 regression. All L8 outputs were regenerated with the fixed script.
+- Still open at L = 8: the 12 patterns with dim Sel^2 = 2 (rank-2 sieve plus a 1-dim annihilator space, as for C7), the 13 with dim 3,
+  and the 28 reducible ones (elliptic/genus-2 reductions as for L = 6).
 
 ## Aside (not actionable: no posting)
 The OEIS A230030 %e line says 972799^2 = 111001100000110101111001100000110101 (base 5), but the correct expansion is

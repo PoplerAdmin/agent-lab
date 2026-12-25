@@ -6,17 +6,11 @@ base class B = [(0,1) - inf] = (X, 1): x - theta image not a square in L, so B i
 odd part of gcd of #J(F_l), l in [3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41]: 1 (J(Q)[2] = 0 since F is irreducible)
 sieve primes (ord B-bar <= 40000): [(3, 35), (5, 69), (7, 26), (11, 1023), (13, 2292), (17, 3015), (19, 8123), (23, 1752), (29, 11324), (31, 4056), (37, 8334), (41, 18682), (43, 17302), (47, 25346), (53, 7812)]
 trying p = 3 (#J = 35, ord B = 35)
-    p = 3: 1K skipped (deg u != 2 (split-pair log implemented for two points only))
-    p = 3: 2K skipped (deg u != 2 (split-pair log implemented for two points only))
-    p = 3: 3K skipped (deg u != 2 (split-pair log implemented for two points only))
-    p = 3: 4K skipped (deg u != 2 (split-pair log implemented for two points only))
-    p = 3: Chabauty data not obtained
-trying p = 5 (#J = 138, ord B = 69)
-    p = 5: 1K (K = 69B): ['1/3', '1/3', '1/3'], precision 62.4, v_p(log) = [2, 1, 1]
-    p = 5: 2K (K = 69B): ['1/3', '1/3', '1/3'], precision 62.4, v_p(log) = [2, 1, 1]
-    p = 5: 3K (K = 69B): ['1/3', '1/3', '1/3'], precision 62.4, v_p(log) = [2, 1, 1]
-    p = 5: 4K (K = 69B): ['1/3', '1/3', '1/3'], precision 62.4, v_p(log) = [2, 1, 1]
-    p = 5: log K / p^1 mod p = [0, 2, 3] (annihilators: a with a . Lbar = 0); linearity v_p >= 67
+    p = 3: 1K (K = 35B): inf-disc point (v_t = 1) + conjugate pair over F_3^2 above x = 1 (v(z) = 1.0), precision 119.0, v_p(log) = [1, 1, 3]
+    p = 3: 2K (K = 35B): inf-disc point (v_t = 1) + conjugate pair over F_3^2 above x = 1 (v(z) = 1.0), precision 119.0, v_p(log) = [1, 1, 3]
+    p = 3: 3K (K = 35B): inf-disc point (v_t = 2) + conjugate pair over F_3^2 above x = 1 (v(z) = 1.0), precision 118.0, v_p(log) = [2, 2, 4]
+    p = 3: 4K (K = 35B): inf-disc point (v_t = 1) + conjugate pair over F_3^2 above x = 1 (v(z) = 1.0), precision 119.0, v_p(log) = [1, 1, 3]
+    p = 3: log K / p^1 mod p = [2, 2, 0] (annihilators: a with a . Lbar = 0); linearity v_p >= 118
     omega-bar nonvanishing at all 3 known reductions: True
-    sieve: modulus 69, primes [5], 3 survivors; odd saturation needed at [3, 23]: [(3, 5), (23, 5)]
+    sieve: modulus 35, primes [3], 3 survivors; odd saturation needed at [5, 7]: [(5, 3), (7, 3)]
 => C(Q) = {inf} + [('0', '1'), ('0', '-1')] (conditional on rank J(Q) <= 1)
