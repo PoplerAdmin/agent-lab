@@ -1,0 +1,36 @@
+PARI stack size set to 2000000000 bytes, maximum size set to 2000011264
+F = X^5 + 200*X^4 - 1600*X^3 + 4480*X^2 - 5120*X + 2048; disc = [2, 44; 3, 4; 5, 5]; identities z^2 = t(8tg^2+1) <-> y^2 = F(u) and 4T_10+5 = 8T_5^2+1 OK
+E = [u^2 - 12u + 16, 120u - 192] (points over Q(sqrt 5)); D + 2E = 0 exactly
+x-theta images: D -> 1 - theta, square in L: True; E -> U(theta) = theta^2 - 12 theta + 16, square in L: False
+=> E is not in 2J(Q) (x - theta is injective on J(Q)/2J(Q), odd degree), so with (R): rank J(Q) = 1 exactly,
+   and E = m G with m odd
+#J(F_7) = 60, #J(F_11) = 131, gcd = 1
+=> J(Q)_tors = 0, so J(Q) = Z G with E = m G (m odd); known points: [inf - inf] = 0, [(1,3) - inf] = D = -2E, [(1,-3) - inf] = 2E
+sieve data for 26 primes 7 <= l < 110 (orders of E-bar and allowed multiples)
+  l = 7: #J = 60 = [2, 2; 3, 1; 5, 1], ord E = 30, allowed k mod 30: 6 [0, 2, 12, 15, 18, 28]
+  l = 11: #J = 131 = Mat([131, 1]), ord E = 131, allowed k mod 131: 11 [0, 2, 11, 12, 17, 50, 81, 114, 119, 120, 129]
+  l = 13: #J = 150 = [2, 1; 3, 1; 5, 2], ord E = 150, allowed k mod 150: 14
+  l = 17: #J = 310 = [2, 1; 5, 1; 31, 1], ord E = 310, allowed k mod 310: 18
+  l = 19: #J = 380 = [2, 2; 5, 1; 19, 1], ord E = 190, allowed k mod 190: 9 [0, 2, 23, 35, 80, 110, 155, 167, 188]
+  l = 23: #J = 510 = [2, 1; 3, 1; 5, 1; 17, 1], ord E = 510, allowed k mod 510: 24
+  l = 29: #J = 620 = [2, 2; 5, 1; 31, 1], ord E = 310, allowed k mod 310: 13
+  l = 31: #J = 725 = [5, 2; 29, 1], ord E = 145, allowed k mod 145: 9 [0, 2, 22, 52, 53, 92, 93, 123, 143]
+  l = 37: #J = 1340 = [2, 2; 5, 1; 67, 1], ord E = 670, allowed k mod 670: 24
+  l = 41: #J = 2255 = [5, 1; 11, 1; 41, 1], ord E = 2255, allowed k mod 2255: 53
+  l = 43: #J = 1810 = [2, 1; 5, 1; 181, 1], ord E = 1810, allowed k mod 1810: 44
+  l = 47: #J = 2260 = [2, 2; 5, 1; 113, 1], ord E = 2260, allowed k mod 2260: 48
+Phi_0 = -160*t^5 - 2/3*t^3 + ..., Phi_1 = -400/3*t^3 - 2*t + ...
+trying Chabauty prime p = 7 (#J(F_p) = 60, ord E-bar = 30)
+    p = 7: 1K (K = 30E): conjugate pair over F_7^2 above x = 4 (v(z) = 1.0), precision 119.0, v_p(log) = [1, 1]
+    p = 7: 2K (K = 30E): conjugate pair over F_7^2 above x = 4 (v(z) = 1.0), precision 119.0, v_p(log) = [1, 1]
+    p = 7: 3K (K = 30E): conjugate pair over F_7^2 above x = 4 (v(z) = 1.0), precision 119.0, v_p(log) = [1, 1]
+    p = 7: 4K (K = 30E): conjugate pair over F_7^2 above x = 4 (v(z) = 1.0), precision 119.0, v_p(log) = [1, 1]
+    p = 7: omega-bar = (6 + 2 u) du/y; linearity v_p >= 119 over 3 further multiples; nonvanishing at inf: True, at (1, +-3): True
+      sieve step: + l = 23 (ord 510), modulus 510, 6 survivors, 1 bad classes mod n_p
+      sieve step: + l = 89 (ord 2020), modulus 103020, 19 survivors, 0 bad classes mod n_p
+    sieve: modulus 103020 = [2, 2; 3, 1; 5, 1; 17, 1; 101, 1], primes [7, 23, 89]; 19 survivors, all = 0, +-2 mod n_p = 30
+    odd saturation needed at [3, 5, 17, 101]; witnesses q -> l: [(3, 7), (5, 7), (17, 23), (101, 71)]
+hyperellratpoints(F, 3000): [[1, 3], [1, -3]]
+=> every rational point reduces mod 7 to inf or (1, +-3), and each of these discs holds exactly one rational point:
+=> C_b(Q) = {inf, (1, 3), (1, -3)} (conditional on rank J(C_b)(Q) <= 1, cp_descent.py)
+=> 8T_5(s)^2 + 1 is a rational square only for s in {0, 1, -1}; every k = 4 branch r divisible by 10 is empty

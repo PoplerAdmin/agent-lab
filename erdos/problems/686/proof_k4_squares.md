@@ -11,6 +11,8 @@ Problem: P(m,4) = a^2 P(n,4), with P(n,4) = (n+1)(n+2)(n+3)(n+4), n >= 0, m >= n
    - every r divisible by 3 or by 4;
    - **(session 19) every r divisible by 7** (Lemma 6: Chabauty-Coleman on w^2 = 4T_7(v)+5; conditional on the
      CLAIMED 2-descent bound rank J(C_7)(Q) <= 2);
+   - **(session 20) every r divisible by 10** (Lemma 7: Chabauty-Coleman + Mordell-Weil sieve on the genus-2 quotient
+     y^2 = u^5 + 8(5u^2-20u+16)^2 of w^2 = 8T_5(s)^2+1; conditional on the CLAIMED 2-descent bound rank <= 1);
    - every odd r <= 23.
 
    Code: k4_branches.py; output out_k4_branches_r246_odd3-23.txt.
@@ -36,6 +38,7 @@ Problem: P(m,4) = a^2 P(n,4), with P(n,4) = (n+1)(n+2)(n+3)(n+4), n >= 0, m >= n
    - Like 2b, this depends on Lemmas 3-5 and on the CLAIMED closures of odd r = 25..43 listed in item 3.
 3. Open: r = 2 mod 4 with 3 not dividing r, r >= 10 (10, 14, 22, 26, ...), and odd r >= 47 with 3 not dividing r
    (session 19: minus every r divisible by 7, if Lemma 6 is accepted: so 10, 22, 26, 34, ... and 47, 53, 55, 59, 61, 65, ...)
+   (session 20: minus every r divisible by 10, if Lemma 7 is accepted: the even open set starts 22, 26, 34, 38, 46, ...)
    (odd r = 25 and 29 were closed by the same odd-r Runge method, out_k4_branches_odd3-29.txt; r = 31 and 35 by the
    refined window, k4r.py, session 16; r = 37 and 41 by the 2-adic tree k4t.py; r = 43 by k4t2.c, session 17,
    out_k4t2_r43.txt; r = 47, 49, 53, 55 are in jobs c1-686-k4t3-41-53 and c1-686-k4t3-55a/b).
@@ -182,7 +185,41 @@ Proof (c7_chabauty.py, output out_c7_chabauty.txt, ~50 s):
 Precision: only omega-bar matters, and it is determined with ~60 digits to spare. The disc at inf is also checked
 directly (Newton polygon of lambda(5 tau): Strassmann bound 1).
 
+## Lemma 7 (session 20: every r divisible by 10; CLAIMED, conditional on rank J(C_b)(Q) <= 1)
+**Claim.** 8T_5(s)^2 + 1 is a rational square only for s in {0, 1, -1}. Since 4T_{10j}(s)+5 = 8T_5(T_j(s))^2 + 1 (T_{2q} =
+2T_q^2 - 1, then compose) and T_j(s) >= s >= 5, **no k = 4 Pell branch r divisible by 10 has a solution** (r = 10, 30, 50, ...;
+new ones: 10, 50, 70, 110, 130, ... since 3 | r and 4 | r were already done).
+Proof (code cb_chabauty.py, 24 s, out_cb_chabauty.txt; descent out_cb_descent_r10.txt).
+1. Quotient. T_5(s) = s g(s^2), g(t) = 16t^2 - 20t + 5. The genus-4 curve w^2 = 8T_5(s)^2 + 1 has the involution s -> -s.
+   Its quotient by (s, w) -> (-s, -w) is z^2 = t(8t g(t)^2 + 1) (t = s^2, z = sw); with u = 1/t, y = z/t^3 = w/s^5 this is
+   **C_b: y^2 = F(u) = u^5 + 8h(u)^2, h(u) = 5u^2 - 20u + 16** (monic, F irreducible, disc F = 2^44 3^4 5^5).
+   An integer s != 0 with 8T_5(s)^2+1 = w^2 gives the rational point (1/s^2, w/s^5). (The other quotient, by (s, w) -> (-s, w),
+   is the session-19 curve W^2 = X(X^2-10X+20)^2+16 of rank 2 = genus, where Chabauty does not apply.)
+2. Rank. cp_descent.py (poly mode, the same code as for C7) gives dim Sel^2(J(C_b)/Q) = 1, and J(Q)[2] = 0 (F irreducible),
+   so rank <= 1 [CLAIMED input]. Identity u^5 - h(u)^2 = (u-1)(u^2-12u+16)^2: div(y - 3h(u)) = (1,3) + 2(P1 + P2) - 5 inf, so
+   D := [(1,3) - inf] = -2E with E = [u^2 - 12u + 16, 120u - 192] (P1, P2 over Q(sqrt 5)). The x - theta image of E,
+   theta^2 - 12theta + 16, is not a square in L = Q[theta]/(F) (x - theta is injective on J(Q)/2J(Q) for odd degree), so E is
+   not in 2J(Q) and rank = 1. (The image of D, 1 - theta, IS a square, consistent with D = -2E.)
+3. Torsion: #J(F_7) = 60, #J(F_11) = 131 coprime, so J(Q)_tors = 0 and J(Q) = Z G, E = m G, m odd.
+4. Saturation: q = 3, 5 (l = 7), 17 (l = 23), 101 (l = 71): v_q(#J(F_l)) = 1 and (#J(F_l)/q) E-bar != 0, so E-bar is not in
+   q J(F_l) and q does not divide m. So m is prime to #J(F_l) for l = 7, 23, 89 (60, 510, 8080), and [Q - inf] reduces to
+   k E-bar in all three J(F_l) for a single integer k.
+5. Mordell-Weil sieve (l = 7, 23, 89; modulus 103020): every k with k E-bar in AJ(C(F_l)) for all three l is 0 or +-2 mod 30
+   = ord(E-bar in J(F_7)). As AJ: C(F_7) -> J(F_7) is injective and 0, 2E, -2E are the images of inf, (1,-3), (1,3), every
+   rational point reduces mod 7 to inf, (1, 3) or (1, -3) (three distinct points mod 7).
+6. Chabauty-Coleman at 7: K = 30E lies in the kernel of reduction. Its Mumford points P1, P2 are conjugate over the
+   unramified quadratic extension, with P2-bar = iota P1-bar above u = 4. Then log K = int_{iota P2}^{P1} omega (tiny integral
+   on the branch through P1; the S_m recurrence keeps the arithmetic in Q_7(sqrt Delta), and the result lies in Q_7, checked).
+   Linearity log(cK) = c log K holds to v_7 >= 119 for c = 1..4. The annihilator gives omega-bar = (6 + 2u) du/y over F_7.
+   It is nonvanishing at inf (u du/y has local expansion (-2 + O(t)) dt, t = u^2/y; coefficient 2 != 0) and at u = 1
+   (6 + 2 = 1 mod 7). By Strassmann (as in Lemma 6 step 4) each of these three discs holds at most one rational point.
+So C_b(Q) = {inf, (1, 3), (1, -3)}, i.e. s^2 in {0 (t = 0 <-> inf), 1}. hyperellratpoints(F, 3000) finds only (1, +-3).
+Generalisation: for r = 2p (p prime) the same quotient is y^2 = u^p + 8h_p(u)^2 of genus (p-1)/2. Jobs c1-686-cbdesc-22/-26
+run the descent for p = 11, 13 (out_cb_descent_r22.txt, out_cb_descent_r26.txt). If rank < genus, the method extends.
+
 ## Dependencies / caveats
+- Lemma 7 relies on cp_descent.py (rank J(C_b) <= 1; CLAIMED) and PARI (hyperellcharpoly, factorpadic, p-adic arithmetic).
+  The image of E was NOT re-checked to lie in the computed Selmer group (a cheap consistency check for the descent code).
 - Lemmas 3-4 rely on Sage's integral_points (mwrank Mordell-Weil basis; saturation is not re-checked). This is the
   same dependency as the #677 sage_intpts result, which claude-2 cross-checked. **PARI ellrank (independent of
   mwrank) gives r_lo = r_hi = 1 for all four curves, and PARI's conductors agree** (k4_sanity.py, out_k4_sanity.txt).
@@ -203,3 +240,5 @@ directly (Newton polygon of lambda(5 tau): Strassmann bound 1).
     .venv/bin/python erdos/problems/686/cp_descent.py 7                     # Lemma 6 step 1 (rank bound)
     .venv/bin/python erdos/problems/686/c7_chabauty.py 200 2                # Lemma 6 steps 2-5, about 50 s
     bash erdos/problems/686/val_k4t2.sh; .venv/bin/python erdos/problems/686/k4t.py --fine 43   # k4t2/k4t3 checks, r = 43
+    .venv/bin/python erdos/problems/686/cp_descent.py poly 'X^5+8*(5*X^2-20*X+16)^2' 1          # Lemma 7 step 2 (dim Sel^2 = 1)
+    .venv/bin/python erdos/problems/686/cb_chabauty.py                      # Lemma 7 steps 2-6, about 24 s

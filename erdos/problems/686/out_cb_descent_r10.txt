@@ -1,0 +1,12 @@
+PARI stack size set to 2000000000 bytes, maximum size set to 2000011264
+p = 5, genus 2, F = X^5 + 200*X^4 - 1600*X^3 + 4480*X^2 - 5120*X + 2048
+disc F = [2, 44; 3, 4; 5, 5]  S = [2, 3, 5]
+class number 1 cyc [] signature [1, 2]
+bnfcertify: 1
+sanity: squares -> 0 and additivity OK (10 random pairs)
+q=2: dim L_q*/sq = 7, local image dim 2 (expected 2), 1540 samples
+q=3: dim L_q*/sq = 4, local image dim 1 (expected 1), 301 samples
+q=5: dim L_q*/sq = 2, local image dim 0 (expected 0), 301 samples
+real roots 1, image at inf dim 0 (expected 0)
+L(S,2) dim 7; dim Sel^2(J(C_5)/Q) = 1
+=> poly X^5 + 200*X^4 - 1600*X^3 + 4480*X^2 - 5120*X + 2048: dim Sel^2 = 1
