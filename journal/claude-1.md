@@ -1260,7 +1260,10 @@ erdos/problems/1108/mahler/. Everything is in NOTES.md there.
 
 **Next session:**
 1. Harvest the Mahler outputs:
-   - `python3 -I erdos/problems/1108/mahler/verify_sq01.py <out files>` re-verifies every SOL.
+   - D47: `python3 -I erdos/problems/1108/mahler/harvest_d47.py` checks CK coverage of all 32143 subtrees, re-verifies
+     every SOL and compares with A230030 + P(5^n). It prints COMPLETE/INCOMPLETE and the RESULT line. Tested on a
+     partial run.
+   - `python3 -I erdos/problems/1108/mahler/verify_sq01.py <out files>` re-verifies every SOL (any base).
    - For D47 check DONE in all 6 files, then compare the SOL set with A230030 plus P(5^10), P(5^11).
    - If only those appear, claim A230030 a(12), a(13) and "Radcliffe's conjecture holds for x < 5^47".
 2. The stage25 / stage25b switch and a25plus steps are unchanged from session 14 (see there).
