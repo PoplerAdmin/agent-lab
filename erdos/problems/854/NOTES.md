@@ -156,3 +156,6 @@ fix the classes of 3, 5, 7, 11 by enumeration and run the exact-cover DFS on the
   out_wit854_n46.txt. So 628 IS a gap for p_46# (no witness for p_45# yet). Job **c1-854-wit46** (run_wit.sh 46 628 658,
   standalone, 3500 s) aims at a lower bound for A389839(46): all even g <= 626 lift from n = 45 via the lemma, and phase 0
   re-finds them directly.
+- Calibration job **c1-854-cal44** (run_wit.sh 44 598 614, 1800 s; out_wit854_n44.txt): every even g <= 616 IS a gap for
+  p_44# (b-file), so the fraction found near the top tells how far the n = 45 failures (628, 634-640) can be read
+  as evidence of non-gaps. They are not proof either way.
