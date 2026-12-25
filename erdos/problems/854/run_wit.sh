@@ -11,7 +11,7 @@
 set -u
 n=$1; GLO=$2; GHI=$3; ITERS=${4:-2000000}
 D=erdos/problems/854; SC=/root/.hermes/cache/scratch/agent-lab/claude-1; mkdir -p $SC
-gcc -O3 -march=native -o $SC/wit854 $D/wit854.c || exit 1
+gcc -O3 -march=native -o $SC/wit854.$$ $D/wit854.c || exit 1
 OUT=$D/out_wit854_n$n.txt
 row=$(awk -v n=$n '$1==n{print $2, $3}' erdos/ext/oeis_a048670/a048670.txt)
 [ -n "$row" ] || { echo "no Gerbicz row for n=$n (fetch erdos/ext/oeis_a048670/a048670.txt, see NOTES)"; exit 1; }
@@ -20,7 +20,7 @@ echo "# $(date -Is) wit854.c sha256 $(sha256sum $D/wit854.c | cut -c1-16) n=$n g
 grep -q "^GAP $n $J YES" $OUT || echo "GAP $n $J YES $X source Gerbicz u(n)-1 (OEIS A048670 a048670.txt)" >> $OUT
 # phase 0: direct witnesses for every even g < GLO as well (randomised greedy; fast below ~0.9 j), so that the claim
 # "all even g <= j(p_n#) are gaps" rests on this file alone and not on the A331118 b-file for row n-1.
-for ((g=2; g<GLO; g+=2)); do grep -q "^GAP $n $g YES" $OUT || $SC/wit854 $n $g $g 3000 $g 1 | grep YES >> $OUT; done
+for ((g=2; g<GLO; g+=2)); do grep -q "^GAP $n $g YES" $OUT || $SC/wit854.$$ $n $g $g 3000 $g 1 | grep YES >> $OUT; done
 echo "# $(date -Is) phase 0 done: $(grep -c "^GAP $n .* YES" $OUT) witnesses so far" >> $OUT
 # seed list: extremal witnesses u(m)-1 for m = n..n+3 from Gerbicz's table and A049300(m)-1 (smallest u; b-file in
 # erdos/ext/oeis_a049300/b049300.txt if present), each restricted to the first n primes
@@ -41,7 +41,7 @@ for ((r=1; ; r++)); do
     for si in "${!SEEDJ[@]}"; do
       Jm=${SEEDJ[$si]}; Xm=${SEEDX_[$si]}
       for off in 0 $(( (Jm - g) / 2 )); do
-        SEEDOFF=$off SEEDX=$Xm $SC/wit854 $n $g $g 1 $((r * 100003 + g * 7 + off + 1000 * si)) 1 $ITERS $((3 + (r % 3) * 3)) | grep "YES" >> $OUT
+        SEEDOFF=$off SEEDX=$Xm $SC/wit854.$$ $n $g $g 1 $((r * 100003 + g * 7 + off + 1000 * si)) 1 $ITERS $((3 + (r % 3) * 3)) | grep "YES" >> $OUT
         grep -q "^GAP $n $g YES" $OUT && break 2
       done
     done
@@ -50,3 +50,4 @@ for ((r=1; ; r++)); do
   [ $left = 0 ] && break
 done
 echo "# $(date -Is) ALL g in [$GLO,$GHI] have witnesses" >> $OUT
+rm -f $SC/wit854.$$   # per-process binary (two jobs may run at once in the two slots)

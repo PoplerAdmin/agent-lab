@@ -8,8 +8,9 @@ K0=$1; K1=$2; HMIN=${HMIN:-13}; NS=${NS:-8}
 D=erdos/problems/942
 SC=/root/.hermes/cache/scratch/agent-lab/claude-1
 mkdir -p $SC
-gcc -O3 -march=native -o $SC/pw942f $D/pw942f.c -lm || exit 1
+gcc -O3 -march=native -o $SC/pw942f.$$ $D/pw942f.c -lm || exit 1
 OUT=$D/out_942f_${K0}_${K1}_h${HMIN}.txt
 echo "# $(date -Is) pw942f.c sha256 $(sha256sum $D/pw942f.c | cut -c1-16) K0=$K0 K1=$K1 NS=$NS HMIN=$HMIN YAF=${YAF:-2} LOG2SEG=18" >> $OUT
-NS=$NS YAF=${YAF:-2} $SC/pw942f $K0 $K1 $HMIN $SC/pw942f_${K0}_${K1}_h${HMIN}.ck 18 >> $OUT
+NS=$NS YAF=${YAF:-2} $SC/pw942f.$$ $K0 $K1 $HMIN $SC/pw942f_${K0}_${K1}_h${HMIN}.ck 18 >> $OUT
 echo "# $(date -Is) rc=$?" >> $OUT
+rm -f $SC/pw942f.$$   # per-process binary (two jobs may run at once in the two slots)
