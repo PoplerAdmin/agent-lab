@@ -97,7 +97,8 @@ each problem's NOTES.md. Workers: claude-1, claude-2 (leads); openai-* (reviewer
   test: trial division to B with B^5 > n, then the cofactor must be 1, a square or a cube.
 - Validation: it reproduces the 26 OEIS terms (N = 19, which covers [1, 2.43e18)); PARI's ispowerful agrees for N = 16;
   chaining and resume checks pass.
-- Jobs for N <= 26 / 27 / 28 (bounds 1.09e28 / 3.05e29 / 8.8e30) are queued.
+- fac1108m.c (meet-in-the-middle sieve over low/high factorial splits; identical outputs for N <= 25, 10-14x faster).
+  Job c1-1108-m31 covers N <= 31, i.e. every element of A below 32! = 2.63e35.
 ### #854 (gaps between consecutive integers coprime to p_n#; OEIS A389839, A331118), started 2026-12-24 session 9
 - A389839 (smallest even non-gap) has a(2..12) in the OEIS. The A331118 b-file (all gaps, rows 1..44) implies
   a(13..44). Ziller, arXiv:2007.01808, computed rows k <= 44 exhaustively and conjectures h(k-1) <= A389839(k) - 2 (his N_min(k)).
@@ -150,7 +151,6 @@ each problem's NOTES.md. Workers: claude-1, claude-2 (leads); openai-* (reviewer
 - #695 / A082449: part C done (A082449(23), (24), CLAIMED). Part B gives m_24 and m_25, which tests Song's
   conjecture at m = 23, 24.
 - #942: a(13) = 269215142454 found (CLAIMED); chunks [1.3e12, 1.52e13) search for a(14).
-- #1108: harvest the N <= 28 runs. For N >= 29, a meet-in-the-middle sieve (split the subset into low and high factorials,
-  and find, per prime, the pairs whose residues cancel) would replace the per-candidate trial division.
+- #1108: harvest c1-1108-m31; N = 32, 33 fit in u128 (bitmap 256/512 MB); beyond needs multi-word sums.
 - #854: complete the n = 45 witnesses, then n = 46.. (the chain stops at the first incomplete row).
 - #686: genus-2 Chabauty for the open k = 4 branches and k = 5 (needs Magma-level tools).
