@@ -1,0 +1,4 @@
+done k=3 d<=3 |a_i|<=40: 0 families with a_0=-1
+done k=4 d<=3 |a_i|<=40: 0 families with a_0=-1
+done k=5 d<=3 |a_i|<=40: 0 families with a_0=-1
+done k=6 d<=3 |a_i|<=40: 0 families with a_0=-1

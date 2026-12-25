@@ -79,6 +79,12 @@ convention (0 in S) and also drops the trivial 1+k (max S > 2).
      out_fam2_sporadic_a0.txt): none for k = 7, a_0 = 20 (d <= 6, w = 8); k = 12, a_0 = 521 (d <= 6, w = 7);
      k = 72, a_0 = 611 (d <= 5, w = 5); k = 8, a_0 = 11677 (d <= 4, w = 11). By reversal, a_0 = 1 with a sporadic
      top coefficient a_d is already covered by fam.c, whose top choices are all squares in A_k below k^w.
+   - **Sign case a_0 = -1** (with a_d > 0 WLOG, since only x^2 matters, a_0 = -1 is a separate case that fam.c does
+     not cover): fam2 with A0 = -1 finds no family for k = 3, 4 (d <= 4, w = 5), k = 5 (d <= 5, w = 6), k = 6..9
+     (d <= 5, w = 5) or k = 6..8 (d <= 5, w = 6) (out_fam2_a0_minus1.txt). An independent brute force
+     (brute_fam_neg.py: all |a_i| <= 40, d <= 3, k = 3..6) also finds none (out_brute_fam_neg.txt). Both are zero,
+     so this is consistency, not a strong test of that code path; it differs from the validated path only by the
+     division by 2*A0.
    - Crude heuristic: #families ~ (4/k)^(wd), so for k >= 6 large families are very unlikely. A family with small
      coefficients would already have appeared in result 2 for the swept bases.
 

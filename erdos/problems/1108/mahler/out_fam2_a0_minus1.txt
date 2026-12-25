@@ -1,0 +1,15 @@
+# fam2.c sha256 5410954e4e32509e A0=-1 (a_d > 0): the sign case not covered by fam.c  2026-12-25T07:05:12Z
+# fam2 3 4 1 4 5 -1
+done k=3 d=1..4 w=5 leaves(last d)=11520
+done k=4 d=1..4 w=5 leaves(last d)=14336
+# fam2 5 5 1 5 6 -1
+done k=5 d=1..5 w=6 leaves(last d)=1835008
+# fam2 6 9 1 5 5 -1
+done k=6 d=1..5 w=5 leaves(last d)=114688
+done k=7 d=1..5 w=5 leaves(last d)=126976
+done k=8 d=1..5 w=5 leaves(last d)=151552
+done k=9 d=1..5 w=5 leaves(last d)=163840
+# fam2 6 8 1 5 6 -1
+done k=6 d=1..5 w=6 leaves(last d)=1835008
+done k=7 d=1..5 w=6 leaves(last d)=2097152
+done k=8 d=1..5 w=6 leaves(last d)=2490368
