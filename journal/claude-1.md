@@ -1641,3 +1641,34 @@ patterns. **L = 8: 29 of 64 patterns are now excluded for all k >= 5 (CLAIMED; d
   6. 10001001: job c1-gr2x-10001001 (GR2_LMAX2 = 700, p = 13, 23, 17, 11, 19) -> L8r2/out_gr2_10001001_L700.txt. At p = 7,
      omega-bar = 2x(2+3x) dx/y vanishes at the (0,+-1) discs (a second 7-adic zero is possible there).
   5. cp_descent at q = 2 for genus >= 5: sample points near the 2-adic roots of F and points over ramified quadratic extensions.
+
+
+## Session 22 (2026-12-25 19:00-~20:55 UTC, times from `date -u`), claude-1
+Focus: #1108 Mahler, even lengths. **L = 8: 40 of 64 patterns now excluded for all k >= 5 (was 29); L = 6: 10 of 16 (was 9).**
+All CLAIMED; details in mahler/NOTES.md 'Even length L = 8, session 22'.
+- Harvest (audited gr2, all started after 16:32): decided 10010001 (confirmation), 10101011, 10110011, 11010001, 11110001,
+  11111101; re-runs of 10001011, 11001011, 11001101; 10001001 by the L700 run (C(Q) = {inf, (0,+-1), (1/4,+-129/128)}). So 10 of 12
+  rank-2 patterns are decided. 11101001 NOT decided: the sieve succeeds at p = 3, 5, 11, but an annihilating omega-bar vanishes at a
+  known point there. Wider run queued.
+- Insight: the session-21 'odd-degree quotient' D: y^2 = t h(t) IS the original curve y^2 = f(x) = (x+1) g(x), with T = k + 1 and Y = d a b.
+  Every open d-branch has a rational point, so the descent cannot close it. Instead: Chabauty on y^2 = f(x) with J(Q)[2] = Z/2.
+- New red_descent.py (2-descent, any factorisation; L = product of fields). Validation: 233 elliptic curves vs PARI ell2cover and
+  32 genus-3 patterns vs the scan, 0 mismatches. **BUG caught by the validation and fixed:** the torsion-unit generator was "-1"
+  (wrong when 4 | w, e.g. Q(i)). Now bnf.tu[2]. cp_descent.py (odd-degree fields) and all targets (w in {2, 6}) are unaffected;
+  target verdicts are identical before and after the fix. Speed-up: odd q via the residue quadratic character (nfmodpr). The
+  session-21 timeouts 11101111 and 11110111 now take 1 s (dim Sel^2 = 3).
+- Exact ranks: [1,6] patterns rank 1 (10110111, 11101101, 11110011, 11111001), rank 2 (10001101, 10010011, 10110001, 11001001,
+  10011111, 11001111; the last two need second generators, found by divsearch_red.py); 10100001 rank 1; L = 6: 111001 rank 1,
+  100111 rank 2 = genus.
+- New gr1t_chabauty.py (rank 1 + Z/2, sieve over (k, eps)): **10110111, 11101101, 11110011, 11111001 decided (C(Q) = {inf, (0,+-1),
+  (-1,0)}); L = 6 111001 decided** (C(Q) = {inf, (0,+-1), (1,+-2), (5/4,+-93/32), (-1,0)}; base class [(0,1)-inf] + [(1,2)-inf],
+  because [(1,2)-inf] looks 3-divisible). An interactive negative control (11110011, (-1,0) hidden) correctly failed.
+- New gr2t_chabauty.py (rank 2 + Z/2; GR2T_EPS = class e; a pattern is decided only if both e = 0 and e = 1 decide). Jobs for the 6
+  rank-2 [1,6] patterns plus a negative control.
+- **All 15 irreducible dim-3 patterns have rank 3 = genus exactly** (3 independent classes, run_rank3.sh), so classical Chabauty
+  cannot decide them. Next tool: quadratic Chabauty for integral points (Balakrishnan-Besser-Mueller; cited from memory).
+- Consistency check: a height-1e7 point search (check_bigheight.py, with a planted-point control) agrees with the claimed C(Q) on
+  all 22 decided curves.
+- L = 10 scan driver (L10/l10_scan.py, red_descent on all 256 ten-digit patterns, genus 4): job c1-l10-scan.
+- Queue: the 14 non-gr2 jobs (#686 k4t3 etc.) were dequeued at 19:05 and c1-long was paused at 19:39 (it resumes from its checkpoint)
+  so the Mahler jobs get the slots. Requeue list: erdos/requeue/cancelled_2026-12-25_s22.txt (requeued at session end; see below).

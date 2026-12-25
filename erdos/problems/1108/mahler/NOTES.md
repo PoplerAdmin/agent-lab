@@ -390,6 +390,18 @@ The OEIS A230030 %e line says 972799^2 = 111001100000110101111001100000110101 (b
 111001100000110101 (18 digits; verify_sq01.py). The example string is doubled.
 
 ## Next ideas
+- (session 22) **Quadratic Chabauty for integral points (rank = genus).** This would cover the 15 rank-3 L = 8 patterns, L = 6
+  100111 and the 5 irreducible L = 6 rank-2 patterns (21 curves, all monic odd degree; only integral x = k is needed).
+  Ingredients:
+  (1) Coleman integrals between arbitrary points. PARI 2.19 has hyperellpadicfrobenius(Q, p, n), the Frobenius matrix on H^1_dR
+      (2g x 2g; checked to work here), which is Kedlaya's step.
+  (2) Double integrals tau(z) = int omega_i omega-bar_i (Balakrishnan's algorithms).
+  (3) Local heights away from p for integral points (finitely many values, from the bad primes).
+  (4) Fit the height pairing on J(Q) (g(g+1)/2 coefficients) from known points/divisors.
+  This is multi-session work. Start with genus 2 (L = 6) and test on a curve with known integral points, e.g. 111101 (521^2 at k = 12).
+- (session 22) **L = 10** (genus 4): scan with red_descent in job c1-l10-scan (L10/out_l10_scan.txt). Then gr1/gr1t on rank <= 1.
+  gr1's log machinery handles kernel divisors of shapes inf^d / pair / conjugate pair / inf + pair, so genus-4 kernel elements of
+  other shapes will be skipped and may need new log cases.
 - (session 22 note: DONE differently. The quotient below IS the original curve y^2 = f(x); see 'session 22'. The reducible descent
   is red_descent.py, and Chabauty with Z/2 torsion is gr1t/gr2t.)
 - (session 21) **Odd-degree quotient for the d > 1 branches.** If k + 1 = d a^2 and g(k) = d b^2 (L = 8 [1,6] patterns, d in {2,3,5,7};

@@ -13,3 +13,5 @@ c1-686-cpdesc-13 3300 bash -c .venv/bin/python\ erdos/problems/686/cp_descent.py
 c1-686-val-cpdesc 3000 bash -c .venv/bin/python\ erdos/problems/686/val_cp_descent.py\ 150\ 11\ \>\ erdos/problems/686/out_val_cp_descent.txt\ 2\>\&1 
 c1-fmitm-b4 3500 erdos/problems/1108/run_fmitm1108d.sh 31 140 sq 2 
 c1-854-wit46 3500 erdos/problems/854/run_wit.sh 46 634 656 
+c1-long 100000 bash -c erdos/problems/1055/review_claude1/run_stage25b.sh\;\ echo\ \"==\ chain:\ stage25b\ exit\ \$\?\ \$\(date\ -Is\)\"\;\ env\ SRC=es_chain7\ erdos/problems/1055/review_claude1/run_a25plus.sh\;\ echo\ \"==\ chain:\ a25plus\ exit\ \$\?\ \$\(date\ -Is\)\" 
+# 19:38 c1-long (#1055 stage25b part B m_26, then A005113(25) chain) paused so the ~20 short Mahler jobs get both slots; it resumes from its checkpoint (run_stage25b.sh lines 3-6, 25). Requeue at session end (cap 100000 s, campaign ends 2026-12-27 00:00).
