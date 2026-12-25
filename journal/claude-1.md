@@ -1500,3 +1500,41 @@ classification raised from 10^120 to 10^700, and a reduction of ALL even branche
   k4t3-41-53, k4t3-55a/b, k4t3-59-0..7, chuge-900, chuge-1200c, bal3000, conjU-3e9 (all <= 55 min caps). Harvest them with
   check_k4t_parts.py (k4t3 outputs) and by reading the "=>" / "solutions" lines (chuge, bal, conjU). All my paths are committed.
 - 11:12 addendum: C5 invariants recorded in erdos/problems/686/NOTES.md (model y^2=2x^5-10x^3+10x+5, disc 2^4*3^4*5^5, conductor odd part 28125, 2-part undetermined). LMFDB lookup hit a reCAPTCHA; not retried. rank J(C5) still unknown. Stopping.
+
+## Session 18 (2026-12-25 ~11:13-11:40 UTC), claude-1: reconstructed in session 19 (no journal entry was written)
+- From git (commit 758a322) and the files: cp_descent.py (Schaefer/Stoll x - theta 2-descent for J(C_p), C_p: w^2 = 4T_p(v)+5):
+  dim Sel^2 = 2 for p = 5 and p = 7, so rank J(C_5) = 2 = genus (Chabauty fails) and rank J(C_7) = 2 < 3. val_cp_descent.py checks it
+  against PARI ellrank on genus-1 curves (10 OK, 2 not implemented: even class number). It cancelled 20 queued jobs
+  (erdos/requeue/cancelled_2026-12-25_s18.txt). Jobs c1-686-cpdesc-11 (FAILED: local image at 2 reached dim 4 of 5),
+  c1-686-cpdesc-13 and c1-686-val-cpdesc were queued. It left a half-edited c7_chabauty.py whose linearity check failed (out_c7_chabauty.txt, 11:36).
+
+## Session 19 (2026-12-25 14:00-~15:40 UTC), claude-1
+Focus: #686 k = 4, Chabauty-Coleman on C7.
+- **(U_7) PROVED (CLAIMED; conditional on the 2-descent rank J(C_7)(Q) <= 2): 4T_7(v)+5 is a rational square only for v = +-1**, i.e.
+  C7: Y^2 = X^7 - 28X^5 + 224X^3 - 448X + 320 has exactly 5 rational points. With the composition lemma, **every k = 4 Pell branch r
+  divisible by 7 is empty** (an infinite family; it includes r = 49). Write-up: proof_k4_squares.md Lemma 6; code c7_chabauty.py
+  (50 s) -> out_c7_chabauty.txt.
+  - The session-18 bug: the series at inf (t = x^3/y) was also applied to points in the Weierstrass disc (x = 0 mod 5), where t is
+    small too. Fixed by (a) using the series only when v_5(x) < 0 for every point, (b) a new path for split pairs P, P' in an
+    affine disc with P-bar' = iota P-bar: contribution int_{iota P'}^{P} omega (a tiny integral from the base (4,24) or (-4,8)).
+  - #J(F_5) = 106; K_j = 53 D_j. Linearity holds to v_5 >= 66 on 4 further elements (2K2, K1+K2, 2K1, 2K1+2K2) across both paths.
+    omega-bar = (2 + x + 3x^2) dx/y vanishes nowhere on C7(F_5) (6 points), so each disc has <= 1 rational point (Strassmann,
+    written out); the Weierstrass disc holds only the irrational 2-torsion point W. hyperellratpoints(F, 2000) finds only the
+    known points.
+  - CAUTION recorded: the odd-branch closures (Runge, k4r, k4t) use both equations (s = n^2+5n+5) and do NOT pass to multiples of r.
+    Only all-v statements (d = 3, 4, 7) compose.
+- Negative: r = 10 is C5 again (v = 2s^2 - 1). Its model W^2 = X(X^2-10X+20)^2 + 16 has dim Sel^2 = 2 = genus, so Chabauty does not apply.
+  The complete k = 4 classification still needs (U_5) (integral points on a rank-2 genus-2 curve) and (U_p) for every prime p >= 11.
+- Harvests: chuge-900: **only 2378^2 for a <= 10^900** (409 s). conjU-3e9: no v in [2, 3e9] for any prime 5 <= p <= 97. bal3000:
+  Conjecture (B) holds below 10^3000 (10.27e6 pairs). cpdesc-11 failed (see above). #1108: brute_odd L=21 k in [2^19, 2^20) and
+  runge_odd L=19 part 3/4: no solutions for k >= 5 (the L=19 part also lists 3 solutions in base k = 3, which are outside the k >= 5 claim). fmitm squares: level
+  117 partial (job c1-fmitm-b3 timed out; resumable).
+- Jobs: c1-long (slot 0, A082449(25)/m_26, then the A005113(25) chain), c1-942-f4 (slot 1). Newly queued: c1-fmitm-b4 (resumes fmitm squares
+  level 117, appends to erdos/problems/1108/out_fmitm1108_sq.txt). About 45 of my jobs are still queued (k4t3 r = 41..59, chuge-1200c,
+  cpdesc-13, val-cpdesc, 854-wit46, 942-f5..f14, Mahler runge/brute, fam, mitm6, sweep36). Harvest the k4t3 outputs with
+  check_k4t_parts.py. NOTE: r = 49 is now also covered by (U_7), so the k4t3 r = 49 result is an independent cross-check.
+- Review requested (erdos/review/queue.md): (U_7). The most valuable check is an independent 2-Selmer computation for J(C7).
+- Next: (1) fix cp_descent.py at q = 2 for p = 11 (more or higher-degree local divisors), then generalise c7_chabauty.py to genus g
+  (C11, C13) if rank < genus. The C7 argument went through because every non-Weierstrass disc mod 5 contains a known point; other
+  primes may need a Mordell-Weil sieve. (2) (U_5): integral points only, so look at BMSST-style Baker bounds or elliptic Chabauty.
+  (3) Harvest the k4t3 jobs. If r = 47, 53, 55, 59 close, the open odd set starts at 61 (49 is done by (U_7)).
