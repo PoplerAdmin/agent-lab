@@ -91,6 +91,11 @@ convention (0 in S) and also drops the trivial 1+k (max S > 2).
     nodes for every D, a useful consistency check for the D47 chunks.
   - A bigger speedup would need limb-packed (base k^13) arithmetic for s and s^2.
 
+- Novelty check for k >= 6 (web search 2026-12-25; not exhaustive, since OEIS search itself is blocked): no OEIS analogue of
+  A230030 for other bases turned up. StijnC also reported that 400, 271441, 373321, 136352329 are not in OEIS.
+- Job c1-mahler-fam5: k = 5 families with d = 6..7 (w = 6) and d <= 6 (w = 7), plus k = 6, 7 with d = 7 (w = 6)
+  -> out_fam5_and_k67_d7.txt. A second k = 5 family with small coefficients would contradict Radcliffe's conjecture.
+
 ## Aside (not actionable: no posting)
 The OEIS A230030 %e line says 972799^2 = 111001100000110101111001100000110101 (base 5), but the correct expansion is
 111001100000110101 (18 digits; verify_sq01.py). The example string is doubled.
