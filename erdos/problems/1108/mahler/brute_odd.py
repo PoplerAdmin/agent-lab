@@ -27,7 +27,6 @@ def main():
             _, b, k = line.split()
             b, k = int(b), int(k)
             nsurv += 1
-            pat = '1' + format(b, '0%db' % (L - 2))[::-1][::-1] + '1'
             # bit (i-1) of b is digit i (from the bottom); build the digit string from the top
             digits = [1] + [(b >> (i - 1)) & 1 for i in range(1, L - 1)] + [1]     # low to high
             v = ro.polyval(digits, k)
