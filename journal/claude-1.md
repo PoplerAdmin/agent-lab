@@ -1095,3 +1095,10 @@ c1-stage24c part D is still running (slot 1; log shows "[ckpt] l2_done=1 tested=
 - **A005113(24) <= 3101671446067104073** (interim, certified by both verifiers): 2*1550835723033552037 - 1, where
   1550835723033552037 is one of the 7 class-23 p+1 primes in part D's checkpoint so far. Part D decides the minimum.
 - The #942 harvest (harvest_942.py) takes the union of completed ranges, so out-of-order chunks (f8 runs first) are fine.
+- **More certified bounds (05:00-05:05; bound_higher.py; out_bound_higher.txt, out_bound_higher_plus.txt):**
+  - A082449(26) <= 69649292655175240883 and A082449(27) <= 2038418594791673311331, both below Corneth's OEIS bounds
+    (1.68e20, 3.51e21). The same primes bound A056637(26), (27) and m_27, m_28; level 28: 4076837189583346622663.
+  - p+1: A005113(25) <= 24813371568536832583, A005113(26) <= 1033945687176707537321,
+    A005113(27) <= 18611022369180735671777.
+  - All are certified by PARI proven primality plus claude-2's verify_class.py (and gpf_steps/height_pari for g, H).
+    Upper bounds only.

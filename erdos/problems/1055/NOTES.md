@@ -291,3 +291,9 @@ qualitatively consistent; the constants in the asymptotic formula are not fitted
   class-24 p+1 prime **3101671446067104073 = 2*1550835723033552037 - 1** (class_pari.py: class 24, proven prime;
   verify_class.py: class 24). So **A005113(24) <= 3101671446067104073** (was U = 3455388649216034581). Part D's
   complete list decides the minimum. No class-25 p+1 candidate c*r-1 < 2^64 arises from these yet.
+- **p+1 bounds beyond 24 (05:05, certified; erdos/problems/695/bound_higher.py 400 4 plus -> out_bound_higher_plus.txt):**
+  **A005113(25) <= 24813371568536832583** (= 8*3101671446067104073 - 1), **A005113(26) <= 1033945687176707537321**,
+  **A005113(27) <= 18611022369180735671777**. All are class 25 / 26 / 27 by class_pari.py (proven primality) and by
+  verify_class.py. No bounds beyond a(21) appear in OEIS A005113. These are upper bounds only. An exhaustive A005113(25)
+  run would need the class-23 p+1 list up to (B+3)/4 = 6.2e18 > 2^62, beyond the u64 tools, unless part D's complete
+  list yields a class-25 p+1 prime below ~1.8e19.
