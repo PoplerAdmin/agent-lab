@@ -355,9 +355,13 @@ Known Weierstrass points are targets. Their disc test is the same w(x0) test (un
   class [(1,2) - inf] seems to be 3-divisible in J(Q): none of the 28 primes l < 600 with v_3(#J) = 1 has (N/3) B-bar != 0, while
   [(0,1) - inf] has many. So GR1T_B = [(0,1) - inf] + [(1,2) - inf] (independent mod 2 and 3-saturated).
 - 10100001 (x^7 + x^5 + 1, T = (x^2+x+1, 0)): job c1-gr1t-10100001 -> L8/out_gr1t_10100001.txt (p = 5, 7 failed in 58 s).
-- Negative controls (GR1T_DROP_X): an interactive run of 11110011 with (-1,0) hidden left 1 bad class at p = 5, which is the
-  correct failure. Full controls for 11110011 (drop -1), 11101101 (drop 0) and 111001 (drop 5/4) are in job c1-gr1t-neg ->
-  L8/out_gr1t_negctl_*.txt, L6/out_gr1t_negctl_111001_drop5o4.txt.
+- Negative controls (GR1T_DROP_X; same Chabauty prime as the deciding run, one known point hidden; job c1-gr1t-neg2, 139 s):
+  **all 4 are NOT decided**: 11110011 drop -1 (p = 5), 11101101 drop 0 (p = 3), 10110111 drop -1 (p = 3), 111001 drop 5/4
+  (p = 11). In each case the sieve cannot remove the hidden point's class (L8/out_gr1t_negctl_*.txt,
+  L6/out_gr1t_negctl_111001_drop5o4.txt).
+- Hand check of 11101101 at p = 3: C(F_3) has a Weierstrass point (1, 0) that is not the reduction of a rational point. Its AJ
+  class lies outside H = <B-bar, T-bar> (index 2 in J(F_3), #J = 32), and m is odd, so reductions of rational points lie in H.
+  The run's "8 survivors, 0 bad" (4 target points times 2 representations (k, eps)) is consistent with this.
 
 **gr2t_chabauty.py: rank 2 with J(Q)[2] = Z/2** (a copy of gr2; header). Env GR2T_EPS = e treats the class e of rational points:
 m x = a' B1 + b' B2 + e T, so m (x-bar - e T-bar) = a' B1-bar + b' B2-bar because (1 - m) e T-bar = 0. Then x-bar - e T-bar plays the role of

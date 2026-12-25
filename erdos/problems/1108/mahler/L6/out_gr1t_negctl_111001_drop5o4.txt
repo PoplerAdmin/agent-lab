@@ -1,0 +1,22 @@
+PARI stack size set to 2000000000 bytes, maximum size set to 2000011264
+F = X^5 + X^4 + X^3 + 1; disc = [2, 4; 257, 1]
+Phi_i leading terms: ['-4/5*t^5 - 2/3*t^3', '-6/5*t^5 - 2/3*t^3 - 2*t']
+NEGATIVE CONTROL: hiding known points with x in ['5/4']
+known affine rational points (naive height <= 1000): [('0', '1'), ('0', '-1'), ('1', '2'), ('1', '-2'), ('5/4', '93/32'), ('5/4', '-93/32')] + inf; rational Weierstrass points: ['-1']
+T = (X + 1, 0) (Weierstrass divisor of X + 1), x - theta image not a square: J(Q)[2] = Z/2 = <T>
+   rational Weierstrass point (-1, 0): [P - inf] = T: True
+base class B = [(0,1) - inf] + [(1,2) - inf] = (X^2 - X, X + 1): images of B and B + T not squares in L, so B, T independent in J(Q)/2J(Q); with dim Sel^2 = 2: J(Q)/2J(Q) = <B, T>, rank 1, odd index
+odd part of gcd of #J(F_l), l in [3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41]: 1
+sieve primes (ord B-bar <= 40000): [(3, 24), (5, 28), (7, 46), (11, 84), (13, 74), (17, 142), (19, 106), (23, 166), (29, 454), (31, 24), (37, 1572), (41, 398), (43, 1820), (47, 217), (53, 3180), (59, 870), (61, 2030), (67, 2186), (71, 462), (73, 922), (79, 3512), (83, 112), (89, 1054), (97, 2444), (101, 2740), (103, 422), (107, 46), (109, 802)]
+trying p = 11 (#J = 168, ord B = 84)
+    p = 11: 1K (K = 84B): conjugate pair over F_11^2 above x = 9 (v(z) = 1.0), precision 119.0, v_p(log) = [1, 1]
+    p = 11: 2K (K = 84B): conjugate pair over F_11^2 above x = 9 (v(z) = 1.0), precision 119.0, v_p(log) = [1, 1]
+    p = 11: 3K (K = 84B): conjugate pair over F_11^2 above x = 9 (v(z) = 1.0), precision 119.0, v_p(log) = [1, 1]
+    p = 11: 4K (K = 84B): conjugate pair over F_11^2 above x = 9 (v(z) = 1.0), precision 119.0, v_p(log) = [1, 1]
+    p = 11: log K / p^1 mod p = [1, 9] (annihilators: a with a . Lbar = 0); linearity v_p >= 119
+    omega-bar nonvanishing at all 6 known reductions: True
+      sieve step: + l = 31 (ord 24), modulus 168, 11 survivors, 2 bad classes
+      sieve step: + l = 79 (ord 3512), modulus 73752, 45 survivors, 2 bad classes
+      sieve step: + l = 47 (ord 217), modulus 2286312, 45 survivors, 2 bad classes
+    sieve for p = 11: not conclusive
+=> NOT decided by this run

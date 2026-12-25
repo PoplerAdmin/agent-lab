@@ -1,0 +1,20 @@
+PARI stack size set to 2000000000 bytes, maximum size set to 2000011264
+F = X^7 + X^5 + X^4 + X^2 + X + 1; disc = [-1, 1; 7, 2; 53, 1; 607, 1]
+Phi_i leading terms: ['-2/5*t^5', '-2/3*t^3', '-4/5*t^5 - 2*t']
+NEGATIVE CONTROL: hiding known points with x in ['-1']
+known affine rational points (naive height <= 1000): [('0', '1'), ('0', '-1')] + inf; rational Weierstrass points: ['-1']
+T = (X + 1, 0) (Weierstrass divisor of X + 1), x - theta image not a square: J(Q)[2] = Z/2 = <T>
+   rational Weierstrass point (-1, 0): [P - inf] = T: True
+base class B = [(0,1) - inf] = (X, 1): images of B and B + T not squares in L, so B, T independent in J(Q)/2J(Q); with dim Sel^2 = 2: J(Q)/2J(Q) = <B, T>, rank 1, odd index
+odd part of gcd of #J(F_l), l in [3, 5, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43]: 1
+sieve primes (ord B-bar <= 40000): [(3, 20), (5, 53), (11, 578), (13, 82), (17, 1054), (19, 1102), (23, 1057), (29, 2955), (31, 15720), (37, 3320), (41, 19672), (43, 2636), (47, 15692), (59, 26050), (61, 31864), (103, 10418)]
+trying p = 3 (#J = 40, ord B = 20)
+    p = 3: 1K (K = 20B): inf-disc point (v_t = 1) + pair in disc x = 0 mod 3 (v_z = 2, 1), precision 119.0, v_p(log) = [1, 2, 1]
+    p = 3: 2K (K = 20B): inf-disc point (v_t = 1) + pair in disc x = 0 mod 3 (v_z = 2, 1), precision 119.0, v_p(log) = [1, 2, 1]
+    p = 3: 3K (K = 20B): inf-disc point (v_t = 2) + pair in disc x = 0 mod 3 (v_z = 1, 1), precision 118.0, v_p(log) = [2, 3, 2]
+    p = 3: 4K (K = 20B): inf-disc point (v_t = 1) + pair in disc x = 0 mod 3 (v_z = 2, 1), precision 119.0, v_p(log) = [1, 2, 1]
+    p = 3: log K / p^1 mod p = [1, 0, 1] (annihilators: a with a . Lbar = 0); linearity v_p >= 118
+    omega-bar nonvanishing at all 3 known reductions: True
+      sieve step: + l = 61 (ord 31864), modulus 159320, 26 survivors, 1 bad classes
+    sieve for p = 3: not conclusive
+=> NOT decided by this run
