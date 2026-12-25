@@ -164,6 +164,10 @@ convention (0 in S) and also drops the trivial 1+k (max S > 2).
     out_runge_odd2_L23_p{0..7}of8.txt.
   - Harvest: `python3 -I erdos/problems/1108/mahler/check_runge_out.py <files>` (ALL OK and 'k>=5 solutions: none' per
     L; it reports INCOMPLETE if a part is missing).
+  - 09:40 speedup: the C scan computes P(k) mod 2^64 by forward differences (m additions per k instead of an m-step
+    Horner). stdout is byte-identical to the Horner version on L = 3..17 (full) and slices of L = 19, 21, 23, and the
+    scan is 2.1x faster. Queued jobs compile runge_odd2.c at start, so they use whichever version is current, and
+    both give identical output.
   - L = 25 would be ~10x the cost of L = 23 (~20-25 h): not queued. (Measured: 128 patterns of L = 25 take 4.3 s,
     i.e. ~78 h for all 8.4M. L = 23 is the practical limit.)
 - **brute_odd.c + brute_odd.py: independent brute force, no Runge.**
