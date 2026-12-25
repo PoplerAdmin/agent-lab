@@ -205,8 +205,19 @@ points of height <= 1000).
   x - theta image, so rank = 1 exactly).
 - 8 patterns have reducible f_a (100001, 100011, 100111, 101101, 110001, 110011, 111001, 111111). With f = AB coprime, a
   square value at integer k forces A(k) = d a^2, B(k) = d b^2 with d | Res(A, B) (k >= 5 makes all factors positive), i.e.
-  integral points on elliptic curves / genus-1 quartics. Not done yet. 100001 (k^5 + 1 = y^2) is impossible for k >= 2 by
-  Mihailescu (Catalan).
+  integral points on elliptic curves / genus-1 quartics. **Done in L6/l6_reducible.py (-> L6/out_l6_reducible.txt, 6 s; Sage
+  integral_points with mwrank, proof=True):**
+  - 100001 (k^5 + 1 = y^2): impossible for k >= 2 by Mihailescu (Catalan), J. reine angew. Math. 572 (2004) 167-195.
+  - 100011, 110001: d b^2 = cubic factor, d | 7: curves [0,-1,0,0,1] (184), [0,-7,0,0,343] (18032), [0,0,0,-1,1] (92),
+    [0,0,0,-49,343] (18032). Candidates k = 5, 56 fail the direct test. **No solution.**
+  - 101101, 111111: x^3 + 1 = d w^2, d | 2: curves 36a (y^2 = x^3+1) and y^2 = x^3+8 (576); candidate k = 23 fails. **No solution.**
+  - 100111, 110011, 111001: f = (x+1)B(x); the d = 1 branch (B(k) square) is impossible for k >= 5 (squeezed between consecutive
+    squares). **The d = 2 branch (k + 1 = 2a^2, B(k) = 2b^2) is OPEN**: the genus-1 quartic 2b^2 = B(x) has the rational
+    point x = 1, but integral points on quartic models are not implemented, and the genus-2 quotient z^2 = A q(A) (A = a^2)
+    has two rational Weierstrass points (cp_descent.py needs irreducible F).
+  Status of L = 6 (k >= 5): **8 of 16 patterns have no solution** (101001, 101111, 111011 conditional on the descent;
+  100001, 100011, 110001, 101101, 111111 unconditional given Sage/mwrank). 3 patterns are open only on the d = 2 branch, and 5
+  (dim Sel^2 = 2: 100101, 101011, 110101, 110111, 111101) are open. 111101 has the known solution k = 12 (521^2).
 - The rank-2 patterns (incl. 111101, which has the solution k = 12, 521^2) need other methods.
 
 ## Aside (not actionable: no posting)
