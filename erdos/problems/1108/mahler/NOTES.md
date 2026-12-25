@@ -482,9 +482,72 @@ helper recomputed the whole series for every coefficient, which stalled genus 4.
 - 1010010011 (interactive, p = 3, saturation witnesses 37 and 19): C(Q) = {inf, (0,+-1)}.
 - gr1tg 1000101011 (p = 5; W-disc + conjugate-pair shapes): C(Q) = {inf, (0,+-1)}. This pattern is also excluded by red_branches,
   so the two methods agree.
-Jobs: c1-l10g-0/1 (19 irreducible rank-1 patterns) -> L10/out_gr1g_<pattern>.txt; c1-l10gt-0/1 (24 two-factor rank-1 patterns) ->
-L10/out_gr1tg_<pattern>.txt. The first patterns of c1-l10g-* started before the aff_series / W-disc / saturation fixes, so re-run those
-that are not decided (L10/run_l10_gr1g.sh reads the current script for each pattern).
+- Later in session 23 gr1g decided **1001001011** (interactive, LMAX = 20, q = 5 witness l = 37), **1010110001, 1011101011,
+  1100101111, 1101010011, 1111011101, 1011000011, 1100101001** (jobs c1-l10g-0/1), all with C(Q) = {inf, (0,+-1)}.
+  Outputs: L10/out_gr1g_<pattern>.txt.
+- Genus-4 Frobenius check against Sage (val_trace_sage2.py -> out_val_trace_sage2_p7.txt): X^9+X^5+X^2+X+1, p = 7, a 2-point
+  divisor in square non-Weierstrass discs. log_trace equals Sage's coleman_integrals_on_basis to v_p = 59 on all 4 coordinates.
+  The negative test (both points on the same branch) triggers the sign-sum assertion. ALL OK. More primes: job c1-val-trace ->
+  out_val_trace_sage2_job.txt.
+**x-coordinates over F_(p^f) (added late in session 23, gr1g and gr1tg).** Some patterns' kernel multiples have all u-roots
+reducing to F_(p^2) at every small p (1010001101 at p = 3 and 5). Such a group (reduction hbar^e, deg hbar = f > 1) is now handled
+over Q_q = Q_p[wq]/(hbar(wq)):
+- Hensel-lift U = prod_i (X - wq^(p^i))^E over Z_q (polhensellift with [p, T]);
+- apply branch (b) verbatim over Q_q to the factor U0 near x0 = wq (Newton square root of the branch series; the series variable
+  comes from varhigher, otherwise PARI nests the series inside the polmod and the coefficients come out wrong);
+- check the sign sum Tr(v/sq(z)) = 0 in Q_q;
+- add Tr_{Q_q/Q_p} of the contribution (the conjugate factors give the Frobenius conjugates).
+Validation:
+- val_trace_ext.py -> out_val_trace_ext.txt: with GR1G_FORCE_EXT=1, F_p groups go through this Q_q code (f = 1). Logs of
+  cK (c = 1..6 on 1100101001 at p = 3, c = 1 on 1010100011 at p = 5) are identical to the default path to working precision.
+- The f > 1 parts (Hensel lift over Z_q, Frobenius trace) are checked only by linearity: log(cK) = c log K to v_p >= 114 for
+  c = 1..4 on 1010001101 at p = 3.
+- Negative control: GR1G_DROP_X=0 on 1010001101 at p = 3 gives NOT decided (L10/out_negctl_gr1g_1010001101_ext_drop0_p3.txt).
+- Result: **1010001101 decided at p = 3** (interactive, LMAX = 14, odd saturation witnesses (3, 11) and (37, 3)), C(Q) = {inf, (0,+-1)}
+  (L10/out_gr1g_1010001101.txt).
+- gr1tg received the same log_trace0. Regression: 1000101011 is still decided at p = 5 (L10/out_gr1tg_1000101011.txt).
+**Rank 2, genus 4 (gr2g_chabauty.py = gr2 + log_trace cross-check; L10/run_l10_gr2g.sh).** Inputs: B1 = [(0,1) - inf], B2 from the
+second known rational point, and the scan's dim Sel^2 = 2. Decided: **1001000101, 1011111111, 1101001111, 1111101111**, each with
+C(Q) = the known points (x in {0, +-1}). Outputs: L10/out_gr2g_<pattern>.txt.
+- 1001000001 stopped: "odd torsion not excluded", gcd of #J(F_l) = 3 for l <= 47. It is instead excluded unconditionally by the cover
+  t = X^3. Here F = g(X^3) with g = t^3 + t^2 + 1, and E: y^2 = g(t) has integral t in {-1, 0, 4}. The same argument excludes
+  1000001001 (y^2 = t^3 + t + 1, integral t in {0, 72}). Neither has a cube t = k^3 with k >= 5. Sage integral_points, rank
+  proof=True; L10/cover_ec.py -> L10/out_cover_ec.txt.
+**Two-factor rank-1 patterns (gr1tg with the new log_trace, interactive, LMAX = 20, session 23 end).** All 8 such open patterns are
+decided: 1001111001, 1010010111, 1010011101, 1011110001, 1110011001, 1110100101, 1110110111 ([1, 8]; C(Q) = {inf, (0,+-1), (-1,0)})
+and 1101010001 ([2, 7]; C(Q) = {inf, (0,+-1)}). Outputs: L10/out_gr1tg_<pattern>.txt. **Negative controls (GR1T_DROP_X=0 at the
+deciding prime, L10/out_negctl_gr1tg_<pattern>.txt): all 8 print NOT decided.** The jobs also decided 1010111001, 1011001001 and
+1100111111 (also excluded by other methods), plus gr1g 1100110101, 1101110001, 1111010111, 1111110101 and gr2g 1101000001,
+1101100001. Every decided C(Q) is the set of small known points (x in {-1, 0, 1, 4}).
+**L = 10 status (L10/l10_status.py -> L10/out_l10_status.txt) at 21:58 UTC: 98 of 256 patterns excluded for all k >= 5. The Chabauty
+ones are conditional on the descent rank bound. By method: red_branches 54, elliptic 27 + 1 singular + 2 cover, gr1g 17, gr1tg 12,
+gr2g 6, Mihailescu 1.**
+Open (158), by the scan's rank bounds:
+- rank exactly 1: 3 (1010100011 and 1110101111, both in job c1-l10g-retry; 1110111101 [1, 4, 4], which needs J(Q)[2] = (Z/2)^2
+  support);
+- rank exactly 2: 5;
+- 1 <= rank <= 2: 51. Selmer gives 2 but only one generator is known. Search for a second generator; otherwise rank 1 is unproven;
+- the rest have upper bound 3 or 4.
+**Second generators for the 51 patterns with 1 <= rank <= 2 (L10/divsearch2.py -> L10/out_divsearch2_B40.txt, 5 s).** The search
+covers degree-2 divisors div(u, v), u = X^2 + aX + b irreducible with |a|, |b| <= 40. Filters: Res(u, F) must be a square, then F
+must be a square in Q[X]/u (nfroots; checked by squaring back). Result: 24 of the 51 patterns have such divisors, 16 of them
+irreducible. Example: 1000111011 with B2 = (X^2 - X + 1, -X + 1) passes gr2g's x - theta test, so B1 and B2 are independent
+mod 2J and rank J(Q) = 2 exactly (given dim Sel^2 = 2).
+- Jobs c1-l10gr2d-0..3 (L10/run_l10_gr2g_div.sh PART 4): for each of the 16 irreducible ones, try the candidates in turn
+  (dependent ones are kept as out_gr2g_<pattern>_dep<i>.txt), then run the full gr2g on the first independent one ->
+  L10/out_gr2g_<pattern>.txt.
+- The 8 reducible ones need a gr2t + log_trace version ("gr2tg"), not written yet.
+Not decided by gr1g within 900 s: 1010100011 and 1110101111 (sieve not conclusive at p = 3 with LMAX = 20). They are re-queued with
+the current code as job c1-l10g-retry -> L10/out_gr1g_<pattern>.txt (the old output is kept as _old.txt).
+Jobs at the end of session 23 (all read the current scripts per pattern):
+- c1-l10g-0: the rest of the 19 irreducible rank-1 patterns.
+- c1-l10gt-0/1: 24 two-factor patterns, gr1tg -> L10/out_gr1tg_<pattern>.txt.
+- c1-l10gr2-1: the remaining rank-2 patterns.
+- c1-l10neg: negative controls (x = 0 hidden at the deciding prime) for every decided gr1g/gr1tg/gr2g output ->
+  L10/out_negctl_<kind>_<pattern>.txt. **Every control must print NOT decided; check this before counting a decision as solid.**
+- c1-val-trace.
+Session-22 negative controls run this session: L8r2/out_gr2_negctl_11011111_dropm1_p3.txt and
+L8/out_gr1t_negctl_10100001_drop0_p23.txt both print NOT decided, as required.
 
 ## Aside (not actionable: no posting)
 The OEIS A230030 %e line says 972799^2 = 111001100000110101111001100000110101 (base 5), but the correct expansion is

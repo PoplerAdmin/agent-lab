@@ -1,0 +1,17 @@
+PARI stack size set to 2000000000 bytes, maximum size set to 2000011264
+F = X^9 + X^8 + X^6 + X^4 + 1; disc = [3, 1; 31, 2; 756271, 1]
+Phi_i leading terms: ['0', '-2/5*t^5', '-4/5*t^5 - 2/3*t^3', '-2/5*t^5 - 2/3*t^3 - 2*t']
+known affine rational points (naive height <= 1000): [('0', '1'), ('0', '-1')] + inf; rational Weierstrass points: []
+T = (X^2 - X + 1, 0) (Weierstrass divisor of X^2 - X + 1), x - theta image not a square: J(Q)[2] = Z/2 = <T>
+base class B = [(0,1) - inf] = (X, 1): images of B and B + T not squares in L, so B, T independent in J(Q)/2J(Q); with dim Sel^2 = 2: J(Q)/2J(Q) = <B, T>, rank 1, odd index
+odd part of gcd of #J(F_l), l in [5, 7, 11, 13, 17, 19, 23, 29, 37, 41, 43, 47]: 1
+sieve primes (ord B-bar <= 40000): [(5, 246), (7, 68), (11, 5247), (13, 929), (17, 31957), (19, 2926)]
+trying p = 5 (#J = 984, ord B = 246)
+    p = 5: 1K (K = 246B): trace log: x0 = 0 x4 (v_z >= 1/2), precision 95.2, v_p(log) = [2, 1, 2, 2]
+    p = 5: 2K (K = 246B): trace log: x0 = 0 x4 (v_z >= 1/2), precision 95.2, v_p(log) = [2, 1, 2, 2]
+    p = 5: 3K (K = 246B): trace log: x0 = 0 x4 (v_z >= 1/2), precision 95.2, v_p(log) = [2, 1, 2, 2]
+    p = 5: 4K (K = 246B): trace log: x0 = 0 x4 (v_z >= 1/2), precision 95.2, v_p(log) = [2, 1, 2, 2]
+    p = 5: log K / p^1 mod p = [0, 4, 0, 0] (annihilators: a with a . Lbar = 0); linearity v_p >= 98
+    omega-bar nonvanishing at all 3 known reductions: True
+    sieve: modulus 246, primes [5], 6 survivors; odd saturation needed at [3, 41]: [(3, 5), (41, 5)]
+=> C(Q) = {inf} + [('0', '1'), ('0', '-1')] + Weierstrass [] (conditional on dim Sel^2 = 2, i.e. rank J(Q) = 1)

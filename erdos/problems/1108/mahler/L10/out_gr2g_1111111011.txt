@@ -1,0 +1,231 @@
+PARI stack size set to 2000000000 bytes, maximum size set to 2000011264
+F = X^9 + X^8 + X^7 + X^6 + X^5 + X^4 + X^3 + X + 1; disc = [3, 2; 38015657, 1]
+Phi_i leading terms: ['0', '-2/5*t^5', '-4/5*t^5 - 2/3*t^3', '-6/5*t^5 - 2/3*t^3 - 2*t']
+B1 = (X, 1)
+B2 = (X - 1, 3)
+x - theta images of B1, B2, B1+B2 (Mumford rep), img(B1)*img(B2) squares in L? [False, False, False, False]
+=> B1, B2 independent in J(Q)/2J(Q); with dim Sel^2 = 2 and J(Q)[2] = 0: J(Q)/2J(Q) = <B1, B2>, rank J(Q) = 2, and G = <B1, B2> has odd index m in J(Q)
+known affine rational points (naive height <= 1000): [('0', '1'), ('0', '-1'), ('1', '3'), ('1', '-3')] + inf
+odd part of gcd of #J(F_l), l in [5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43]: 1 (J(Q)[2] = 0 since F is irreducible)
+  l = 5: #J = 1534, ord B1 = 26, ord B2 = 1534, |H| = 1534, exponent 1534, AJ hits 10, density 0.0065
+  l = 7: #J = 2000, ord B1 = 500, ord B2 = 250, |H| = 1000, exponent 500, AJ hits 5, density 0.0050
+  l = 11: #J = 7527, ord B1 = 7527, ord B2 = 7527, |H| = 7527, exponent 7527, AJ hits 5, density 0.0007
+  l = 13: #J = 39148, ord B1 = 19574, ord B2 = 19574, |H| = 39148, exponent 19574, AJ hits 17, density 0.0004
+  l = 17: #J = 98008, ord B1 = 49004, ord B2 = 24502, |H| = 98008, exponent 49004, AJ hits 21, density 0.0002
+  l = 19: #J = 127025, ord B1 = 127025, ord B2 = 25405, |H| = 127025, exponent 127025, AJ hits 19, density 0.0001
+  l = 23: #J = 349320, ord B1 = 14555, ord B2 = 87330, |H| = 87330, exponent 87330, AJ hits 7, density 0.0001
+  l = 29: skipped (group too large for the enumeration cap)
+  l = 31: skipped (group too large for the enumeration cap)
+  l = 37: skipped (group too large for the enumeration cap)
+  l = 41: skipped (group too large for the enumeration cap)
+  l = 43: skipped (group too large for the enumeration cap)
+  l = 47: skipped (group too large for the enumeration cap)
+  l = 53: skipped (group too large for the enumeration cap)
+  l = 59: skipped (group too large for the enumeration cap)
+smooth-part sieve data (S = [2, 3, 5, 7, 11, 13, 41, 59, 71, 193, 5081, 9787, 12251]): 21 primes l in [60, 300]
+sieve for p = 5 (#J = 1534, ord B1 = 26, ord B2 = 1534, |H_p| = 1534, 10 points of C(F_p) with AJ in H_p)
+    sieve at p = 5: 5 bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)
+      start: modulus 1534, 7670 bad candidates
+      filter l = 11 (mod gcd(e_l, M) = 13): 2950 left
+      filter l = ('s', 89) (mod gcd(e_l, M) = 26): 2242 left
+      lift by 3: modulus 4602, 20178 candidates (estimate after filters 486)
+      filter l = 11 (mod gcd(e_l, M) = 39): 6726 left
+      filter l = 23 (mod gcd(e_l, M) = 6): 3363 left
+      filter l = ('s', 67) (mod gcd(e_l, M) = 6): 3068 left
+      filter l = ('s', 89) (mod gcd(e_l, M) = 78): 590 left
+      lift by 5: modulus 23010, 14750 candidates (estimate after filters 677)
+      filter l = 7 (mod gcd(e_l, M) = 10): 8260 left
+      filter l = 23 (mod gcd(e_l, M) = 30): 3894 left
+      filter l = ('s', 137) (mod gcd(e_l, M) = 390): 1888 left
+      filter l = ('s', 151) (mod gcd(e_l, M) = 30): 1180 left
+      filter l = ('s', 239) (mod gcd(e_l, M) = 130): 708 left
+      lift by 7: modulus 161070, 34692 candidates (estimate after filters 715)
+      filter l = ('s', 71) (mod gcd(e_l, M) = 42): 29736 left
+      filter l = ('s', 109) (mod gcd(e_l, M) = 42): 16166 left
+      filter l = ('s', 137) (mod gcd(e_l, M) = 2730): 2950 left
+      filter l = ('s', 157) (mod gcd(e_l, M) = 14): 2242 left
+      filter l = ('s', 293) (mod gcd(e_l, M) = 546): 708 left
+      lift by 2: modulus 322140, 2832 candidates (estimate after filters 229)
+      filter l = 7 (mod gcd(e_l, M) = 20): 1416 left
+      filter l = ('s', 71) (mod gcd(e_l, M) = 84): 708 left
+      filter l = ('s', 139) (mod gcd(e_l, M) = 28): 590 left
+      filter l = ('s', 167) (mod gcd(e_l, M) = 28): 354 left
+      filter l = ('s', 293) (mod gcd(e_l, M) = 1092): 236 left
+      lift by 2: modulus 644280, 944 candidates (estimate after filters 236)
+      filter l = ('s', 67) (mod gcd(e_l, M) = 24): 708 left
+      filter l = ('s', 73) (mod gcd(e_l, M) = 56): 472 left
+      filter l = ('s', 103) (mod gcd(e_l, M) = 40): 354 left
+      filter l = ('s', 167) (mod gcd(e_l, M) = 56): 236 left
+      lift by 3: modulus 1932840, 2124 candidates (estimate after filters 236)
+      filter l = ('s', 71) (mod gcd(e_l, M) = 252): 708 left
+      filter l = ('s', 109) (mod gcd(e_l, M) = 126): 354 left
+      filter l = ('s', 137) (mod gcd(e_l, M) = 8190): 236 left
+      lift by 2: modulus 3865680, 944 candidates (estimate after filters 354)
+      filter l = ('s', 139) (mod gcd(e_l, M) = 112): 472 left
+      filter l = ('s', 179) (mod gcd(e_l, M) = 48): 354 left
+      lift by 5: modulus 19328400, 8850 candidates (estimate after filters 590)
+      filter l = 7 (mod gcd(e_l, M) = 100): 1770 left
+      filter l = 19 (mod gcd(e_l, M) = 25): 1298 left
+      filter l = ('s', 151) (mod gcd(e_l, M) = 150): 590 left
+      lift by 2: modulus 38656800, 2360 candidates (estimate after filters 578)
+      filter l = ('s', 139) (mod gcd(e_l, M) = 224): 1888 left
+      filter l = ('s', 179) (mod gcd(e_l, M) = 96): 1180 left
+      filter l = ('s', 263) (mod gcd(e_l, M) = 800): 590 left
+      lift by 2: modulus 77313600, 2360 candidates (estimate after filters 590)
+      filter l = ('s', 179) (mod gcd(e_l, M) = 192): 1180 left
+      filter l = ('s', 263) (mod gcd(e_l, M) = 1600): 590 left
+      lift by 2: modulus 154627200, 2360 candidates (estimate after filters 472)
+      filter l = ('s', 179) (mod gcd(e_l, M) = 384): 944 left
+      filter l = ('s', 263) (mod gcd(e_l, M) = 3200): 472 left
+      lift by 5: modulus 773136000, 11800 candidates (estimate after filters 472)
+      filter l = 7 (mod gcd(e_l, M) = 500): 2360 left
+      filter l = ('s', 151) (mod gcd(e_l, M) = 750): 472 left
+      stuck: 472 candidates mod 773136000, no admissible lift
+    sieve for p = 5: not conclusive
+sieve for p = 7 (#J = 2000, ord B1 = 500, ord B2 = 250, |H_p| = 1000, 5 points of C(F_p) with AJ in H_p)
+    sieve at p = 7: 0 bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)
+sieve for p = 11 (#J = 7527, ord B1 = 7527, ord B2 = 7527, |H_p| = 7527, 5 points of C(F_p) with AJ in H_p)
+    sieve at p = 11: 0 bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)
+sieve for p = 13 (#J = 39148, ord B1 = 19574, ord B2 = 19574, |H_p| = 39148, 17 points of C(F_p) with AJ in H_p)
+    sieve at p = 13: 12 bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)
+      start: modulus 19574, 117444 bad candidates
+      lift by 2: modulus 39148, 469776 candidates (estimate after filters 217663)
+      filter l = 7 (mod gcd(e_l, M) = 4): 195740 left
+      lift by 3: modulus 117444, 1761660 candidates (estimate after filters 382998)
+      filter l = 23 (mod gcd(e_l, M) = 6): 704664 left
+      filter l = ('s', 67) (mod gcd(e_l, M) = 12): 548072 left
+      filter l = ('s', 151) (mod gcd(e_l, M) = 6): 391480 left
+      lift by 3: modulus 352332, 3523320 candidates (estimate after filters 587220)
+      filter l = ('s', 71) (mod gcd(e_l, M) = 36): 1644216 left
+      filter l = ('s', 277) (mod gcd(e_l, M) = 36): 587220 left
+      lift by 2: modulus 704664, 2348880 candidates (estimate after filters 1068740)
+      filter l = ('s', 67) (mod gcd(e_l, M) = 24): 1957400 left
+      filter l = ('s', 167) (mod gcd(e_l, M) = 8): 1096144 left
+      lift by 2: modulus 1409328, 4384576 candidates (estimate after filters 3478430)
+      filter l = ('s', 67) (mod gcd(e_l, M) = 48): 3445024 left
+      filter l = ('s', 179) (mod gcd(e_l, M) = 48): 3366728 left
+      stuck: 3366728 candidates mod 1409328, no admissible lift
+    sieve for p = 13: not conclusive
+sieve for p = 17 (#J = 98008, ord B1 = 49004, ord B2 = 24502, |H_p| = 98008, 21 points of C(F_p) with AJ in H_p)
+    sieve at p = 17: 16 bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)
+      start: modulus 49004, 392032 bad candidates
+      filter l = 7 (mod gcd(e_l, M) = 4): 245020 left
+      lift by 3: modulus 147012, 2205180 candidates (estimate after filters 490857)
+      filter l = 23 (mod gcd(e_l, M) = 6): 882072 left
+      filter l = ('s', 67) (mod gcd(e_l, M) = 12): 686056 left
+      filter l = ('s', 151) (mod gcd(e_l, M) = 6): 490040 left
+      lift by 3: modulus 441036, 4410360 candidates (estimate after filters 730160)
+      filter l = ('s', 71) (mod gcd(e_l, M) = 36): 2058168 left
+      filter l = ('s', 277) (mod gcd(e_l, M) = 36): 735060 left
+      lift by 2: modulus 882072, 2940240 candidates (estimate after filters 1367212)
+      filter l = ('s', 67) (mod gcd(e_l, M) = 24): 2450200 left
+      filter l = ('s', 167) (mod gcd(e_l, M) = 8): 1372112 left
+      lift by 2: modulus 1764144, 5488448 candidates (estimate after filters 4226105)
+      filter l = ('s', 67) (mod gcd(e_l, M) = 48): 4312352 left
+      filter l = ('s', 179) (mod gcd(e_l, M) = 48): 4214344 left
+      stuck: 4214344 candidates mod 1764144, no admissible lift
+    sieve for p = 17: not conclusive
+sieve for p = 19 (#J = 127025, ord B1 = 127025, ord B2 = 25405, |H_p| = 127025, 19 points of C(F_p) with AJ in H_p)
+    sieve at p = 19: 14 bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)
+      start: modulus 127025, 1778350 bad candidates
+      filter l = 7 (mod gcd(e_l, M) = 25): 355670 left
+      filter l = ('s', 151) (mod gcd(e_l, M) = 25): 304860 left
+      lift by 2: modulus 254050, 1219440 candidates (estimate after filters 166657)
+      filter l = 7 (mod gcd(e_l, M) = 50): 609720 left
+      filter l = 23 (mod gcd(e_l, M) = 10): 416642 left
+      filter l = ('s', 151) (mod gcd(e_l, M) = 50): 152430 left
+      lift by 3: modulus 762150, 1371870 candidates (estimate after filters 167673)
+      filter l = 23 (mod gcd(e_l, M) = 30): 457290 left
+      filter l = ('s', 67) (mod gcd(e_l, M) = 6): 396318 left
+      filter l = ('s', 151) (mod gcd(e_l, M) = 150): 162592 left
+      lift by 5: modulus 3810750, 4064800 candidates (estimate after filters 183187)
+      filter l = 7 (mod gcd(e_l, M) = 250): 812960 left
+      filter l = ('s', 151) (mod gcd(e_l, M) = 750): 182916 left
+      lift by 2: modulus 7621500, 731664 candidates (estimate after filters 216451)
+      filter l = 7 (mod gcd(e_l, M) = 500): 243888 left
+      filter l = ('s', 67) (mod gcd(e_l, M) = 12): 223564 left
+      filter l = ('s', 263) (mod gcd(e_l, M) = 100): 213402 left
+      lift by 2: modulus 15243000, 853608 candidates (estimate after filters 170010)
+      filter l = ('s', 67) (mod gcd(e_l, M) = 24): 751988 left
+      filter l = ('s', 103) (mod gcd(e_l, M) = 40): 497938 left
+      filter l = ('s', 167) (mod gcd(e_l, M) = 8): 274374 left
+      filter l = ('s', 263) (mod gcd(e_l, M) = 200): 182916 left
+      lift by 3: modulus 45729000, 1646244 candidates (estimate after filters 299982)
+      filter l = ('s', 71) (mod gcd(e_l, M) = 36): 853608 left
+      filter l = ('s', 137) (mod gcd(e_l, M) = 90): 721502 left
+      filter l = ('s', 277) (mod gcd(e_l, M) = 36): 294698 left
+      lift by 2: modulus 91458000, 1178792 candidates (estimate after filters 522598)
+      filter l = ('s', 67) (mod gcd(e_l, M) = 48): 812960 left
+      filter l = ('s', 179) (mod gcd(e_l, M) = 48): 792636 left
+      filter l = ('s', 263) (mod gcd(e_l, M) = 400): 528424 left
+      lift by 2: modulus 182916000, 2113696 candidates (estimate after filters 841956)
+      filter l = ('s', 139) (mod gcd(e_l, M) = 32): 1971428 left
+      filter l = ('s', 179) (mod gcd(e_l, M) = 96): 1534462 left
+      filter l = ('s', 263) (mod gcd(e_l, M) = 800): 853608 left
+      lift by 2: modulus 365832000, 3414432 candidates (estimate after filters 1084082)
+      filter l = ('s', 179) (mod gcd(e_l, M) = 192): 1951104 left
+      filter l = ('s', 263) (mod gcd(e_l, M) = 1600): 1056848 left
+      lift by 2: modulus 731664000, 4227392 candidates (estimate after filters 729225)
+      filter l = ('s', 179) (mod gcd(e_l, M) = 384): 1524300 left
+      filter l = ('s', 263) (mod gcd(e_l, M) = 3200): 762150 left
+      stuck: 762150 candidates mod 731664000, no admissible lift
+    sieve for p = 19: not conclusive
+sieve for p = 23 (#J = 349320, ord B1 = 14555, ord B2 = 87330, |H_p| = 87330, 7 points of C(F_p) with AJ in H_p)
+    sieve at p = 23: 2 bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)
+      start: modulus 87330, 174660 bad candidates
+      filter l = 7 (mod gcd(e_l, M) = 10): 87330 left
+      filter l = ('s', 67) (mod gcd(e_l, M) = 6): 75686 left
+      filter l = ('s', 107) (mod gcd(e_l, M) = 41): 53534 left
+      filter l = ('s', 151) (mod gcd(e_l, M) = 30): 24708 left
+      lift by 2: modulus 174660, 98832 candidates (estimate after filters 21908)
+      filter l = 7 (mod gcd(e_l, M) = 20): 24708 left
+      lift by 5: modulus 873300, 617700 candidates (estimate after filters 24708)
+      filter l = 7 (mod gcd(e_l, M) = 100): 123540 left
+      filter l = 19 (mod gcd(e_l, M) = 25): 74124 left
+      filter l = ('s', 151) (mod gcd(e_l, M) = 150): 24708 left
+      lift by 2: modulus 1746600, 98832 candidates (estimate after filters 25367)
+      filter l = ('s', 103) (mod gcd(e_l, M) = 40): 65888 left
+      filter l = ('s', 167) (mod gcd(e_l, M) = 8): 32944 left
+      filter l = ('s', 263) (mod gcd(e_l, M) = 200): 24708 left
+      lift by 7: modulus 12226200, 1210692 candidates (estimate after filters 25696)
+      filter l = ('s', 71) (mod gcd(e_l, M) = 84): 807128 left
+      filter l = ('s', 73) (mod gcd(e_l, M) = 56): 691824 left
+      filter l = ('s', 109) (mod gcd(e_l, M) = 42): 395328 left
+      filter l = ('s', 137) (mod gcd(e_l, M) = 210): 127658 left
+      filter l = ('s', 139) (mod gcd(e_l, M) = 56): 70006 left
+      filter l = ('s', 157) (mod gcd(e_l, M) = 14): 32944 left
+      filter l = ('s', 167) (mod gcd(e_l, M) = 56): 24708 left
+      lift by 3: modulus 36678600, 222372 candidates (estimate after filters 11860)
+      filter l = ('s', 71) (mod gcd(e_l, M) = 252): 74124 left
+      filter l = ('s', 109) (mod gcd(e_l, M) = 126): 32944 left
+      filter l = ('s', 137) (mod gcd(e_l, M) = 630): 20590 left
+      filter l = ('s', 277) (mod gcd(e_l, M) = 36): 12354 left
+      lift by 13: modulus 476821800, 2087826 candidates (estimate after filters 8565)
+      filter l = 5 (mod gcd(e_l, M) = 26): 803010 left
+      filter l = 11 (mod gcd(e_l, M) = 39): 123540 left
+      filter l = ('s', 89) (mod gcd(e_l, M) = 78): 111186 left
+      filter l = ('s', 137) (mod gcd(e_l, M) = 8190): 16472 left
+      filter l = ('s', 293) (mod gcd(e_l, M) = 2184): 8236 left
+      lift by 2: modulus 953643600, 32944 candidates (estimate after filters 16472)
+      filter l = ('s', 139) (mod gcd(e_l, M) = 112): 16472 left
+      stuck: 16472 candidates mod 953643600, no admissible lift
+    sieve for p = 23: not conclusive
+Chabauty at p = 7 (sieve modulus 7, primes [(7, 1)])
+    p = 7: short kernel vectors (a, b) with a B1 + b B2 = 0 mod p: [(-28, 16), (-24, -22)]
+    p = 7: 1E1 + 0E2 skipped (x-valuations ['0', '0', '0', '0']; deg u != 2 (split-pair log implemented for two points only); trace: roots reduce to x-coordinates outside F_p)
+    p = 7: 0E1 + 1E2 skipped (x-valuations ['0', '0', '0', '0']; deg u != 2 (split-pair log implemented for two points only); trace: roots reduce to x-coordinates outside F_p)
+    p = 7: 1E1 + 1E2 = -52B1 + -6B2: trace log: x0 = 4 x4 (v_z >= 1/2, F(x0) non-square), precision 95.8, v_p(log) = [1, 1, 1, 2]
+    p = 7: 1E1 + -1E2 skipped (x-valuations ['0', '0', '0', '0']; deg u != 2 (split-pair log implemented for two points only); trace: roots reduce to x-coordinates outside F_p)
+    p = 7: 2E1 + 1E2 skipped (x-valuations ['0', '0', '0', '0']; deg u != 2 (split-pair log implemented for two points only); trace: roots reduce to x-coordinates outside F_p)
+    p = 7: 1E1 + 2E2 = -76B1 + -28B2: trace log: x0 = 0 x2 (v_z >= 1) + x0 = 4 x2 (v_z >= 1, F(x0) non-square), precision 117.0, v_p(log) = [1, 1, 1, 1]
+    p = 7: 2E1 + -1E2 skipped (x-valuations ['0', '0', '0', '0']; deg u != 2 (split-pair log implemented for two points only); trace: roots reduce to x-coordinates outside F_p)
+    p = 7: 1E1 + -2E2 skipped (x-valuations ['0', '0', '0', '0']; deg u != 2 (split-pair log implemented for two points only); trace: roots reduce to x-coordinates outside F_p)
+    p = 7: log E1, log E2 from combos (1, 1), (1, 2); linearity on 0 further combos: v_p >= 1000000000
+    p = 7: Chabauty data not obtained
+Chabauty at p = 11 (sieve modulus 11, primes [(11, 1)])
+    p = 11: short kernel vectors (a, b) with a B1 + b B2 = 0 mod p: [(-26, -13), (109, -235)]
+    p = 11: 1E1 + 0E2 = -26B1 + -13B2: trace log: x0 = 1 x4 (v_z >= 1/2), precision 96.3, v_p(log) = [2, 1, 1, 1]
+    p = 11: 0E1 + 1E2 = 109B1 + -235B2: trace log: x0 = 4 x2 (v_z >= 1, F(x0) non-square) + x0 = 3 x2 (v_z >= 1, F(x0) non-square), precision 117.0, v_p(log) = [1, 1, 1, 1]
+    p = 11: 1E1 + 1E2 = 83B1 + -248B2: trace log: x0 = 10 x4 (v_z >= 1/2, F(x0) non-square), precision 96.3, v_p(log) = [1, 1, 1, 1]
+    p = 11: 1E1 + -1E2 skipped (x-valuations ['0', '0', '0', '0']; deg u != 2 (split-pair log implemented for two points only); trace: roots reduce to x-coordinates outside F_p)
+    p = 11: 2E1 + 1E2 skipped (x-valuations ['0', '0', '0', '0']; deg u != 2 (split-pair log implemented for two points only); trace: roots reduce to x-coordinates outside F_p)

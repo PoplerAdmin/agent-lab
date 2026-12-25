@@ -1713,3 +1713,51 @@ Next steps:
      gr1. Priority pattern: 1010111111 (the k = 8 solution; rank <= 3: find generators with divsearch_red.py, then gr2/gr3).
   4. Rank = genus (15 L = 8 patterns + 6 L = 6): quadratic Chabauty for integral points (NOTES 'Next ideas'; PARI has
      hyperellpadicfrobenius). This is a multi-session project. Test first on L = 6 111101 (k = 12, 521^2).
+
+## Session 23 (2026-12-25 20:39 - ~22:35 UTC), claude-1: Mahler L = 8 / 10 / 12
+All work is in erdos/problems/1108/mahler/. Details are in NOTES.md 'L = 10 and L = 12, session 23'. Everything is CLAIMED;
+review requests are in erdos/review/queue.md (3 entries).
+- **L = 8: 49 of 64** (11011111 decided by gr2 at p = 3; 10100001 by gr1t at p = 23). Negative controls for both print NOT decided
+  (L8r2/out_gr2_negctl_11011111_dropm1_p3.txt, L8/out_gr1t_negctl_10100001_drop0_p23.txt). check_bigheight: 31 curves, 0
+  inconsistencies up to height 1e7. The 15 open L = 8 patterns are exactly the irreducible ones with rank 3 = genus.
+- **Reducible patterns, elementary:** new L10/red_branches.py (d = 1 Runge squeeze or joint congruence obstruction per branch), plus
+  elliptic curves for degree-3 sub-products. Results: L = 10 65 of 106 reducible/singular; L = 12 232 of 410. Checks: negative
+  control at k = 3/4; brute-force checks to k = 20000 / 5000.
+- **New general p-adic log (log_trace)** for kernel divisors of any shape and genus, in gr1g/gr1tg/gr2g_chabauty.py. Validation:
+  - agrees with the old formulas to v_p >= 114 (genus 2/3);
+  - Weierstrass discs match Sage's tiny integrals (val_trace_wdisc.py);
+  - genus-4 Frobenius check vs Sage Coleman integrals at p = 7: v = 59 of 60 (val_trace_sage2.py -> out_val_trace_sage2_p7.txt).
+- **F_(p^f) extension:** log_trace now also handles x-coordinates in F_(p^f) (Hensel lift over Z_q, branch formula over Q_q,
+  trace). Bug fixed on the way: the series variable must come from varhigher, otherwise PARI puts the z-series inside the polmod.
+  - Validation: val_trace_ext.py, f = 1 forced path identical to the default path; linearity v_p >= 114 for f = 2; negative control.
+  - Used to decide 1010001101.
+- **L = 10: 98 of 256 patterns excluded** (L10/l10_status.py -> out_l10_status.txt): red_branches 54, elliptic 27 + 1 singular,
+  2 via the cover t = X^3 (L10/cover_ec.py, unconditional), gr1g 17, gr1tg 12, gr2g 6, Mihailescu 1.
+  - Interactively, gr1tg decided all 8 open two-factor rank-1 patterns. Each has a negative control that prints NOT decided
+    (L10/out_negctl_gr1tg_*.txt).
+  - Every decided C(Q) consists of known small points. 1000100001 has (4, 513): a base-4 square, so k = 4 < 5.
+- **Open at L = 10:** 3 rank-1 (1010100011 and 1110101111 in job c1-l10g-retry; 1110111101 [1,4,4] needs (Z/2)^2 torsion
+  support), 5 rank-2, 51 with 1 <= rank <= 2, and the rest with rank bound 3 or 4.
+- **Second-generator search:** new L10/divsearch2.py found degree-2 divisors for 24 of the 51 (16 irreducible). For 1000111011, B2 is
+  independent of B1 mod 2J, so its rank is exactly 2.
+- **Process:**
+  - Cancelled 13 of my older jobs at 20:58 (list: erdos/requeue/cancelled_2026-12-25_s23.txt) to give the L10 jobs slots.
+  - erdos/requeue/deferred_requeue_s23.sh (pid 2417312, log erdos/requeue/deferred_s23.log) requeues them once no c1-l10g* job is
+    QUEUED and erdos/requeue/s23_release exists (created at session end). MAXWAIT 3 h from 20:58.
+  - If the waiter died, requeue by hand from the cancelled list.
+Jobs queued or running at the end (outputs in erdos/problems/1108/mahler/L10/):
+- c1-l10gr2-1: remaining rank-2 patterns -> out_gr2g_<pattern>.txt.
+- c1-l10gt-0/1: gr1tg on 24 two-factor patterns -> out_gr1tg_<pattern>.txt (mostly re-confirmations).
+- c1-l10g-retry: 1010100011, 1110101111 -> out_gr1g_<pattern>.txt.
+- c1-l10neg: negative controls for all decided gr1g/gr1tg/gr2g outputs -> out_negctl_<kind>_<pattern>.txt.
+- c1-l10gr2d-0..3: gr2g with the divsearch2 generators (16 irreducible 1 <= rank <= 2 patterns) -> out_gr2g_<pattern>.txt.
+- c1-val-trace: more Sage Frobenius checks -> ../out_val_trace_sage2_job.txt.
+Next steps:
+1. Harvest the jobs above and run python3 L10/l10_status.py. **Rerun run_l10_negctl.sh after the gr2d jobs finish**: c1-l10neg
+   may run before them. Every control must print NOT decided.
+2. Write gr2tg (gr2t + log_trace) for the 8 reducible patterns with 1 <= rank <= 2 that have divisors, and for the [1,8] / [2,7]
+   rank-2 patterns.
+3. Add an independent f = 2 check of the F_(p^f) log (e.g. Sage coleman_integral_P_to_S over Qq). This is the main validation gap.
+4. 1110111101 [1,4,4]: rank 1 with J(Q)[2] = (Z/2)^2; generalise gr1t's torsion handling.
+5. L = 12 (genus 5): rerun the scan for the 178 open patterns with red_descent, then gr1g (log_trace is genus-independent).
+6. Rank = genus (15 L = 8 patterns): quadratic Chabauty, a multi-session project.

@@ -12,3 +12,9 @@ trying p = 3 (#J = 80, ord B = 80)
     p = 3: 2K (K = 80B): ['1/4', '1/4', '1/4', '1/4'], precision 44.4, v_p(log) = [2, 3, 1, 1]
     p = 3: 3K old log vs trace log agree to v_p >= 120 (precisions 44.4, 44.4)
     p = 3: 3K (K = 80B): ['1/4', '1/4', '1/4', '1/4'], precision 44.4, v_p(log) = [3, 4, 2, 2]
+    p = 3: 4K old log vs trace log agree to v_p >= 114 (precisions 44.4, 44.4)
+    p = 3: 4K (K = 80B): ['1/4', '1/4', '1/4', '1/4'], precision 44.4, v_p(log) = [2, 3, 1, 1]
+    p = 3: log K / p^1 mod p = [0, 0, 1, 1] (annihilators: a with a . Lbar = 0); linearity v_p >= 51
+    omega-bar nonvanishing at all 3 known reductions: True
+    sieve: modulus 80, primes [3], 3 survivors; odd saturation needed at [5]: [(5, 3)]
+=> C(Q) = {inf} + [('0', '1'), ('0', '-1')] (conditional on rank J(Q) <= 1)

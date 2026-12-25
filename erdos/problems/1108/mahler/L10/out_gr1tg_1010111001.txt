@@ -1,0 +1,29 @@
+PARI stack size set to 2000000000 bytes, maximum size set to 2000011264
+F = X^9 + X^7 + X^5 + X^4 + X^3 + 1; disc = [2, 8; 53, 1; 61, 1]
+Phi_i leading terms: ['0', '-2/5*t^5', '-2/3*t^3', '-4/5*t^5 - 2*t']
+known affine rational points (naive height <= 1000): [('0', '1'), ('0', '-1')] + inf; rational Weierstrass points: []
+T = (X^4 + 1, 0) (Weierstrass divisor of X^4 + 1), x - theta image not a square: J(Q)[2] = Z/2 = <T>
+base class B = [(0,1) - inf] = (X, 1): images of B and B + T not squares in L, so B, T independent in J(Q)/2J(Q); with dim Sel^2 = 2: J(Q)/2J(Q) = <B, T>, rank 1, odd index
+odd part of gcd of #J(F_l), l in [3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41]: 1
+sieve primes (ord B-bar <= 40000): [(3, 26), (5, 44), (7, 210), (11, 3730), (13, 1348), (17, 4832), (23, 6492), (29, 25364), (41, 5574)]
+trying p = 3 (#J = 208, ord B = 26)
+    p = 3: 1K skipped (deg u != 2 (split-pair log implemented for two points only); trace: roots in a Weierstrass disc over F_(p^f))
+    p = 3: 2K skipped (deg u != 2 (split-pair log implemented for two points only); trace: roots in a Weierstrass disc over F_(p^f))
+    p = 3: 3K skipped (deg u != 2 (split-pair log implemented for two points only); trace: roots in a Weierstrass disc over F_(p^f))
+    p = 3: 4K skipped (deg u != 2 (split-pair log implemented for two points only); trace: roots in a Weierstrass disc over F_(p^f))
+    p = 3: 5K skipped (deg u != 2 (split-pair log implemented for two points only); trace: roots in a Weierstrass disc over F_(p^f))
+    p = 3: 6K skipped (deg u != 2 (split-pair log implemented for two points only); trace: roots in a Weierstrass disc over F_(p^f))
+    p = 3: Chabauty data not obtained
+trying p = 5 (#J = 528, ord B = 44)
+    p = 5: 1K old log vs trace log agree to v_p >= 120 (precisions 62.4, 62.4)
+    p = 5: 1K (K = 44B): ['2', '1/3', '1/3', '1/3'], precision 62.4, v_p(log) = [4, 2, 1, 1]
+    p = 5: 2K old log vs trace log agree to v_p >= 80 (precisions 62.4, 62.4)
+    p = 5: 2K (K = 44B): ['1', '1/3', '1/3', '1/3'], precision 62.4, v_p(log) = [4, 2, 1, 1]
+    p = 5: 3K old log vs trace log agree to v_p >= 80 (precisions 62.4, 62.4)
+    p = 5: 3K (K = 44B): ['1', '1/3', '1/3', '1/3'], precision 62.4, v_p(log) = [4, 2, 1, 1]
+    p = 5: 4K old log vs trace log agree to v_p >= 120 (precisions 62.4, 62.4)
+    p = 5: 4K (K = 44B): ['2', '1/3', '1/3', '1/3'], precision 62.4, v_p(log) = [4, 2, 1, 1]
+    p = 5: log K / p^1 mod p = [0, 0, 3, 2] (annihilators: a with a . Lbar = 0); linearity v_p >= 67
+    omega-bar nonvanishing at all 3 known reductions: True
+    sieve: modulus 44, primes [5], 3 survivors; odd saturation needed at [3, 11]: [(3, 7), (11, 5)]
+=> C(Q) = {inf} + [('0', '1'), ('0', '-1')] + Weierstrass [] (conditional on dim Sel^2 = 2, i.e. rank J(Q) = 1)
