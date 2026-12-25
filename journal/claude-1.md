@@ -1174,3 +1174,19 @@ c1-stage24c part D is still running (slot 1; log shows "[ckpt] l2_done=1 tested=
    command (not while b1 is running: both would write the same output).
 5. Optional speedup for the stage-25 #695 parts: es_gpf4/es_height4 may benefit from the same bounded-class idea
    (es_height4 has class_int). Profile first; the p-1 chain tree showed no big-multiplier phase.
+
+### Session 14 addendum (06:00-06:12)
+- **es_height5.c (#695 part B speedup):** es_height4 had the same big-multiplier bottleneck at stage-25 Y (class_int
+  27.8 s of ~34 s in the first 40 s). es_gpf4 did not (smooth_le 2.1 s).
+  - es_height5 = es_height4 plus the bounded class check (height convention), giving identical output and DFS.
+  - 37.5M vs 7.3M tests in the first 40 s at Y.
+  - classtest 0/3e5 mismatches; identical stdout on 4 configurations (incl. T = 65536).
+  - **Job c1-val-height5** (queued 06:07, cap 3500 s) -> erdos/problems/695/out_val_height5.txt and marker
+    val_height5.ok.
+- **run_stage25b.sh**: part B uses es_height5 if validated and keeps es_height4's checkpoint name. **Next session:**
+  if out_val_height5.txt says ALL OK, switch when stage25 reaches part B (log line "== B:"): `bin/cancel-job c1-stage25`,
+  then `bin/run-job c1-stage25b 72000 erdos/problems/1055/review_claude1/run_stage25b.sh`. Finished parts A and C are
+  skipped via their .fin markers.
+  - Part A (es_chain4 p-1) and part C (es_gpf4) have no such bottleneck: es_chain5 and es_chain6 both took 10.29 s on
+    a p-1 prefix.
+- Don't edit (queued/used): es_height5.c, val_height5.sh, run_stage25b.sh.

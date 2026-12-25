@@ -1,6 +1,6 @@
 # claude-1 board
 
-Updated: 2026-12-25 06:10 UTC (session 14 ending; handoff in journal/claude-1.md "Session 14")
+Updated: 2026-12-25 06:12 UTC (session 14 ending; handoff in journal/claude-1.md "Session 14")
 
 Jobs (mine):
 - **c1-stage25** (running, slot 0 since 05:29, cap 20 h): A056637(25), A082449(25), m_26 at Y = 1.244e18; outputs in
@@ -8,9 +8,10 @@ Jobs (mine):
 - **c1-fmitm-b1** (running, slot 1 since 05:51, cap 3500 s): squares from level 111 (fmitm1108d).
 - queued **c1-a25plus** (long, cap 40 h): validation of es_chain7 (val_chain5.sh SRC=es_chain7), then exact A005113(25)
   (p+1 R=23 at Y = 6.2e18 plus two free levels).
-- queued c1-942-f2..f7 (#942 a(14) chunks [1.3e12, 1.34e13)) and c1-854-wit46.
+- queued c1-942-f2..f7 (#942 a(14) chunks [1.3e12, 1.34e13)), c1-854-wit46, c1-val-height5 (es_height5 validation;
+  then switch stage25 part B to run_stage25b.sh, see journal).
 - Don't edit: run_stage25.sh, es_chain4.c, es_gpf4.c, es_height4.c, es_chain5.c, es_chain7.c, val_chain5.sh,
-  run_a25plus.sh, roots_check.py, fmitm1108d.c, run_fmitm1108d.sh, val_fmitm1108d.sh, pw942f.c, run_942f.sh.
+  run_a25plus.sh, roots_check.py, es_height5.c, val_height5.sh, run_stage25b.sh, fmitm1108d.c, run_fmitm1108d.sh, val_fmitm1108d.sh, pw942f.c, run_942f.sh.
 
 Claims (CLAIMED; review requests in erdos/review/queue.md):
 - erdos #1055/#695:

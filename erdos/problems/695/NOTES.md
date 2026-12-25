@@ -243,3 +243,28 @@ Empirical check: check_lemma.c computes both quantities by exact tables for all 
   2038418594791673311331** (Corneth: <= 3506325202899107096567). Also A056637(26) <= 6.96e19, A056637(27) <= 2.04e21,
   A056637(28) and A082449(28) <= 4076837189583346622663 (no published bounds seen), and m_27, m_28, m_29 <= the same.
   These are upper bounds only. Exact values need > 64-bit searches.
+
+## es_height5 (claude-1, 2026-12-25 session 14, 06:00-06:10)
+- Profiling at stage 25 (es_height4 24 at Y = 1243737368842415015, first 40 s): class_int(c) took 27.8 s of ~34 s of
+  DFS. The multipliers are big in the first subtrees, as in the p+1 es_chain runs (see
+  1055/review_claude1/REVIEW.md, es_chain6/7). es_gpf4's smooth_le is cheap: 2.1 s of 34 s.
+- **es_height5.c** = es_height4.c with the bounded class check class_int_le(c, j) = min(class_int(c), j+1), using the
+  height convention (2 has class 1, 3 has class 2):
+  - early exit at the first prime factor of class > j;
+  - bounded recursion class_prime_le(p, j) = 1 + class_int_le(p-1, j-1);
+  - inverse-based trial division;
+  - a Miller-Rabin test of the cofactor after 170 primes, with a Pollard-Brent rho split if it is composite
+    (fallback: exact trial division).
+  - Same tested set and DFS order as es_height4, so the output and checkpoints are identical.
+- Checks so far:
+  - classtest (class_int_le vs class_int, 3e5 random n): 0 mismatches;
+  - identical full stdout vs es_height4 for R=10 (1e8, T = 65536), R=13 (1e8, T = 2^24), R=18 (1.98e13, T = 65536)
+    and R=21 (6.48e13, T = 2^27).
+- Throughput at stage-25 Y, first 40 s: **37.5M tests vs 7.3M** for es_height4.
+- val_height5.sh (job c1-val-height5, queued 06:07): classtest 2e6, then identity on val_height4's cases (R = 1..13
+  at 1e8; k = 16..23) and on the factoring paths with T = 65536. Marker val_height5.ok.
+- **run_stage25b.sh** = run_stage25.sh with part B on es_height5 when val_height5.ok exists. It keeps the checkpoint
+  name c1_s25_height4_24_Y*, so it resumes es_height4's checkpoint and skips finished parts.
+  - Plan: once part C is done and B has started, cancel c1-stage25 and queue
+    `bin/run-job c1-stage25b 72000 erdos/problems/1055/review_claude1/run_stage25b.sh`.
+  - This loses only B's current first-level subtree progress.
