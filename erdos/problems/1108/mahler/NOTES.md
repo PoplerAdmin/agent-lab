@@ -522,13 +522,14 @@ and 1101010001 ([2, 7]; C(Q) = {inf, (0,+-1)}). Outputs: L10/out_gr1tg_<pattern>
 deciding prime, L10/out_negctl_gr1tg_<pattern>.txt): all 8 print NOT decided.** The jobs also decided 1010111001, 1011001001 and
 1100111111 (also excluded by other methods), plus gr1g 1100110101, 1101110001, 1111010111, 1111110101 and gr2g 1101000001,
 1101100001. Every decided C(Q) is the set of small known points (x in {-1, 0, 1, 4}).
-**L = 10 status (L10/l10_status.py -> L10/out_l10_status.txt) at 21:58 UTC: 98 of 256 patterns excluded for all k >= 5. The Chabauty
+**L = 10 status (L10/l10_status.py -> L10/out_l10_status.txt) at 22:08 UTC: 99 of 256 patterns excluded for all k >= 5. The Chabauty
 ones are conditional on the descent rank bound. By method: red_branches 54, elliptic 27 + 1 singular + 2 cover, gr1g 17, gr1tg 12,
-gr2g 6, Mihailescu 1.**
+gr2g 7 (1111111011 added at 22:00), Mihailescu 1. All 8 irreducible exact-rank-2 patterns are done (7 by gr2g, 1001000001 by the
+cover).**
 Open (158), by the scan's rank bounds:
 - rank exactly 1: 3 (1010100011 and 1110101111, both in job c1-l10g-retry; 1110111101 [1, 4, 4], which needs J(Q)[2] = (Z/2)^2
   support);
-- rank exactly 2: 5;
+- rank exactly 2: 4 (all reducible: [1, 8], [2, 7], [4, 5]; need gr2tg);
 - 1 <= rank <= 2: 51. Selmer gives 2 but only one generator is known. Search for a second generator; otherwise rank 1 is unproven;
 - the rest have upper bound 3 or 4.
 **Second generators for the 51 patterns with 1 <= rank <= 2 (L10/divsearch2.py -> L10/out_divsearch2_B40.txt, 5 s).** The search

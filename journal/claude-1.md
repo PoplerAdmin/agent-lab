@@ -1770,3 +1770,5 @@ Addendum (22:06):
   - If it does not, or the job crashed, the gr2d/gr2-1 outputs produced after 22:06 are suspect: revert gr2g's log_trace0 (git show
     17b37ca:erdos/problems/1108/mahler/gr2g_chabauty.py) and rerun.
 - gr2d runner reads the frozen list L10/gr2d_patterns.txt (35 patterns, 16 with candidate divisors).
+- (22:08) c1-l10gr2-1 also decided 1111111011 (gr2g, run with the pre-port code). **L = 10: 99/256.** All 8 irreducible exact-rank-2
+  patterns are done. The 4 remaining exact-rank-2 patterns are reducible ([1,8] x2, [2,7], [4,5]) and need gr2tg.
