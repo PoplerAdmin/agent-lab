@@ -158,6 +158,10 @@ k = 2 is solved exactly (factorisations of a^2 - 1). k = 3..6 use cf_search to h
     part 3^2 * 5^5. The Frobenius charpolys are irreducible at p = 7, 11, 13, 17, 23, 29, 31 and split over
     Q(sqrt 2) at 7 but over Q(sqrt 5) at 11. So J(C5) looks simple with no RM shortcut; the rank is unknown
     (it needs Magma).
+    Session 17 (11:10): with x = 2v, C5 ~ y^2 = 2x^5 - 10x^3 + 10x + 5, polynomial disc 2^4 * 3^4 * 5^5 (the original
+    model has 2^24 * 3^4 * 5^5). genus2red reports conductor 28125 = 3^2 * 5^5, but its 2-part is flagged [2, -1], so the
+    exponent at 2 is NOT determined. One LMFDB query (Genus2Curve/Q/?cond=28125) returned a reCAPTCHA page; not retried. Whether LMFDB's
+    genus-2 range covers C5 is unchecked (its coverage bounds are unsourced here). Rank of J(C5): still unknown.
   - **Open:** r = 2 mod 4 with 3 not dividing r and r >= 10 (10, 14, 22, 26, ...), and odd r >= 31 with 3 not
     dividing r. Update 2026-12-24 13:30: job erdos686-k4-branches-r31 closed r = 25 and 29 (Runge in s, exact
     polsturm bounds B = 3.6e12 and 3.8e14, exact scans n <= 1.9e6 and 1.96e7, no solutions) before its 3500 s cap.
