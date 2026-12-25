@@ -9,7 +9,8 @@ component i != j is (-1)^d f_j(theta_i), component j is (-1)^(d-1) (F/f_j)(theta
 square).
   Sel = { delta in prod_i O_{K_i,S}^*/squares : N(delta) = prod_i N_{K_i/Q}(delta_i) in Q^*2, delta in W_q (q in S), W_inf }
 computed when every class number h(K_i) is odd (then L(S,2) = prod O_S^*/squares). Otherwise the script aborts.
-S = primes dividing 2 disc(F). W_q is spanned by images of random Q_q-rational divisors of degree 1..g. It must reach
+S = primes dividing 2 disc(F). Local maps: q = 2 via ideallog mod P^(2e+1); odd q via the quadratic character of the
+residue (nfmodpr + issquare). W_q is spanned by images of random Q_q-rational divisors of degree 1..g. It must reach
 dim J(Q_q)[2] + g [q = 2], with dim J(Q_q)[2] = (number of Q_q-irreducible factors of F) - 1, otherwise abort.
 W_inf: dim (r - 1)/2 (r = number of real roots), spanned by x - theta at real points.
 dim J(Q)[2] = m - 1 (m = number of Q-irreducible factors), so rank J(Q) <= dim Sel - (m - 1).
@@ -59,20 +60,30 @@ class LocalP:
         self.name = f"{i}_{q}_{idx}"
         pari(f"pr{self.name}=idealprimedec({self.b},{q})[{idx}]")
         e = int(pari(f"pr{self.name}.e"))
-        self.k = 2 * e + 1 if q == 2 else 1
-        pari(f"bid{self.name}=idealstar({self.b},idealpow({self.b},pr{self.name},{self.k}),2)")
+        self.q = q
         n = int(pari(f"#idealprimedec({self.b},{q})"))
         rows = [f"pr{self.name},1"] + [f"idealprimedec({self.b},{q})[{j}],0" for j in range(1, n + 1) if j != idx]
         pari(f"tau{self.name}=idealappr({self.b},Mat([{';'.join(rows)}]))")
         assert int(pari(f"nfeltval({self.b},tau{self.name},pr{self.name})")) == 1
-        cyc = [int(c) for c in pari(f"bid{self.name}.cyc")]
-        self.even = [j for j, c in enumerate(cyc) if c % 2 == 0]
-        self.dim = 1 + len(self.even)
+        if q == 2:
+            self.k = 2 * e + 1  # a P-unit is a square iff it is a square mod 4P = P^(2e+1)
+            pari(f"bid{self.name}=idealstar({self.b},idealpow({self.b},pr{self.name},{self.k}),2)")
+            cyc = [int(c) for c in pari(f"bid{self.name}.cyc")]
+            self.even = [j for j, c in enumerate(cyc) if c % 2 == 0]
+            self.dim = 1 + len(self.even)
+        else:
+            # odd residue characteristic: a P-unit is a square iff its residue is a square in O/P (Hensel), so
+            # K_P^*/K_P^*2 = (v_P mod 2, quadratic character of the residue); no discrete log in O/P needed
+            # (ideallog in F_(q^f)^* was the bottleneck for q = 130241, f = 5).
+            pari(f"mp{self.name}=nfmodprinit({self.b},pr{self.name})")
+            self.dim = 2
 
     def vec(self, elt):
         pari(f"z_=nfalgtobasis({self.b},{elt})")
         v = int(pari(f"nfeltval({self.b},z_,pr{self.name})"))
         pari(f"u_=nfeltmul({self.b},z_,nfeltpow({self.b},tau{self.name},{-v}))")
+        if self.q != 2:
+            return [v % 2, 1 - int(pari(f"issquare(nfmodpr({self.b},u_,mp{self.name}))"))]
         lg = [int(c) for c in pari(f"ideallog({self.b},u_,bid{self.name})")]
         return [v % 2] + [lg[j] % 2 for j in self.even]
 
@@ -259,7 +270,9 @@ for i in range(M):
     for q in S:
         pari(f"Sl{i}=concat(Sl{i},idealprimedec(B{i},{q}))")
     pari(f"su{i}=bnfsunit(B{i},Sl{i})")
-    gi = ["-1"] + [f"B{i}.fu[{j}]" for j in range(1, int(pari(f"#B{i}.fu")) + 1)]
+    # torsion: generator of mu_K (bnf.tu[2]); -1 alone is wrong when 4 | w (e.g. K = Q(i): -1 = i^2 is a square and i is
+    # missing). Bug found 19:35 session 22 via the ell2cover validation (y^2 = x^3 + 4x^2 + 8x gave dim 2 instead of 1).
+    gi = [f"B{i}.tu[2]"] + [f"B{i}.fu[{j}]" for j in range(1, int(pari(f"#B{i}.fu")) + 1)]
     gi += [f"su{i}[1][{j}]" for j in range(1, int(pari(f"#su{i}[1]")) + 1)]
     for g_ in gi:
         comp = str(pari(f"lift(nfbasistoalg(B{i},{g_}))"))
