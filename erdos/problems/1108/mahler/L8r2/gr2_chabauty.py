@@ -16,8 +16,8 @@ Inputs: F and two classes B1, B2 as Mumford pairs 'u;v' (u | F - v^2). Steps:
      (depends on (a, b) mod g only); lifts M -> qM one prime at a time (sampled estimate). Until none survive => every
      rational point reduces mod p to the reduction of a known point. A filter (l, c) needs m prime to the exponent of
      c J(F_l): saturation is required at the primes q | #J(F_l) (S-part for smooth data) with v_q(#J) > v_q(c).
-     Filters with c > 1 are used only at l where the odd part of H_l (resp. c_s H_l) equals that of J(F_l) (resp. of the
-     S-part), so that the reduction of every rational point lies in H_l and the table of c AJ(Q) is complete.
+     A filter (l, c) is used only if every odd q | #J with v_q(#J) <= v_q(c) (not saturation-checked) has the full q-part
+     in H_l (filter_sound), so that the reduction of every rational point lies in H_l and the table of c AJ(Q) is complete.
   4. Chabauty at p: E1, E2 = LLL-short basis of the lattice of (a, b) with a B1-bar + b B2-bar = 0 in J(F_p) (kernel
      of reduction, small height); logs of several small combinations c1 E1 + c2 E2 (disc at inf / split pair /
      conjugate pair / mixed), log E1, log E2 solved from two of them, linearity verified on the others (v_p >= 30). The
@@ -603,6 +603,18 @@ def known_keys(p):
 EFFECTIVE = set()
 
 
+def filter_sound(gl, c):
+    """every odd prime q | Nneed with v_q(Nneed) <= v_q(c) (not saturation-checked for this filter) has v_q(|H_l|) = v_q(Nneed)"""
+    Hord = gl.n1 * gl.b0
+    for q in map(int, pari.factor(gl.Nneed)[0]):
+        if q == 2:
+            continue
+        vN = int(pari.valuation(gl.Nneed, q))
+        if vN <= int(pari.valuation(c, q)) and int(pari.valuation(Hord, q)) < vN:
+            return False
+    return True
+
+
 def cof_table(gl, c):
     """table of canon(c * AJ(Q)), Q in C(F_l) (inf included), in the canonical coordinates of H_l"""
     t = np.zeros((gl.n1, gl.b0), dtype=bool)
@@ -624,10 +636,10 @@ def apply_filters(A, Bv, M_, used, verbose=True):
             if g_ == 1 or used.get(l) == g_:
                 continue
             c = gl.e // g_
-            if c > 1 and not gl.oddfull:
-                # soundness: the table only lists c AJ(Q) for Q with AJ(Q) in H_l (resp. c_s AJ(Q) in c_s H_l). A rational
-                # point's reduction D lies in H_l automatically only if the odd part of H_l is all of the odd part of J(F_l)
-                # (the 2-part is fine since the index m is odd); with c = 1 the full saturation gives D in H_l instead.
+            if not filter_sound(gl, c):
+                # soundness: the table only lists c AJ(Q) for Q with AJ(Q) in H_l (resp. c_s AJ(Q) in c_s H_l), so the reduction
+                # D of a rational point must lie in H_l. Its 2-part does (m odd); its q-part does for every odd q that is
+                # saturation-checked (all q with v_q(Nneed) > v_q(c) are); for the other odd q we need H_l's q-part to be full.
                 continue
             t = cof_table(gl, c)
             ca, cb = canon(gl, (c * A) % gl.e, (c * Bv) % gl.e)

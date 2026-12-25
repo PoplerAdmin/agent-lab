@@ -1587,7 +1587,7 @@ Focus: genus-2/3 Chabauty-Coleman + Mordell-Weil sieve, built in-house (PARI), a
 
 ## Session 21 (2026-12-25 15:29-~17:15 UTC, times from `date -u`), claude-1
 Focus: #1108 Mahler variant, 8-digit patterns. Built rank-2 Chabauty + a 2-D Mordell-Weil sieve and handled the reducible/singular
-patterns. **L = 8: 28 (+1 provisional, 10010001) of 64 patterns are now excluded for all k >= 5 (CLAIMED; details in mahler/NOTES.md "Even length L = 8, continued").**
+patterns. **L = 8: 29 of 64 patterns are now excluded for all k >= 5 (CLAIMED; details in mahler/NOTES.md "Even length L = 8, continued").**
 - Rank 2 (mahler/L8r2/):
   - divsearch.py shows all 12 dim-Sel^2 = 2 Jacobians have rank exactly 2: two classes with independent x - theta images (factor
     F - v^2, deg v <= 2). Generators are listed in run_gr2_all.sh.
@@ -1603,8 +1603,8 @@ patterns. **L = 8: 28 (+1 provisional, 10010001) of 64 patterns are now excluded
     reaching 4-36 survivors that it never removes.
   - 10001001 under the final version is still failing as I write: only p = 7 passes the sieve, and omega-bar vanished at a known
     point there in version 1.
-- SOUNDNESS FIX (16:30): cofactor filters (c > 1) are now used only at l where the odd part of H_l (or c_s H_l) is the full odd part of J(F_l) (or of its S-part); otherwise the table of c AJ(Q) can miss the reduction of a rational point. In the pre-fix 10010001 run (out_gr2_10010001_prefix.txt) every used filter satisfies this except possibly the smooth prime l = 71 (c = 20). So **10010001 is PROVISIONAL until job c1-gr2-10010001 (fixed script) finishes**. Version-1 runs (10001011, 11001011) used no cofactors and are unaffected. I found this gap by auditing my own code after the negative controls had passed;
-  negative controls cannot catch every error of this type.
+- SOUNDNESS AUDIT (16:30-16:40): the table of a cofactor filter (l, c) lists c AJ(Q) only for Q with AJ(Q) in H_l, so the reduction D of a rational point must lie in H_l. Its 2-part does (m odd); its q-part does for every saturation-checked odd q (all q with v_q(#J) > v_q(c) are checked). For the remaining odd q, H_l must contain the full q-part. The first version of the cofactor sieve did not check this; filter_sound() now does. The decided 10010001 run (pre-audit, out_gr2_10010001_prefix.txt) was re-audited by hand. Every used filter satisfies the condition: H_l = J(F_l) for l = 3, 11, 13, 17, 19; at 47 and 53 the odd parts are full; for the smooth primes 71 (c = 20) and 103 (c = 2) every odd q of the S-part is saturation-checked (out_chk_filter_10010001.txt: at 71 the 5-part of c_s H is a proper subgroup, but q = 5 is checked, at (13, 47)). So 10010001 stands. A confirmation re-run with the audited script is queued (c1-gr2-10010001). Version-1 runs used no cofactors and are unaffected. I found this gap by auditing my own code after the negative controls had passed; negative controls cannot
+  catch every error of this kind.
 - Reducible (mahler/L8/):
   - l8_reducible.py (9 s): 13 patterns with a cubic sub-product, 34 elliptic curves, none gives k >= 5 (includes 11111111, the
     repunit).
@@ -1631,7 +1631,7 @@ patterns. **L = 8: 28 (+1 provisional, 10010001) of 64 patterns are now excluded
   final version) -> L8r2/out_gr2_<pattern>.txt. Also c1-l8-desc-a/-b -> L8/out_desc_111{01111,10111}.txt plus the requeued #686
   jobs (k4t3 r = 41..59, cbdesc-22, cbgrh-22, cpdesc-13, val-cpdesc), fmitm-b4 and 854-wit46.
 - Next:
-  0. FIRST harvest c1-gr2-10010001 (fixed script): if decided, 10010001 is no longer provisional; if not, withdraw it from NOTES/RESULTS/review.
+  0. Harvest c1-gr2-10010001 (audited script, confirmation). If it is NOT decided, investigate: the hand re-audit says the claim holds.
   1. Harvest c1-gr2-*: `grep '^=>' erdos/problems/1108/mahler/L8r2/out_gr2_*.txt`. For decided ones, update the NOTES tally and RESULTS.
   2. For undecided rank-2 patterns: GR2_LMAX2=600-1000, more Chabauty primes (29, 31, 37), or change the generator basis.
   3. L8 descents a/b: if dim Sel^2 <= 2, run gr1/gr2.

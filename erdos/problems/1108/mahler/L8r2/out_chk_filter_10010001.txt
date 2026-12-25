@@ -1,0 +1,2 @@
+l = 71: #J = 366000 = [2, 4; 3, 1; 5, 3; 61, 1], S-part Ns = 6000, |c_s H| = 600; odd parts 75 vs 375: oddfull = False
+l = 103: #J = 1094720 = [2, 6; 5, 1; 11, 1; 311, 1], S-part Ns = 3520, |c_s H| = 880; odd parts 55 vs 55: oddfull = True
