@@ -1,0 +1,23 @@
+PARI stack size set to 2000000000 bytes, maximum size set to 2000011264
+F = X^5 + X^3 + X^2 + X + 1; disc = Mat([2297, 1])
+Phi_0 = -2/3*t^3 + ..., Phi_1 = -2*t + ...
+known affine rational points (naive height <= 1000): [('0', '1'), ('0', '-1')] + inf
+base class B = [(0,1) - inf] = (X, 1): x - theta image not a square in L, so B is not in 2J(Q)
+odd part of gcd of #J(F_l), l in [3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41]: 1 (J(Q)[2] = 0 since F is irreducible)
+trying p = 3 (#J = 8, ord B = 8)
+    p = 3: 1K (K = 8B): pair in disc x = 0 mod 3 (v_z = 2, 1), precision 120.0, v_p(log) = [1, 2]
+    p = 3: 2K (K = 8B): pair in disc x = 0 mod 3 (v_z = 2, 1), precision 120.0, v_p(log) = [1, 2]
+    p = 3: 3K (K = 8B): pair in disc x = 0 mod 3 (v_z = 1, 1), precision 120.0, v_p(log) = [2, 3]
+    p = 3: 4K (K = 8B): pair in disc x = 0 mod 3 (v_z = 2, 1), precision 120.0, v_p(log) = [1, 2]
+    p = 3: omega-bar = (0 + 1 X) dX/y; linearity v_p >= 120
+    omega-bar nonvanishing at all 3 known reductions: False
+trying p = 5 (#J = 32, ord B = 8)
+    p = 5: 1K (K = 8B): conjugate pair over F_5^2 above x = 3 (v(z) = 1.0), precision 119.0, v_p(log) = [1, 1]
+    p = 5: 2K (K = 8B): conjugate pair over F_5^2 above x = 3 (v(z) = 1.0), precision 119.0, v_p(log) = [1, 1]
+    p = 5: 3K (K = 8B): conjugate pair over F_5^2 above x = 3 (v(z) = 1.0), precision 119.0, v_p(log) = [1, 1]
+    p = 5: 4K (K = 8B): conjugate pair over F_5^2 above x = 3 (v(z) = 1.0), precision 119.0, v_p(log) = [1, 1]
+    p = 5: omega-bar = (1 + 3 X) dX/y; linearity v_p >= 119
+    omega-bar nonvanishing at all 3 known reductions: True
+      sieve step: + l = 3 (ord 8), modulus 8, 3 survivors, 0 bad classes
+    sieve: modulus 8, primes [5, 3], 3 survivors; odd saturation needed at []: []
+=> C(Q) = {inf} + [('0', '1'), ('0', '-1')] (conditional on rank J(Q) <= 1)

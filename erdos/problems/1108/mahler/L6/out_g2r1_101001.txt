@@ -1,0 +1,17 @@
+PARI stack size set to 2000000000 bytes, maximum size set to 2000011264
+F = X^5 + X^3 + 1; disc = [53, 1; 61, 1]
+Phi_0 = -2/3*t^3 + ..., Phi_1 = -2*t + ...
+known affine rational points (naive height <= 1000): [('0', '1'), ('0', '-1'), ('4', '33'), ('4', '-33')] + inf
+base class B = [(0,1) - inf] = (X, 1): x - theta image not a square in L, so B is not in 2J(Q)
+odd part of gcd of #J(F_l), l in [3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41]: 1 (J(Q)[2] = 0 since F is irreducible)
+p = 3: skipped (a known point reduces to a Weierstrass point)
+trying p = 5 (#J = 54, ord B = 54)
+    p = 5: 1K (K = 54B): conjugate pair over F_5^2 above x = 1 (v(z) = 1.0), precision 119.0, v_p(log) = [1, 1]
+    p = 5: 2K (K = 54B): conjugate pair over F_5^2 above x = 1 (v(z) = 1.0), precision 119.0, v_p(log) = [1, 1]
+    p = 5: 3K (K = 54B): conjugate pair over F_5^2 above x = 1 (v(z) = 1.0), precision 119.0, v_p(log) = [1, 1]
+    p = 5: 4K (K = 54B): conjugate pair over F_5^2 above x = 1 (v(z) = 1.0), precision 119.0, v_p(log) = [1, 1]
+    p = 5: omega-bar = (4 + 1 X) dX/y; linearity v_p >= 119
+    omega-bar nonvanishing at all 5 known reductions: True
+      sieve step: + l = 41 (ord 1188), modulus 1188, 10 survivors, 0 bad classes
+    sieve: modulus 1188, primes [5, 41], 10 survivors; odd saturation needed at [3, 11]: [(3, 29), (11, 17)]
+=> C(Q) = {inf} + [('0', '1'), ('0', '-1'), ('4', '33'), ('4', '-33')] (conditional on rank J(Q) <= 1)

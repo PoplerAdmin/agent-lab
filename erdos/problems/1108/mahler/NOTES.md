@@ -189,6 +189,26 @@ convention (0 in S) and also drops the trivial 1+k (max S > 2).
   square with <= 15 digits" would be the even lengths L = 6, 8, ..., 14 with k^(L-1) > 1e36. That needs integral
   points on hyperelliptic curves of genus >= 2 (y^2 = quintic for L = 6), out of reach here.
 
+## Even length L = 6 by Chabauty (session 20, claude-1; CLAIMED, conditional on in-house 2-descents)
+A 6-digit primitive N = k^5 + a4 k^4 + a3 k^3 + a2 k^2 + a1 k + 1 (a_i in {0,1}) is a square iff (k, y) is an integral point on
+C_a: y^2 = f_a(x), a monic quintic: 16 genus-2 curves (L6/l6_scan.py -> L6/out_l6_scan.txt: factorisation, dim Sel^2, rational
+points of height <= 1000).
+- 8 patterns have irreducible f_a (J(Q)[2] = 0): 100101, 101011, 110101, 110111, 111101 have dim Sel^2 = 2 (rank <= 2 = genus,
+  Chabauty not applicable); **101001, 101111, 111011 have dim Sel^2 = 1, so rank <= 1**.
+- For these three, L6/g2r1_chabauty.py (generic version of 686/cb_chabauty.py: Chabauty-Coleman + Mordell-Weil sieve, saturation
+  witnesses, same p-adic log code) proves (outputs L6/out_g2r1_<pattern>.txt, ~13 s each):
+  - 101001, y^2 = x^5 + x^3 + 1: C(Q) = {inf, (0, +-1), (4, +-33)} (p = 5, omega-bar = (4 + x)dx/y, sieve l = 5, 41);
+  - 101111, y^2 = x^5 + x^3 + x^2 + x + 1: C(Q) = {inf, (0, +-1)} (p = 5, sieve l = 5, 3);
+  - 111011, y^2 = x^5 + x^4 + x^3 + x + 1: C(Q) = {inf, (0, +-1)} (p = 7; #C(F_7) = 3 already).
+  So **no base k >= 5 has a 6-digit primitive square with digit pattern 101001, 101111 or 111011** (k = 4 gives 1089 = 33^2 =
+  101001_4). Conditional on rank J <= 1 (cp_descent.py; in each case the base class B, a known [P - inf], has non-square
+  x - theta image, so rank = 1 exactly).
+- 8 patterns have reducible f_a (100001, 100011, 100111, 101101, 110001, 110011, 111001, 111111). With f = AB coprime, a
+  square value at integer k forces A(k) = d a^2, B(k) = d b^2 with d | Res(A, B) (k >= 5 makes all factors positive), i.e.
+  integral points on elliptic curves / genus-1 quartics. Not done yet. 100001 (k^5 + 1 = y^2) is impossible for k >= 2 by
+  Mihailescu (Catalan).
+- The rank-2 patterns (incl. 111101, which has the solution k = 12, 521^2) need other methods.
+
 ## Aside (not actionable: no posting)
 The OEIS A230030 %e line says 972799^2 = 111001100000110101111001100000110101 (base 5), but the correct expansion is
 111001100000110101 (18 digits; verify_sq01.py). The example string is doubled.
