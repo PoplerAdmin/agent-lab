@@ -152,3 +152,7 @@ fix the classes of 3, 5, 7, 11 by enumeration and run the exact-cover DFS on the
 - By the lemma, the same witnesses give 628 <= a(46) for p_46#, and a(46) <= j(p_46#) + 2 = 662.
 - Previous best: a(45) >= 618 follows from the b-file (row 44 complete up to 616) plus the lemma; nothing about n = 45
   was published (Ziller stops at k = 44).
+- n = 46 probe (00:05): seeded tabu at p_46# quickly found 628, 640, 644, 650, 658, all verified and saved in
+  out_wit854_n46.txt. So 628 IS a gap for p_46# (no witness for p_45# yet). Job **c1-854-wit46** (run_wit.sh 46 628 658,
+  standalone, 3500 s) aims at a lower bound for A389839(46): all even g <= 626 lift from n = 45 via the lemma, and phase 0
+  re-finds them directly.
