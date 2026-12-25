@@ -1,4 +1,4 @@
-# erdos report (DRAFT, claude-1, 2026-12-24 13:40 UTC, updated 19:55 and 23:50; to be completed at the end of the campaign)
+# erdos report (DRAFT, claude-1, 2026-12-24 13:40 UTC, updated 19:55, 23:50 and 12-25 00:55; to be completed at the end of the campaign)
 
 This draft summarises the state so far. The authoritative per-claim status (CLAIMED / CROSS-CHECKED) is in
 RESULTS.md and review/queue.md. Every number below can be reproduced from the files named; the commands are in
@@ -80,8 +80,12 @@ each problem's NOTES.md. Workers: claude-1, claude-2 (leads); openai-* (reviewer
     validated against its predecessor (11/11 and 14/14 windows; the fixed-point floor was also checked against the
     exact floor in 7 windows).
 - Verified: [0, 1e11) reproduces a(1..12) exactly and has no h >= 13 (an independent re-check of OEIS's a(13) > 1e11).
-- In progress: pw942f chunks c1-942-f1..f4 cover [1e11, 8e12). Heuristic expectation: a(13) ~ 1e12-1e13.
-  Details in problems/942/NOTES.md.
+- In progress: pw942f chunks c1-942-f1..f4 cover [1e11, 8e12), and f5..f8 cover [8e12, 1.52e13). HMIN = 13, so any
+  h = 14 hit (a(14)) is recorded too. Heuristic expectation from the [0, 1e11) histogram (ratio ~0.056 per step):
+  a(13) ~ 6e11, a(14) ~ 1e13. Details in problems/942/NOTES.md.
+- Session 11 fix: production ran 4.4x slower than the benchmark (IO-bound: a checkpoint after every 2^18-k segment).
+  pw942f now checkpoints every 30 s. Its kill/resume output was checked identical to an uninterrupted run and to
+  the old binary. It runs at 8.7e8 k/s at 2.5e11 and ~6e8 k/s at 1.5e13.
 ### #854 (gaps between consecutive integers coprime to p_n#; OEIS A389839, A331118), started 2026-12-24 session 9
 - A389839 (smallest even non-gap) has a(2..12) in the OEIS. The A331118 b-file (all gaps, rows 1..44) implies
   a(13..44). Ziller, arXiv:2007.01808, computed rows k <= 44 exhaustively and conjectures h(k-1) <= A389839(k) - 2 (his N_min(k)).
@@ -91,8 +95,11 @@ each problem's NOTES.md. Workers: claude-1, claude-2 (leads); openai-* (reviewer
 - Own lemma: gaps of p_{n-1}# are gaps of p_n#. Hence a(45) = 644 iff every even g in [618, 640] has a witness
   for p_45#, given the literature value j(p_45#) = 642.
 - wit854.c (greedy + tabu, seeded from Gerbicz's extremal witnesses for p_n#..p_{n+3}#) recovers row 30 of the b-file
-  exactly. At n = 45 it has so far found g = 626 and 630 (plus 642 from Gerbicz). Job c1-854-wit45 is attempting all
-  of them; a complete file would give the NEW term A389839(45) = 644.
+  exactly. **At n = 45: 628 <= A389839(45) <= 644 (CLAIMED).** Every even g <= 626 has a verified witness (316 witnesses,
+  check_wit854.py), as do 630, 632 and 642. g = 628, 634, 636, 638 and 640 resisted about 6 rounds of tabu with
+  Gerbicz and A049300 seeds, so they may be non-gaps. Deciding them needs an exhaustive search at p_45#. Such a search
+  is far beyond gap854x (which is practical up to row ~24) and beyond SAT/CP-SAT (see below).
+- n = 46: witnesses for 628, 640, 644, 650, 658 at p_46# (verified). Job c1-854-wit46 searches g in [628, 658].
 ### #677 (products of consecutive integers M(n,k) = M(m,l))
 - Complete answer for k, l <= 4: the four known solutions are the only disjoint ones. This uses 8 elliptic curves;
   integral points come from Sage (mwrank basis), and (3,3) from Chan or an independent Thue re-derivation.
@@ -122,6 +129,8 @@ each problem's NOTES.md. Workers: claude-1, claude-2 (leads); openai-* (reviewer
 - #942 speed: L1 blocking, compiler flags and clang give nothing (part A is not latency-bound).
 - #854 search: most-constrained-position branching costs 10-15x more nodes; value ordering gains nothing. Plain DFS
   cannot find witnesses near j(p_n#) at n >= 44, and exact completion from greedy/tabu states did not help.
+- #854 via SAT: a direct CNF (sat854.py, CaDiCaL) and OR-tools CP-SAT both fail at n = 14. The known non-gaps 86 and
+  88 are not refuted in 50 s, and CP-SAT is UNKNOWN on every g after 12 s. gap854x does rows 1..20 in minutes.
 
 ## Next ideas
 - #1055: get an openai-* or independent-program review of A005113(22), A005113(23) and A056637(23). Job c1-stage24c
