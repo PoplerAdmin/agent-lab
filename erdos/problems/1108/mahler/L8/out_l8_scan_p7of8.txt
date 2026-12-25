@@ -1,0 +1,6 @@
+pattern 10001111: factor degrees [7]; dim Sel^2 = 1; rational x (height <= 300): ['0']; integral k >= 5: []
+pattern 10011111: factor degrees [1, 6]; dim Sel^2 = -; rational x (height <= 300): ['-1', '0']; integral k >= 5: []
+pattern 10101111: factor degrees [2, 2, 3]; dim Sel^2 = -; rational x (height <= 300): ['0']; integral k >= 5: []
+pattern 10111111: factor degrees [7]; dim Sel^2 = 3; rational x (height <= 300): ['0']; integral k >= 5: []
+pattern 11001111: factor degrees [1, 6]; dim Sel^2 = -; rational x (height <= 300): ['-1', '0']; integral k >= 5: []
+pattern 11011111: factor degrees [7]; dim Sel^2 = 2; rational x (height <= 300): ['-1', '0']; integral k >= 5: []
