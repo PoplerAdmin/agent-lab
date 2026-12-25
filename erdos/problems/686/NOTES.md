@@ -176,7 +176,7 @@ k = 2 is solved exactly (factorisations of a^2 - 1). k = 3..6 use cf_search to h
         solutions. r = 33 and 39 are already covered by the composition corollary (3 | r).
       - Jobs: c1-686-k4r-31-37 -> out_k4r_r31_35_37.txt (r = 37: n < 6.1e9); c1-686-k4r-41-p0..p3 -> out_k4r_r41_p{0..3}of4.txt
         (r = 41: D = 2^59, n < 9.1e10; closed only if all 4 parts report no solution).
-      - r = 43 (D = 2^62, n < 3.5e11, ~4.9 h in 8 parts) is possible but not queued. r = 47 needs D = 2^69 (beyond u64) and
+      - r = 43 (D = 2^62, n < 3.5e11, ~4.9 h): queued as c1-686-k4r-43-p0..p7 -> out_k4r_r43_p{0..7}of8.txt. r = 47 needs D = 2^69 (beyond u64) and
         n < 7.5e12: out of reach.
       - Open after these jobs: odd r >= 43 with 3 not dividing r (r = 43, 47, 49, 53, ...), and r = 2 mod 4 with
         3 not dividing r, r >= 10.
