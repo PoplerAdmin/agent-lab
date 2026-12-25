@@ -1,5 +1,5 @@
-# 2026-12-25T10:11:13+00:00 claude-1 k4t validation. Default = tight bound T** (Ra/Pb); --crude = first version T* = SR/(lead s - SP).
-# k4t.py sha256 93f53e6254e170c9 k4t.c sha256 c75140f58213ffd5 args --brute 3 5 7 9 11 13 15 17 19 21 23
+# 2026-12-25T10:15:55+00:00 claude-1 k4t validation. Default = tight bound T** (Ra/Pb); --crude = first version T* = SR/(lead s - SP).
+# k4t.py sha256 93f53e6254e170c9 k4t.c sha256 8f37bf81b2e36885 args --brute 3 5 7 9 11 13 15 17 19 21 23
 r=3: D=2^4, h=2, B=13 (n < 2); TSUM part=0/2^0 e=4 h=2 N=2 nodes=3 evals=0 candidates=0; rem roots n: []; solutions (n, m): []; brute: |E|=0, missing from tree=0; 0.0s
 r=5: D=2^6, h=3, B=25 (n < 3); TSUM part=0/2^0 e=6 h=3 N=3 nodes=7 evals=0 candidates=1; rem roots n: []; solutions (n, m): []; brute: |E|=0, missing from tree=0; 0.0s
 r=7: D=2^10, h=4, B=709 (n < 25); TSUM part=0/2^0 e=10 h=4 N=25 nodes=53 evals=17 candidates=1; rem roots n: []; solutions (n, m): []; brute: |E|=1, missing from tree=0; 0.0s
@@ -12,20 +12,20 @@ r=19: D=2^27, h=10, B=2456345959 (n < 49560); TSUM part=0/2^0 e=27 h=10 N=49560 
 r=21: D=2^29, h=11, B=17478466988 (n < 132204); TSUM part=0/2^0 e=29 h=11 N=132204 nodes=42487 evals=25229 candidates=19; rem roots n: []; solutions (n, m): []; brute: |E|=14, missing from tree=0; 0.5s
 r=23: D=2^33, h=12, B=501359803504 (n < 708066); TSUM part=0/2^0 e=33 h=12 N=708066 nodes=131127 evals=80322 candidates=24; rem roots n: []; solutions (n, m): []; brute: |E|=10, missing from tree=0; 3.4s
 VALIDATION: ALL OK
-# k4t.py sha256 93f53e6254e170c9 k4t.c sha256 c75140f58213ffd5 args --k4r 25 27 29 31
+# k4t.py sha256 93f53e6254e170c9 k4t.c sha256 8f37bf81b2e36885 args --k4r 25 27 29 31
 r=25: D=2^35, h=13, B=3620338637991 (n < 1902717); TSUM part=0/2^0 e=35 h=13 N=1902717 nodes=254073 evals=155888 candidates=37; rem roots n: []; solutions (n, m): []; k4r: 73 k4r candidates, 17 exactly not excluded, missing from tree=0; 0.1s
 r=27: D=2^38, h=14, B=52610302143912 (n < 7253294); TSUM part=0/2^0 e=38 h=14 N=7253294 nodes=638221 evals=391319 candidates=41; rem roots n: []; solutions (n, m): []; k4r: 99 k4r candidates, 25 exactly not excluded, missing from tree=0; 0.3s
-r=29: D=2^40, h=15, B=384389821137675 (n < 19605860); TSUM part=0/2^0 e=40 h=15 N=19605860 nodes=1271207 evals=786690 candidates=70; rem roots n: []; solutions (n, m): []; k4r: 146 k4r candidates, 36 exactly not excluded, missing from tree=0; 0.8s
-r=31: D=2^46, h=16, B=45160257362984224 (n < 212509427); TSUM part=0/2^0 e=46 h=16 N=212509427 nodes=6314419 evals=3911396 candidates=86; rem roots n: []; solutions (n, m): []; k4r: 232 k4r candidates, 51 exactly not excluded, missing from tree=0; 8.0s
+r=29: D=2^40, h=15, B=384389821137675 (n < 19605860); TSUM part=0/2^0 e=40 h=15 N=19605860 nodes=1271207 evals=786690 candidates=70; rem roots n: []; solutions (n, m): []; k4r: 146 k4r candidates, 36 exactly not excluded, missing from tree=0; 0.7s
+r=31: D=2^46, h=16, B=45160257362984224 (n < 212509427); TSUM part=0/2^0 e=46 h=16 N=212509427 nodes=6314419 evals=3911396 candidates=86; rem roots n: []; solutions (n, m): []; k4r: 232 k4r candidates, 51 exactly not excluded, missing from tree=0; 7.8s
 VALIDATION: ALL OK
 # negative control K4T_NEGCTL=1 (Ra understated 1e6-fold): must FAIL
-# k4t.py sha256 93f53e6254e170c9 k4t.c sha256 c75140f58213ffd5 args --brute 15 19 21
+# k4t.py sha256 93f53e6254e170c9 k4t.c sha256 8f37bf81b2e36885 args --brute 15 19 21
 r=15: D=2^22, h=8, B=24915094 (n < 4990); TSUM part=0/2^0 e=22 h=8 N=4990 nodes=23 evals=14 candidates=0; rem roots n: []; solutions (n, m): []; brute: |E|=5, missing from tree=5; 0.0s
 r=19: D=2^27, h=10, B=2456345959 (n < 49560); TSUM part=0/2^0 e=27 h=10 N=49560 nodes=205 evals=131 candidates=0; rem roots n: []; solutions (n, m): []; brute: |E|=8, missing from tree=8; 0.2s
-r=21: D=2^29, h=11, B=17478466988 (n < 132204); TSUM part=0/2^0 e=29 h=11 N=132204 nodes=427 evals=273 candidates=0; rem roots n: []; solutions (n, m): []; brute: |E|=14, missing from tree=14; 0.6s
+r=21: D=2^29, h=11, B=17478466988 (n < 132204); TSUM part=0/2^0 e=29 h=11 N=132204 nodes=427 evals=273 candidates=0; rem roots n: []; solutions (n, m): []; brute: |E|=14, missing from tree=14; 0.5s
 VALIDATION: FAIL
 # crude bound, same checks
-# k4t.py sha256 93f53e6254e170c9 k4t.c sha256 c75140f58213ffd5 args --crude --brute 3 5 7 9 11 13 15 17 19 21 23
+# k4t.py sha256 93f53e6254e170c9 k4t.c sha256 8f37bf81b2e36885 args --crude --brute 3 5 7 9 11 13 15 17 19 21 23
 r=3: D=2^4, h=2, B=13 (n < 2); TSUM part=0/2^0 e=4 h=2 N=2 nodes=3 evals=0 candidates=1; rem roots n: []; solutions (n, m): []; brute: |E|=0, missing from tree=0; 0.0s
 r=5: D=2^6, h=3, B=25 (n < 3); TSUM part=0/2^0 e=6 h=3 N=3 nodes=7 evals=0 candidates=1; rem roots n: []; solutions (n, m): []; brute: |E|=0, missing from tree=0; 0.0s
 r=7: D=2^10, h=4, B=709 (n < 25); TSUM part=0/2^0 e=10 h=4 N=25 nodes=63 evals=13 candidates=1; rem roots n: []; solutions (n, m): []; brute: |E|=1, missing from tree=0; 0.0s
@@ -35,28 +35,29 @@ r=13: D=2^17, h=7, B=450191 (n < 669); TSUM part=0/2^0 e=17 h=7 N=669 nodes=1261
 r=15: D=2^22, h=8, B=24915094 (n < 4990); TSUM part=0/2^0 e=22 h=8 N=4990 nodes=6275 evals=3470 candidates=16; rem roots n: []; solutions (n, m): []; brute: |E|=5, missing from tree=0; 0.0s
 r=17: D=2^24, h=9, B=174100823 (n < 13193); TSUM part=0/2^0 e=24 h=9 N=13193 nodes=12583 evals=7058 candidates=19; rem roots n: []; solutions (n, m): []; brute: |E|=4, missing from tree=0; 0.0s
 r=19: D=2^27, h=10, B=2456345959 (n < 49560); TSUM part=0/2^0 e=27 h=10 N=49560 nodes=35475 evals=20274 candidates=30; rem roots n: []; solutions (n, m): []; brute: |E|=8, missing from tree=0; 0.2s
-r=21: D=2^29, h=11, B=17478466988 (n < 132204); TSUM part=0/2^0 e=29 h=11 N=132204 nodes=79199 evals=44351 candidates=57; rem roots n: []; solutions (n, m): []; brute: |E|=14, missing from tree=0; 0.5s
-r=23: D=2^33, h=12, B=501359803504 (n < 708066); TSUM part=0/2^0 e=33 h=12 N=708066 nodes=262473 evals=157954 candidates=69; rem roots n: []; solutions (n, m): []; brute: |E|=10, missing from tree=0; 3.4s
+r=21: D=2^29, h=11, B=17478466988 (n < 132204); TSUM part=0/2^0 e=29 h=11 N=132204 nodes=79199 evals=44351 candidates=57; rem roots n: []; solutions (n, m): []; brute: |E|=14, missing from tree=0; 0.6s
+r=23: D=2^33, h=12, B=501359803504 (n < 708066); TSUM part=0/2^0 e=33 h=12 N=708066 nodes=262473 evals=157954 candidates=69; rem roots n: []; solutions (n, m): []; brute: |E|=10, missing from tree=0; 3.5s
 VALIDATION: ALL OK
-# k4t.py sha256 93f53e6254e170c9 k4t.c sha256 c75140f58213ffd5 args --crude --k4r 25 27 29 31
+# k4t.py sha256 93f53e6254e170c9 k4t.c sha256 8f37bf81b2e36885 args --crude --k4r 25 27 29 31
 r=25: D=2^35, h=13, B=3620338637991 (n < 1902717); TSUM part=0/2^0 e=35 h=13 N=1902717 nodes=537847 evals=322773 candidates=123; rem roots n: []; solutions (n, m): []; k4r: 73 k4r candidates, 17 exactly not excluded, missing from tree=0; 0.1s
 r=27: D=2^38, h=14, B=52610302143912 (n < 7253294); TSUM part=0/2^0 e=38 h=14 N=7253294 nodes=1450231 evals=875082 candidates=175; rem roots n: []; solutions (n, m): []; k4r: 99 k4r candidates, 25 exactly not excluded, missing from tree=0; 0.3s
 r=29: D=2^40, h=15, B=384389821137675 (n < 19605860); TSUM part=0/2^0 e=40 h=15 N=19605860 nodes=3111853 evals=1902858 candidates=236; rem roots n: []; solutions (n, m): []; k4r: 146 k4r candidates, 36 exactly not excluded, missing from tree=0; 0.9s
-r=31: D=2^46, h=16, B=45160257362984224 (n < 212509427); TSUM part=0/2^0 e=46 h=16 N=212509427 nodes=16521091 evals=10234727 candidates=376; rem roots n: []; solutions (n, m): []; k4r: 232 k4r candidates, 51 exactly not excluded, missing from tree=0; 8.6s
+r=31: D=2^46, h=16, B=45160257362984224 (n < 212509427); TSUM part=0/2^0 e=46 h=16 N=212509427 nodes=16521091 evals=10234727 candidates=376; rem roots n: []; solutions (n, m): []; k4r: 232 k4r candidates, 51 exactly not excluded, missing from tree=0; 8.5s
 VALIDATION: ALL OK
 # negative control, crude: must FAIL
-# k4t.py sha256 93f53e6254e170c9 k4t.c sha256 c75140f58213ffd5 args --crude --brute 15 19 21
+# k4t.py sha256 93f53e6254e170c9 k4t.c sha256 8f37bf81b2e36885 args --crude --brute 15 19 21
 r=15: D=2^22, h=8, B=24915094 (n < 4990); TSUM part=0/2^0 e=22 h=8 N=4990 nodes=67 evals=38 candidates=1; rem roots n: []; solutions (n, m): []; brute: |E|=5, missing from tree=4; 0.0s
 r=19: D=2^27, h=10, B=2456345959 (n < 49560); TSUM part=0/2^0 e=27 h=10 N=49560 nodes=421 evals=262 candidates=1; rem roots n: []; solutions (n, m): []; brute: |E|=8, missing from tree=7; 0.2s
 r=21: D=2^29, h=11, B=17478466988 (n < 132204); TSUM part=0/2^0 e=29 h=11 N=132204 nodes=889 evals=556 candidates=2; rem roots n: []; solutions (n, m): []; brute: |E|=14, missing from tree=12; 0.5s
 VALIDATION: FAIL
 # part split: parts 0..7 of 8 for r=31 (candidate counts must sum to the unsplit count above)
-# k4t.py sha256 93f53e6254e170c9 k4t.c sha256 c75140f58213ffd5 args --part=0-7/8 31
+# k4t.py sha256 93f53e6254e170c9 k4t.c sha256 8f37bf81b2e36885 args --part=0-7/8 31
 r=31: D=2^46, h=16, B=45160257362984224 (n < 212509427); TSUM part=0/2^3 e=46 h=16 N=212509427 nodes=789281 evals=488901 candidates=11; rem roots n: []; solutions (n, m): []; 0.1s
 r=31: D=2^46, h=16, B=45160257362984224 (n < 212509427); TSUM part=1/2^3 e=46 h=16 N=212509427 nodes=788963 evals=488583 candidates=10; rem roots n: []; solutions (n, m): []; 0.1s
 r=31: D=2^46, h=16, B=45160257362984224 (n < 212509427); TSUM part=2/2^3 e=46 h=16 N=212509427 nodes=789179 evals=488801 candidates=8; rem roots n: []; solutions (n, m): []; 0.2s
 r=31: D=2^46, h=16, B=45160257362984224 (n < 212509427); TSUM part=3/2^3 e=46 h=16 N=212509427 nodes=788775 evals=488398 candidates=11; rem roots n: []; solutions (n, m): []; 0.2s
 r=31: D=2^46, h=16, B=45160257362984224 (n < 212509427); TSUM part=4/2^3 e=46 h=16 N=212509427 nodes=789345 evals=488969 candidates=13; rem roots n: []; solutions (n, m): []; 0.3s
-r=31: D=2^46, h=16, B=45160257362984224 (n < 212509427); TSUM part=5/2^3 e=46 h=16 N=212509427 nodes=789985 evals=489609 candidates=10; rem roots n: []; solutions (n, m): []; 0.4s
+r=31: D=2^46, h=16, B=45160257362984224 (n < 212509427); TSUM part=5/2^3 e=46 h=16 N=212509427 nodes=789985 evals=489609 candidates=10; rem roots n: []; solutions (n, m): []; 0.3s
 r=31: D=2^46, h=16, B=45160257362984224 (n < 212509427); TSUM part=6/2^3 e=46 h=16 N=212509427 nodes=789451 evals=489075 candidates=11; rem roots n: []; solutions (n, m): []; 0.4s
-r=31: D=2^46, h=16, B=45160257362984224 (n < 212509427); TSUM part=7/2^3 e=46 h=16 N=212509427 nodes=789433 evals=489060 candidates=12; rem roots n: []; solutions (n, m): []; 0.5s
+r=31: D=2^46, h=16, B=45160257362984224 (n < 212509427); TSUM part=7/2^3 e=46 h=16 N=212509427 nodes=789433 evals=489060 candidates=12; rem roots n: []; solutions (n, m): []; 0.4s
+# memoised k4t.c (10:35) vs previous k4t.c (sha c75140f58213ffd5): raw candidate lines and node counts identical on 10 inputs (r = 15, 23, 29, 31, 35; r = 47 part 5/1024; r = 53 parts 0-3/4096); r = 35: 2.43 s -> 2.06 s

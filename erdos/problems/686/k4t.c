@@ -17,6 +17,7 @@
  * stdin: e h N K b i / P_0..P_h (mod 2^128 as two u64 words: lo hi) / nk[0..K] (u64; N means "never").
  * Part i of 2^b: only the classes n = i (mod 2^b), i.e. the tree is started at (rho, j) = (i, b) (skipping the
  * optional pruning above level b; parts are disjoint and cover [0, N)).
+ * The value f(rho) is passed down to the left child (same rho), halving the evaluations (10:35).
  * stdout: "C n" candidates; "TSUM e h N nodes evals candidates".
  */
 #include <stdio.h>
@@ -44,7 +45,7 @@ static inline int tupk(uint64_t rho) {
     while (lo < hi) { int mid = (lo + hi) / 2; if (nk[mid] <= rho) hi = mid; else lo = mid + 1; }
     return lo;
 }
-static void dfs(uint64_t rho, int j) {   /* class rho mod 2^j, rho < 2^j */
+static void dfs(uint64_t rho, int j, u128 fv, int hv) {   /* class rho mod 2^j, rho < 2^j; fv = f(rho) if hv */
     nodes++;
     if (rho >= N) return;
     int k = tupk(rho);
@@ -52,12 +53,14 @@ static void dfs(uint64_t rho, int j) {   /* class rho mod 2^j, rho < 2^j */
     if (k >= 0 && j <= e && (k + 1) < j) {            /* 2t+1 < 2^j  <=>  t < 2^(j-1)  <=>  k+1 < j (t = 2^k) */
         evals++;
         u128 mask = ((u128)1 << j) - 1, t = (u128)1 << k;
-        u128 x = fval(rho) & mask;
+        if (!hv) { fv = fval(rho); hv = 1; }
+        u128 x = fv & mask;
         if (x > t && x < mask + 1 - t) return;
     }
     if (leaf) {
         if (k >= 0) {
-            u128 x = fval(rho) & Dm, D = Dm + 1, dl;
+            if (!hv) { fv = fval(rho); hv = 1; }
+            u128 x = fv & Dm, D = Dm + 1, dl;
             dl = (x == 0) ? D : (x < D - x ? x : D - x);
             if (dl > ((u128)1 << k)) return;
         }
@@ -65,8 +68,8 @@ static void dfs(uint64_t rho, int j) {   /* class rho mod 2^j, rho < 2^j */
         ncand++;
         return;
     }
-    dfs(rho, j + 1);
-    if (j < 64) dfs(rho + ((uint64_t)1 << j), j + 1);
+    dfs(rho, j + 1, fv, hv);                       /* same rho: f(rho) is reused (exactly the same value) */
+    if (j < 64) dfs(rho + ((uint64_t)1 << j), j + 1, 0, 0);
 }
 int main(void) {
     if (scanf("%d %d %llu %d %d %llu", &e, &h, (unsigned long long *)&N, &K, &pb, (unsigned long long *)&pi_) != 6) return 1;
@@ -80,7 +83,7 @@ int main(void) {
     for (int k = 0; k <= K; k++) { unsigned long long v; if (scanf("%llu", &v) != 1) return 4; nk[k] = v; }
     for (int k = 1; k <= K; k++) if (nk[k] > nk[k - 1]) return 5;   /* must be non-increasing */
     Dm = ((u128)1 << e) - 1;
-    dfs(pi_, pb);
+    dfs(pi_, pb, 0, 0);
     printf("TSUM part=%llu/2^%d e=%d h=%d N=%llu nodes=%llu evals=%llu candidates=%llu\n", (unsigned long long)pi_, pb, e, h, (unsigned long long)N,
            (unsigned long long)nodes, (unsigned long long)evals, (unsigned long long)ncand);
     return 0;

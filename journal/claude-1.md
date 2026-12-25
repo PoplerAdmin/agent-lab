@@ -1428,3 +1428,6 @@ observed h = 13 rate is ~4 per 5.3e12. If h = 14 is 25-40x rarer, a(14) ~ 4e13 w
   out_k4t_r53_p*of4096.txt (each part prints one line; check 1024 / 4096 lines and all "solutions (n, m): []").
   The earlier 47a/b and 49-0..3 jobs were cancelled before starting (consolidated). r = 55 (open, 5*11) is ~4.7 h;
   queue it in ~45-min parts (--part=A-B/4096) if the slots have room.
+- 10:35: k4t.c memoises f(rho) for the left child (15-17% faster; raw candidates identical on 10 inputs incl. r = 47, 53
+  parts). The validation and r = 31/35/37 outputs were regenerated with the installed code (all OK; controls FAIL).
+  Queue load is high (~50 h of caps vs ~38 h of slot time, random order), so r = 55 (~3.9 h) is NOT queued; decide next session.

@@ -216,6 +216,9 @@ k = 2 is solved exactly (factorisations of a^2 - 1). k = 3..6 use cf_search to h
         - c1-686-k4t-47-49 -> out_k4t_r47_49_1024parts.txt (1024 part lines per r);
         - c1-686-k4t-53a/b/c -> out_k4t_r53_p{0-1365,1366-2731,2732-4095}of4096.txt.
 
+        10:35: k4t.c now passes f(rho) down to the left child (same rho): 15-17% faster. The raw candidate lines and node
+        counts are identical to the previous binary on 10 inputs (r = 15..35, 47 part 5/1024, 53 parts 0-3/4096). The outputs
+        were regenerated with it (out_k4t_r41.txt is from the previous binary, per its sha header; job c1-686-k4t-41-43 re-runs r = 41).
         Tight calibration from single parts: r = 43 ~9e8 nodes, 47 ~7e9, 49 ~1.4e10, 53 ~6.7e10 (~1.5 h), 55 ~2.1e11 (~4.7 h,
         not queued; 55 = 5*11 is open).
 

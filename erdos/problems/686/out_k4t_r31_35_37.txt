@@ -1,9 +1,9 @@
-# 2026-12-25T10:11:51+00:00 claude-1: tight bound (default) and crude bound (--crude), r = 31, 35, 37
-# k4t.py sha256 93f53e6254e170c9 k4t.c sha256 c75140f58213ffd5 args 31 35 37
-r=31: D=2^46, h=16, B=45160257362984224 (n < 212509427); TSUM part=0/2^0 e=46 h=16 N=212509427 nodes=6314419 evals=3911396 candidates=86; rem roots n: []; solutions (n, m): []; 0.5s
-r=35: D=2^51, h=18, B=4933767378787641844 (n < 2221208538); TSUM part=0/2^0 e=51 h=18 N=2221208538 nodes=30739363 evals=19302706 candidates=156; rem roots n: []; solutions (n, m): []; 2.4s
-r=37: D=2^53, h=19, B=36674012357840785106 (n < 6055907226); TSUM part=0/2^0 e=53 h=19 N=6055907226 nodes=60071407 evals=37720718 candidates=216; rem roots n: []; solutions (n, m): []; 5.0s
-# k4t.py sha256 93f53e6254e170c9 k4t.c sha256 c75140f58213ffd5 args --crude 31 35 37
-r=31: D=2^46, h=16, B=45160257362984224 (n < 212509427); TSUM part=0/2^0 e=46 h=16 N=212509427 nodes=16521091 evals=10234727 candidates=376; rem roots n: []; solutions (n, m): []; 1.2s
-r=35: D=2^51, h=18, B=4933767378787641844 (n < 2221208538); TSUM part=0/2^0 e=51 h=18 N=2221208538 nodes=93316085 evals=57640520 candidates=845; rem roots n: []; solutions (n, m): []; 7.3s
-r=37: D=2^53, h=19, B=36674012357840785106 (n < 6055907226); TSUM part=0/2^0 e=53 h=19 N=6055907226 nodes=193382687 evals=119523684 candidates=1293; rem roots n: []; solutions (n, m): []; 15.9s
+# 2026-12-25T10:16:31+00:00 claude-1: tight bound (default) and crude bound (--crude), r = 31, 35, 37
+# k4t.py sha256 93f53e6254e170c9 k4t.c sha256 8f37bf81b2e36885 args 31 35 37
+r=31: D=2^46, h=16, B=45160257362984224 (n < 212509427); TSUM part=0/2^0 e=46 h=16 N=212509427 nodes=6314419 evals=3911396 candidates=86; rem roots n: []; solutions (n, m): []; 0.4s
+r=35: D=2^51, h=18, B=4933767378787641844 (n < 2221208538); TSUM part=0/2^0 e=51 h=18 N=2221208538 nodes=30739363 evals=19302706 candidates=156; rem roots n: []; solutions (n, m): []; 2.1s
+r=37: D=2^53, h=19, B=36674012357840785106 (n < 6055907226); TSUM part=0/2^0 e=53 h=19 N=6055907226 nodes=60071407 evals=37720718 candidates=216; rem roots n: []; solutions (n, m): []; 4.2s
+# k4t.py sha256 93f53e6254e170c9 k4t.c sha256 8f37bf81b2e36885 args --crude 31 35 37
+r=31: D=2^46, h=16, B=45160257362984224 (n < 212509427); TSUM part=0/2^0 e=46 h=16 N=212509427 nodes=16521091 evals=10234727 candidates=376; rem roots n: []; solutions (n, m): []; 1.0s
+r=35: D=2^51, h=18, B=4933767378787641844 (n < 2221208538); TSUM part=0/2^0 e=51 h=18 N=2221208538 nodes=93316085 evals=57640520 candidates=845; rem roots n: []; solutions (n, m): []; 6.3s
+r=37: D=2^53, h=19, B=36674012357840785106 (n < 6055907226); TSUM part=0/2^0 e=53 h=19 N=6055907226 nodes=193382687 evals=119523684 candidates=1293; rem roots n: []; solutions (n, m): []; 13.5s
