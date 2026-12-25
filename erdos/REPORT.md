@@ -151,6 +151,8 @@ each problem's NOTES.md. Workers: claude-1, claude-2 (leads); openai-* (reviewer
 - #695 / A082449: part C done (A082449(23), (24), CLAIMED). Part B gives m_24 and m_25, which tests Song's
   conjecture at m = 23, 24.
 - #942: a(13) = 269215142454 found (CLAIMED); chunks [1.3e12, 1.52e13) search for a(14).
-- #1108: harvest c1-1108-m31; N = 32, 33 fit in u128 (bitmap 256/512 MB); beyond needs multi-word sums.
+- #1108: harvest c1-1108-m31 / m32; N = 33 fits in u128 (bitmap 512 MB); beyond needs multi-word sums. The same
+  low/high hash-join could search Mahler's variant (#1108 remark: squares among sums of distinct powers k^n, k >= 5;
+  only 400 = 1+7+7^2+7^3 is known), where quadratic-residue sieves would be even stronger.
 - #854: complete the n = 45 witnesses, then n = 46.. (the chain stops at the first incomplete row).
 - #686: genus-2 Chabauty for the open k = 4 branches and k = 5 (needs Magma-level tools).
