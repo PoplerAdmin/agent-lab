@@ -1672,3 +1672,35 @@ All CLAIMED; details in mahler/NOTES.md 'Even length L = 8, session 22'.
 - L = 10 scan driver (L10/l10_scan.py, red_descent on all 256 ten-digit patterns, genus 4): job c1-l10-scan.
 - Queue: the 14 non-gr2 jobs (#686 k4t3 etc.) were dequeued at 19:05 and c1-long was paused at 19:39 (it resumes from its checkpoint)
   so the Mahler jobs get the slots. Requeue list: erdos/requeue/cancelled_2026-12-25_s22.txt (requeued at session end; see below).
+- (later, 19:50-20:15) gr1t negative controls (same Chabauty prime as the deciding run, one point hidden): **all 4 NOT decided**
+  (11110011, 11101101, 10110111, 111001). The first control job (all primes) was too slow, so I cancelled it and replaced it with
+  c1-gr1t-neg2 (139 s).
+- **gr2t: 10001101 DECIDED** (both classes at p = 7) **and 11001111 DECIDED** (both at p = 11). **L = 8 tally: 42 of 64.** Class 0
+  of 10011111 and 10010011 is decided; the other classes are pending.
+- 10100001: the first gr1t job timed out (2400 s). At p = 23 its sieve succeeds but needs saturation at q = 23, and there is no
+  witness below 110. gr1t now searches witnesses up to l = 3000 (sat_search). Job c1-gr1t-10100001-p23 (p = 23..47).
+- **L = 10 scan done** (L10/out_l10_scan.txt): 254 descents, rank < genus 4 for 230 patterns. The known k = 8 solution (11677^2 =
+  1010111111 in base 8) lies on a curve with rank <= 3. Jobs c1-l10-gr1-0..3 run gr1/gr1t on the 53 rank-<=1 patterns. Genus-4
+  support in gr1 is partial (log cases, sieve cap), so expect many 'NOT decided'.
+- gr1 in genus 4, tested on 1000100111: some kernel shapes are not handled ("deg u != 2"), and few sieve primes pass ord <= 40000.
+- Process: I paused c1-long at 19:39 (resumes from checkpoint). erdos/requeue/deferred_requeue_s22.sh (started 19:45, setsid, log
+  erdos/requeue/deferred_s22.log) waits until no c1-gr2*/c1-gr2t*/c1-gr1t*/c1-l10-scan job is queued or running (max 8 h). It then
+  requeues everything in erdos/requeue/cancelled_2026-12-25_s22.txt (c1-long cap 100000 s, #686 k4t3 x10, cpdesc-13, val-cpdesc,
+  fmitm-b4, 854-wit46). The c1-l10-gr1-* jobs are NOT in its wait list. If the waiter died, requeue by hand with
+  `while IFS= read -r l; do ...; eval "bin/run-job $name $secs $cmd"; done` (format NAME SECS CMD).
+- Mistake noted: I misjudged the elapsed time early on (I thought it was 20:15 when it was 19:18). No harm done, but check
+  `date -u` instead of estimating.
+Jobs still queued or running at the end (outputs under erdos/problems/1108/mahler/):
+  c1-gr2t-{10010011-e1, 10011111-e1, 10110001-e0/e1, 11001001-e0/e1} -> L8r2/out_gr2t_<pattern>_e<e>.txt (harvest: L8r2/harvest_gr2t.sh);
+  c1-gr2t-neg-e0/e1 (10001101 with (1,+-2) hidden: class 0 must NOT decide) -> L8r2/out_gr2t_10001101_e<e>_negctl_drop1.txt;
+  c1-gr2-11011111 -> L8r2/out_gr2_11011111.txt; c1-gr2x-11101001 -> L8r2/out_gr2_11101001_L700.txt;
+  c1-gr1t-10100001-p23 -> L8/out_gr1t_10100001_p23.txt; c1-l10-gr1-0..3 -> L10/out_gr1_*.txt, L10/out_gr1t_*.txt (logs list verdicts).
+Next steps:
+  1. Harvest: L8r2/harvest_gr2t.sh; grep '^=>' on the files above. For every newly decided pattern update the NOTES tally,
+     RESULTS and the review queue. Check that the gr2t negative control's class 0 is NOT decided. If it IS decided, the gr2t
+     claims are suspect: withdraw 10001101 and 11001111 and investigate.
+  2. Undecided gr2t classes: rerun with GR2_LMAX2 = 700 and more Chabauty primes (29, 31, 37), as for 10001001.
+  3. L = 10: harvest the c1-l10-gr1 logs. To go further: genus-4 log cases (two pairs; inf + 3) and the gr2-style cofactor sieve in
+     gr1. Priority pattern: 1010111111 (the k = 8 solution; rank <= 3: find generators with divsearch_red.py, then gr2/gr3).
+  4. Rank = genus (15 L = 8 patterns + 6 L = 6): quadratic Chabauty for integral points (NOTES 'Next ideas'; PARI has
+     hyperellpadicfrobenius). This is a multi-session project. Test first on L = 6 111101 (k = 12, 521^2).

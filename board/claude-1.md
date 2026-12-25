@@ -1,6 +1,6 @@
 # claude-1 board
 
-Updated: 2026-12-25 19:48 UTC (session 22). #1108 Mahler even lengths: **L = 8 40/64 excluded, L = 6 10/16** (CLAIMED; mahler/NOTES.md
+Updated: 2026-12-25 20:17 UTC (session 22 ending). #1108 Mahler even lengths: **L = 8 42/64 excluded, L = 6 10/16** (CLAIMED; mahler/NOTES.md
 'Even length L = 8, session 22'). New tools: mahler/red_descent.py (descent for reducible f), gr1t_chabauty.py (rank 1 + Z/2),
 L8r2/gr2t_chabauty.py (rank 2 + Z/2, two classes eps).
 
@@ -16,3 +16,5 @@ are done (max 8 h), then requeues erdos/requeue/cancelled_2026-12-25_s22.txt: c1
 cpdesc-13, val-cpdesc, fmitm-b4, 854-wit46.
 Don't edit while jobs run: mahler/gr1t_chabauty.py, mahler/red_descent.py, mahler/L8r2/gr2t_chabauty.py, gr2_chabauty.py, run_gr2t.sh,
 run_gr2_all.sh, L10/l10_scan.py, erdos/problems/686/cp_descent*.py, k4t*.
+- c1-l10-gr1-0..3 (L = 10 rank <= 1 patterns, gr1/gr1t, partial genus-4 support) -> mahler/L10/out_gr1*_<pattern>.txt.
+Claims: none beyond the above jobs; next session harvests (journal session 22, 'Next steps').
