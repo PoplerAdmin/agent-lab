@@ -1,0 +1,89 @@
+PARI stack size set to 2000000000 bytes, maximum size set to 2000011264
+F = X^7 + X^3 + X^2 + 1; disc = [-1, 1; 2, 6; 31223, 1]
+Phi_i leading terms: ['-2/5*t^5', '-2/3*t^3', '-2*t']
+B1 = (X, 1)
+B2 = (X - 1, 2)
+T = (X + 1, 0) (Weierstrass divisor of X + 1)
+images of a B1 + b B2 + c T squares in L? [((0, 0, 1), False), ((0, 1, 0), False), ((0, 1, 1), False), ((1, 0, 0), False), ((1, 0, 1), False), ((1, 1, 0), False), ((1, 1, 1), False)]
+=> B1, B2, T independent in J(Q)/2J(Q); with dim Sel^2 = 3 and J(Q)[2] = Z/2: J(Q)/2J(Q) = <B1, B2, T>, rank J(Q) = 2, and G = <B1, B2, T> has odd index m in J(Q)
+CLASS eps = 1: this run treats the rational points Q with m[Q - inf] in eps T + <B1, B2>
+known affine rational points (naive height <= 1000): [('0', '1'), ('0', '-1'), ('1', '2'), ('1', '-2')] + inf; Weierstrass: ['-1']
+odd part of gcd of #J(F_l), l in [3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41]: 1
+  l = 3: #J = 60, ord B1 = 10, ord B2 = 30, |H| = 60, exponent 30, AJ hits 6, density 0.1000
+  l = 5: #J = 350, ord B1 = 25, ord B2 = 350, |H| = 350, exponent 350, AJ hits 10, density 0.0286
+  l = 7: #J = 676, ord B1 = 338, ord B2 = 169, |H| = 338, exponent 338, AJ hits 6, density 0.0178
+  l = 11: #J = 2080, ord B1 = 130, ord B2 = 520, |H| = 1040, exponent 520, AJ hits 4, density 0.0038
+  l = 13: #J = 3436, ord B1 = 1718, ord B2 = 1718, |H| = 3436, exponent 1718, AJ hits 19, density 0.0055
+  l = 17: #J = 4092, ord B1 = 682, ord B2 = 62, |H| = 682, exponent 682, AJ hits 6, density 0.0088
+  l = 19: #J = 7600, ord B1 = 1900, ord B2 = 38, |H| = 3800, exponent 1900, AJ hits 4, density 0.0011
+  l = 23: #J = 12648, ord B1 = 372, ord B2 = 527, |H| = 6324, exponent 6324, AJ hits 16, density 0.0025
+  l = 29: #J = 28720, ord B1 = 7180, ord B2 = 3590, |H| = 14360, exponent 7180, AJ hits 21, density 0.0015
+  l = 31: #J = 39440, ord B1 = 290, ord B2 = 9860, |H| = 9860, exponent 9860, AJ hits 11, density 0.0011
+  l = 37: #J = 62784, ord B1 = 3924, ord B2 = 15696, |H| = 15696, exponent 15696, AJ hits 9, density 0.0006
+  l = 41: #J = 78976, ord B1 = 4936, ord B2 = 9872, |H| = 19744, exponent 9872, AJ hits 8, density 0.0004
+  l = 43: #J = 96980, ord B1 = 48490, ord B2 = 48490, |H| = 96980, exponent 48490, AJ hits 52, density 0.0005
+  l = 47: #J = 110664, ord B1 = 3074, ord B2 = 9222, |H| = 18444, exponent 9222, AJ hits 13, density 0.0007
+  l = 53: #J = 149712, ord B1 = 37428, ord B2 = 24952, |H| = 74856, exponent 74856, AJ hits 31, density 0.0004
+  l = 59: #J = 168304, ord B1 = 10519, ord B2 = 21038, |H| = 21038, exponent 21038, AJ hits 13, density 0.0006
+smooth-part sieve data (S = [2, 3, 5, 7, 11, 13, 17, 19, 31, 859]): 18 primes l in [60, 300]
+    p = 13: 6 of 6 known reductions have AJ - 1 T-bar in H_p (targets of class 1)
+sieve for p = 13 (#J = 3436, ord B1 = 1718, ord B2 = 1718, |H_p| = 3436, 19 points of C(F_p) with AJ in H_p)
+    sieve at p = 13: 13 bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)
+      start: modulus 1718, 11167 bad candidates
+      filter l = 3 (mod gcd(e_l, M) = 2): 6872 left
+      filter l = 11 (mod gcd(e_l, M) = 2): 0 left
+    p = 11: 1 of 6 known reductions have AJ - 1 T-bar in H_p (targets of class 1)
+sieve for p = 11 (#J = 2080, ord B1 = 130, ord B2 = 520, |H_p| = 1040, 4 points of C(F_p) with AJ in H_p)
+    sieve at p = 11: 3 bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)
+      start: modulus 520, 780 bad candidates
+      filter l = 3 (mod gcd(e_l, M) = 10): 0 left
+    p = 7: 6 of 6 known reductions have AJ - 1 T-bar in H_p (targets of class 1)
+sieve for p = 7 (#J = 676, ord B1 = 338, ord B2 = 169, |H_p| = 338, 6 points of C(F_p) with AJ in H_p)
+    sieve at p = 7: 0 bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)
+    p = 5: 6 of 6 known reductions have AJ - 1 T-bar in H_p (targets of class 1)
+sieve for p = 5 (#J = 350, ord B1 = 25, ord B2 = 350, |H_p| = 350, 10 points of C(F_p) with AJ in H_p)
+    sieve at p = 5: 4 bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)
+      start: modulus 350, 1400 bad candidates
+      filter l = 3 (mod gcd(e_l, M) = 10): 420 left
+      filter l = 11 (mod gcd(e_l, M) = 10): 140 left
+      filter l = 19 (mod gcd(e_l, M) = 50): 0 left
+    p = 3: 6 of 6 known reductions have AJ - 1 T-bar in H_p (targets of class 1)
+sieve for p = 3 (#J = 60, ord B1 = 10, ord B2 = 30, |H_p| = 60, 6 points of C(F_p) with AJ in H_p)
+    sieve at p = 3: 0 bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)
+    p = 17: 6 of 6 known reductions have AJ - 1 T-bar in H_p (targets of class 1)
+sieve for p = 17 (#J = 4092, ord B1 = 682, ord B2 = 62, |H_p| = 682, 6 points of C(F_p) with AJ in H_p)
+    sieve at p = 17: 0 bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)
+    p = 19: 1 of 6 known reductions have AJ - 1 T-bar in H_p (targets of class 1)
+sieve for p = 19 (#J = 7600, ord B1 = 1900, ord B2 = 38, |H_p| = 3800, 4 points of C(F_p) with AJ in H_p)
+    sieve at p = 19: 3 bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)
+      start: modulus 1900, 2850 bad candidates
+      filter l = 3 (mod gcd(e_l, M) = 10): 950 left
+      filter l = 5 (mod gcd(e_l, M) = 50): 342 left
+      filter l = 11 (mod gcd(e_l, M) = 20): 0 left
+    p = 23: 6 of 6 known reductions have AJ - 1 T-bar in H_p (targets of class 1)
+sieve for p = 23 (#J = 12648, ord B1 = 372, ord B2 = 527, |H_p| = 6324, 16 points of C(F_p) with AJ in H_p)
+    sieve at p = 23: 10 bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)
+      start: modulus 6324, 63240 bad candidates
+      filter l = 3 (mod gcd(e_l, M) = 6): 10540 left
+      filter l = 11 (mod gcd(e_l, M) = 4): 0 left
+Chabauty at p = 3 (sieve modulus 3, primes [(3, 1)])
+    p = 3: short kernel vectors (a, b) with a B1 + b B2 = 0 mod p: [(2, 6), (-8, 6)]
+    p = 3: 1E1 + 0E2 skipped (x-valuations ['0', '0', '-2']; deg u != 2 (split-pair log implemented for two points only); pair part: reductions [(2, 0), (2, 0)] not a non-Weierstrass pair Q, iota Q)
+    p = 3: 0E1 + 1E2 = -8B1 + 6B2: inf-disc point (v_t = 2) + pair in disc x = 0 mod 3 (v_z = 1, 1), precision 118.0, v_p(log) = [1, 3, 2]
+    p = 3: 1E1 + 1E2 = -6B1 + 12B2: ['1/3', '1/3', '1/3'], precision 60.9, v_p(log) = [5, 1, 2]
+    p = 3: 1E1 + -1E2 = 10B1 + 0B2: inf-disc point (v_t = 1) + pair in disc x = 1 mod 3 (v_z = 2, 1), precision 119.0, v_p(log) = [1, 1, 3]
+    p = 3: 2E1 + 1E2 = -4B1 + 18B2: inf-disc point (v_t = 1) + pair in disc x = 1 mod 3 (v_z = 6, 1), precision 119.0, v_p(log) = [1, 1, 4]
+    p = 3: log E1, log E2 from combos (0, 1), (1, -1); linearity on 2 further combos: v_p >= 67
+    p = 3: reduction of the saturated span of log J(Q) mod p: [[2, 1, 0], [1, 0, 0]]
+    some annihilating omega-bar is nonvanishing at each of the 6 known reductions: False
+Chabauty at p = 7 (sieve modulus 7, primes [(7, 1)])
+    p = 7: short kernel vectors (a, b) with a B1 + b B2 = 0 mod p: [(4, -9), (30, 17)]
+    p = 7: 1E1 + 0E2 = 4B1 + -9B2: ['1/3', '1/3', '1/3'], precision 63.0, v_p(log) = [2, 1, 1]
+    p = 7: 0E1 + 1E2 = 30B1 + 17B2: inf-disc point (v_t = 1) + pair in disc x = 5 mod 7 (v_z = 1, 1), precision 119.0, v_p(log) = [1, 1, 1]
+    p = 7: 1E1 + 1E2 = 34B1 + 8B2: inf-disc point (v_t = 2) + conjugate pair over F_7^2 above x = 3 (v(z) = 1.0), precision 116.0, v_p(log) = [1, 1, 1]
+    p = 7: 1E1 + -1E2 = -26B1 + -26B2: inf-disc point (v_t = 1) + pair in disc x = 0 mod 7 (v_z = 1, 1), precision 119.0, v_p(log) = [1, 3, 1]
+    p = 7: log E1, log E2 from combos (0, 1), (1, -1); linearity on 2 further combos: v_p >= 67
+    p = 7: reduction of the saturated span of log J(Q) mod p: [[0, 5, 4], [1, 5, 5]]
+    some annihilating omega-bar is nonvanishing at each of the 6 known reductions: True
+    odd saturation needed at [13]: {13: (11, 43)}
+=> CLASS eps = 1: every rational point of class 1 is in {inf} + [('0', '1'), ('0', '-1'), ('1', '2'), ('1', '-2')] + Weierstrass [('-1', '0')] (conditional on dim Sel^2 = 3, i.e. rank J(Q) = 2)
