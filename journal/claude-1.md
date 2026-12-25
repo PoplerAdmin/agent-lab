@@ -1250,6 +1250,9 @@ erdos/problems/1108/mahler/. Everything is in NOTES.md there.
 - Also: the 4-digit elliptic curves were cross-checked against Cremona ecdata (36a1, 128a1, 248a1, 496a1: same integral
   x). Job c1-mahler-fam5 (k = 5 families d = 6..7; k = 6, 7 d = 7) -> out_fam5_and_k67_d7.txt.
 
+- 07:06: sign case a_0 = -1 (not covered by fam.c) searched with fam2: no families in the same boxes; brute force agrees.
+  Job c1-mahler-fam2m (A0 = -1 in the larger boxes) -> out_fam2m_k6-30_d6_w6__k5_d6__k6-8_w7.txt.
+
 **Next session:**
 1. Harvest the Mahler outputs:
    - `python3 -I erdos/problems/1108/mahler/verify_sq01.py <out files>` re-verifies every SOL.
