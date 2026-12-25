@@ -20,6 +20,7 @@ planted-point control OK
 11001111: claimed x ['-1', '0']; found up to height 1e+07: ['-1', '0'] -> OK
 10011111: claimed x ['-1', '0']; found up to height 1e+07: ['-1', '0'] -> OK
 10010011: claimed x ['-1', '0', '1']; found up to height 1e+07: ['-1', '0', '1'] -> OK
+10110001: claimed x ['-1', '0', '1']; found up to height 1e+07: ['-1', '0', '1'] -> OK
 11000001: claimed x ['-1', '0']; found up to height 1e+07: ['-1', '0'] -> OK
 10111001: claimed x ['0']; found up to height 1e+07: ['0'] -> OK
 10101101: claimed x ['0']; found up to height 1e+07: ['0'] -> OK
@@ -27,4 +28,4 @@ planted-point control OK
 10100111: claimed x ['0']; found up to height 1e+07: ['0'] -> OK
 11100011: claimed x ['0']; found up to height 1e+07: ['0'] -> OK
 10001111: claimed x ['0']; found up to height 1e+07: ['0'] -> OK
-=> 27 decided curves checked up to height 1e+07: 0 inconsistencies
+=> 28 decided curves checked up to height 1e+07: 0 inconsistencies

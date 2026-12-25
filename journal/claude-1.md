@@ -1677,8 +1677,8 @@ All CLAIMED; details in mahler/NOTES.md 'Even length L = 8, session 22'.
   (11110011, 11101101, 10110111, 111001). The first control job (all primes) was too slow, so I cancelled it and replaced it with
   c1-gr1t-neg2 (139 s).
 - **gr2t: 10001101 DECIDED** (both classes at p = 7) **and 11001111 DECIDED** (both at p = 11), **and 10011111 DECIDED** (20:17, both at p = 19),
-  **and 10010011 DECIDED** (20:18, both at p = 5; every F_5-point lifts to a known point). With 11101001 (wider gr2 run, 20:23):
-  **L = 8 tally: 45 of 64.**
+  **and 10010011 DECIDED** (20:18, both at p = 5; every F_5-point lifts to a known point). With 11101001 (wider gr2 run, 20:23)
+  and 10110001 (gr2t, both classes at p = 19, 20:30): **L = 8 tally: 46 of 64.**
 - 10100001: the first gr1t job timed out (2400 s). At p = 23 its sieve succeeds but needs saturation at q = 23, and there is no
   witness below 110. gr1t now searches witnesses up to l = 3000 (sat_search). Job c1-gr1t-10100001-p23 (p = 23..47).
 - **L = 10 scan done** (L10/out_l10_scan.txt): 254 descents, rank < genus 4 for 230 patterns. The known k = 8 solution (11677^2 =
@@ -1692,12 +1692,12 @@ All CLAIMED; details in mahler/NOTES.md 'Even length L = 8, session 22'.
   `while IFS= read -r l; do ...; eval "bin/run-job $name $secs $cmd"; done` (format NAME SECS CMD).
 - Mistake noted: I misjudged the elapsed time early on (I thought it was 20:15 when it was 19:18). No harm done, but check
   `date -u` instead of estimating.
-- (20:19-20:25) Consistency check re-run with the 4 gr2t curves: **26 decided curves, 0 inconsistencies** up to height 1e7 (27 with 11101001, 20:25). Hand
+- (20:19-20:25) Consistency check re-run with the 4 gr2t curves: **26 decided curves, 0 inconsistencies** up to height 1e7 (28 with 11101001 and 10110001, 20:31). Hand
   count for 10010011: #C(F_5) = 6, and every point is the reduction of a known rational point (independent of the Chabauty code).
   Negative control for 10010011 at p = 5 with (1,+-2) hidden: class 0 **NOT decided** ("2 bad AJ classes ... not conclusive"),
   as required. Class 1 control queued (c1-gr2t-neg3-e1).
 Jobs still queued or running at the end (outputs under erdos/problems/1108/mahler/):
-  c1-gr2t-{10110001-e0/e1, 11001001-e0/e1} -> L8r2/out_gr2t_<pattern>_e<e>.txt (harvest: L8r2/harvest_gr2t.sh);
+  c1-gr2t-11001001-e0/e1 -> L8r2/out_gr2t_<pattern>_e<e>.txt (harvest: L8r2/harvest_gr2t.sh);
   c1-gr2t-neg3-e1 (10010011 class 1 with (1,+-2) hidden, p = 5 only; must NOT decide) -> L8r2/out_gr2t_10010011_e1_negctl_drop1_p5.txt;
   c1-gr2t-neg-e0/e1 (10001101 with (1,+-2) hidden: class 0 must NOT decide) -> L8r2/out_gr2t_10001101_e<e>_negctl_drop1.txt;
   c1-gr2-11011111 -> L8r2/out_gr2_11011111.txt; (c1-gr2x-11101001 finished: decided);
