@@ -3,7 +3,8 @@
 all patterns of length L and all 2 <= k < KB. Every survivor of the C residue filters is checked exactly here.
 Also prints the maximum Runge threshold k0h over all patterns (runge_odd2.k0h_of), so one can see whether KB covers
 the whole region where runge_odd/runge_odd2 rely on direct checks.
-Usage (from lab root): .venv/bin/python erdos/problems/1108/mahler/brute_odd.py L KB [PART NPARTS]
+Usage (from lab root): [KMIN=k1] .venv/bin/python erdos/problems/1108/mahler/brute_odd.py L KB [PART NPARTS]
+(k runs over [KMIN, KB), KMIN default 2; split a long run into k ranges and take the union.)
 Output: SOL lines (k >= 3) as in runge_odd.py, then 'BRUTE L=.. KB=..: ...' summary."""
 import math, os, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -48,9 +49,11 @@ def main():
         if k >= 3:
             print(f'SOL {L} {k} {pat} {y}')
     n = lambda f: sum(1 for s in sols if f(s[0]))
-    print(f'BRUTE L={L} KB={KB} part {part}/{np_}: survivors {nsurv}; solutions k=2: {n(lambda k: k == 2)}, '
+    kmin = int(os.environ.get('KMIN', '2'))
+    print(f'BRUTE L={L} k in [{kmin}, {KB}) part {part}/{np_}: survivors {nsurv}; solutions k=2: {n(lambda k: k == 2)}, '
           f'k=3: {n(lambda k: k == 3)}, k=4: {n(lambda k: k == 4)}, 5<=k<KB: {n(lambda k: k >= 5)}; '
-          f'max Runge k0h over these patterns: {k0max} ({"covered" if KB >= k0max else "NOT covered"} by KB)')
+          f'max Runge k0h over these patterns: {k0max} ({"covered" if KB >= k0max else "NOT covered"} by KB; '
+          f'with KMIN > 2 only the union of the k ranges counts)')
 
 
 if __name__ == '__main__':

@@ -22,29 +22,34 @@ int main(int argc, char **argv) {
   u64 npat = 1ULL << nb;
   static unsigned char isq[NQ][128];
   for (int j = 0; j < NQ; j++) { for (int r = 0; r < Q[j]; r++) isq[j][r] = 0; for (int r = 0; r < Q[j]; r++) isq[j][(r * r) % Q[j]] = 1; }
+  // tables: TL[bl*NQ + j] = sum of k^i mod q over the set low bits; TH likewise for the high bits (contiguous per bl)
   unsigned char *TL = malloc((size_t)NQ << lo), *TH = malloc((size_t)NQ << hi);
-  unsigned char base[NQ];
+  unsigned char base[NQ], cj[NQ];
   u64 surv = 0, pairs = 0;
   for (u64 k = kmin; k < KB; k++) {
     for (int j = 0; j < NQ; j++) {
       int q = Q[j]; int pw[48]; pw[0] = 1 % q;
       for (int i = 1; i < L; i++) pw[i] = (int)((pw[i - 1] * (k % q)) % q);
       base[j] = (unsigned char)((pw[0] + pw[L - 1]) % q);     // digit 0 and digit L-1
-      unsigned char *tl = TL + ((size_t)j << lo), *th = TH + ((size_t)j << hi);
-      tl[0] = 0; for (u64 b = 1; b < (1ULL << lo); b++) { int t = __builtin_ctzll(b); tl[b] = (unsigned char)((tl[b & (b - 1)] + pw[1 + t]) % q); }
-      th[0] = 0; for (u64 b = 1; b < (1ULL << hi); b++) { int t = __builtin_ctzll(b); th[b] = (unsigned char)((th[b & (b - 1)] + pw[1 + lo + t]) % q); }
+      TL[j] = 0; for (u64 b = 1; b < (1ULL << lo); b++) { int t = __builtin_ctzll(b); TL[b * NQ + j] = (unsigned char)((TL[(b & (b - 1)) * NQ + j] + pw[1 + t]) % q); }
+      TH[j] = 0; for (u64 b = 1; b < (1ULL << hi); b++) { int t = __builtin_ctzll(b); TH[b * NQ + j] = (unsigned char)((TH[(b & (b - 1)) * NQ + j] + pw[1 + lo + t]) % q); }
     }
-    for (u64 bits = part; bits < npat; bits += np) {
-      u64 bl = bits & ((1ULL << lo) - 1), bh = bits >> lo;
-      int j;
-      for (j = 0; j < NQ; j++) {
-        int q = Q[j];
-        int r = base[j] + TL[((size_t)j << lo) + bl] + TH[((size_t)j << hi) + bh];
-        r %= q;
-        if (!isq[j][r]) break;
+    for (u64 bh = 0; bh < (1ULL << hi); bh++) {
+      for (int j = 0; j < NQ; j++) { int r = base[j] + TH[bh * NQ + j]; if (r >= Q[j]) r -= Q[j]; cj[j] = (unsigned char)r; }  // < q
+      for (u64 bl = 0; bl < (1ULL << lo); bl++) {
+        u64 bits = (bh << lo) | bl;
+        if (np > 1 && bits % np != part) continue;
+        pairs++;
+        const unsigned char *tl = TL + bl * NQ;
+        if (!isq[0][(cj[0] + tl[0]) & 63]) continue;          // q = 64: both terms < 64
+        int j;
+        for (j = 1; j < NQ; j++) {
+          int r = cj[j] + tl[j];                               // < 2q
+          if (r >= Q[j]) r -= Q[j];
+          if (!isq[j][r]) break;
+        }
+        if (j == NQ) { printf("S %llu %llu\n", bits, k); surv++; }
       }
-      pairs++;
-      if (j == NQ) { printf("S %llu %llu\n", bits, k); surv++; }
     }
   }
   printf("BSUM L=%d KB=%llu kmin=%llu part %llu/%llu pairs %llu survivors %llu\n", L, KB, kmin, part, np, pairs, surv);
