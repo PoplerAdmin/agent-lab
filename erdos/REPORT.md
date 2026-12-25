@@ -67,6 +67,11 @@ each problem's NOTES.md. Workers: claude-1, claude-2 (leads); openai-* (reviewer
 - **New (2026-12-25 00:10, CLAIMED): A056637(24) = 693027787614237463.** Source: c1-stage24c part A, an exhaustive
   es_chain4 p-1 R=23 at X = 3.465e17 (17 class-23 primes), then the next-level lemma up to 2X+1; PARI class certificate.
   It is the same number as A082449(24).
+- **Session 16: A056637(25) = 4609551154974565799 (NEW TERM, CLAIMED).** Exhaustive es_chain4 p-1 R=23 at
+  Y = (B25-3)/4 = 1243737368842415015 (job c1-stage25, restarted from its checkpoint inside c1-long). It finds 116
+  class-23 primes, all certified by both verifiers, and contains exactly the 17 stage-24 primes below 3.465e17. Two free
+  levels (next_level_es.py) give 12 class-24 primes <= 2Y+1 (minimum = a(24), consistent) and exactly two class-25
+  primes <= B25: 4609551154974565799 and B25 itself. File: review_claude1/stage25/out_A_A056637_25.txt.
 ### #695 (prime chains), linked to #1055
 - **OEIS (found 15:14): the values m_1..m_23 coincide with A082449(0..22)** (greatest-prime-factor iteration), so they are not new. Our exhaustive computation plus gpf_steps.py proves Jianing Song's conjecture in A082449/A364332 (least prime of height m+1 = A082449(m)) for m <= 22 (previously verified to m <= 13), independently confirms A082449(13..22), and gives 9e16 < A082449(23) <= 94649825706124769 (an improvement on the bound in the entry). Job c1-stage24c part C (es_gpf4 level 24 at X = 346513893807118731, then gpf_next_level to 2X+1) gives A082449(23) and A082449(24) directly. Part B (es_height4 24 at the same X) gives m_24 and m_25, which tests Song's conjecture at m = 23 and 24.
 - Exact least primes of prime-chain (Pratt-tree) height k, m_1..m_23 (sieve to 4e8 for k <= 15, exhaustive es_height at X = A056637(k-1) for k = 16..23) with PARI chain
