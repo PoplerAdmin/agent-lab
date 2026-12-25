@@ -195,7 +195,7 @@ out_fmitm1108_main.txt, then q = 2 levels 31..130 -> out_fmitm1108_sq.txt; 4 h c
   counting sort + bucket index). mA is printed in the plan, CK and DONE lines and passed back on resume (7th argument;
   run_fmitm1108d.sh). The cross-term bound uses the actual K + mA, so any split is covered by the same argument.
 - Validation (val_fmitm1108d.sh -> out_val_fmitm1108d.txt, all sections OK; run interactively section by section):
-  TESTM (d's own planner, 108 of 187 levels with the unbalanced split) q = 2, 3, 4, 5, 7 on 187 levels, 0 violations;
+  TESTM (d's own planner, 97 of 187 levels with the unbalanced split) q = 2, 3, 4, 5, 7 on 187 levels, 0 violations;
   negative controls (quadratic signs flipped incl. the cross table; slack removed) FAIL as required; CHECKLIST
   (both builders compared entry by entry for every top part) on 43 levels, 0 mismatches, plus 1537 top parts at
   N = 107, m = 34 (interactive); d vs c with c's (K, J) forced: identical ncand/nx/nhit on 108 levels (q = 2, 3, 7);
