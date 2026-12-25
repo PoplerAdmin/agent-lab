@@ -1,0 +1,15 @@
+# 2026-12-25T03:03:56+00:00 fmitm1108c.c sha256 478d9642a549c12d
+== C1 TESTM
+q=2 N=20..52 rc=0 levels=33 violations=0 windows_with_power=14107 hits=0
+q=3 N=30..68 rc=0 levels=39 violations=0 windows_with_power=2949 hits=0
+q=4 N=40..80 rc=0 levels=41 violations=0 windows_with_power=1346 hits=0
+q=5 N=50..88 rc=0 levels=39 violations=0 windows_with_power=651 hits=0
+q=7 N=60..94 rc=0 levels=35 violations=0 windows_with_power=260 hits=0
+== C2 negative controls (must fail)
+negc q=2 rc=5 violations=1 (expected: rc=5, a violation)
+negc q=3 rc=5 violations=1 (expected: rc=5, a violation)
+negd q=2 rc=5 violations=1 (expected: rc=5, a violation)
+negd q=3 rc=5 violations=1 (expected: rc=5, a violation)
+== C3 q = 2 levels 20..60: no hits
+hits=0
+OVERALL: ALL OK
