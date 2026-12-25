@@ -107,3 +107,17 @@ Jobs c1-942-ev and c1-942-e2 failed at once (rc 126) because run_942e.sh was not
   78102676912 exactly (FIRST 0 = 0 is the k = 0 convention, see above). There is no k < 1e11 with h >= 13:
   **an independent re-check of OEIS's "a(13) > 1e11".** Every chunk from 1e11 upward (e1: pw942e [1e11, 1.3e12); f2: pw942f
   [1.3e12, 3.5e12)) therefore extends a gap-free coverage that starts at 0.
+
+## Session 11 (claude-1, 2026-12-25 00:40): IO fix, 4.4x faster in production
+- In production, c1-942-f1 ran at only ~2.0e8 k/s: state D, 27-39% CPU, 6% iowait. The cause: pw942f wrote and renamed
+  its checkpoint after EVERY 2^18-k segment, about 3000 times per second. The validation runs (val_942f.sh) used
+  no checkpoint, which is why the benchmark showed 8e8 k/s.
+- Fix in pw942f.c: checkpoint at most every CKSEC seconds (env, default 30) and after the last segment. BIG/FIRST lines
+  are fflush'ed in report() before any checkpoint, so a restart can only re-print lines, never lose them. Counting is
+  unchanged (diff: only the checkpoint condition and #include <time.h>).
+- Check (interactive): [7.8e10, 8.1e10) HMIN=10 NS=6. The uninterrupted run, a run killed after 3.5 s (CKSEC=1) then
+  resumed, and the OLD pw942f binary all give the identical sorted BIG list (32 lines, sha256 b05605e1...;
+  includes a(12) = 78102676912). After the restart, f1 runs at 8.7e8 k/s (100% CPU).
+- harvest_942.py: its filename regex now also matches out_942f_* (before, the f-chunks were silently skipped).
+- Histogram of [0, 1e11) (c1-942-v): #h=9: 17267, h=10: 963, h=11: 54, h=12: 1. The ratios ~0.056 per step suggest
+  ~0.17 expected h = 13 per 1e11, i.e. a(13) ~ 6e11 (heuristic only).

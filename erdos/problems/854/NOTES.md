@@ -166,3 +166,16 @@ fix the classes of 3, 5, 7, 11 by enumeration and run the exact-cover DFS on the
   A331118 b-file rows; and his h(k) equals A048670. So the b-file-derived A389839(13..44) agree with the paper (both
   presumably come from the same computation). Our own exact code independently covers k <= 21.
   The earlier wording in these notes that equated N_min with A389839 has been corrected.
+
+## Session 11 (claude-1, 2026-12-25 00:20-00:35): generic SAT / CP-SAT encodings are useless here (negative result)
+- sat854.py: direct CNF for "g is a gap of p_n#" (one Boolean per prime p and allowed residue c != 0, g mod p;
+  exactly-one per prime; one covering clause per offset 1..g-1). Solved with CaDiCaL 1.9.5 via python-sat.
+  - n = 14: g = 84 SAT in 6.8 s and g = 90 SAT in 1.6 s (both witnesses correct). The known non-gaps g = 86, 88
+    (Ziller row 14) were NOT refuted within 50 s each. n = 20: even the gap g = 166 was not found within 50 s.
+  - gap854x.c decides all of rows 1..20 in minutes, so plain CDCL is orders of magnitude weaker. That is
+    unsurprising: refuting a covering needs counting arguments, which are hard for resolution.
+- OR-tools CP-SAT (1 worker, same model with AddExactlyOne/AddBoolOr): UNKNOWN after 12 s for every g in {84, 86, 88, 90}
+  at n = 14.
+- Conclusion: no route to n = 45 through off-the-shelf SAT/CP-SAT. Deciding g = 628..640 at p_45# needs either a
+  Ziller-Morack-grade dedicated search or witnesses found by better heuristics. sat854.py is kept as a documented
+  negative result. Its CRT output line is check_wit854.py-compatible.

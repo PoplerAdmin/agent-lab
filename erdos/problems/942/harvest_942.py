@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """claude-1: harvest the #942 job outputs (out_942_*.txt from pw942/b/c, out_942d_*.txt from pw942d,
-out_942e_K0_K1_hH.txt from pw942e). pw942/b/c files print FIRST for every h, so they count as coverage for any h;
+out_942e_K0_K1_hH.txt from pw942e, out_942f_K0_K1_hH.txt from pw942f). pw942/b/c files print FIRST for every h, so they count as coverage for any h;
 pw942d/e files are complete only for h >= HMIN, so they count as coverage for a(13) only if HMIN <= 13.
 Prints, per file: range, completion (DONE line), FIRST lines, BIG lines with h >= 13, and HIST/CSUM/RSUM. Then the
 union of COMPLETED ranges (for the minimality argument). With --verify it runs verify_hit942.py on every k with
@@ -10,7 +10,7 @@ import glob, os, re, subprocess, sys
 D = os.path.dirname(os.path.abspath(__file__))
 done, hits = [], []
 for f in sorted(glob.glob(os.path.join(D, 'out_942*_*.txt'))):
-    m = re.search(r'out_942([de]?)_(\d+)_(\d+)(?:_h(\d+))?\.txt$', f)
+    m = re.search(r'out_942([def]?)_(\d+)_(\d+)(?:_h(\d+))?\.txt$', f)
     if not m: continue
     K0, K1 = int(m.group(2)), int(m.group(3))
     lines = open(f).read().splitlines()

@@ -33,6 +33,7 @@
 #include <stdint.h>
 #include <string.h>
 #include <math.h>
+#include <time.h>
 typedef unsigned __int128 u128;
 typedef uint64_t u64;
 typedef uint32_t u32;
@@ -213,7 +214,13 @@ int main(int argc, char **argv) {
       report(k, h, hmin);
     }
     if (ovf) { fprintf(stderr, "count >= 128 in segment k0=%llu: word scan invalid\n", (unsigned long long)k0); return 5; }
-    if (ck) {
+    // session 11: checkpoint at most every CKSEC seconds (env, default 30) and after the last segment. Writing it
+    // after every 2^18-k segment (~3000/s) made the job IO-bound (state D, ~25% CPU). Output lines are flushed in
+    // report() before any checkpoint, so a restart can only re-print (never lose) BIG/FIRST lines.
+    static time_t last_ck = 0; static int cksec = -1;
+    if (cksec < 0) { cksec = getenv("CKSEC") ? atoi(getenv("CKSEC")) : 30; last_ck = time(0); }
+    if (ck && (k1 >= K1 || time(0) - last_ck >= cksec)) {
+      last_ck = time(0);
       char tmp[4096]; snprintf(tmp, sizeof tmp, "%s.tmp", ck); FILE *f = fopen(tmp, "w");
       fprintf(f, "%llu\n", (unsigned long long)k1);
       for (int n = 0; n < 64; n++) if (have[n]) fprintf(f, "%d %llu\n", n, (unsigned long long)first[n]);
