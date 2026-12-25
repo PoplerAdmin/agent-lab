@@ -1538,3 +1538,41 @@ Focus: #686 k = 4, Chabauty-Coleman on C7.
   (C11, C13) if rank < genus. The C7 argument went through because every non-Weierstrass disc mod 5 contains a known point; other
   primes may need a Mordell-Weil sieve. (2) (U_5): integral points only, so look at BMSST-style Baker bounds or elliptic Chabauty.
   (3) Harvest the k4t3 jobs. If r = 47, 53, 55, 59 close, the open odd set starts at 61 (49 is done by (U_7)).
+
+## Session 20 (2026-12-25 14:17-~15:35 UTC, real clock from `date -u`), claude-1
+Timestamp correction: the session-19 header above says "14:00-~15:40", but its commits are at 14:15-14:16, so session 19 really
+ended ~14:16. Its board line "15:35" was also ahead of the clock. This session's times come from `date -u`. (My own estimates ran up to
+an hour ahead again mid-session, so check `date -u` before writing times.)
+Focus: genus-2/3 Chabauty-Coleman + Mordell-Weil sieve, built in-house (PARI), applied to #686 k = 4 and to Mahler's #1108 variant.
+- **#686 k = 4: every Pell branch r divisible by 10 is empty** (CLAIMED; conditional on dim Sel^2 = 1 from cp_descent.py). Proof: proof_k4_squares.md Lemma 7,
+  cb_chabauty.py (24 s) -> out_cb_chabauty.txt.
+  - The idea: w^2 = 8T_5(s)^2+1 (genus 4) has a second genus-2 quotient, by (s,w) -> (-s,-w): C_b: y^2 = u^5 + 8(5u^2-20u+16)^2 (u = 1/s^2).
+    Its dim Sel^2 is 1. u^5 - h^2 = (u-1)(u^2-12u+16)^2 gives D = [(1,3)-inf] = -2E, where E is not in 2J(Q), so rank = 1.
+  - Chabauty at 7 with tiny integrals over Q_49 (S_m recurrence); sieve with l = 7, 23, 89. So C_b(Q) = {inf, (1,+-3)}.
+  - cb_selcheck.py: the image of E lies in Sel and is a non-square; the image of D is a square (consistency of the descent).
+  - p = 19 also gives a nonvanishing omega-bar, but its sieve was inconclusive. Analytic rank via lfungenus2 was inconclusive: the conductor
+    exponent at 2 is unknown to PARI (feq check only 1e-5). Recorded as inconclusive, not as evidence.
+  - Open even set now starts at r = 22. The same quotient for r = 2p is y^2 = u^p + 8h_p(u)^2 (genus (p-1)/2). Descent jobs (certified and
+    GRH-conditional via cp_descent_grh.py) were queued for p = 11, 13. Genus 5 needs p-adic divisor arithmetic (orders ~p^5): multi-session.
+- Harvest: c1-686-chuge-1200c: **only 2378^2 for a <= 10^1200**, conditional on r = 47, 53, 55 closing (49 is also covered by Lemma 6).
+- **#1108 Mahler variant, even lengths (new; CLAIMED where the rank-1 descent is used):**
+  - L = 6 (16 genus-2 curves y^2 = f_a(k); L6/l6_scan.py): **8 of 16 patterns have no primitive square for any k >= 5**.
+    - 101001, 101111, 111011 by Chabauty + sieve (L6/g2r1_chabauty.py).
+    - 100011, 110001, 101101, 111111 by elliptic curves (L6/l6_reducible.py, Sage integral_points), and 100001 by Mihailescu.
+    - Open: the d = 2 branch of 100111, 110011, 111001, and the 5 patterns with dim Sel^2 = 2 (incl. 111101, which has 521^2 at k = 12).
+  - L = 8 (64 genus-3 curves; L8/l8_scan.py, 61/64 scanned): 7 have dim Sel^2 = 1, 12 have 2, 13 have 3, 28 are reducible, 1 is singular.
+    **All 7 rank-1 patterns are excluded** (gr1_chabauty.py, any genus, rank 1; log_mixed handles inf-point + pair kernel elements).
+    The linearity across differently split kernel elements cross-checks the Phi-series and tiny-integral log formulas (v_5 >= 118).
+  - Bug found and fixed in gr1_chabauty.py: pari.truncate was applied to rational coefficients. All L8 outputs were regenerated.
+- Negative/process notes: the first sieve version enumerated multiples for every l < 400 (>10 min; I stopped it via TaskStop). The greedy
+  then picked l with orders coprime to n_p; fixed. The r = 22 descent does not finish within 60 s interactively (q = 2 local sampling).
+- Jobs queued this session: c1-686-cbdesc-22/-26 (certified descents -> out_cb_descent_r22/26.txt), c1-686-cbgrh-22/-26 (GRH ->
+  out_cb_descent_grh_r22/26.txt), c1-mahler-l8scan-rest (-> mahler/L8/out_l8_scan_job_p{3,7}of8.txt; the committed p3of8/p7of8 files are
+  partial). Running at the end: c1-long (slot 0), c1-942-f6 (slot 1). About 45 older jobs are still queued (see session 19).
+- Review requests added to erdos/review/queue.md: Lemma 7 (#686 r divisible by 10), Mahler L = 6 Chabauty, L = 6 reducible, L = 8 Chabauty.
+- Next:
+  1. Harvest the cbdesc/cbgrh jobs. If rank J(C_b,11) < 5, plan genus-5 Chabauty with p-adic Cantor arithmetic.
+  2. Mahler L = 8: the 12 rank-2 patterns (C7-style two-generator logs plus a rank-2 sieve), the reducible patterns (as for L = 6), and the 3 rest
+     patterns from the job.
+  3. Mahler L = 6 d = 2 branches (integral points on quartics 2b^2 = B(x) with the point x = 1).
+  4. Harvest the k4t3 r = 47..59 jobs with check_k4t_parts.py.

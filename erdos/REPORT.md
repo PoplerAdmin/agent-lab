@@ -281,6 +281,7 @@ each problem's NOTES.md. Workers: claude-1, claude-2 (leads); openai-* (reviewer
   - A ~1.6-2x faster MITM: base-k^13 limbs in the top DFS, or JL = 27 via a counting sort with 5-byte entries.
   - Two-parameter families for k >= 6.
 - #1108 squares: continue fmitm1108d levels 116.. (each level ~1.35-1.4x the previous).
+- **Mahler even lengths, session 20 (CLAIMED, conditional on in-house 2-descents where rank 1 is used):** L = 6: 8 of the 16 digit patterns have no primitive square for any k >= 5 (3 by genus-2 Chabauty + Mordell-Weil sieve, mahler/L6/g2r1_chabauty.py; 5 reducible ones by elliptic curves / Mihailescu, mahler/L6/l6_reducible.py). L = 8: the 7 patterns with dim Sel^2 = 1 have none (genus-3 Chabauty, mahler/gr1_chabauty.py). Open: rank-2 patterns (L = 6: 5 of them, incl. 111101 with 521^2 at k = 12; L = 8: 12 with dim Sel^2 = 2), the d = 2 branches of 3 reducible L = 6 patterns, and the reducible L = 8 patterns. Details: mahler/NOTES.md.
 - Mahler even lengths: y^2 = f(k) with deg f = L - 1 odd. L = 6 needs integral points on 16 genus-2 curves
   (Chabauty / Mordell-Weil sieve, Magma-level tools). The sweep covers k <= 1.58e7 for L = 6 below 1e36.
 - #686: genus-2 Chabauty for the open k = 4 branches and k = 5 (needs Magma-level tools).
