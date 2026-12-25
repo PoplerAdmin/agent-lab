@@ -1,0 +1,34 @@
+# fam2.c sha256 5410954e4e32509e A0=-1 2026-12-25T07:46:51Z
+# fam2 6 30 1 6 6 -1
+done k=6 d=1..6 w=6 leaves(last d)=38797312
+done k=7 d=1..6 w=6 leaves(last d)=39059456
+done k=8 d=1..6 w=6 leaves(last d)=48300032
+done k=9 d=1..6 w=6 leaves(last d)=49545216
+done k=10 d=1..6 w=6 leaves(last d)=38797312
+done k=11 d=1..6 w=6 leaves(last d)=38797312
+done k=12 d=1..6 w=6 leaves(last d)=43024384
+done k=13 d=1..6 w=6 leaves(last d)=38797312
+done k=14 d=1..6 w=6 leaves(last d)=38797312
+done k=15 d=1..6 w=6 leaves(last d)=46202880
+done k=16 d=1..6 w=6 leaves(last d)=64487424
+done k=17 d=1..6 w=6 leaves(last d)=38797312
+done k=18 d=1..6 w=6 leaves(last d)=38797312
+done k=19 d=1..6 w=6 leaves(last d)=38797312
+done k=20 d=1..6 w=6 leaves(last d)=42991616
+done k=21 d=1..6 w=6 leaves(last d)=38797312
+done k=22 d=1..6 w=6 leaves(last d)=38797312
+done k=23 d=1..6 w=6 leaves(last d)=38797312
+done k=24 d=1..6 w=6 leaves(last d)=47644672
+done k=25 d=1..6 w=6 leaves(last d)=48496640
+done k=26 d=1..6 w=6 leaves(last d)=38797312
+done k=27 d=1..6 w=6 leaves(last d)=38797312
+done k=28 d=1..6 w=6 leaves(last d)=42991616
+done k=29 d=1..6 w=6 leaves(last d)=38797312
+done k=30 d=1..6 w=6 leaves(last d)=38797312
+# fam2 5 5 6 6 6 -1
+done k=5 d=6..6 w=6 leaves(last d)=38797312
+# fam2 6 8 1 6 7 -1
+done k=6 d=1..6 w=7 leaves(last d)=1245708288
+done k=7 d=1..6 w=7 leaves(last d)=1251475456
+done k=8 d=1..6 w=7 leaves(last d)=1546911744
+# finished 2026-12-25T08:30:49Z
