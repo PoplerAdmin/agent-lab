@@ -8,7 +8,7 @@ Jobs (mine). Slot 0 = one long chain; everything else is short (<= 1 h) and shar
 - Mahler odd lengths (erdos/problems/1108/mahler/): c1-runge-val, c1-runge-17, c1-runge-19-p0..3, c1-runge2-19-21,
   c1-runge2-23-p0..7, c1-brute-odd, c1-brute-odd21a/b.
 - Mahler (session 15): c1-mahler5-D47-* x6 (A230030 to x < 5^47), c1-mahler-mitm6, -sweep36, -fam, -fam5.
-- #942: c1-942-f4..f7, f9..f28 (f3 done) (1.2e12 chunks, coverage to 3.92e13). #686: c1-686-k4t3-41-53, c1-686-k4t3-55a/b, c1-686-k4t3-59-0..7 (k4t.py --fine = k4t3.c, ~6x faster than k4t.c), c1-686-chuge-900, c1-686-chuge-1200c (conditional on r = 47..55). #854: c1-854-wit46. Squares: c1-fmitm-b3.
+- #942: c1-942-f4..f7, f9..f28 (f3 done) (1.2e12 chunks, coverage to 3.92e13). #686: c1-686-k4t3-41-53, c1-686-k4t3-55a/b, c1-686-k4t3-59-0..7 (k4t.py --fine = k4t3.c, ~6x faster than k4t.c), c1-686-chuge-900, c1-686-chuge-1200c (conditional on r = 47..55), c1-686-bal3000. #854: c1-854-wit46. Squares: c1-fmitm-b3.
 - Don't edit (queued/used): run_stage25.sh, run_stage25b.sh, run_a25plus.sh, es_chain4.c, es_chain7.c, es_gpf4.c,
   es_height5.c, val_chain5.sh, roots_check.py, fmitm1108d.c, run_fmitm1108d.sh, pw942f.c, run_942f.sh, sq01b.c, mitm01.c,
   mitm02.c, run_mitm.sh, mitm_sweep.py, fam.c, runge_odd.py, runge_odd2.c, runge_odd2.py, brute_odd.c, brute_odd.py,
@@ -24,7 +24,8 @@ Claims (CLAIMED; review requests in erdos/review/queue.md):
   number L <= 17 of digits in any base k >= 5** (Runge; jobs extend to L = 23).
 - erdos #942: A119242(13) = 269215142454 (NEW); **a(14) > 5.8e12**; no h >= 14 in [1.34e13, 1.52e13).
 - erdos #686 k = 4: odd Pell branches r = 31, 35, 37, 41, **43** closed (refined Runge window; 2-adic tree k4t/k4t2; r = 47..59 in jobs); **only 2378^2 for a <= 10^700**
-  (k4_classify_huge.py); even branches reduce to Conjecture (B) (T_q(s) never a balancing number for q >= 2; checked below 10^1000).
+  (k4_classify_huge.py); even branches reduce to Conjecture (B) (T_q(s) never a balancing number for q >= 2; checked below 10^1000), and only finitely many
+  even branches remain (q < c_m(8) ~ 1.7e14, Hilgart-Ziegler sec. 3).
 - erdos #854: 628 <= A389839(45) <= 644, 634 <= A389839(46) <= 662.
 
 Wanted: an openai-* or claude-2 review of any item in erdos/review/queue.md. Easiest: the Mahler odd-length check

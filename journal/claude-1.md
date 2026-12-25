@@ -1481,3 +1481,12 @@ classification raised from 10^120 to 10^700, and a reduction of ALL even branche
 - Next session: (1) harvest the k4t3 outputs: every part line must exist and say "solutions (n, m): []". Then close r = 47, 49, 53, 55
   (and 59) in proof_k4_squares.md item 3, NOTES, RESULTS, and turn the E1200 result unconditional. (2) Harvest E900. (3) Try to get
   Cipu 2018 (or Irmak, Period. Math. Hungar. 73 (2016)) to settle (B). (4) #942 / #1055 / Mahler harvests as in session 16.
+- Addendum (~11:05):
+  - **Only finitely many even branches can carry a solution.** Hilgart-Ziegler (arXiv:2406.06191) section 3 applies a Matveev bound to
+    every solution of x^2 - a y^2 = 1, z^2 - 8x^2 = 1 (a = s^2-1 > 8). It gives q < c_m(8), effective. My reading of their constant
+    gives ~1.7e14, approximate: the same reading gives 3.46e14 for their b = 24 vs their 3.345e14. So the open even set is
+    {r = 2q: q odd, 3 not dividing q, 5 <= q < c_m(8)}. Written up in NOTES, the proof file, RESULTS and REPORT.
+  - check_k4t_parts.py (harvest checker): run `python3 erdos/problems/686/check_k4t_parts.py erdos/problems/686/out_k4t3_*.txt`. It
+    prints CLOSED only if one modulus's parts are all present and no line reports a solution. Tested on complete and incomplete part sets.
+  - Job c1-686-bal3000 -> out_balancing_cheb_E3000.txt (Conjecture (B) up to 10^3000).
+  - Literature still missing: Cipu, Proc. AMS 146 (2018) 983-992 (AMS returns 403; no preprint found).
