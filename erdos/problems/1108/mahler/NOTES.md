@@ -381,24 +381,29 @@ classes at p = 11 with sound cofactor filters, saturation at 31): C(Q) = {inf, (
 (20:17; both classes at p = 19, saturation at 5 and 127): C(Q) = {inf, (0,+-1), (-1,0)}. **10010011 DECIDED**
 (20:18; both classes at p = 5, where H_5 = J(F_5) and every point of C(F_5) is the reduction of one of the 6 known points, so
 no saturation is needed): C(Q) = {inf, (0,+-1), (1,+-2), (-1,0)}. **10110001 DECIDED** (class 0 at 20:24, class 1 at 20:30; both at p = 19,
-sieve modulus 2214, saturation at 3 and 41 with witnesses (11, 37), (19, 43)): C(Q) = {inf, (0,+-1), (1,+-2), (-1,0)}. Still in
-the queue at session end: 11001001 (both classes) and the negative controls c1-gr2t-neg-e0/e1 and c1-gr2t-neg3-e1.
+sieve modulus 2214, saturation at 3 and 41 with witnesses (11, 37), (19, 43)): C(Q) = {inf, (0,+-1), (1,+-2), (-1,0)}. **11001001
+DECIDED** (20:36; class 0 at p = 17, saturation at 3 and 113; class 1 at p = 13, sieve modulus 488, saturation at 3 and 61):
+C(Q) = {inf, (0,+-1), (1,+-2), (-3/4,+-101/128), (-1,0)}. **All 6 rank-2 [1,6] patterns are decided by gr2t.**
+**Negative control 10001101** with (1,+-2) hidden (out_gr2t_10001101_e<e>_negctl_drop1.txt): class 0 NOT decided, as required;
+class 1 decided. That is consistent, because B2 = (X - 1; 2) is [(1,2) - inf] itself, so (1,+-2) lie in class 0 and hiding them
+cannot affect class 1. The same holds for 10010011, so only its class-0 control is decisive. **Correction:** I wrote "expected:
+NOT decided" for the class-1 control c1-gr2t-neg3-e1 below, but that was wrong; either outcome is consistent.
 
 **Consistency check (evidence, not proof):** check_bigheight.py -> out_check_bigheight.txt searches rational points up to naive
 height 1e7 (PARI hyperellratpoints; a planted integral point of height 123457 is found iff H > 123457) on all 22 decided curves
 (7 gr1, 10 gr2, 4 gr1t at L = 8; 111001 at L = 6). Found x-coordinates = claimed C(Q) in all 22 cases (46 s). Re-run at
-20:21 with the 4 gr2t-decided curves added (and at 20:25 with 11101001, 20:31 with 10110001: 28 curves, 0 inconsistencies) (claimed set = union of the two class outputs, both required to decide): **26 curves,
+20:21 with the 4 gr2t-decided curves added (and at 20:25 with 11101001, 20:31 with 10110001, 20:38 with 11001001: 29 curves, 0 inconsistencies) (claimed set = union of the two class outputs, both required to decide): **26 curves,
 0 inconsistencies**. Hand check of the 10010011 p = 5 argument (independent of the Chabauty code): y^2 = x^7 + x^4 + x + 1 over
 F_5 has affine points exactly (0,+-1), (1,+-2), (4,0) plus infinity: 6 points, all reductions of the 6 known rational points
 (f(2) = f(3) = 2 is a non-residue mod 5). **Negative control for this decision** (GR2_DROP_X=1, i.e. (1,+-2) hidden, prime 5
 only): class 0 -> "2 bad AJ classes in H_p ... sieve for p = 5: not conclusive ... NOT decided"
 (L8r2/out_gr2t_10010011_e0_negctl_drop1_p5.txt, 44 s). The class-1 control hit my 55 s interactive cap and is queued as
-c1-gr2t-neg3-e1 (900 s) -> L8r2/out_gr2t_10010011_e1_negctl_drop1_p5.txt (expected: NOT decided).
+c1-gr2t-neg3-e1 (900 s) -> L8r2/out_gr2t_10010011_e1_negctl_drop1_p5.txt (not a required failure; see the correction above).
 
-**L = 8 tally after session 22 (64 patterns): 46 excluded for all k >= 5** (7 rank 1; 11 rank 2; 13 via elliptic curves;
-11011011, 10000001; 3 [2,5] patterns; the singular one; 4 [1,6] patterns via gr1t; 5 [1,6] patterns via gr2t).
+**L = 8 tally after session 22 (64 patterns): 47 excluded for all k >= 5** (7 rank 1; 11 rank 2; 13 via elliptic curves;
+11011011, 10000001; 3 [2,5] patterns; the singular one; 4 [1,6] patterns via gr1t; 6 [1,6] patterns via gr2t).
 - Pending in jobs: 11011111 (gr2), 10100001 (gr1t; the first run timed out after 2400 s; the retry from
-  p = 23 with extended saturation is c1-gr1t-10100001-p23), and 1 rank-2 [1,6] pattern (gr2t: 11001001).
+  p = 23 with extended saturation is c1-gr1t-10100001-p23).
 - Open: the 15 irreducible patterns with dim Sel^2 = 3 = genus (13 + the 2 former timeouts). **All 15 have rank J(Q) = 3 =
   genus exactly** (run_rank3.sh -> L8/out_rank3_<pattern>.txt, out_rank3_summary.txt). divsearch_red.py finds 3 classes with
   independent x - theta images (exact square tests in L), e.g. (X, -1), (X^2 + 1, 1), (X^3 - X^2 - X - 1, -2X^2 - X) for
