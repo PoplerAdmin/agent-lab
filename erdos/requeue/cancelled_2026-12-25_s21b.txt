@@ -16,4 +16,4 @@ c1-686-k4t3-59-7 2700 bash -c .venv/bin/python\ erdos/problems/686/k4t.py\ --fin
 c1-686-val-cpdesc 3000 bash -c .venv/bin/python\ erdos/problems/686/val_cp_descent.py\ 150\ 11\ \>\ erdos/problems/686/out_val_cp_descent.txt\ 2\>\&1 
 c1-fmitm-b4 3500 erdos/problems/1108/run_fmitm1108d.sh 31 140 sq 2 
 c1-854-wit46 3500 erdos/problems/854/run_wit.sh 46 634 656 
-c1-l8-desc-rest 6000 bash -c .venv/bin/python\ erdos/problems/686/cp_descent.py\ poly\ \"X\^7+X\^6+X\^5+X\^3+X\^2+X+1\"\ 1\ \>\ erdos/problems/1108/mahler/L8/out_desc_11101111.txt\ 2\>\&1\;\ .venv/bin/python\ erdos/problems/686/cp_descent.py\ poly\ \"X\^7+X\^6+X\^5+X\^4+X\^2+X+1\"\ 1\ \>\ erdos/problems/1108/mahler/L8/out_desc_11110111.txt\ 2\>\&1 
+# 16:27 UTC: all of the above requeued (first attempt at 16:21 mangled the quoting: 'read' without -r; 4 jobs were cancelled and requeued, a stray interactive k4t.py r=53 run was stopped after ~3 min and its partial output deleted); c1-l8-desc-rest split into c1-l8-desc-a/-b (3400 s each)

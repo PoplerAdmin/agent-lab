@@ -1,0 +1,8 @@
+PARI stack size set to 2000000000 bytes, maximum size set to 2000011264
+p = 13, genus 6, F = X^13 + 1352*X^12 - 75712*X^11 + 1665664*X^10 - 19036160*X^9 + 129445888*X^8 - 564854784*X^7 + 1651113984*X^6 - 3302227968*X^5 + 4532469760*X^4 - 4198498304*X^3 + 2508193792*X^2 - 872415232*X + 134217728
+disc F = [2, 324; 3, 12; 13, 13]  S = [2, 3, 13]
+class number 1 cyc [] signature [1, 6]
+bnfcertify SKIPPED: everything below is conditional on GRH
+bnfcertify: 1
+sanity: squares -> 0 and additivity OK (10 random pairs)
+q=2: reached only dim 2 of 6 (try higher-degree divisors)
