@@ -67,6 +67,7 @@ def exact_not_excluded(n, P, R, D):
 def main():
     args = sys.argv[1:]
     brute, vk4r, crude = '--brute' in args, '--k4r' in args, '--crude' in args
+    fine = '--fine' in args            # session 17: k4t3.c, quarter-octave t grid, bound dl <= Ra/(2 Pb - D)
     rs = [int(a) for a in args if not a.startswith('--')]
     parts, npart = [0], 1
     for a in args:
@@ -78,7 +79,8 @@ def main():
     pb = npart.bit_length() - 1
     assert npart == 1 << pb and all(0 <= i < npart for i in parts) and parts
     here = os.path.dirname(os.path.abspath(__file__))
-    csrc = os.environ.get('K4T_C', 'k4t.c')            # session 17: K4T_C=k4t2.c selects the Taylor-update binary
+    csrc = os.environ.get('K4T_C', 'k4t3.c' if fine else 'k4t.c')
+    assert (csrc == 'k4t3.c') == fine, "--fine requires k4t3.c and vice versa"   # session 17: K4T_C=k4t2.c = Taylor binary
     exe = f'{SC}/k4t.{os.getpid()}'
     subprocess.run(['gcc', '-O3', '-march=native', '-o', exe, f'{here}/{csrc}'], check=True)
     if vk4r:
@@ -115,10 +117,28 @@ def main():
                     return pb >= D and ev(Ra, sv) <= (pb << k) * neg
                 nk.append(least_n(pred, N))
         assert all(nk[k] >= nk[k + 1] for k in range(K))
+        if fine:
+            # --fine (session 17): for a solution with rem(s) != 0, |R| = |e| |2P + e| >= dl (2P - dl) >= dl (2P - D)
+            # (e = DV - P, dl <= |e|, dl <= D, x(2P - x) increasing on [0, P]); with Pb <= P, Ra >= |R| and 2Pb - D > 0:
+            # dl <= T3(n) := Ra(s) / (2 Pb(s) - D). Ra/s^(h-1) decreases and (2Pb - D)/s^(h-1) increases in s, so
+            # "Pb >= D and Ra <= t (2 Pb - D)" is monotone in n. t runs over tv = ceil(2^(i/4)) (deduplicated, < 2^e).
+            tv = sorted({max(1, int(-(-(2 ** (i / 4)) // 1))) for i in range(0, 4 * e)})   # any grid is rigorous
+            tv = [x for x in tv if x < (1 << e)]
+            nk = []
+            for tval in tv:
+                def pred3(n, tval=tval):
+                    sv = s_of(n)
+                    pb = ev(Pb, sv)
+                    return pb >= D and ev(Ra, sv) <= tval * (2 * pb - D) * neg
+                nk.append(least_n(pred3, N))
+            K = len(tv) - 1
+            assert all(nk[k] >= nk[k + 1] for k in range(K)) and all(tv[k] < tv[k + 1] for k in range(K))
         for pi in parts:
             M = (1 << 128) - 1
             inp = f"{e} {h} {N} {K} {pb} {pi}\n" + ' '.join(f"{(x & M) & ((1 << 64) - 1)} {(x & M) >> 64}" for x in P) + "\n" + \
                   ' '.join(str(v) for v in nk) + "\n"
+            if fine:
+                inp += ' '.join(f"{x & ((1 << 64) - 1)} {x >> 64}" for x in tv) + "\n"
             if os.environ.get('K4T_DUMP'):                 # write the exact stdin of the C program (for binary comparisons)
                 open(f"{os.environ['K4T_DUMP']}/k4t_in_r{r}_p{pi}of{npart}.txt", 'w').write(inp)
             out = subprocess.run([exe], input=inp, capture_output=True, text=True, check=True).stdout

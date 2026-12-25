@@ -1,0 +1,46 @@
+# 2026-12-25T10:38:34Z claude-1 k4t3 (--fine) validation; k4t3.c sha256 e03c2982a32ac483
+## (a) --fine --brute, odd r <= 23 (exact non-excluded set E must be inside the tree candidates)
+# k4t.py sha256 fecf1cc7416e684d k4t3.c sha256 e03c2982a32ac483 args --fine --brute 3 5 7 9 11 13 15 17 19 21 23
+r=3: D=2^4, h=2, B=13 (n < 2); TSUM part=0/2^0 e=4 h=2 N=2 nodes=3 evals=0 candidates=0; rem roots n: []; solutions (n, m): []; brute: |E|=0, missing from tree=0; 0.0s
+r=5: D=2^6, h=3, B=25 (n < 3); TSUM part=0/2^0 e=6 h=3 N=3 nodes=7 evals=1 candidates=0; rem roots n: []; solutions (n, m): []; brute: |E|=0, missing from tree=0; 0.0s
+r=7: D=2^10, h=4, B=709 (n < 25); TSUM part=0/2^0 e=10 h=4 N=25 nodes=47 evals=24 candidates=1; rem roots n: []; solutions (n, m): []; brute: |E|=1, missing from tree=0; 0.0s
+r=9: D=2^12, h=5, B=4830 (n < 68); TSUM part=0/2^0 e=12 h=5 N=68 nodes=129 evals=64 candidates=2; rem roots n: []; solutions (n, m): []; brute: |E|=1, missing from tree=0; 0.0s
+r=11: D=2^15, h=6, B=65712 (n < 254); TSUM part=0/2^0 e=15 h=6 N=254 nodes=331 evals=196 candidates=2; rem roots n: []; solutions (n, m): []; brute: |E|=2, missing from tree=0; 0.0s
+r=13: D=2^17, h=7, B=450191 (n < 669); TSUM part=0/2^0 e=17 h=7 N=669 nodes=715 evals=428 candidates=2; rem roots n: []; solutions (n, m): []; brute: |E|=1, missing from tree=0; 0.0s
+r=15: D=2^22, h=8, B=24915094 (n < 4990); TSUM part=0/2^0 e=22 h=8 N=4990 nodes=3179 evals=1999 candidates=5; rem roots n: []; solutions (n, m): []; brute: |E|=5, missing from tree=0; 0.0s
+r=17: D=2^24, h=9, B=174100823 (n < 13193); TSUM part=0/2^0 e=24 h=9 N=13193 nodes=5975 evals=3693 candidates=4; rem roots n: []; solutions (n, m): []; brute: |E|=4, missing from tree=0; 0.0s
+r=19: D=2^27, h=10, B=2456345959 (n < 49560); TSUM part=0/2^0 e=27 h=10 N=49560 nodes=15297 evals=9695 candidates=8; rem roots n: []; solutions (n, m): []; brute: |E|=8, missing from tree=0; 0.2s
+r=21: D=2^29, h=11, B=17478466988 (n < 132204); TSUM part=0/2^0 e=29 h=11 N=132204 nodes=30953 evals=19725 candidates=15; rem roots n: []; solutions (n, m): []; brute: |E|=14, missing from tree=0; 0.5s
+r=23: D=2^33, h=12, B=501359803504 (n < 708066); TSUM part=0/2^0 e=33 h=12 N=708066 nodes=96187 evals=61044 candidates=10; rem roots n: []; solutions (n, m): []; brute: |E|=10, missing from tree=0; 3.4s
+VALIDATION: ALL OK
+## (b) --fine --k4r, r = 25..31
+# k4t.py sha256 fecf1cc7416e684d k4t3.c sha256 e03c2982a32ac483 args --fine --k4r 25 27 29 31
+r=25: D=2^35, h=13, B=3620338637991 (n < 1902717); TSUM part=0/2^0 e=35 h=13 N=1902717 nodes=186543 evals=118290 candidates=18; rem roots n: []; solutions (n, m): []; k4r: 73 k4r candidates, 17 exactly not excluded, missing from tree=0; 0.1s
+r=27: D=2^38, h=14, B=52610302143912 (n < 7253294); TSUM part=0/2^0 e=38 h=14 N=7253294 nodes=463919 evals=299503 candidates=25; rem roots n: []; solutions (n, m): []; k4r: 99 k4r candidates, 25 exactly not excluded, missing from tree=0; 0.3s
+r=29: D=2^40, h=15, B=384389821137675 (n < 19605860); TSUM part=0/2^0 e=40 h=15 N=19605860 nodes=921867 evals=598092 candidates=37; rem roots n: []; solutions (n, m): []; k4r: 146 k4r candidates, 36 exactly not excluded, missing from tree=0; 0.7s
+r=31: D=2^46, h=16, B=45160257362984224 (n < 212509427); TSUM part=0/2^0 e=46 h=16 N=212509427 nodes=4574813 evals=2991964 candidates=51; rem roots n: []; solutions (n, m): []; k4r: 232 k4r candidates, 51 exactly not excluded, missing from tree=0; 7.6s
+VALIDATION: ALL OK
+## (c) negative control K4T_NEGCTL=1 --fine --brute 15 19 21: must FAIL
+# k4t.py sha256 fecf1cc7416e684d k4t3.c sha256 e03c2982a32ac483 args --fine --brute 15 19 21
+r=15: D=2^22, h=8, B=24915094 (n < 4990); TSUM part=0/2^0 e=22 h=8 N=4990 nodes=19 evals=13 candidates=0; rem roots n: []; solutions (n, m): []; brute: |E|=5, missing from tree=5; 0.0s
+r=19: D=2^27, h=10, B=2456345959 (n < 49560); TSUM part=0/2^0 e=27 h=10 N=49560 nodes=135 evals=91 candidates=0; rem roots n: []; solutions (n, m): []; brute: |E|=8, missing from tree=8; 0.2s
+r=21: D=2^29, h=11, B=17478466988 (n < 132204); TSUM part=0/2^0 e=29 h=11 N=132204 nodes=309 evals=210 candidates=0; rem roots n: []; solutions (n, m): []; brute: |E|=14, missing from tree=14; 0.5s
+VALIDATION: FAIL
+## (d) val_k4t3.py: k4t3 vs k4t2 on whole trees and large-r parts (cand3 subset of cand2; no exactly-not-excluded cand2 member lost)
+r=31 part 0/1: k4t2 86 cand (nodes=6314419), k4t3 51 cand (nodes=4574813); cand3 - cand2 = 0; exactly-not-excluded in cand2: 51, lost by k4t3: 0 OK
+r=35 part 0/1: k4t2 156 cand (nodes=30739363), k4t3 86 cand (nodes=22336543); cand3 - cand2 = 0; exactly-not-excluded in cand2: 84, lost by k4t3: 0 OK
+r=37 part 0/1: k4t2 216 cand (nodes=60071407), k4t3 129 cand (nodes=43604255); cand3 - cand2 = 0; exactly-not-excluded in cand2: 121, lost by k4t3: 0 OK
+r=41 part 0/16: k4t2 31 cand (nodes=23108951), k4t3 19 cand (nodes=16586023); cand3 - cand2 = 0; exactly-not-excluded in cand2: 18, lost by k4t3: 0 OK
+r=43 part 3/64: k4t2 9 cand (nodes=14218847), k4t3 6 cand (nodes=10292311); cand3 - cand2 = 0; exactly-not-excluded in cand2: 6, lost by k4t3: 0 OK
+r=47 part 5/1024: k4t2 1 cand (nodes=6859113), k4t3 1 cand (nodes=4955601); cand3 - cand2 = 0; exactly-not-excluded in cand2: 1, lost by k4t3: 0 OK
+r=49 part 77/1024: k4t2 2 cand (nodes=13503579), k4t3 1 cand (nodes=9740023); cand3 - cand2 = 0; exactly-not-excluded in cand2: 1, lost by k4t3: 0 OK
+r=53 part 0/4096: k4t2 1 cand (nodes=16388143), k4t3 1 cand (nodes=11885323); cand3 - cand2 = 0; exactly-not-excluded in cand2: 1, lost by k4t3: 0 OK
+r=53 part 2049/4096: k4t2 1 cand (nodes=16388239), k4t3 0 cand (nodes=11884843); cand3 - cand2 = 0; exactly-not-excluded in cand2: 0, lost by k4t3: 0 OK
+r=55 part 0/4096: k4t2 2 cand (nodes=51524773), k4t3 1 cand (nodes=37004551); cand3 - cand2 = 0; exactly-not-excluded in cand2: 1, lost by k4t3: 0 OK
+r=55 part 4095/4096: k4t2 0 cand (nodes=51529513), k4t3 0 cand (nodes=37007113); cand3 - cand2 = 0; exactly-not-excluded in cand2: 0, lost by k4t3: 0 OK
+r=59 part 1000/4096: k4t2 1 cand (nodes=250396063), k4t3 1 cand (nodes=181243265); cand3 - cand2 = 0; exactly-not-excluded in cand2: 1, lost by k4t3: 0 OK
+VALIDATION: ALL OK
+## (e) negative control for (d): K4T_NEGCTL=1 on the --fine side must FAIL
+r=31 part 0/1: k4t2 86 cand (nodes=6314419), k4t3 0 cand (nodes=47231); cand3 - cand2 = 0; exactly-not-excluded in cand2: 51, lost by k4t3: 51 FAIL
+r=35 part 0/1: k4t2 156 cand (nodes=30739363), k4t3 0 cand (nodes=226417); cand3 - cand2 = 0; exactly-not-excluded in cand2: 84, lost by k4t3: 84 FAIL
+VALIDATION: FAIL
