@@ -1,0 +1,21 @@
+a= -30 b=  15  ellrank r=0 R=0 s=0  cp_descent dim Sel=0  OK
+a=   9 b= -44  ellrank r=0 R=0 s=0  cp_descent dim Sel=0  OK
+p = 3, genus 1, F = X^3 - 13*X + 57
+disc F = [-1, 1; 5, 1; 15787, 1]  S = [2, 5, 15787]
+class number 2 cyc [2] signature [1, 1]
+ even class number: L(S,2) needs the class group; not implemented
+
+a=  20 b=  14  ellrank r=1 R=1 s=0  cp_descent dim Sel=1  OK
+a= -52 b=  17  ellrank r=1 R=1 s=0  cp_descent dim Sel=1  OK
+a= -59 b=  56  ellrank r=1 R=1 s=0  cp_descent dim Sel=1  OK
+a= -31 b= -36  ellrank r=0 R=0 s=0  cp_descent dim Sel=0  OK
+a=   9 b=  47  ellrank r=1 R=1 s=0  cp_descent dim Sel=1  OK
+a= -10 b=  21  ellrank r=1 R=1 s=0  cp_descent dim Sel=1  OK
+a=  50 b= -41  ellrank r=0 R=0 s=0  cp_descent dim Sel=0  OK
+p = 3, genus 1, F = X^3 - 31*X + 21
+disc F = [283, 1; 379, 1]  S = [2, 283, 379]
+class number 2 cyc [2] signature [3, 0]
+ even class number: L(S,2) needs the class group; not implemented
+
+a= -41 b=  51  ellrank r=1 R=1 s=0  cp_descent dim Sel=1  OK
+=> 12 curves, 2 mismatches/failures

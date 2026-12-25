@@ -1,0 +1,16 @@
+p = 5, genus 2, F = X^5 - 20*X^3 + 80*X + 80
+disc F = [2, 16; 3, 4; 5, 5]  S = [2, 3, 5]
+class number 1 cyc [] signature [1, 2]
+bnfcertify: 1
+sanity: squares -> 0 and additivity OK (10 random pairs)
+q=2: dim L_q*/sq = 7, local image dim 2 (expected 2), 301 samples
+q=3: dim L_q*/sq = 4, local image dim 1 (expected 1), 301 samples
+q=5: dim L_q*/sq = 2, local image dim 0 (expected 0), 301 samples
+real roots 1, image at inf dim 0 (expected 0)
+L(S,2) dim 7; dim Sel^2(J(C_5)/Q) = 2
+X = 4: Y = 12, x - theta square in L: True; half E = [X^2 + 2*X - 4, v = 12]
+X = -4: Y = 4, x - theta square in L: True; half E = [X^2 - 2*X - 4, v = 4]
+image of E1: in Sel True; square in L False
+image of E2: in Sel True; square in L False
+image of E1+E2: in Sel True; square in L False
+=> p = 5: 2 <= rank J(C_5)(Q) <= 2; genus 2; rank bound not below genus

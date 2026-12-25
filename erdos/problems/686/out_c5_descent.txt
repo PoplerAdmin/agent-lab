@@ -1,0 +1,16 @@
+sanity: squares -> 0 and additivity OK on 20 random pairs
+p=2: dim L_p*/L_p*^2 = 7, local image dim 2 (expected 2), 402 samples
+p=3: dim L_p*/L_p*^2 = 4, local image dim 1 (expected 1), 401 samples
+p=5: dim L_p*/L_p*^2 = 2, local image dim 0 (expected 0), 401 samples
+L(S,2) generators: 7
+dim Sel^2(J(C5)/Q) = 2
+  Selmer element = product of generators [0, 2]
+  Selmer element = product of generators [0, 5]
+x - theta at X = 4: in Sel: True; square in L: True
+x - theta at X = -4: in Sel: True; square in L: True
+Mumford checks: u1 = X^2+2X-4 with v = 12, u2 = X^2-2X-4 with v = 4; u_i^2 | F - v_i^2 (so 2E_i = -D_i)
+image of E1: in Sel: True; square in L (=> class in 2J(Q)): False
+image of E2: in Sel: True; square in L (=> class in 2J(Q)): False
+image of E1+E2: in Sel: True; square in L (=> class in 2J(Q)): False
+E1, E2 independent in J(Q)/2J(Q): True
+=> rank J(C5)(Q) = 2 exactly (lower bound from E1, E2; upper bound dim Sel = 2)
