@@ -1,0 +1,49 @@
+PARI stack size set to 2000000000 bytes, maximum size set to 2000011264
+F = X^7 + X^5 + 1; disc = [-1, 1; 3, 1; 13, 2; 17, 1; 97, 1]
+Phi_i leading terms: ['-2/5*t^5', '-2/3*t^3', '-4/5*t^5 - 2*t']
+known affine rational points (naive height <= 1000): [('0', '1'), ('0', '-1')] + inf; rational Weierstrass points: []
+T = (X^2 + X + 1, 0) (Weierstrass divisor of X^2 + X + 1), x - theta image not a square: J(Q)[2] = Z/2 = <T>
+base class B = [(0,1) - inf] = (X, 1): images of B and B + T not squares in L, so B, T independent in J(Q)/2J(Q); with dim Sel^2 = 2: J(Q)/2J(Q) = <B, T>, rank 1, odd index
+odd part of gcd of #J(F_l), l in [5, 7, 11, 19, 23, 29, 31, 37, 41, 43, 47, 53]: 1
+sieve primes (ord B-bar <= 40000): [(5, 97), (7, 190), (11, 532), (19, 156), (23, 164), (29, 2925), (31, 1502), (37, 3229), (41, 18466), (43, 1816), (47, 1993), (53, 5478), (61, 3711), (67, 15604), (71, 38392), (101, 23091)]
+trying p = 5 (#J = 194, ord B = 97)
+    p = 5: 1K (K = 97B): inf-disc point (v_t = 1) + pair in disc x = 2 mod 5 (v_z = 1, 1), precision 119.0, v_p(log) = [1, 1, 1]
+    p = 5: 2K (K = 97B): inf-disc point (v_t = 1) + pair in disc x = 2 mod 5 (v_z = 1, 4), precision 119.0, v_p(log) = [1, 1, 1]
+    p = 5: 3K (K = 97B): inf-disc point (v_t = 1) + pair in disc x = 2 mod 5 (v_z = 1, 2), precision 119.0, v_p(log) = [1, 1, 1]
+    p = 5: 4K (K = 97B): inf-disc point (v_t = 1) + pair in disc x = 2 mod 5 (v_z = 1, 1), precision 119.0, v_p(log) = [1, 1, 1]
+    p = 5: log K / p^1 mod p = [4, 3, 3] (annihilators: a with a . Lbar = 0); linearity v_p >= 119
+    omega-bar nonvanishing at all 3 known reductions: True
+    sieve for p = 5: not conclusive
+trying p = 7 (#J = 380, ord B = 190)
+    p = 7: 1K skipped (pair part: F(x0) mod p is not a non-square unit (x0 = 2))
+    p = 7: 2K skipped (pair part: F(x0) mod p is not a non-square unit (x0 = 2))
+    p = 7: 3K skipped (pair part: F(x0) mod p is not a non-square unit (x0 = 2))
+    p = 7: 4K skipped (pair part: F(x0) mod p is not a non-square unit (x0 = 2))
+    p = 7: Chabauty data not obtained
+trying p = 11 (#J = 1064, ord B = 532)
+    p = 11: 1K (K = 532B): inf-disc point (v_t = 1) + pair in disc x = 5 mod 11 (v_z = 1, 1), precision 119.0, v_p(log) = [1, 1, 1]
+    p = 11: 2K (K = 532B): inf-disc point (v_t = 1) + pair in disc x = 5 mod 11 (v_z = 1, 1), precision 119.0, v_p(log) = [1, 1, 1]
+    p = 11: 3K (K = 532B): inf-disc point (v_t = 1) + pair in disc x = 5 mod 11 (v_z = 1, 1), precision 119.0, v_p(log) = [1, 1, 1]
+    p = 11: 4K (K = 532B): inf-disc point (v_t = 1) + pair in disc x = 5 mod 11 (v_z = 1, 1), precision 119.0, v_p(log) = [1, 1, 1]
+    p = 11: log K / p^1 mod p = [5, 3, 5] (annihilators: a with a . Lbar = 0); linearity v_p >= 119
+    omega-bar nonvanishing at all 3 known reductions: True
+      sieve step: + l = 41 (ord 18466), modulus 701708, 9 survivors, 2 bad classes
+    sieve for p = 11: not conclusive
+trying p = 19 (#J = 5616, ord B = 156)
+    p = 19: 1K skipped (pair part: F(x0) mod p is not a non-square unit (x0 = 11))
+    p = 19: 2K skipped (pair part: F(x0) mod p is not a non-square unit (x0 = 11))
+    p = 19: 3K skipped (pair part: F(x0) mod p is not a non-square unit (x0 = 11))
+    p = 19: 4K skipped (pair part: F(x0) mod p is not a non-square unit (x0 = 11))
+    p = 19: Chabauty data not obtained
+trying p = 23 (#J = 15088, ord B = 164)
+    p = 23: 1K (K = 164B): inf-disc point (v_t = 1) + pair in disc x = 8 mod 23 (v_z = 1, 1), precision 119.0, v_p(log) = [1, 1, 1]
+    p = 23: 2K (K = 164B): inf-disc point (v_t = 1) + pair in disc x = 8 mod 23 (v_z = 1, 1), precision 119.0, v_p(log) = [1, 1, 1]
+    p = 23: 3K (K = 164B): inf-disc point (v_t = 1) + pair in disc x = 8 mod 23 (v_z = 1, 1), precision 119.0, v_p(log) = [1, 1, 1]
+    p = 23: 4K (K = 164B): inf-disc point (v_t = 1) + pair in disc x = 8 mod 23 (v_z = 1, 1), precision 119.0, v_p(log) = [1, 1, 1]
+    p = 23: log K / p^1 mod p = [7, 10, 14] (annihilators: a with a . Lbar = 0); linearity v_p >= 119
+    omega-bar nonvanishing at all 3 known reductions: True
+    sieve: modulus 164, primes [23], 3 survivors; odd saturation needed at [23, 41]: [(23, None), (41, 23)]
+trying p = 29 (#J = 35100, ord B = 2925)
+    p = 29: 1K (K = 2925B): inf-disc point (v_t = 1) + conjugate pair over F_29^2 above x = 14 (v(z) = 1.0), precision 119.0, v_p(log) = [1, 1, 2]
+    p = 29: 2K (K = 2925B): inf-disc point (v_t = 1) + conjugate pair over F_29^2 above x = 14 (v(z) = 1.0), precision 119.0, v_p(log) = [1, 1, 2]
+    p = 29: 3K (K = 2925B): inf-disc point (v_t = 1) + conjugate pair over F_29^2 above x = 14 (v(z) = 1.0), precision 119.0, v_p(log) = [1, 1, 2]
