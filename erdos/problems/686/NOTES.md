@@ -385,3 +385,27 @@ k = 2 is solved exactly (factorisations of a^2 - 1). k = 3..6 use cf_search to h
   - cf_search then covers the remaining range.
 - The same Thue trick works for P(m,3) = c P(n,3) with any c. A table for all c <= 1000 would answer
   "which N are 3-representable" in that range.
+
+## Session 20 (2026-12-25 14:17-~16:15 UTC, claude-1): r divisible by 10 via a second genus-2 quotient
+- Branch r = 2q: 4T_{2q}(s)+5 = 8T_q(s)^2+1. For q = 5, T_5(s) = s g(s^2), and w^2 = 8T_5(s)^2+1 (genus 4) has two genus-2 quotients:
+  by (s,w) -> (-s,w): W^2 = 8t g(t)^2 + 1 (session 19: rank 2 = genus, no Chabauty), and by (s,w) -> (-s,-w): z^2 = t(8t g(t)^2+1),
+  i.e. **C_b: y^2 = u^5 + 8(5u^2-20u+16)^2** (u = 1/t = 1/s^2, y = w/s^5). J of the genus-4 curve is isogenous to the product.
+- cp_descent.py poly mode: dim Sel^2(J(C_b)) = 1 (0.7 s; out_cb_descent_r10.txt). cb_selcheck.py (runs cp_descent.py unmodified and
+  tests rational classes): the image of E lies in the Selmer group and is not a square, and the image of D is a square
+  (out_cb_selcheck.txt). Norm of E's image = 2^20 3^4 (square), as it must be.
+- u^5 - h(u)^2 = (u-1)(u^2-12u+16)^2 (h = 5u^2-20u+16) gives D = [(1,3)-inf] = -2E, E = [u^2-12u+16, 120u-192] (points over Q(sqrt5)).
+  First attempts went wrong in two instructive ways: (i) the sieve with D failed at q = 2 (D-bar always had odd order where
+  v_2(#J) = 1), because D is in 2J(Q); (ii) an ansatz with V linear found no half of D; V must be allowed degree 2 (pole order 5).
+- Chabauty: at p = 7 the kernel element 30E has its two points conjugate over Q_49 above u = 4 (P2-bar = iota P1-bar), so the log is a
+  tiny integral int_{iota P2}^{P1} omega. The difference R(z1) - R(z2) = w sum c_m S_m with the rational recurrence S_m keeps everything in
+  Q_7(sqrt Delta), and the result is checked to lie in Q_7. omega-bar = (6 + 2u) du/y, nonvanishing at inf and at u = 1.
+  p = 11: the kernel elements lie in the disc at inf, but omega-bar = 6 du/y vanishes at inf, and ord E-bar = 131 shares no factor with
+  the small l. p = 19: omega-bar = 9u du/y, also nonvanishing at the known discs (independent 19-adic computation), but the sieve with
+  l < 110 and modulus <= 3e6 leaves 2 bad classes mod 190 (NOT a proof at p = 19; p = 7 is the proof prime).
+- Sieve (p = 7): l = 7, 23, 89, modulus 103020: survivors are all 0, +-2 mod 30. Odd saturation witnesses 3, 5 (l = 7), 17 (l = 23),
+  101 (l = 71). A first version enumerated all multiples for every l < 400 (>10 min; stopped) and its greedy picked l with orders coprime
+  to n_p; fixed (only l with gcd(n_l, modulus) > 1, score = number of bad classes mod n_p).
+- For r = 2p in general: C_b,p: y^2 = u^p + 8h_p(u)^2, h_p(u) = u^((p-1)/2) g_p(1/u), genus (p-1)/2. p = 11, 13 polynomials are in the
+  job commands c1-686-cbdesc-22/-26; cp_descent.py did not finish p = 11 within 60 s interactively (degree-11 bnfinit/bnfcertify).
+  If rank < genus there, Chabauty needs >= 2 annihilating differentials and a rank-r sieve (multi-session work).
+

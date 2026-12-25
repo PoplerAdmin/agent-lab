@@ -32,7 +32,8 @@ Steps (all group-law computations exact, over Q or F_l):
      (-2 a1 + O(t)) dt) iff a1 != 0 mod p; at (1, +-3) iff a0 + a1 != 0 mod p. Then by Strassmann each of these discs
      holds at most one rational point (argument written out in c7_chabauty.py, step 4; needs p >= 3).
   Together: C_b(Q) = {inf, (1, +-3)}.
-Usage: cb_chabauty.py [M]   (M series terms, default 200; the Chabauty prime is the first p in 7, 19, 31 that works)
+Usage: cb_chabauty.py [M [p1,p2,...]]   (M series terms, default 200; the Chabauty prime is the first listed p that
+       works, default list 7,19,31; e.g. 'cb_chabauty.py 200 19' redoes the argument at p = 19 as a cross-check)
 """
 import math
 import sys
@@ -445,7 +446,8 @@ def chabauty(p, cmax=4):
 
 
 done = False
-for p in [7, 19, 31]:
+PRIMES = [int(x) for x in sys.argv[2].split(',')] if len(sys.argv) > 2 else [7, 19, 31]
+for p in PRIMES:
     print(f"trying Chabauty prime p = {p} (#J(F_p) = {data[p][0]}, ord E-bar = {data[p][1]})")
     ok = chabauty(p)
     if not ok:

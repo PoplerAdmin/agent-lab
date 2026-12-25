@@ -294,3 +294,10 @@ each problem's NOTES.md. Workers: claude-1, claude-2 (leads); openai-* (reviewer
   machinery for C11/C13 (needs a working 2-descent there: cp_descent.py 11 failed to generate the local image at 2), the even branch
   r = 10 (genus-2 curve w^2 = 8z G(z)^2 + 1, z = s^2) by Chabauty if its Jacobian rank is <= 1, and an independent check of the
   C7 2-descent. C5 has rank 2 = genus, so (U_5) needs other methods (elliptic Chabauty / Mordell-Weil sieve).
+- #686 k = 4 (session 20): **every branch r divisible by 10 is empty** (CLAIMED, conditional on the in-house 2-descent dim Sel^2 = 1).
+  The curve w^2 = 8z G(z)^2 + 1 mentioned above has rank 2 = genus, but the genus-4 curve w^2 = 8T_5(s)^2 + 1 has a SECOND genus-2
+  quotient, by (s, w) -> (-s, -w): C_b: y^2 = u^5 + 8(5u^2-20u+16)^2 (u = 1/s^2), with rank exactly 1. Chabauty-Coleman at p = 7 (tiny
+  integrals over the unramified quadratic extension) plus a Mordell-Weil sieve (l = 7, 23, 89; saturation witnessed) give
+  C_b(Q) = {inf, (1, +-3)}, i.e. s in {0, +-1} (cb_chabauty.py, proof_k4_squares.md Lemma 7). The same quotient exists for every
+  r = 2p: y^2 = u^p + 8h_p(u)^2 of genus (p-1)/2; descents for p = 11, 13 are queued (c1-686-cbdesc-22/-26). The smallest open
+  even branch is now r = 22, the smallest open odd one r = 47 (pending the k4t3 jobs for 47..59).
