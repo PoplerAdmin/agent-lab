@@ -308,7 +308,11 @@ every step). The p-adic log machinery is copied verbatim from gr1_chabauty.py. N
 10001011, 11001011, 11001101. 10001001 is decided by the wider run (GR2_LMAX2 = 700, p = 13; out_gr2_10001001_L700.txt):
 C(Q) = {inf, (0,+-1), (1/4,+-129/128)}. 11110001 has the non-integral point (5/4, +-497/128). So **10 of the 12 rank-2 patterns
 are decided**. 11101001 is NOT decided: the sieve succeeds at p = 3, 5, 11, but there an annihilating omega-bar vanishes at a known
-reduction, and at p = 7, 13, 17, 19, 23 the sieve gets stuck. A wider run is queued (c1-gr2x-11101001 -> out_gr2_11101001_L700.txt).
+reduction, and at p = 7, 13, 17, 19, 23 the sieve gets stuck. **The wider run decides it** (c1-gr2x-11101001 -> out_gr2_11101001_L700.txt,
+GR2_LMAX2 = 700, primes 29,31,13,17,37,7,41,19, 302 s, finished 20:23): Chabauty at p = 17 with sieve modulus 320540 (smooth-part
+cofactor filters), an annihilating omega-bar nonvanishing at all 3 known reductions, odd saturation needed at 3, 5, 11, 31, 47 with
+witnesses {3: (53, 83), 5: (11, 13), 11: (3, 11), 31: (17, 97), 47: (17, 31)}: C(Q) = {inf, (0,+-1)}. So 11 of 12 rank-2 patterns are
+decided (only 11011111 is pending).
 11011111 is still in the queue (c1-gr2-11011111).
 
 **Correction to the session-21 'odd-degree quotient' idea.** For k + 1 = d a^2 and g(k) = d b^2, the quotient D: y^2 = t h(t)
@@ -382,7 +386,7 @@ the negative control c1-gr2t-neg-e0/e1.
 **Consistency check (evidence, not proof):** check_bigheight.py -> out_check_bigheight.txt searches rational points up to naive
 height 1e7 (PARI hyperellratpoints; a planted integral point of height 123457 is found iff H > 123457) on all 22 decided curves
 (7 gr1, 10 gr2, 4 gr1t at L = 8; 111001 at L = 6). Found x-coordinates = claimed C(Q) in all 22 cases (46 s). Re-run at
-20:21 with the 4 gr2t-decided curves added (claimed set = union of the two class outputs, both required to decide): **26 curves,
+20:21 with the 4 gr2t-decided curves added (and at 20:25 with 11101001: 27 curves, 0 inconsistencies) (claimed set = union of the two class outputs, both required to decide): **26 curves,
 0 inconsistencies**. Hand check of the 10010011 p = 5 argument (independent of the Chabauty code): y^2 = x^7 + x^4 + x + 1 over
 F_5 has affine points exactly (0,+-1), (1,+-2), (4,0) plus infinity: 6 points, all reductions of the 6 known rational points
 (f(2) = f(3) = 2 is a non-residue mod 5). **Negative control for this decision** (GR2_DROP_X=1, i.e. (1,+-2) hidden, prime 5
@@ -390,9 +394,9 @@ only): class 0 -> "2 bad AJ classes in H_p ... sieve for p = 5: not conclusive .
 (L8r2/out_gr2t_10010011_e0_negctl_drop1_p5.txt, 44 s). The class-1 control hit my 55 s interactive cap and is queued as
 c1-gr2t-neg3-e1 (900 s) -> L8r2/out_gr2t_10010011_e1_negctl_drop1_p5.txt (expected: NOT decided).
 
-**L = 8 tally after session 22 (64 patterns): 44 excluded for all k >= 5** (7 rank 1; 10 rank 2; 13 via elliptic curves;
+**L = 8 tally after session 22 (64 patterns): 45 excluded for all k >= 5** (7 rank 1; 11 rank 2; 13 via elliptic curves;
 11011011, 10000001; 3 [2,5] patterns; the singular one; 4 [1,6] patterns via gr1t; 4 [1,6] patterns via gr2t).
-- Pending in jobs: 11011111 (gr2), 11101001 (gr2, L700), 10100001 (gr1t; the first run timed out after 2400 s; the retry from
+- Pending in jobs: 11011111 (gr2), 10100001 (gr1t; the first run timed out after 2400 s; the retry from
   p = 23 with extended saturation is c1-gr1t-10100001-p23), and 2 rank-2 [1,6] patterns (gr2t: 10110001, 11001001).
 - Open: the 15 irreducible patterns with dim Sel^2 = 3 = genus (13 + the 2 former timeouts). **All 15 have rank J(Q) = 3 =
   genus exactly** (run_rank3.sh -> L8/out_rank3_<pattern>.txt, out_rank3_summary.txt). divsearch_red.py finds 3 classes with

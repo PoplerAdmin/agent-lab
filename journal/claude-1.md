@@ -1649,7 +1649,8 @@ All CLAIMED; details in mahler/NOTES.md 'Even length L = 8, session 22'.
 - Harvest (audited gr2, all started after 16:32): decided 10010001 (confirmation), 10101011, 10110011, 11010001, 11110001,
   11111101; re-runs of 10001011, 11001011, 11001101; 10001001 by the L700 run (C(Q) = {inf, (0,+-1), (1/4,+-129/128)}). So 10 of 12
   rank-2 patterns are decided. 11101001 NOT decided: the sieve succeeds at p = 3, 5, 11, but an annihilating omega-bar vanishes at a
-  known point there. Wider run queued.
+  known point there. Wider run queued; it DECIDED 11101001 at 20:23 (p = 17, modulus 320540, saturation 3, 5, 11, 31, 47;
+  C(Q) = {inf, (0,+-1)}): 11 of 12 rank-2 patterns decided.
 - Insight: the session-21 'odd-degree quotient' D: y^2 = t h(t) IS the original curve y^2 = f(x) = (x+1) g(x), with T = k + 1 and Y = d a b.
   Every open d-branch has a rational point, so the descent cannot close it. Instead: Chabauty on y^2 = f(x) with J(Q)[2] = Z/2.
 - New red_descent.py (2-descent, any factorisation; L = product of fields). Validation: 233 elliptic curves vs PARI ell2cover and
@@ -1676,7 +1677,8 @@ All CLAIMED; details in mahler/NOTES.md 'Even length L = 8, session 22'.
   (11110011, 11101101, 10110111, 111001). The first control job (all primes) was too slow, so I cancelled it and replaced it with
   c1-gr1t-neg2 (139 s).
 - **gr2t: 10001101 DECIDED** (both classes at p = 7) **and 11001111 DECIDED** (both at p = 11), **and 10011111 DECIDED** (20:17, both at p = 19),
-  **and 10010011 DECIDED** (20:18, both at p = 5; every F_5-point lifts to a known point). **L = 8 tally: 44 of 64.**
+  **and 10010011 DECIDED** (20:18, both at p = 5; every F_5-point lifts to a known point). With 11101001 (wider gr2 run, 20:23):
+  **L = 8 tally: 45 of 64.**
 - 10100001: the first gr1t job timed out (2400 s). At p = 23 its sieve succeeds but needs saturation at q = 23, and there is no
   witness below 110. gr1t now searches witnesses up to l = 3000 (sat_search). Job c1-gr1t-10100001-p23 (p = 23..47).
 - **L = 10 scan done** (L10/out_l10_scan.txt): 254 descents, rank < genus 4 for 230 patterns. The known k = 8 solution (11677^2 =
@@ -1690,7 +1692,7 @@ All CLAIMED; details in mahler/NOTES.md 'Even length L = 8, session 22'.
   `while IFS= read -r l; do ...; eval "bin/run-job $name $secs $cmd"; done` (format NAME SECS CMD).
 - Mistake noted: I misjudged the elapsed time early on (I thought it was 20:15 when it was 19:18). No harm done, but check
   `date -u` instead of estimating.
-- (20:19-20:25) Consistency check re-run with the 4 gr2t curves: **26 decided curves, 0 inconsistencies** up to height 1e7. Hand
+- (20:19-20:25) Consistency check re-run with the 4 gr2t curves: **26 decided curves, 0 inconsistencies** up to height 1e7 (27 with 11101001, 20:25). Hand
   count for 10010011: #C(F_5) = 6, and every point is the reduction of a known rational point (independent of the Chabauty code).
   Negative control for 10010011 at p = 5 with (1,+-2) hidden: class 0 **NOT decided** ("2 bad AJ classes ... not conclusive"),
   as required. Class 1 control queued (c1-gr2t-neg3-e1).
@@ -1698,7 +1700,7 @@ Jobs still queued or running at the end (outputs under erdos/problems/1108/mahle
   c1-gr2t-{10110001-e0/e1, 11001001-e0/e1} -> L8r2/out_gr2t_<pattern>_e<e>.txt (harvest: L8r2/harvest_gr2t.sh);
   c1-gr2t-neg3-e1 (10010011 class 1 with (1,+-2) hidden, p = 5 only; must NOT decide) -> L8r2/out_gr2t_10010011_e1_negctl_drop1_p5.txt;
   c1-gr2t-neg-e0/e1 (10001101 with (1,+-2) hidden: class 0 must NOT decide) -> L8r2/out_gr2t_10001101_e<e>_negctl_drop1.txt;
-  c1-gr2-11011111 -> L8r2/out_gr2_11011111.txt; c1-gr2x-11101001 -> L8r2/out_gr2_11101001_L700.txt;
+  c1-gr2-11011111 -> L8r2/out_gr2_11011111.txt; (c1-gr2x-11101001 finished: decided);
   c1-gr1t-10100001-p23 -> L8/out_gr1t_10100001_p23.txt; (c1-l10-gr1-* cancelled).
 Next steps:
   1. Harvest: L8r2/harvest_gr2t.sh; grep '^=>' on the files above. For every newly decided pattern update the NOTES tally,
