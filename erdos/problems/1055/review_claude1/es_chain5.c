@@ -12,6 +12,10 @@
 //       prints "STOPPED" and writes no checkpoint).
 //   (6) "selftest big": Montgomery/Miller-Rabin/sprp2 arithmetic for odd n in [2^62, 2^63) against a naive u128
 //       square-and-multiply.
+//   (7) speed only, same tested candidates in the same order (so identical output): the planner loop stops once
+//       C1/2 >= best (cost(C1) >= C1/2, so no larger C1 can be strictly better; the chosen plan is unchanged), and the
+//       linear child loop for steps > 0, q > 13 is branch-light: one table MPL[t][r] (= MP[t][r] for r coprime to M,
+//       SATCAP otherwise) replaces the coprimality test, and p - 1 is updated incrementally.
 // Overflow analysis (u64): every child satisfies c*q - s <= pmax <= X or (residue loop) <= pm <= X; X + 1 < 2^63.
 // The planner forms (C1+2)*q with C1 < cmax <= (X+1)/q, so (C1+2)*q <= X + 1 + 2q < 2^64 for q <= X. Budget products use
 // u128. Montgomery multiplication (mont_mul, addmod with carry) is valid for any odd n < 2^64.
@@ -306,6 +310,7 @@ static void build_tables(void) {
 static u64 MP[MAXR + 1][M];     // 0 = residue not coprime to M (invalid)
 static u64 MPmin[MAXR + 1];
 static uint8_t coprimeM[M];
+static u64 MPL[MAXR + 1][M];   // MP with non-coprime residues mapped to SATCAP (branch-light linear loop)
 #define SATCAP ((u64)1 << 63)
 #define XMAX 9200000000000000000ull
 static u64 satmul(u64 a, u64 b) { u128 t = (u128)a * b; return t > (u128)SATCAP ? SATCAP : (u64)t; }
@@ -329,6 +334,7 @@ static void build_dp(void) {
     }
     MPmin[t] = mn;
   }
+  for (int t = 0; t <= MAXR; t++) for (u64 r = 0; r < M; r++) MPL[t][r] = coprimeM[r] ? MP[t][r] : SATCAP;
 }
 static uint16_t SR[MAXR + 1][M]; static u64 SV[MAXR + 1][M], SPM[MAXR + 1][M]; static int NSR;
 #ifndef KRES
@@ -428,6 +434,7 @@ static void dfs(u64 q, int j) {     // q is a canonical class-j prime (j >= 1, q
     // cost(C1) = C1/2 (linear part) + #{residues r : MP[steps][r] <= (X-1)/((C1+2)q - s - 1)} (residue part)
     u64 best = cmax / 2;
     for (u64 C1 = 0; C1 < cmax; C1 = C1 ? 2 * C1 : 4) {
+      if (C1 / 2 >= best) break;          // cost(C1) >= C1/2 >= best: no improvement possible for this or larger C1
       u64 lim = (X - 1) / (MULQ(C1 + 2, q) - S - 1);
       int lo = 0, hi = NSR;
       while (lo < hi) { int mid = (lo + hi) / 2; if (SV[steps][mid] <= lim) lo = mid + 1; else hi = mid; }
@@ -456,6 +463,25 @@ static void dfs(u64 q, int j) {     // q is a canonical class-j prime (j >= 1, q
         if (l2_stopped) return;
       }
     }
+  }
+  if (steps > 0 && q > 13) {   // branch-light scan (here every p = c q - s >= 2*17 - 1 > 13)
+    const u64 *mpl = MPL[steps];
+    u64 pm1 = SUBS(MULQ(2, q)) - 1;           // p - 1 for c = 2
+    const u64 dq = 2 * q, X1 = X - 1;
+    for (u64 c = 2; c <= clin; c += 2, r += step, r -= (r >= M) ? M : 0, pm1 += dq) {
+      if (__builtin_expect((u128)pm1 * mpl[r] > (u128)X1, 1)) continue;   // also rejects r not coprime to M
+      u64 p = pm1 + 1;
+#ifdef OVFCHECK
+      if (p != SUBS(MULQ(c, q))) { fprintf(stderr, "OVERFLOW incremental p\n"); exit(5); }
+#endif
+      if (p % 17 == 0 || p % 19 == 0 || p % 23 == 0 || p % 29 == 0 || p % 31 == 0 || p % 37 == 0 ||
+          p % 41 == 0 || p % 43 == 0 || p % 47 == 0 || p % 53 == 0 || p % 59 == 0 || p % 61 == 0 ||
+          p % 67 == 0 || p % 71 == 0 || p % 73 == 0 || p % 79 == 0 || p % 83 == 0 || p % 89 == 0 ||
+          p % 97 == 0) { if (p > 97) continue; }
+      try_child(q, j, c, p);
+      if (l2_stopped) return;
+    }
+    return;
   }
   for (u64 c = 2; c <= clin; c += 2, r += step, r -= (r >= M) ? M : 0) {
     u64 p = SUBS(MULQ(c, q));

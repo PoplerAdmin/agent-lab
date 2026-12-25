@@ -9,7 +9,7 @@
 # class-23 list up to Y gives, via next_level_es.py (R=23, X=Y: class 24 up to 2Y; then R=24, X=2Y: class 25 up to
 # 4Y >= B), the complete class-25 list up to B, whose minimum is A005113(25).
 # Y ~ 6.2e18 > 2^62 needs es_chain5.c (es_chain4.c extended to X <= 9.2e18; validated by val_chain5.sh, marker
-# val_chain5.ok, required).
+# val_chain5.ok, required; the script runs val_chain5.sh first if the marker is missing).
 # Consistency check: the class-23 HITs <= 1727694324608017291 must equal job c1-stage24c part D's complete list
 # (es_chain4 at that X), and the two es_target class-23 primes 2237329551703317131, 3979372173040751141 must be HITs.
 # Expected run time ~20 h (part D took ~5.5 h at X = 1.73e18; linear scaling). Checkpointed; rerun the same command
@@ -27,7 +27,12 @@ mkdir -p $SC $OUT
 Y=$($PY -c "B=$B; print(-(-B//4))")
 Y2=$($PY -c "print(2*$Y)")
 $PY -c "assert 4*$Y >= $B and $Y <= 9200000000000000000" || { echo "Y out of range"; exit 1; }
-[ "${SKIPV:-0}" = 1 ] || [ -e $SC/val_chain5.ok ] || { echo "missing validation marker val_chain5.ok (run val_chain5.sh first)"; exit 1; }
+if [ "${SKIPV:-0}" != 1 ] && [ ! -e $SC/val_chain5.ok ]; then
+  echo "== val_chain5.sh (validation gate) $(date -Is)"
+  $D/val_chain5.sh > $D/out_val_chain5.txt 2>&1
+  tail -1 $D/out_val_chain5.txt
+fi
+[ "${SKIPV:-0}" = 1 ] || [ -e $SC/val_chain5.ok ] || { echo "validation marker val_chain5.ok missing: es_chain5 not validated, stopping"; exit 1; }
 echo "== a25plus start $(date -Is)  B=$B Y=$Y LVL=$L ($(cat $SC/val_chain5.ok 2>/dev/null))"
 echo "es_chain5.c sha256 $(sha256sum $D/es_chain5.c | cut -c1-16)"
 $PY $D/class_pari.py 1 $B | tail -2
