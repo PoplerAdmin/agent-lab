@@ -1761,3 +1761,12 @@ Next steps:
 4. 1110111101 [1,4,4]: rank 1 with J(Q)[2] = (Z/2)^2; generalise gr1t's torsion handling.
 5. L = 12 (genus 5): rerun the scan for the 178 open patterns with red_descent, then gr1g (log_trace is genus-independent).
 6. Rank = genus (15 L = 8 patterns): quadratic Chabauty, a multi-session project.
+Addendum (22:06):
+- log_trace now asserts that the Hensel factor U0 divides U over Q_q (v >= PP - 10). Observed: O(3^120) on 1010001101.
+- The F_(p^f) branch is also ported into gr2g_chabauty.py: its log_trace0 is the identical function from gr1g; the old gr2g copy
+  differed only by the missing branch. It is not regression-tested interactively, because the full run takes > 60 s.
+  - Job c1-gr2g-reg reruns 1101001111 -> L10/out_gr2g_regress_1101001111.txt. It **must** give the same C(Q) as
+    L10/out_gr2g_1101001111.txt.
+  - If it does not, or the job crashed, the gr2d/gr2-1 outputs produced after 22:06 are suspect: revert gr2g's log_trace0 (git show
+    17b37ca:erdos/problems/1108/mahler/gr2g_chabauty.py) and rerun.
+- gr2d runner reads the frozen list L10/gr2d_patterns.txt (35 patterns, 16 with candidate divisors).
