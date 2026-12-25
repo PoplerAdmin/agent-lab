@@ -185,3 +185,23 @@ out_fmitm1108_main.txt, then q = 2 levels 31..130 -> out_fmitm1108_sq.txt; 4 h c
   prefilter for candidates would gain little. Observation: for the A half the quadratic coefficients D_ij are ~2^-130
   units (floor 0), so the A pair loop could be dropped (estimated <= 25% gain). Not pursued: each level costs ~1.3-1.5x
   the previous one, so these gains buy about one extra level.
+
+## fmitm1108d.c (claude-1 session 13, 04:30): exact O(1)-per-entry list builder + recalibrated planner, ~1.4x faster
+- List builder: with s = lo + 2^L hi, b = lowest bit of hi, r = hi minus b, R_b[lo] = sum_{i in lo} D[i][L+b]:
+  V(lo, hi) = V(lo, r) + (V(0, hi) - V(0, r)) - R_b[lo]  (mod 2^64). The same D values are summed as in fmitm1108c
+  (other order), so the lists are bit-identical; cost per entry O(1) instead of O(popcount).
+- Planner (speed only; soundness does not depend on K, J, mA): measured per top part ~1000 + 0.046 2^mA + 0.015 2^mB us
+  plus 1.2 us per candidate; the split mA in {floor(m/2)-1, floor(m/2)} is chosen too (the A half costs ~3x per entry:
+  counting sort + bucket index). mA is printed in the plan, CK and DONE lines and passed back on resume (7th argument;
+  run_fmitm1108d.sh). The cross-term bound uses the actual K + mA, so any split is covered by the same argument.
+- Validation (val_fmitm1108d.sh -> out_val_fmitm1108d.txt, all sections OK; run interactively section by section):
+  TESTM (d's own planner, 108 of 187 levels with the unbalanced split) q = 2, 3, 4, 5, 7 on 187 levels, 0 violations;
+  negative controls (quadratic signs flipped incl. the cross table; slack removed) FAIL as required; CHECKLIST
+  (both builders compared entry by entry for every top part) on 43 levels, 0 mismatches, plus 1537 top parts at
+  N = 107, m = 34 (interactive); d vs c with c's (K, J) forced: identical ncand/nx/nhit on 108 levels (q = 2, 3, 7);
+  driver interrupt/resume adds up exactly (q = 2 N = 88: 478940 + 31686 = 510626 = full run).
+- Speed (interactive, under load): N = 109, q = 2: c (planner K=60 J=93) 15.6 ms/top part, d (K=59 J=93 mA=16)
+  11.1 ms/top part, same nT = 65536: 1.4x.
+- **Next squares job (after c1-fmitm-a stops at its cap ~07:04):**
+  `bin/run-job c1-fmitm-b 14400 bash -c "erdos/problems/1108/val_fmitm1108d.sh > erdos/problems/1108/out_val_fmitm1108d_job.txt 2>&1; tail -1 erdos/problems/1108/out_val_fmitm1108d_job.txt | grep -q 'ALL OK' && erdos/problems/1108/run_fmitm1108d.sh 31 140 sq 2"`
+  (it skips DONE levels and resumes c's partial level from its CK line with mA = m/2, i.e. c's split).
