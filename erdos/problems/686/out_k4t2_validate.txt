@@ -1,0 +1,31 @@
+# 2026-12-25T10:33:02Z val_k4t2.sh; k4t.c sha256 8f37bf81b2e36885 k4t2.c sha256 a36f8da30c6de498 k4t.py sha256 073857fd653c87e1
+r11_p0of1: IDENTICAL (k4t 0.001s, k4t2 0.001s; CHECKT rc=0 T2 jT=5 horner=361 taylor=32 checked=361) | nodes=393 evals=194 candidates=3 | candidate lines 3
+r13_p0of1: IDENTICAL (k4t 0.001s, k4t2 0.001s; CHECKT rc=0 T2 jT=6 horner=849 taylor=64 checked=849) | nodes=921 evals=489 candidates=3 | candidate lines 3
+r15_p0of1: IDENTICAL (k4t 0.001s, k4t2 0.001s; CHECKT rc=0 T2 jT=8 horner=3963 taylor=256 checked=3963) | nodes=4245 evals=2477 candidates=7 | candidate lines 7
+r17_p0of1: IDENTICAL (k4t 0.001s, k4t2 0.001s; CHECKT rc=0 T2 jT=8 horner=7678 taylor=256 checked=7678) | nodes=7939 evals=4602 candidates=8 | candidate lines 8
+r19_p0of1: IDENTICAL (k4t 0.002s, k4t2 0.002s; CHECKT rc=0 T2 jT=9 horner=20053 taylor=512 checked=20053) | nodes=20571 evals=12126 candidates=16 | candidate lines 16
+r21_p0of1: IDENTICAL (k4t 0.003s, k4t2 0.002s; CHECKT rc=0 T2 jT=10 horner=41112 taylor=1024 checked=41112) | nodes=42487 evals=25229 candidates=19 | candidate lines 19
+r23_p0of1: IDENTICAL (k4t 0.007s, k4t2 0.003s; CHECKT rc=0 T2 jT=11 horner=129080 taylor=2048 checked=129080) | nodes=131127 evals=80322 candidates=24 | candidate lines 24
+r25_p0of1: IDENTICAL (k4t 0.014s, k4t2 0.006s; CHECKT rc=0 T2 jT=12 horner=249976 taylor=4096 checked=249976) | nodes=254073 evals=155888 candidates=37 | candidate lines 37
+r27_p0of1: IDENTICAL (k4t 0.037s, k4t2 0.013s; CHECKT rc=0 T2 jT=13 horner=630026 taylor=8192 checked=630026) | nodes=638221 evals=391319 candidates=41 | candidate lines 41
+r29_p0of1: IDENTICAL (k4t 0.075s, k4t2 0.024s; CHECKT rc=0 T2 jT=14 horner=1254804 taylor=16384 checked=1254804) | nodes=1271207 evals=786690 candidates=70 | candidate lines 70
+r31_p0of1: IDENTICAL (k4t 0.387s, k4t2 0.114s; CHECKT rc=0 T2 jT=16 horner=6248884 taylor=65536 checked=6248884) | nodes=6314419 evals=3911396 candidates=86 | candidate lines 86
+r35_p0of1: IDENTICAL (k4t 2.055s, k4t2 0.531s; CHECKT rc=0 T2 jT=17 horner=30608204 taylor=131072 checked=30608204) | nodes=30739363 evals=19302706 candidates=156 | candidate lines 156
+r47_p5of1024: IDENTICAL (k4t 0.579s, k4t2 0.118s; CHECKT rc=0 T2 jT=23 horner=6850922 taylor=8192 checked=6850922) | nodes=6859113 evals=4303253 candidates=1 | candidate lines 1
+r53_p0of4096: IDENTICAL (k4t 1.532s, k4t2 0.275s; CHECKT rc=0 T2 jT=26 horner=16371760 taylor=16384 checked=16371760) | nodes=16388143 evals=10349773 candidates=1 | candidate lines 1
+r53_p1of4096: IDENTICAL (k4t 1.534s, k4t2 0.277s; CHECKT rc=0 T2 jT=26 horner=16373412 taylor=16384 checked=16373412) | nodes=16389795 evals=10351425 candidates=1 | candidate lines 1
+r55_p0of4096: IDENTICAL (k4t 4.938s, k4t2 0.866s; CHECKT rc=0 T2 jT=27 horner=51492006 taylor=32768 checked=51492006) | nodes=51524773 evals=32258086 candidates=2 | candidate lines 2
+r7_p0of1: IDENTICAL (k4t 0.001s, k4t2 0.001s; CHECKT rc=0 T2 jT=4 horner=36 taylor=16 checked=36) | nodes=53 evals=17 candidates=1 | candidate lines 1
+r9_p0of1: IDENTICAL (k4t 0.001s, k4t2 0.001s; CHECKT rc=0 T2 jT=4 horner=127 taylor=16 checked=127) | nodes=159 evals=63 candidates=2 | candidate lines 2
+SUMMARY identical=18 different=0
+# negative control: jT below ceil(e/3); CHECKT must FAIL (rc 9, MISMATCH)
+r23_p0of1 e=33 jT=4: CHECKT rc=9 MISMATCH rho=128 j=8
+r23_p0of1 e=33 jT=5: CHECKT rc=9 MISMATCH rho=128 j=8
+r31_p0of1 e=46 jT=4: CHECKT rc=9 MISMATCH rho=2048 j=12
+r31_p0of1 e=46 jT=10: CHECKT rc=9 MISMATCH rho=2048 j=12
+r35_p0of1 e=51 jT=4: CHECKT rc=9 MISMATCH rho=16384 j=15
+r35_p0of1 e=51 jT=11: CHECKT rc=9 MISMATCH rho=16384 j=15
+r53_p0of4096 e=76 jT=4: CHECKT rc=9 MISMATCH rho=4194304 j=23
+r53_p0of4096 e=76 jT=20: CHECKT rc=9 MISMATCH rho=4194304 j=23
+NEGCTL: 8 of 8 runs flagged (must be all)
+VALIDATION: ALL OK

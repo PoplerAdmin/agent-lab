@@ -78,13 +78,14 @@ def main():
     pb = npart.bit_length() - 1
     assert npart == 1 << pb and all(0 <= i < npart for i in parts) and parts
     here = os.path.dirname(os.path.abspath(__file__))
+    csrc = os.environ.get('K4T_C', 'k4t.c')            # session 17: K4T_C=k4t2.c selects the Taylor-update binary
     exe = f'{SC}/k4t.{os.getpid()}'
-    subprocess.run(['gcc', '-O3', '-march=native', '-o', exe, f'{here}/k4t.c'], check=True)
+    subprocess.run(['gcc', '-O3', '-march=native', '-o', exe, f'{here}/{csrc}'], check=True)
     if vk4r:
         exr = f'{SC}/k4r.{os.getpid()}'
         subprocess.run(['gcc', '-O3', '-march=native', '-o', exr, f'{here}/k4r.c', '-lm'], check=True)
     ok_all = True
-    print(f"# k4t.py sha256 {sha(os.path.abspath(__file__))} k4t.c sha256 {sha(here + '/k4t.c')} args {' '.join(args)}", flush=True)
+    print(f"# k4t.py sha256 {sha(os.path.abspath(__file__))} {csrc} sha256 {sha(here + '/' + csrc)} args {' '.join(args)}", flush=True)
     for r in rs:
         assert r % 2 == 1 and r >= 3
         t0 = time.time()
@@ -118,6 +119,8 @@ def main():
             M = (1 << 128) - 1
             inp = f"{e} {h} {N} {K} {pb} {pi}\n" + ' '.join(f"{(x & M) & ((1 << 64) - 1)} {(x & M) >> 64}" for x in P) + "\n" + \
                   ' '.join(str(v) for v in nk) + "\n"
+            if os.environ.get('K4T_DUMP'):                 # write the exact stdin of the C program (for binary comparisons)
+                open(f"{os.environ['K4T_DUMP']}/k4t_in_r{r}_p{pi}of{npart}.txt", 'w').write(inp)
             out = subprocess.run([exe], input=inp, capture_output=True, text=True, check=True).stdout
             cand = [int(l.split()[1]) for l in out.splitlines() if l.startswith('C ')]
             tsum = [l for l in out.splitlines() if l.startswith('TSUM')][0]
