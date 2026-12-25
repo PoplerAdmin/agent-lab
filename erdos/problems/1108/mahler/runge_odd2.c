@@ -15,7 +15,8 @@
 // condition holds with dl >= 1. Tighter: the scan stops at k0h <= k0c, the least k >= 2 where the plain window
 // (dl = 1) is certified by the monotone integer h-test hpos() (same bound as runge_odd.k0_of, with ceilings), and a
 // k that fails the crude dl*W test gets the same h-test for g+-_dl = dl(2P - dl) -+ R before it becomes a candidate. Since D is a power of 2, P(k) mod D = (P(k) mod 2^64)
-// & (D - 1), computed with wrapping u64 Horner (exact for negative coefficients too).
+// & (D - 1), computed with wrapping u64 arithmetic (exact for negative coefficients too): Horner at k = 2..2+m, then
+// forward differences, so each further k costs m additions (session 16 speedup; output byte-identical to Horner).
 //
 // Usage: runge_odd2 L [PART NPARTS]   (patterns bits = PART mod NPARTS, same order as runge_odd.py)
 #include <stdio.h>
@@ -98,10 +99,13 @@ int main(int argc, char **argv) {
     npats++;
     u64 Pu[32]; for (int i = 0; i <= m; i++) Pu[i] = (u64)P[i];
     u64 mask = (u64)D - 1, Du = (u64)D;
+    // P(k) mod 2^64 by forward differences (exact in Z/2^64): dif[i] = i-th difference at the current k.
+    u64 dif[33];
+    for (int t = 0; t <= m; t++) { u64 r = Pu[m]; u64 kk = 2 + (u64)t; for (int i = m - 1; i >= 0; i--) r = r * kk + Pu[i]; dif[t] = r; }
+    for (int i = 1; i <= m; i++) for (int t = m; t >= i; t--) dif[t] -= dif[t - 1];   // dif[i] = Delta^i P(2)
     for (u64 k = 2; k < k0h; k++) {
-      u64 r = Pu[m];
-      for (int i = m - 1; i >= 0; i--) r = r * k + Pu[i];
-      r &= mask;
+      u64 r = dif[0] & mask;
+      for (int i = 0; i < m; i++) dif[i] += dif[i + 1];                               // advance to k+1
       u64 dl = r == 0 ? Du : (r < Du - r ? r : Du - r);
       i128 W = (i128)2 * D * k - 2 * SP - D;
       scanned++;
