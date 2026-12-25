@@ -200,3 +200,33 @@ DONE q=2 N=108 K=59 J=92 I0=0 nT=65536 ncand=34039759 nx=33843452 nhit=0 secs=50
 CK q=2 N=109 K=60 J=93 i=5633 ncand=16850568 nhit=0 secs=62
 CK q=2 N=109 K=60 J=93 i=11265 ncand=33690300 nhit=0 secs=122
 CK q=2 N=109 K=60 J=93 i=16897 ncand=50532492 nhit=0 secs=183
+CK q=2 N=109 K=60 J=93 i=22529 ncand=67372365 nhit=0 secs=243
+CK q=2 N=109 K=60 J=93 i=28161 ncand=84210038 nhit=0 secs=304
+CK q=2 N=109 K=60 J=93 i=33793 ncand=101042076 nhit=0 secs=364
+CK q=2 N=109 K=60 J=93 i=39425 ncand=117806744 nhit=0 secs=424
+CK q=2 N=109 K=60 J=93 i=45313 ncand=135334534 nhit=0 secs=487
+CK q=2 N=109 K=60 J=93 i=49921 ncand=149051257 nhit=0 secs=549
+CK q=2 N=109 K=60 J=93 i=54785 ncand=163525169 nhit=0 secs=613
+CK q=2 N=109 K=60 J=93 i=59393 ncand=177242304 nhit=0 secs=676
+CK q=2 N=109 K=60 J=93 i=65281 ncand=194762367 nhit=0 secs=737
+DONE q=2 N=109 K=60 J=93 I0=0 nT=65536 ncand=195522247 nx=194474658 nhit=0 secs=739.70
+# q=2 N=110 K=60 J=94 m=34 nT=65536 log2(w)=-24.9 log2(E3)=-28.6 log2(X)=-28.9 I0=0
+CK q=2 N=110 K=60 J=94 i=5121 ncand=4215835 nhit=0 secs=63
+CK q=2 N=110 K=60 J=94 i=10241 ncand=8436408 nhit=0 secs=126
+CK q=2 N=110 K=60 J=94 i=14081 ncand=11598251 nhit=0 secs=187
+CK q=2 N=110 K=60 J=94 i=18177 ncand=14966540 nhit=0 secs=251
+CK q=2 N=110 K=60 J=94 i=23041 ncand=18972000 nhit=0 secs=313
+CK q=2 N=110 K=60 J=94 i=28161 ncand=23186901 nhit=0 secs=377
+CK q=2 N=110 K=60 J=94 i=33281 ncand=27402840 nhit=0 secs=439
+CK q=2 N=110 K=60 J=94 i=37633 ncand=30973775 nhit=0 secs=500
+CK q=2 N=110 K=60 J=94 i=41729 ncand=34333264 nhit=0 secs=562
+CK q=2 N=110 K=60 J=94 i=45825 ncand=37695453 nhit=0 secs=624
+CK q=2 N=110 K=60 J=94 i=50689 ncand=41688654 nhit=0 secs=685
+CK q=2 N=110 K=60 J=94 i=54529 ncand=44838640 nhit=0 secs=749
+CK q=2 N=110 K=60 J=94 i=58113 ncand=47782005 nhit=0 secs=812
+CK q=2 N=110 K=60 J=94 i=61441 ncand=50517613 nhit=0 secs=873
+CK q=2 N=110 K=60 J=94 i=65025 ncand=53454330 nhit=0 secs=934
+DONE q=2 N=110 K=60 J=94 I0=0 nT=65536 ncand=53873529 nx=37091472 nhit=0 secs=940.15
+# q=2 N=111 K=61 J=95 m=34 nT=65536 log2(w)=-22.3 log2(E3)=-25.8 log2(X)=-26.3 I0=0
+CK q=2 N=111 K=61 J=95 i=3329 ncand=16043193 nhit=0 secs=62
+CK q=2 N=111 K=61 J=95 i=6145 ncand=29610655 nhit=0 secs=127

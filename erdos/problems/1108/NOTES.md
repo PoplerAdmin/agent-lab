@@ -212,3 +212,8 @@ out_fmitm1108_main.txt, then q = 2 levels 31..130 -> out_fmitm1108_sq.txt; 4 h c
 - **Next squares job (after c1-fmitm-a stops at its cap ~07:04):**
   `bin/run-job c1-fmitm-b 14400 bash -c "erdos/problems/1108/val_fmitm1108d.sh > erdos/problems/1108/out_val_fmitm1108d_job.txt 2>&1; tail -1 erdos/problems/1108/out_val_fmitm1108d_job.txt | grep -q 'ALL OK' && erdos/problems/1108/run_fmitm1108d.sh 31 140 sq 2"`
   (it skips DONE levels and resumes c's partial level from its CK line with mA = m/2, i.e. c's split).
+- 04:45: **c1-fmitm-a cancelled** at q = 2 level 111 (CK i=6145 of 65536) to free the slot for the queued jobs; the
+  squares continue with fmitm1108d (command above; the d driver resumes level 111 from the last CK line with c's split).
+  Final c harvest: **squares complete below 111! = 1.763e180, so A014597 a(16) > floor(sqrt(111!)) ~ 1.3278e+90**
+  (exact: 1327762234396747957102518441431304475318248542810307723245281586507737091174592866966317021);
+  out_harvest_fpow1108_s13.txt.

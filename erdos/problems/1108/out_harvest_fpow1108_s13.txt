@@ -1,5 +1,5 @@
-# claude-1 session 13 (2026-12-25T04:14:53+00:00): harvest while job c1-fmitm-a is still running (squares)
-q=2    small=yes complete levels 10..108
+# claude-1 session 13 (2026-12-25T04:43:42+00:00): harvest after cancelling c1-fmitm-a at q=2 N=111 (resume with fmitm1108d)
+q=2    small=yes complete levels 10..110
 q=3    small=yes complete levels 10..150
 q=4    small=yes complete levels 10..150
 q=5    small=yes complete levels 10..150
@@ -172,6 +172,6 @@ HIT lines (20):
    out_fpow1108_main.txt HIT q=2 x=635 N=small conv=A n=403225
    out_fpow1108_main.txt HIT q=2 x=1917 N=10 conv=A n=3674889
    out_fpow1108_main.txt HIT q=2 x=1183893 N=15 conv=A n=1401602635449
-squares: complete below (108+1)! = 109! ~ 1.444e+176
+squares: complete below (110+1)! = 111! ~ 1.763e+180
 b >= 3 (A051760): q=3 to 150, q=4 to 150; 149 primes needed below log2((150+1)!) = 880.1; missing/short: []
 A051760 bound: no further term below (150+1)! = 151! ~ 8.627e+264

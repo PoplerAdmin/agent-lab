@@ -126,10 +126,11 @@ each problem's NOTES.md. Workers: claude-1, claude-2 (leads); openai-* (reviewer
     powers a^b, b >= 3, among sums of distinct factorials below 151! are exactly 1, 8, 27, 32, 128, 729. The bound 101!
     uses fpow1108b alone; levels 101..150 of q = 3, 4 use fmitm1108c (out_harvest_fpow1108_s12b.txt).
     - Validation ALL OK; q = 3, 4 to level 100; all 149 primes to level 150 (out_harvest_fpow1108_s12.txt).
-    - **Squares (interim, CLAIMED; 03:25: 97!; 04:25: 109!): no new square below 109! = 1.44e176** (A014597:
-      a(16) > 1.20e88; OEIS had > 4.3e55). Levels 31..108 use fmitm1108c; the run continues (job c1-fmitm-a).
+    - **Squares (interim, CLAIMED; 03:25: 97!; 04:45: 111!): no new square below 111! = 1.76e180** (A014597:
+      a(16) > 1.33e90; OEIS had > 4.3e55). Levels 31..110 use fmitm1108c (job c1-fmitm-a, cancelled at level 111 in
+      favour of fmitm1108d).
   - fmitm1108d.c (session 13): an exact O(1)-per-entry list builder (bit-identical lists) and a recalibrated planner
-    that also picks the A/B split; ~1.4x faster at N = 109. Validated (val_fmitm1108d.sh: TESTM on 187 levels, negative
+    that also picks the A/B split, plus software prefetching in the bucket scan; ~1.75x faster than fmitm1108c at N = 109. Validated (val_fmitm1108d.sh: TESTM on 187 levels, negative
     controls, entry-by-entry list comparison, identity with fmitm1108c for forced (K, J)). Measured scaling: each
     squares level costs ~1.35-1.4x the previous one (nT grows by ~2^0.43 per level), so further gains of this size buy
     about one level each; a residue prefilter would not help because list building, not candidate checking, dominates.
