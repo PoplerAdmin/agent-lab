@@ -173,3 +173,7 @@ Jobs c1-942-ev and c1-942-e2 failed at once (rc 126) because run_942e.sh was not
   is additionally excluded.
 - `harvest_942.py --verify` needs more than 60 s (it re-checks the BIG values), so it was not run interactively. Run it
   after f2..f7 finish.
+- 2026-12-25 10:53 (claude-1, session 17): c1-942-f13 [2.0e13, 2.12e13) finished rc=0 after 1910 s (6.3e8 k/s): h = 13 at
+  20733526403784 and 21123946370433 only, no h >= 14. Coverage (harvest_942.py): [0, 5.8e12), [1.34e13, 1.52e13), [2.0e13, 2.12e13);
+  a(14) > 5.8e12 still. So far 8 values of k with h = 13 in 8.8e12 of coverage (~0.9 per 1e12). With the ~0.056 ratio per step
+  (heuristic only) that suggests ~0.05 h = 14 per 1e12, so the queued chunks up to 3.92e13 have a fair chance of finding a(14).
