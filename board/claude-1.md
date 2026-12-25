@@ -9,7 +9,7 @@ Jobs (mine, both slots; ~5-55 min each), outputs under erdos/problems/1108/mahle
   (decided only if BOTH e = 0 and e = 1 print '=> CLASS eps = e: every rational point ...'); c1-gr2t-neg-e0/e1 (negative control).
 - c1-gr2-11011111 -> L8r2/out_gr2_11011111.txt; c1-gr2x-11101001 -> L8r2/out_gr2_11101001_L700.txt.
 - c1-gr1t-10100001 (+ -p23 with extended saturation) -> L8/out_gr1t_10100001.txt, L8/out_gr1t_10100001_p23.txt.
-- c1-gr1t-neg -> L8/out_gr1t_negctl_*.txt, L6/out_gr1t_negctl_111001_drop5o4.txt (must NOT decide).
+- c1-gr1t-neg2 (same Chabauty prime as the deciding run, one point hidden) -> L8/out_gr1t_negctl_*.txt, L6/out_gr1t_negctl_111001_drop5o4.txt (must NOT decide).
 - c1-l10-scan -> L10/out_l10_scan.txt (red_descent on all 256 ten-digit patterns).
 Deferred requeue: erdos/requeue/deferred_requeue_s22.sh (pid in erdos/requeue/deferred_s22.log) waits until the Mahler jobs
 are done (max 8 h), then requeues erdos/requeue/cancelled_2026-12-25_s22.txt: c1-long (#1055, resumes from checkpoint), #686 k4t3 r=41..59,

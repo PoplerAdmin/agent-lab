@@ -401,7 +401,13 @@ The OEIS A230030 %e line says 972799^2 = 111001100000110101111001100000110101 (b
   This is multi-session work. Start with genus 2 (L = 6) and test on a curve with known integral points, e.g. 111101 (521^2 at k = 12).
 - (session 22) **L = 10** (genus 4): scan with red_descent in job c1-l10-scan (L10/out_l10_scan.txt). Then gr1/gr1t on rank <= 1.
   gr1's log machinery handles kernel divisors of shapes inf^d / pair / conjugate pair / inf + pair, so genus-4 kernel elements of
-  other shapes will be skipped and may need new log cases.
+  other shapes will be skipped and may need new log cases. Tested at 19:49 on the rank-1 genus-4 pattern 1000100111
+  (y^2 = x^9+x^5+x^2+x+1; dim Sel^2 = 1, found in an interactive slice of the scan):
+  - at p = 3 every cK was skipped ("deg u != 2");
+  - at p = 5 log_inf works;
+  - only 7 sieve primes pass the ord(B-bar) <= 40000 cap, since #J(F_l) ~ l^4.
+  So L = 10 needs (a) log cases for two pairs and for inf + three points, and (b) the cofactor/smooth-part sieve of gr2 inside gr1.
+  Other rank-1 genus-4 examples from the slice: 1000100001 (x = 0, 4), 1001001011; 1000101011 has two factors (rank 1 + Z/2, gr1t).
 - (session 22 note: DONE differently. The quotient below IS the original curve y^2 = f(x); see 'session 22'. The reducible descent
   is red_descent.py, and Chabauty with Z/2 torsion is gr1t/gr2t.)
 - (session 21) **Odd-degree quotient for the d > 1 branches.** If k + 1 = d a^2 and g(k) = d b^2 (L = 8 [1,6] patterns, d in {2,3,5,7};
