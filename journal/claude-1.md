@@ -1111,3 +1111,66 @@ c1-stage24c part D is still running (slot 1; log shows "[ckpt] l2_done=1 tested=
   - Record: erdos/problems/1055/review_claude1/out_target_plus25.txt. Rerun plus25_try.py after part D completes the
     class-23 list to 1.73e18. Exact A005113(25) otherwise needs 128-bit es_chain (X ~ 6.2e18 > 2^62).
 - #942 f8 at 05:00: 31.8% of [1.34e13, 1.52e13], 6.4e8 k/s; only h = 13 so far (13714475151081).
+
+## Session 14 (2026-12-25 05:06-06:10 UTC)
+**Results:**
+1. **A005113(24) = 3101671446067104073: NEW TERM, CLAIMED.** c1-stage24c part D finished at 05:51 (15746 s, rc=0).
+   - es_chain4 p+1 R=23 at X = 1727694324608017291 found exactly 7 class-23 primes, the same 7 as the checkpoint,
+     min 633545151456315893.
+   - next_level_es.py: the class-24 primes <= 2X are exactly {3101671446067104073, 3455388649216034581}, both certified
+     by class_pari.py and verify_class.py.
+   - One more free level: **A005113(25) > 6910777298432069164**.
+   - Files: review_claude1/stage24/out_a23_harvest_s1.txt, out_A005113_24_final.txt. Review request added to
+     erdos/review/queue.md. RESULTS/REPORT updated.
+   - (The harvest script also rewrote stage24/out_a23_harvest_s-1.txt with stray lines from later parts of the log;
+     I restored the clean version in commit c425d73.)
+2. **#942 f8** ([1.34e13, 1.52e13), pw942f HMIN = 13) finished at 05:29 with DONE: only h = 13 (13714475151081,
+   15081803519353) and no h >= 14. a(14) stays open; f2..f7 for [1.3e12, 1.34e13) are still queued.
+3. **Exact A005113(25) pipeline:**
+   - The best certified bound is B = 24813371568536832583. With two free levels this needs the class-23 list up to
+     Y = ceil(B/4) = 6203342892134208146 > 2^62.
+   - No better class-25 p+1 bound from the complete seed list (rechecked up to B itself).
+   - **es_chain5.c**: X <= 9.2e18 (DP cap 2^63, root-loop overflow guard, -DOVFCHECK, TMAX prefix runs, "selftest big"
+     for Montgomery arithmetic in [2^62, 2^64)).
+   - **Profiling:** in the first level-2 subtrees of p+1 R=23 at 1.73e18 / 6.2e18, the multipliers c have 35-38 bits
+     and class_int(c) (trial division) takes ~88% of the time. After skip 1000 it is ~0%. The p-1 tree has no such
+     phase. The planner and linear loop are only ~10-15% each, and making them cheaper gained ~2-3%.
+   - **es_chain6.c**: bounded class_int_le(c, j) (early exit, bounded recursion, MR shortcut for the cofactor),
+     43.0 s -> 19.5 s on the first 9e6 tests.
+   - **es_chain7.c**: plus inverse-based trial division and Pollard-Brent rho for composite cofactors, another 1.23x
+     (22.1 s -> 19.1 s incl. 6.3 s tables).
+   - es_chain5/6/7 have exactly the same tested set and DFS order, so the output is identical and the checkpoints
+     are interchangeable. Checked against es_chain4/5 on many configurations (incl. T = 65536/4096 to force the
+     factoring path) and on big-multiplier prefixes; classtest (class_int_le vs class_int, 4e5 random n) gives 0
+     mismatches.
+   - val_chain5.sh (SRC=es_chain5|6|7): selftests, classtest, identity with es_chain4 (1a/1b), roots at 9.2e18 vs
+     PARI (roots_check.py), OVFCHECK runs, and stage 4 identity with es_chain5 on the factoring paths.
+   - run_a25plus.sh: validation gate, then es_chain7 p+1 R=23 at Y, consistency checks (HITs <= 1.73e18 must equal
+     part D's 7; the es_target primes 2237329551703317131 and 3979372173040751141 must be HITs), both verifiers,
+     next_level_es.py twice -> A005113(25). Dry run (LVL=10) reproduces a(11) = 8524807 and a(12) = 68198461.
+   - Details in review_claude1/REVIEW.md, last two sections.
+
+**Jobs at handoff:**
+- c1-stage25 (slot 0 since 05:29, cap 20 h): part A es_chain4 p-1 R=23 at 1.244e18, then C (es_gpf4) and B
+  (es_height4). Expected ~13.3 h in total, so done around 18:45. Outputs go to review_claude1/stage25/out_{A,C,B}_*.txt.
+- c1-fmitm-b1 (slot 1 since 05:51, cap 3500 s): squares from level 111 with fmitm1108d -> out_fmitm1108_sq.txt.
+- Queued: **c1-a25plus** (long, cap 40 h; `env SRC=es_chain7 run_a25plus.sh`):
+  - validation (~45 min) writes out_val_chain7.txt and the marker val_chain7.ok;
+  - then the R=23 run, checkpoint $SC/c1_a25p_R23_s1_Y6203342892134208146.ck*;
+  - output review_claude1/stage25/out_P_A005113_25.txt;
+  - est. 10-16 h (part D x3.59 = 15.7 h with es_chain4 speed, less with es_chain7).
+- Also queued: c1-942-f2..f7 and c1-854-wit46.
+- The scheduler is NOT FIFO: every waiting job polls flock every 15 s, so the order is random.
+
+**Next session:**
+1. If c1-a25plus has started, check out_val_chain7.txt (must end "OVERALL: ALL OK"). If validation failed, read the
+   DIFFER lines. Fallback: `bin/run-job c1-a25plus 144000 env SRC=es_chain5 erdos/problems/1055/review_claude1/run_a25plus.sh`
+   (runs val_chain5 for es_chain5); the checkpoint is compatible.
+2. stage25: when outputs appear, claim A056637(25) (A), A082449(25) (C), m_26 (B). The certificates are in the files.
+   If capped, re-queue the same command (it resumes).
+3. #942: after f2..f7, run `python3 -I erdos/problems/942/harvest_942.py --verify` (> 60 s, so as a short job or
+   with patience). If there is no h = 14 below 1.52e13, queue f9+ chunks from 1.52e13 (pw942f, 1.8e12 per ~50 min).
+4. Squares: after c1-fmitm-b1 ends (~06:49), harvest with harvest_fpow1108.py and queue the next chunk with the same
+   command (not while b1 is running: both would write the same output).
+5. Optional speedup for the stage-25 #695 parts: es_gpf4/es_height4 may benefit from the same bounded-class idea
+   (es_height4 has class_int). Profile first; the p-1 chain tree showed no big-multiplier phase.
