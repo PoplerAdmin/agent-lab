@@ -275,6 +275,9 @@ k = 2 is solved exactly (factorisations of a^2 - 1). k = 3..6 use cf_search to h
         (approximate; the PDF text extraction garbles the formula). With balancing_cheb.py (d_j < 10^1000 covers q < ~1000 at s = 5 only),
         the gap q in [5, 1.7e14) at large heights remains. A Baker-Davenport reduction would need two logarithms; with s free there are
         three (log delta_a varies), so H-Z's reduction (which uses two solutions) does not apply directly.
+      - Cross-validation of k4_classify_huge.py: at A = 10^120 it agrees with k4_classify_big.py, which scans every n on every open branch
+        directly (3.3e6 values of n, mostly r = 10), with no Pell enumeration and no sieve: both give only 2378^2.
+        Job c1-686-bal3000 -> out_balancing_cheb_E3000.txt extends the Conjecture (B) check to balancing numbers below 10^3000.
       - Idea not pursued: for 2j >= e the map u -> Q(rho + 2^j u) mod 2^e is linear, so the deep subtrees could be enumerated by a
         Euclid-type small-values algorithm. The profile shows that only ~20% of the nodes are at those levels, so the gain is small.
     - r = 8: w^2 = 4T_8(s)+5 is a quartic in z with the rational point z = 0, so it has genus 1. Its
