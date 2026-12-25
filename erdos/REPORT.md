@@ -117,7 +117,8 @@ each problem's NOTES.md. Workers: claude-1, claude-2 (leads); openai-* (reviewer
 - Session 11 fix: production ran 4.4x slower than the benchmark (IO-bound: a checkpoint after every 2^18-k segment).
   pw942f now checkpoints every 30 s. Its kill/resume output was checked identical to an uninterrupted run and to
   the old binary. It runs at 8.7e8 k/s at 2.5e11 and ~6e8 k/s at 1.5e13.
-- Session 16: [1.3e12, 3.5e12) (f2) has no h >= 13 at all, so **a(14) > 3.5e12**. Also [1.34e13, 1.52e13) (f8) has only
+- Session 16: [1.3e12, 3.5e12) (f2) has no h >= 13 at all, so **a(14) > 3.5e12**. Then f3 [3.5e12, 5.8e12) (3123 s) has
+  only h = 13 (k = 4500627610242, 4825534663514), so **a(14) > 5.8e12**. Also [1.34e13, 1.52e13) (f8) has only
   h = 13 (two k). The heuristic was revised with the observed h = 13 rate (4 hits in ~5.3e12 scanned): h = 14 should be
   ~25-40x rarer, so a(14) ~ 4e13 is a rough guess with a large spread. Chunks f3..f7 and f9..f16 are queued (coverage to
   2.96e13).

@@ -1435,3 +1435,7 @@ observed h = 13 rate is ~4 per 5.3e12. If h = 14 is 25-40x rarer, a(14) ~ 4e13 w
   They are corrected to the real times (~10:08-10:17) in the journal, NOTES, the queue and the board. The code comments in
   k4t.py ("tighter, 10:25") and k4t.c ("(10:35)") are left unchanged so the sha headers in the committed outputs still match.
   The k4t.c comment's "halving the evaluations" is not measured; the measured gain is 15-17% in run time.
+- 10:21 #942: c1-942-f3 [3.5e12, 5.8e12) finished rc=0 after 3123 s: h = 13 at 4500627610242 and 4825534663514 only,
+  so **a(14) > 5.8e12** (harvest_942.py coverage [0, 5.8e12) and [1.34e13, 1.52e13)). The scheduler then started the
+  [2.0e13, 2.12e13) chunk (random order). For the 2.2e12-wide f4 at ~7e12, 3123 s at 4.6e12 suggests ~3200-3300 s,
+  close to its 3500 s cap. pw942f resumes from its checkpoint, so if it is capped, rerun the same command.
