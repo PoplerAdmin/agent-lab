@@ -271,9 +271,9 @@ k = 2 is solved exactly (factorisations of a^2 - 1). k = 3..6 use cf_search to h
         (2), whenever there is at least one solution" (arXiv:2406.06191v1, p. 5). Hence every even branch r = 2q with q >= c_m(8) is empty,
         and the open even set {r = 2q: q odd, 3 not dividing q, 5 <= q < c_m(8)} is FINITE. My reading of their step-4 constant
         (c_mat = 45 * 4^9 * e^4 (26.25 + log(42 log(4e))), inequality 2m - 0.39 < c_mat 16^2 log(eps) log(sqrt b) log(6e log(6e)(m + 0.52)))
-        gives 3.46e14 for b = 24, against their stated 3.345e14 (3% off, so the reading is close but not exact), and **c_m(8) ~ 1.7e14**
+        gives 3.46e14 for b = 24, against their stated 3.345e14 (3% off, so the reading is close but not exact), and c_m(8) ~ 1.7e14 (SUPERSEDED by the exact value 1.651e14 below)
         (superseded ~11:05: see the next item). With balancing_cheb.py (d_j < 10^1000 covers q < ~1000 at s = 5 only),
-        the gap q in [5, 1.7e14) at large heights remains. A Baker-Davenport reduction would need two logarithms; with s free there are
+        the gap q in [5, 1.651e14) at large heights remains. A Baker-Davenport reduction would need two logarithms; with s free there are
         three (log delta_a varies), so H-Z's reduction (which uses two solutions) does not apply directly.
         **Exact constant (~11:05):** their c_mat is Matveev's C(3) C0 with C(3) = (16/3!) e^3 (2*3+1+2)(3+2)(4*3+4)^4 (3e/2) = 45 * 4^9 * e^4
         = 6.4407e8 (real case) and C0 = log(e^(4.4*3+7) 3^5.5 D^2 log(eD)) = 29.8847 for D = 4. The '42' in the extracted text is a
