@@ -1632,6 +1632,9 @@ patterns. **L = 8: 29 of 64 patterns are now excluded for all k >= 5 (CLAIMED; d
   1. Harvest c1-gr2-*: `grep '^=>' erdos/problems/1108/mahler/L8r2/out_gr2_*.txt`. For decided ones, update the NOTES tally and RESULTS.
   2. For undecided rank-2 patterns: GR2_LMAX2=600-1000, more Chabauty primes (29, 31, 37), or change the generator basis.
   3. L8 descents a/b: if dim Sel^2 <= 2, run gr1/gr2.
-  4. Even-degree genus-2 Chabauty (sextic models with 2 rational points at inf after moving the k = 1 point) for the 10 [1,6]
-     d > 1 branches and the open L = 6 d = 2 branches.
+  4. Better than even-degree Chabauty, for the 10 [1,6] d > 1 branches and the open L = 6 d = 2 branches: the quotient
+     D: y^2 = t h(t), t = a^2, y = ab, h(t) = g(dt - 1)/d, has ODD degree (genus 3, or 2 for L = 6). It needs a 2-descent for
+     reducible F = t h(t) (extend cp_descent.py to L = Q x Q[t]/h), then gr1/gr2. See mahler/NOTES.md 'Next ideas'.
+  6. 10001001: job c1-gr2x-10001001 (GR2_LMAX2 = 700, p = 13, 23, 17, 11, 19) -> L8r2/out_gr2_10001001_L700.txt. At p = 7,
+     omega-bar = 2x(2+3x) dx/y vanishes at the (0,+-1) discs (a second 7-adic zero is possible there).
   5. cp_descent at q = 2 for genus >= 5: sample points near the 2-adic roots of F and points over ramified quadratic extensions.

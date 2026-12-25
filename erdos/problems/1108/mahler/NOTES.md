@@ -306,6 +306,12 @@ The OEIS A230030 %e line says 972799^2 = 111001100000110101111001100000110101 (b
 111001100000110101 (18 digits; verify_sq01.py). The example string is doubled.
 
 ## Next ideas
+- (session 21) **Odd-degree quotient for the d > 1 branches.** If k + 1 = d a^2 and g(k) = d b^2 (L = 8 [1,6] patterns, d in {2,3,5,7};
+  also the L = 6 d = 2 branches of 100111 and 111001 with B quartic), then (a, b) lies on C: b^2 = h(a^2) with h(t) = g(dt - 1)/d.
+  C has the involution (a, b) -> (-a, -b), whose quotient is D: y^2 = t h(t) with t = a^2 and y = a b. D has odd degree 7
+  (genus 3; genus 2 for L = 6), so gr1/gr2_chabauty apply after making it monic (T = lead * t). Obstacle: F = t h(t) has the
+  rational root t = 0, so J(D)(Q)[2] != 0 and cp_descent.py (irreducible F only) must first be extended to reducible F
+  (L = Q x Q[t]/h). The other quotient, b^2 = h(t), is the original even-degree genus-2 model.
 - Extend A230030 beyond a(11) and test Radcliffe's conjecture. This needs completeness for x up to 5^46, beyond plain
   DFS (2^46 nodes). A meet-in-the-middle would join the top digits of x, pruned by the 0/1 constraint on the top
   digits of x^2, with the low residues mod 5^j (sorted table) on the overlap. Cost ~2^(0.32 L) instead of 2^(0.5 L)
