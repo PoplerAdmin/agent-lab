@@ -647,6 +647,9 @@ def log_trace0(Dd, p, PP):
                 Bs.append(pari.lift((X - pari.Mod(wi, T)) ** E))
             lifts = pari.polhensellift(Uint, Bs, pari([p, T]), PP) if f > 1 else [Uint]
             U0 = sum(pari.Mod(pari.polcoef(lifts[0], k, "X") * (1 + O), T) * X ** k for k in range(E + 1))
+            rem = pari.lift(pari.Mod(pari.Pol([pari.polcoef(U, dU - i, "X") for i in range(dU + 1)], "X"), U0))
+            vrem = int(pari.valuation(pari.lift(rem), p))  # min over all p-adic coefficients (an O(p^k) zero counts as k)
+            assert vrem >= PP - 10, f"Hensel factor U0 does not divide U (v = {vrem})"
             x0q = pari.Mod(WQ, T)
             F0q = pari.subst(FQ, "X", x0q)
             if int(pari.valuation(pari.norm(F0q), p)) > 0:

@@ -6,7 +6,7 @@
 D=$(cd "$(dirname "$0")" && pwd)
 PY=/root/workspace/projects/agent-lab/.venv/bin/python
 part=$1; np=$2; i=0
-for pat in $(grep -E "^  1[01]{9}: \[9\]; 1 <= rank J\(Q\) <= 2;" "$D/out_l10_status.txt" | awk '{print $1}' | tr -d ':'); do
+for pat in $(cat "$D/gr2d_patterns.txt"); do  # frozen copy of the irreducible 1 <= rank <= 2 patterns (out_l10_status.txt, 21:58)
   line=$(grep "^$pat: " "$D/out_divsearch2_B40.txt"); [ -n "$line" ] || continue
   i=$((i+1)); [ $(( (i - 1) % np )) -eq "$part" ] || continue
   F=$($PY -c "s='$pat'; n=len(s)-1; print('+'.join(f'X^{n-i}' for i,c in enumerate(s) if c=='1'))")

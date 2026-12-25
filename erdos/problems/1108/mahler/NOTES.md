@@ -503,6 +503,9 @@ Validation:
 - The f > 1 parts (Hensel lift over Z_q, Frobenius trace) are checked only by linearity: log(cK) = c log K to v_p >= 114 for
   c = 1..4 on 1010001101 at p = 3.
 - Negative control: GR1G_DROP_X=0 on 1010001101 at p = 3 gives NOT decided (L10/out_negctl_gr1g_1010001101_ext_drop0_p3.txt).
+- Hensel lift: an assertion added at session end checks that U0 divides U over Q_q to precision PP - 10. On 1010001101 at p = 3,
+  U mod U0 = O(3^120) for every cK. Shapes never mixed: all of c = 1..10 at p = 3 and c = 1, 2 at p = 5 had F_q shapes, so there is
+  no mixed-shape linearity test yet. The valuations of log(cK) rise by exactly v_3(c), as linearity requires.
 - Result: **1010001101 decided at p = 3** (interactive, LMAX = 14, odd saturation witnesses (3, 11) and (37, 3)), C(Q) = {inf, (0,+-1)}
   (L10/out_gr1g_1010001101.txt).
 - gr1tg received the same log_trace0. Regression: 1000101011 is still decided at p = 5 (L10/out_gr1tg_1000101011.txt).
