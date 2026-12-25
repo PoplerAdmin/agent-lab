@@ -1,0 +1,5 @@
+k=5 J=11 sq01=1 brute=1 OK [972799]
+k=6 J=11 sq01=0 brute=0 OK []
+k=7 J=11 sq01=1 brute=1 OK [20]
+k=8 J=11 sq01=2 brute=2 OK [3, 11677]
+ALL OK

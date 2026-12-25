@@ -1,0 +1,320 @@
+SOL k=5 x=3818357814376 S=[0,4,5,8,12,13,16,17,18,19,21,22,26,31,32,36]
+SOL k=5 x=6132750376 S=[0,3,4,6,9,10,12,13,14,15,16,17,20,24,25,28]
+SOL k=5 x=3051273374 S=[0,3,6,7,8,13,14,15,17,18,19,23,24,25,26,27]
+SOL k=5 x=972799 S=[0,2,4,5,11,12,15,16,17]
+SOL k=5 x=839228035909 S=[0,1,2,5,6,7,8,10,11,12,13,15,16,17,18,20,22,23,25,28,29,30,31,33,34]
+DONE k=5 J=22 sols=5 nodes: 2 4 8 16 32 64 128 256 512 1024 2048 4096 8192 16384 32768 65536 131072 262144 524288 1048576 2097152 4194304 total=8388606
+DONE k=6 J=20 sols=0 nodes: 2 4 8 16 32 64 128 256 512 1024 2048 4096 8192 16384 32768 65536 131072 262144 524288 1048576 total=2097150
+SOL k=7 x=20 S=[0,1,2,3]
+DONE k=7 J=18 sols=1 nodes: 2 4 8 16 32 64 128 256 512 1024 2048 4096 8192 16384 32768 65536 131072 262144 total=524286
+SOL k=8 x=3 S=[0,1]
+SOL k=8 x=11677 S=[0,1,2,3,4,5,7,9]
+DONE k=8 J=17 sols=2 nodes: 4 8 16 32 64 128 256 512 1024 2048 4096 8192 16384 32768 65536 131072 262144 total=524284
+DONE k=9 J=16 sols=0 nodes: 2 4 8 16 32 64 128 256 512 1024 2048 4096 8192 16384 32768 65536 total=131070
+DONE k=10 J=15 sols=0 nodes: 2 4 8 16 32 64 128 256 512 1024 2048 4096 8192 16384 32768 total=65534
+DONE k=11 J=15 sols=0 nodes: 2 4 8 16 32 64 128 256 512 1024 2048 4096 8192 16384 32768 total=65534
+SOL k=12 x=521 S=[0,2,3,4,5]
+DONE k=12 J=14 sols=1 nodes: 4 8 16 32 64 128 256 512 1024 2048 4096 8192 16384 32768 total=65532
+DONE k=13 J=14 sols=0 nodes: 2 4 8 16 32 64 128 256 512 1024 2048 4096 8192 16384 total=32766
+DONE k=14 J=14 sols=0 nodes: 2 4 8 16 32 64 128 256 512 1024 2048 4096 8192 16384 total=32766
+SOL k=15 x=4 S=[0,1]
+DONE k=15 J=13 sols=1 nodes: 4 8 16 32 64 128 256 512 1024 2048 4096 8192 16384 total=32764
+DONE k=16 J=13 sols=0 nodes: 4 8 16 32 64 128 256 512 1024 2048 4096 8192 16384 total=32764
+DONE k=17 J=13 sols=0 nodes: 2 4 8 16 32 64 128 256 512 1024 2048 4096 8192 total=16382
+DONE k=18 J=12 sols=0 nodes: 2 4 8 16 32 64 128 256 512 1024 2048 4096 total=8190
+DONE k=19 J=12 sols=0 nodes: 2 4 8 16 32 64 128 256 512 1024 2048 4096 total=8190
+DONE k=20 J=12 sols=0 nodes: 4 8 16 32 64 128 256 512 1024 2048 4096 8192 total=16380
+DONE k=21 J=12 sols=0 nodes: 4 8 16 32 64 128 256 512 1024 2048 4096 8192 total=16380
+DONE k=22 J=12 sols=0 nodes: 2 4 8 16 32 64 128 256 512 1024 2048 4096 total=8190
+DONE k=23 J=12 sols=0 nodes: 2 4 8 16 32 64 128 256 512 1024 2048 4096 total=8190
+SOL k=24 x=5 S=[0,1]
+DONE k=24 J=11 sols=1 nodes: 8 16 32 64 128 256 512 1024 2048 4096 8192 total=16376
+DONE k=25 J=11 sols=0 nodes: 2 4 8 16 32 64 128 256 512 1024 2048 total=4094
+DONE k=26 J=11 sols=0 nodes: 2 4 8 16 32 64 128 256 512 1024 2048 total=4094
+DONE k=27 J=11 sols=0 nodes: 2 4 8 16 32 64 128 256 512 1024 2048 total=4094
+DONE k=28 J=11 sols=0 nodes: 4 8 16 32 64 128 256 512 1024 2048 4096 total=8188
+DONE k=29 J=11 sols=0 nodes: 2 4 8 16 32 64 128 256 512 1024 2048 total=4094
+DONE k=30 J=11 sols=0 nodes: 4 8 16 32 64 128 256 512 1024 2048 4096 total=8188
+DONE k=31 J=11 sols=0 nodes: 2 4 8 16 32 64 128 256 512 1024 2048 total=4094
+DONE k=32 J=10 sols=0 nodes: 4 8 16 32 64 128 256 512 1024 2048 total=4092
+DONE k=33 J=10 sols=0 nodes: 4 8 16 32 64 128 256 512 1024 2048 total=4092
+DONE k=34 J=10 sols=0 nodes: 2 4 8 16 32 64 128 256 512 1024 total=2046
+SOL k=35 x=6 S=[0,1]
+DONE k=35 J=10 sols=1 nodes: 4 8 16 32 64 128 256 512 1024 2048 total=4092
+DONE k=36 J=10 sols=0 nodes: 4 8 16 32 64 128 256 512 1024 2048 total=4092
+DONE k=37 J=10 sols=0 nodes: 2 4 8 16 32 64 128 256 512 1024 total=2046
+DONE k=38 J=10 sols=0 nodes: 2 4 8 16 32 64 128 256 512 1024 total=2046
+DONE k=39 J=10 sols=0 nodes: 4 8 16 32 64 128 256 512 1024 2048 total=4092
+DONE k=40 J=10 sols=0 nodes: 8 16 32 64 128 256 512 1024 2048 4096 total=8184
+DONE k=41 J=10 sols=0 nodes: 2 4 8 16 32 64 128 256 512 1024 total=2046
+DONE k=42 J=10 sols=0 nodes: 4 8 16 32 64 128 256 512 1024 2048 total=4092
+DONE k=43 J=10 sols=0 nodes: 2 4 8 16 32 64 128 256 512 1024 total=2046
+DONE k=44 J=10 sols=0 nodes: 4 8 16 32 64 128 256 512 1024 2048 total=4092
+DONE k=45 J=10 sols=0 nodes: 4 8 16 32 64 128 256 512 1024 2048 total=4092
+DONE k=46 J=10 sols=0 nodes: 2 4 8 16 32 64 128 256 512 1024 total=2046
+DONE k=47 J=9 sols=0 nodes: 2 4 8 16 32 64 128 256 512 total=1022
+SOL k=48 x=7 S=[0,1]
+DONE k=48 J=9 sols=1 nodes: 8 16 32 64 128 256 512 1024 2048 total=4088
+DONE k=49 J=9 sols=0 nodes: 2 4 8 16 32 64 128 256 512 total=1022
+DONE k=50 J=9 sols=0 nodes: 2 4 8 16 32 64 128 256 512 total=1022
+DONE k=51 J=9 sols=0 nodes: 4 8 16 32 64 128 256 512 1024 total=2044
+DONE k=52 J=9 sols=0 nodes: 4 8 16 32 64 128 256 512 1024 total=2044
+DONE k=53 J=9 sols=0 nodes: 2 4 8 16 32 64 128 256 512 total=1022
+DONE k=54 J=9 sols=0 nodes: 2 4 8 16 32 64 128 256 512 total=1022
+DONE k=55 J=9 sols=0 nodes: 4 8 16 32 64 128 256 512 1024 total=2044
+DONE k=56 J=9 sols=0 nodes: 8 16 32 64 128 256 512 1024 2048 total=4088
+DONE k=57 J=9 sols=0 nodes: 4 8 16 32 64 128 256 512 1024 total=2044
+DONE k=58 J=9 sols=0 nodes: 2 4 8 16 32 64 128 256 512 total=1022
+DONE k=59 J=9 sols=0 nodes: 2 4 8 16 32 64 128 256 512 total=1022
+DONE k=60 J=9 sols=0 nodes: 8 16 32 64 128 256 512 1024 2048 total=4088
+DONE k=61 J=9 sols=0 nodes: 2 4 8 16 32 64 128 256 512 total=1022
+DONE k=62 J=9 sols=0 nodes: 2 4 8 16 32 64 128 256 512 total=1022
+SOL k=63 x=8 S=[0,1]
+DONE k=63 J=9 sols=1 nodes: 4 8 16 32 64 128 256 512 1024 total=2044
+DONE k=64 J=9 sols=0 nodes: 4 8 16 32 64 128 256 512 1024 total=2044
+DONE k=65 J=9 sols=0 nodes: 4 8 16 32 64 128 256 512 1024 total=2044
+DONE k=66 J=9 sols=0 nodes: 4 8 16 32 64 128 256 512 1024 total=2044
+DONE k=67 J=9 sols=0 nodes: 2 4 8 16 32 64 128 256 512 total=1022
+DONE k=68 J=9 sols=0 nodes: 4 8 16 32 64 128 256 512 1024 total=2044
+DONE k=69 J=9 sols=0 nodes: 4 8 16 32 64 128 256 512 1024 total=2044
+DONE k=70 J=9 sols=0 nodes: 4 8 16 32 64 128 256 512 1024 total=2044
+DONE k=71 J=9 sols=0 nodes: 2 4 8 16 32 64 128 256 512 total=1022
+SOL k=72 x=611 S=[0,1,3]
+DONE k=72 J=9 sols=1 nodes: 8 16 32 64 128 256 512 1024 2048 total=4088
+DONE k=73 J=9 sols=0 nodes: 2 4 8 16 32 64 128 256 512 total=1022
+DONE k=74 J=9 sols=0 nodes: 2 4 8 16 32 64 128 256 512 total=1022
+DONE k=75 J=8 sols=0 nodes: 4 8 16 32 64 128 256 512 total=1020
+DONE k=76 J=8 sols=0 nodes: 4 8 16 32 64 128 256 512 total=1020
+DONE k=77 J=8 sols=0 nodes: 4 8 16 32 64 128 256 512 total=1020
+DONE k=78 J=8 sols=0 nodes: 4 8 16 32 64 128 256 512 total=1020
+DONE k=79 J=8 sols=0 nodes: 2 4 8 16 32 64 128 256 total=510
+SOL k=80 x=9 S=[0,1]
+DONE k=80 J=8 sols=1 nodes: 8 16 32 64 128 256 512 1024 total=2040
+DONE k=81 J=8 sols=0 nodes: 2 4 8 16 32 64 128 256 total=510
+DONE k=82 J=8 sols=0 nodes: 2 4 8 16 32 64 128 256 total=510
+DONE k=83 J=8 sols=0 nodes: 2 4 8 16 32 64 128 256 total=510
+DONE k=84 J=8 sols=0 nodes: 8 16 32 64 128 256 512 1024 total=2040
+DONE k=85 J=8 sols=0 nodes: 4 8 16 32 64 128 256 512 total=1020
+DONE k=86 J=8 sols=0 nodes: 2 4 8 16 32 64 128 256 total=510
+DONE k=87 J=8 sols=0 nodes: 4 8 16 32 64 128 256 512 total=1020
+DONE k=88 J=8 sols=0 nodes: 8 16 32 64 128 256 512 1024 total=2040
+DONE k=89 J=8 sols=0 nodes: 2 4 8 16 32 64 128 256 total=510
+DONE k=90 J=8 sols=0 nodes: 4 8 16 32 64 128 256 512 total=1020
+DONE k=91 J=8 sols=0 nodes: 4 8 16 32 64 128 256 512 total=1020
+DONE k=92 J=8 sols=0 nodes: 4 8 16 32 64 128 256 512 total=1020
+DONE k=93 J=8 sols=0 nodes: 4 8 16 32 64 128 256 512 total=1020
+DONE k=94 J=8 sols=0 nodes: 2 4 8 16 32 64 128 256 total=510
+DONE k=95 J=8 sols=0 nodes: 4 8 16 32 64 128 256 512 total=1020
+DONE k=96 J=8 sols=0 nodes: 8 16 32 64 128 256 512 1024 total=2040
+DONE k=97 J=8 sols=0 nodes: 2 4 8 16 32 64 128 256 total=510
+DONE k=98 J=8 sols=0 nodes: 2 4 8 16 32 64 128 256 total=510
+SOL k=99 x=10 S=[0,1]
+DONE k=99 J=8 sols=1 nodes: 4 8 16 32 64 128 256 512 total=1020
+DONE k=100 J=8 sols=0 nodes: 4 8 16 32 64 128 256 512 total=1020
+DONE k=101 J=8 sols=0 nodes: 2 4 8 16 32 64 128 256 total=510
+DONE k=102 J=8 sols=0 nodes: 4 8 16 32 64 128 256 512 total=1020
+DONE k=103 J=8 sols=0 nodes: 2 4 8 16 32 64 128 256 total=510
+DONE k=104 J=8 sols=0 nodes: 8 16 32 64 128 256 512 1024 total=2040
+DONE k=105 J=8 sols=0 nodes: 8 16 32 64 128 256 512 1024 total=2040
+DONE k=106 J=8 sols=0 nodes: 2 4 8 16 32 64 128 256 total=510
+DONE k=107 J=8 sols=0 nodes: 2 4 8 16 32 64 128 256 total=510
+DONE k=108 J=8 sols=0 nodes: 4 8 16 32 64 128 256 512 total=1020
+DONE k=109 J=8 sols=0 nodes: 2 4 8 16 32 64 128 256 total=510
+DONE k=110 J=8 sols=0 nodes: 4 8 16 32 64 128 256 512 total=1020
+DONE k=111 J=8 sols=0 nodes: 4 8 16 32 64 128 256 512 total=1020
+DONE k=112 J=8 sols=0 nodes: 8 16 32 64 128 256 512 1024 total=2040
+DONE k=113 J=8 sols=0 nodes: 2 4 8 16 32 64 128 256 total=510
+DONE k=114 J=8 sols=0 nodes: 4 8 16 32 64 128 256 512 total=1020
+DONE k=115 J=8 sols=0 nodes: 4 8 16 32 64 128 256 512 total=1020
+DONE k=116 J=8 sols=0 nodes: 4 8 16 32 64 128 256 512 total=1020
+DONE k=117 J=8 sols=0 nodes: 4 8 16 32 64 128 256 512 total=1020
+DONE k=118 J=8 sols=0 nodes: 2 4 8 16 32 64 128 256 total=510
+DONE k=119 J=8 sols=0 nodes: 4 8 16 32 64 128 256 512 total=1020
+SOL k=120 x=11 S=[0,1]
+DONE k=120 J=8 sols=1 nodes: 16 32 64 128 256 512 1024 2048 total=4080
+DONE k=121 J=8 sols=0 nodes: 2 4 8 16 32 64 128 256 total=510
+DONE k=122 J=8 sols=0 nodes: 2 4 8 16 32 64 128 256 total=510
+DONE k=123 J=8 sols=0 nodes: 4 8 16 32 64 128 256 512 total=1020
+DONE k=124 J=8 sols=0 nodes: 4 8 16 32 64 128 256 512 total=1020
+DONE k=125 J=8 sols=0 nodes: 2 4 8 16 32 64 128 256 total=510
+DONE k=126 J=8 sols=0 nodes: 4 8 16 32 64 128 256 512 total=1020
+DONE k=127 J=8 sols=0 nodes: 2 4 8 16 32 64 128 256 total=510
+DONE k=128 J=8 sols=0 nodes: 4 8 16 32 64 128 256 512 total=1020
+DONE k=129 J=8 sols=0 nodes: 4 8 16 32 64 128 256 512 total=1020
+DONE k=130 J=8 sols=0 nodes: 4 8 16 32 64 128 256 512 total=1020
+DONE k=131 J=8 sols=0 nodes: 2 4 8 16 32 64 128 256 total=510
+DONE k=132 J=8 sols=0 nodes: 8 16 32 64 128 256 512 1024 total=2040
+DONE k=133 J=8 sols=0 nodes: 4 8 16 32 64 128 256 512 total=1020
+DONE k=134 J=8 sols=0 nodes: 2 4 8 16 32 64 128 256 total=510
+DONE k=135 J=8 sols=0 nodes: 4 8 16 32 64 128 256 512 total=1020
+DONE k=136 J=8 sols=0 nodes: 8 16 32 64 128 256 512 1024 total=2040
+DONE k=137 J=8 sols=0 nodes: 2 4 8 16 32 64 128 256 total=510
+DONE k=138 J=8 sols=0 nodes: 4 8 16 32 64 128 256 512 total=1020
+DONE k=139 J=7 sols=0 nodes: 2 4 8 16 32 64 128 total=254
+DONE k=140 J=7 sols=0 nodes: 8 16 32 64 128 256 512 total=1016
+DONE k=141 J=7 sols=0 nodes: 4 8 16 32 64 128 256 total=508
+DONE k=142 J=7 sols=0 nodes: 2 4 8 16 32 64 128 total=254
+SOL k=143 x=12 S=[0,1]
+DONE k=143 J=7 sols=1 nodes: 4 8 16 32 64 128 256 total=508
+DONE k=144 J=7 sols=0 nodes: 8 16 32 64 128 256 512 total=1016
+DONE k=145 J=7 sols=0 nodes: 4 8 16 32 64 128 256 total=508
+DONE k=146 J=7 sols=0 nodes: 2 4 8 16 32 64 128 total=254
+DONE k=147 J=7 sols=0 nodes: 4 8 16 32 64 128 256 total=508
+DONE k=148 J=7 sols=0 nodes: 4 8 16 32 64 128 256 total=508
+DONE k=149 J=7 sols=0 nodes: 2 4 8 16 32 64 128 total=254
+DONE k=150 J=7 sols=0 nodes: 4 8 16 32 64 128 256 total=508
+DONE k=151 J=7 sols=0 nodes: 2 4 8 16 32 64 128 total=254
+DONE k=152 J=7 sols=0 nodes: 8 16 32 64 128 256 512 total=1016
+DONE k=153 J=7 sols=0 nodes: 4 8 16 32 64 128 256 total=508
+DONE k=154 J=7 sols=0 nodes: 4 8 16 32 64 128 256 total=508
+DONE k=155 J=7 sols=0 nodes: 4 8 16 32 64 128 256 total=508
+DONE k=156 J=7 sols=0 nodes: 8 16 32 64 128 256 512 total=1016
+DONE k=157 J=7 sols=0 nodes: 2 4 8 16 32 64 128 total=254
+DONE k=158 J=7 sols=0 nodes: 2 4 8 16 32 64 128 total=254
+DONE k=159 J=7 sols=0 nodes: 4 8 16 32 64 128 256 total=508
+DONE k=160 J=7 sols=0 nodes: 8 16 32 64 128 256 512 total=1016
+DONE k=161 J=7 sols=0 nodes: 4 8 16 32 64 128 256 total=508
+DONE k=162 J=7 sols=0 nodes: 2 4 8 16 32 64 128 total=254
+DONE k=163 J=7 sols=0 nodes: 2 4 8 16 32 64 128 total=254
+DONE k=164 J=7 sols=0 nodes: 4 8 16 32 64 128 256 total=508
+DONE k=165 J=7 sols=0 nodes: 8 16 32 64 128 256 512 total=1016
+DONE k=166 J=7 sols=0 nodes: 2 4 8 16 32 64 128 total=254
+DONE k=167 J=7 sols=0 nodes: 2 4 8 16 32 64 128 total=254
+SOL k=168 x=13 S=[0,1]
+DONE k=168 J=7 sols=1 nodes: 16 32 64 128 256 512 1024 total=2032
+DONE k=169 J=7 sols=0 nodes: 2 4 8 16 32 64 128 total=254
+DONE k=170 J=7 sols=0 nodes: 4 8 16 32 64 128 256 total=508
+DONE k=171 J=7 sols=0 nodes: 4 8 16 32 64 128 256 total=508
+DONE k=172 J=7 sols=0 nodes: 4 8 16 32 64 128 256 total=508
+DONE k=173 J=7 sols=0 nodes: 2 4 8 16 32 64 128 total=254
+DONE k=174 J=7 sols=0 nodes: 4 8 16 32 64 128 256 total=508
+DONE k=175 J=7 sols=0 nodes: 4 8 16 32 64 128 256 total=508
+DONE k=176 J=7 sols=0 nodes: 8 16 32 64 128 256 512 total=1016
+DONE k=177 J=7 sols=0 nodes: 4 8 16 32 64 128 256 total=508
+DONE k=178 J=7 sols=0 nodes: 2 4 8 16 32 64 128 total=254
+DONE k=179 J=7 sols=0 nodes: 2 4 8 16 32 64 128 total=254
+DONE k=180 J=7 sols=0 nodes: 8 16 32 64 128 256 512 total=1016
+DONE k=181 J=7 sols=0 nodes: 2 4 8 16 32 64 128 total=254
+DONE k=182 J=7 sols=0 nodes: 4 8 16 32 64 128 256 total=508
+DONE k=183 J=7 sols=0 nodes: 4 8 16 32 64 128 256 total=508
+DONE k=184 J=7 sols=0 nodes: 8 16 32 64 128 256 512 total=1016
+DONE k=185 J=7 sols=0 nodes: 4 8 16 32 64 128 256 total=508
+DONE k=186 J=7 sols=0 nodes: 4 8 16 32 64 128 256 total=508
+DONE k=187 J=7 sols=0 nodes: 4 8 16 32 64 128 256 total=508
+DONE k=188 J=7 sols=0 nodes: 4 8 16 32 64 128 256 total=508
+DONE k=189 J=7 sols=0 nodes: 4 8 16 32 64 128 256 total=508
+DONE k=190 J=7 sols=0 nodes: 4 8 16 32 64 128 256 total=508
+DONE k=191 J=7 sols=0 nodes: 2 4 8 16 32 64 128 total=254
+DONE k=192 J=7 sols=0 nodes: 8 16 32 64 128 256 512 total=1016
+DONE k=193 J=7 sols=0 nodes: 2 4 8 16 32 64 128 total=254
+DONE k=194 J=7 sols=0 nodes: 2 4 8 16 32 64 128 total=254
+SOL k=195 x=14 S=[0,1]
+DONE k=195 J=7 sols=1 nodes: 8 16 32 64 128 256 512 total=1016
+DONE k=196 J=7 sols=0 nodes: 4 8 16 32 64 128 256 total=508
+DONE k=197 J=7 sols=0 nodes: 2 4 8 16 32 64 128 total=254
+DONE k=198 J=7 sols=0 nodes: 4 8 16 32 64 128 256 total=508
+DONE k=199 J=7 sols=0 nodes: 2 4 8 16 32 64 128 total=254
+DONE k=200 J=7 sols=0 nodes: 8 16 32 64 128 256 512 total=1016
+DONE k=201 J=7 sols=0 nodes: 4 8 16 32 64 128 256 total=508
+DONE k=202 J=7 sols=0 nodes: 2 4 8 16 32 64 128 total=254
+DONE k=203 J=7 sols=0 nodes: 4 8 16 32 64 128 256 total=508
+DONE k=204 J=7 sols=0 nodes: 8 16 32 64 128 256 512 total=1016
+DONE k=205 J=7 sols=0 nodes: 4 8 16 32 64 128 256 total=508
+DONE k=206 J=7 sols=0 nodes: 2 4 8 16 32 64 128 total=254
+DONE k=207 J=7 sols=0 nodes: 4 8 16 32 64 128 256 total=508
+DONE k=208 J=7 sols=0 nodes: 8 16 32 64 128 256 512 total=1016
+DONE k=209 J=7 sols=0 nodes: 4 8 16 32 64 128 256 total=508
+DONE k=210 J=7 sols=0 nodes: 8 16 32 64 128 256 512 total=1016
+DONE k=211 J=7 sols=0 nodes: 2 4 8 16 32 64 128 total=254
+DONE k=212 J=7 sols=0 nodes: 4 8 16 32 64 128 256 total=508
+DONE k=213 J=7 sols=0 nodes: 4 8 16 32 64 128 256 total=508
+DONE k=214 J=7 sols=0 nodes: 2 4 8 16 32 64 128 total=254
+DONE k=215 J=7 sols=0 nodes: 4 8 16 32 64 128 256 total=508
+DONE k=216 J=7 sols=0 nodes: 8 16 32 64 128 256 512 total=1016
+DONE k=217 J=7 sols=0 nodes: 4 8 16 32 64 128 256 total=508
+DONE k=218 J=7 sols=0 nodes: 2 4 8 16 32 64 128 total=254
+DONE k=219 J=7 sols=0 nodes: 4 8 16 32 64 128 256 total=508
+DONE k=220 J=7 sols=0 nodes: 8 16 32 64 128 256 512 total=1016
+DONE k=221 J=7 sols=0 nodes: 4 8 16 32 64 128 256 total=508
+DONE k=222 J=7 sols=0 nodes: 4 8 16 32 64 128 256 total=508
+DONE k=223 J=7 sols=0 nodes: 2 4 8 16 32 64 128 total=254
+SOL k=224 x=15 S=[0,1]
+DONE k=224 J=7 sols=1 nodes: 8 16 32 64 128 256 512 total=1016
+DONE k=225 J=7 sols=0 nodes: 4 8 16 32 64 128 256 total=508
+DONE k=226 J=7 sols=0 nodes: 2 4 8 16 32 64 128 total=254
+DONE k=227 J=7 sols=0 nodes: 2 4 8 16 32 64 128 total=254
+DONE k=228 J=7 sols=0 nodes: 8 16 32 64 128 256 512 total=1016
+DONE k=229 J=7 sols=0 nodes: 2 4 8 16 32 64 128 total=254
+DONE k=230 J=7 sols=0 nodes: 4 8 16 32 64 128 256 total=508
+DONE k=231 J=7 sols=0 nodes: 8 16 32 64 128 256 512 total=1016
+DONE k=232 J=7 sols=0 nodes: 8 16 32 64 128 256 512 total=1016
+DONE k=233 J=7 sols=0 nodes: 2 4 8 16 32 64 128 total=254
+DONE k=234 J=7 sols=0 nodes: 4 8 16 32 64 128 256 total=508
+DONE k=235 J=7 sols=0 nodes: 4 8 16 32 64 128 256 total=508
+DONE k=236 J=7 sols=0 nodes: 4 8 16 32 64 128 256 total=508
+DONE k=237 J=7 sols=0 nodes: 4 8 16 32 64 128 256 total=508
+DONE k=238 J=7 sols=0 nodes: 4 8 16 32 64 128 256 total=508
+DONE k=239 J=7 sols=0 nodes: 2 4 8 16 32 64 128 total=254
+DONE k=240 J=7 sols=0 nodes: 16 32 64 128 256 512 1024 total=2032
+DONE k=241 J=7 sols=0 nodes: 2 4 8 16 32 64 128 total=254
+DONE k=242 J=7 sols=0 nodes: 2 4 8 16 32 64 128 total=254
+DONE k=243 J=7 sols=0 nodes: 2 4 8 16 32 64 128 total=254
+DONE k=244 J=7 sols=0 nodes: 4 8 16 32 64 128 256 total=508
+DONE k=245 J=7 sols=0 nodes: 4 8 16 32 64 128 256 total=508
+DONE k=246 J=7 sols=0 nodes: 4 8 16 32 64 128 256 total=508
+DONE k=247 J=7 sols=0 nodes: 4 8 16 32 64 128 256 total=508
+DONE k=248 J=7 sols=0 nodes: 8 16 32 64 128 256 512 total=1016
+DONE k=249 J=7 sols=0 nodes: 4 8 16 32 64 128 256 total=508
+DONE k=250 J=7 sols=0 nodes: 2 4 8 16 32 64 128 total=254
+DONE k=251 J=7 sols=0 nodes: 2 4 8 16 32 64 128 total=254
+DONE k=252 J=7 sols=0 nodes: 8 16 32 64 128 256 512 total=1016
+DONE k=253 J=7 sols=0 nodes: 4 8 16 32 64 128 256 total=508
+DONE k=254 J=7 sols=0 nodes: 2 4 8 16 32 64 128 total=254
+SOL k=255 x=16 S=[0,1]
+DONE k=255 J=7 sols=1 nodes: 8 16 32 64 128 256 512 total=1016
+DONE k=256 J=7 sols=0 nodes: 4 8 16 32 64 128 256 total=508
+DONE k=257 J=7 sols=0 nodes: 2 4 8 16 32 64 128 total=254
+DONE k=258 J=7 sols=0 nodes: 4 8 16 32 64 128 256 total=508
+DONE k=259 J=7 sols=0 nodes: 4 8 16 32 64 128 256 total=508
+DONE k=260 J=7 sols=0 nodes: 8 16 32 64 128 256 512 total=1016
+DONE k=261 J=7 sols=0 nodes: 4 8 16 32 64 128 256 total=508
+DONE k=262 J=7 sols=0 nodes: 2 4 8 16 32 64 128 total=254
+DONE k=263 J=7 sols=0 nodes: 2 4 8 16 32 64 128 total=254
+DONE k=264 J=7 sols=0 nodes: 16 32 64 128 256 512 1024 total=2032
+DONE k=265 J=7 sols=0 nodes: 4 8 16 32 64 128 256 total=508
+DONE k=266 J=7 sols=0 nodes: 4 8 16 32 64 128 256 total=508
+DONE k=267 J=7 sols=0 nodes: 4 8 16 32 64 128 256 total=508
+DONE k=268 J=7 sols=0 nodes: 4 8 16 32 64 128 256 total=508
+DONE k=269 J=7 sols=0 nodes: 2 4 8 16 32 64 128 total=254
+DONE k=270 J=7 sols=0 nodes: 4 8 16 32 64 128 256 total=508
+DONE k=271 J=7 sols=0 nodes: 2 4 8 16 32 64 128 total=254
+DONE k=272 J=7 sols=0 nodes: 8 16 32 64 128 256 512 total=1016
+DONE k=273 J=7 sols=0 nodes: 8 16 32 64 128 256 512 total=1016
+DONE k=274 J=7 sols=0 nodes: 2 4 8 16 32 64 128 total=254
+DONE k=275 J=7 sols=0 nodes: 4 8 16 32 64 128 256 total=508
+DONE k=276 J=7 sols=0 nodes: 8 16 32 64 128 256 512 total=1016
+DONE k=277 J=7 sols=0 nodes: 2 4 8 16 32 64 128 total=254
+DONE k=278 J=7 sols=0 nodes: 2 4 8 16 32 64 128 total=254
+DONE k=279 J=7 sols=0 nodes: 4 8 16 32 64 128 256 total=508
+DONE k=280 J=7 sols=0 nodes: 16 32 64 128 256 512 1024 total=2032
+DONE k=281 J=7 sols=0 nodes: 2 4 8 16 32 64 128 total=254
+DONE k=282 J=7 sols=0 nodes: 4 8 16 32 64 128 256 total=508
+DONE k=283 J=7 sols=0 nodes: 2 4 8 16 32 64 128 total=254
+DONE k=284 J=7 sols=0 nodes: 4 8 16 32 64 128 256 total=508
+DONE k=285 J=7 sols=0 nodes: 8 16 32 64 128 256 512 total=1016
+DONE k=286 J=7 sols=0 nodes: 4 8 16 32 64 128 256 total=508
+DONE k=287 J=7 sols=0 nodes: 4 8 16 32 64 128 256 total=508
+SOL k=288 x=17 S=[0,1]
+DONE k=288 J=7 sols=1 nodes: 8 16 32 64 128 256 512 total=1016
+DONE k=289 J=7 sols=0 nodes: 2 4 8 16 32 64 128 total=254
+DONE k=290 J=7 sols=0 nodes: 4 8 16 32 64 128 256 total=508
+DONE k=291 J=7 sols=0 nodes: 4 8 16 32 64 128 256 total=508
+DONE k=292 J=7 sols=0 nodes: 4 8 16 32 64 128 256 total=508
+DONE k=293 J=7 sols=0 nodes: 2 4 8 16 32 64 128 total=254
+DONE k=294 J=7 sols=0 nodes: 4 8 16 32 64 128 256 total=508
+DONE k=295 J=7 sols=0 nodes: 4 8 16 32 64 128 256 total=508
+DONE k=296 J=7 sols=0 nodes: 8 16 32 64 128 256 512 total=1016
+DONE k=297 J=7 sols=0 nodes: 4 8 16 32 64 128 256 total=508
+DONE k=298 J=7 sols=0 nodes: 2 4 8 16 32 64 128 total=254
+DONE k=299 J=7 sols=0 nodes: 4 8 16 32 64 128 256 total=508
+DONE k=300 J=7 sols=0 nodes: 8 16 32 64 128 256 512 total=1016
