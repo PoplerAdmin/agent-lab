@@ -151,9 +151,9 @@ def main():
                 q2 = 25 - 4 * (5 - s0)
                 q = isqrt(q2) if q2 >= 0 else -1
                 if q >= 0 and q * q == q2 and (q - 5) % 2 == 0 and (q - 5) // 2 >= 0:
-                    n0 = (q - 5) // 2
-                    rr.append(n0)
-                    hit = check_n(t, n0, r)
+                    nr = (q - 5) // 2          # (was 'n0', which shadowed the part's range start used by --verify)
+                    rr.append(nr)
+                    hit = check_n(t, nr, r)
                     if hit and hit not in hits:
                         hits.append(hit)
         msg = ''

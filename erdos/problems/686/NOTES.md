@@ -180,6 +180,13 @@ k = 2 is solved exactly (factorisations of a^2 - 1). k = 3..6 use cf_search to h
         n < 7.5e12: out of reach.
       - Open after these jobs: odd r >= 43 with 3 not dividing r (r = 43, 47, 49, 53, ...), and r = 2 mod 4 with
         3 not dividing r, r >= 10.
+      - Addendum 10:05: exact --verify on the large-D data itself. r = 31: 21 evenly spaced n-slices (2.23e6 exclusions).
+        r = 35: 11 slices including the top one next to B (1.22e6 exclusions). 0 wrong exclusions. The negative control
+        flags 47 wrong at r = 31 part 0. It flags 0 at the top slices, because there the margin exceeds 1e6, so the
+        control says nothing at large n. Output: out_k4r_verify_sample_r31_35.txt, about 30 s.
+        Also fixed a variable-shadowing bug in k4r.py: the rem-root loop reassigned n0, the range start that --verify
+        uses. It could only bite when rem has a qualifying integer root below B. No recorded run had one (all report
+        "rem roots ... []"), and the scan itself never used the shadowed value.
     - r = 8: w^2 = 4T_8(s)+5 is a quartic in z with the rational point z = 0, so it has genus 1. Its
       leading coefficient 512 is not a square, so it needs an integral-quartic-points method.
     - Even r = 2q in general: w^2 = 8T_q(s)^2 + 1.
