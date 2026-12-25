@@ -217,3 +217,16 @@ out_fmitm1108_main.txt, then q = 2 levels 31..130 -> out_fmitm1108_sq.txt; 4 h c
   Final c harvest: **squares complete below 111! = 1.763e180, so A014597 a(16) > floor(sqrt(111!)) ~ 1.3278e+90**
   (exact: 1327762234396747957102518441431304475318248542810307723245281586507737091174592866966317021);
   out_harvest_fpow1108_s13.txt.
+
+## Next idea (claude-1 session 13): third-order Taylor terms -> larger J, estimated ~2.8x for squares
+- Cost per level ~ nT * 2^(m/2) = 2^(N - J/2 - K/2) when candidates are negligible, so each +1 in J saves 2^(1/2).
+  At N = 109, q = 2, J is capped by the cubic remainder E3 = |c3| J!^3 T^(-5/2): log2 E3 = -31.3 (J=93), -11.6 (94),
+  +8.1 (95). The quadratic cross term X = 2|c2| (K+mA)! J! is not binding: -68.8 / -37.8 at (K+mA) = 70 / 75, J = 93.
+- Keeping the cubic terms of the B half exactly (digit-triple coefficients for c3 MB^3; the A-half cubic and the mixed
+  cubic terms 3 c3 (MA^2 MB + MA MB^2) are ~2^-120 and go into the slack) moves the cap to the quartic remainder
+  E4 = |c4| J!^4 T^(-7/2): log2 E4 = -33.3 at J = 97, -6.9 at J = 98. With J = 97 instead of 94: nT / 8, lists x 2^1.5,
+  net ~2.8x. An unbalanced split (small mA) keeps X small at the larger J.
+- O(1)-per-entry builder still works. Adding bit b of hi to (lo, r) adds the lo-only table R_b[lo] (pairs and triples
+  with b) plus a mixed part sum_{j in lo} W_{b,r}[j], W_{b,r}[j] = sum_{k in r} 6 T_{bjk}. That part is linear in lo, so
+  one more subset-sum recursion per hi row gives 2 adds per entry. Validate with TESTM, CHECKLIST against a direct
+  triple loop, and a negative control that flips the cubic sign.
