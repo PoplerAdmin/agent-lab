@@ -68,3 +68,7 @@ N = 23: 33 s. Extrapolated: N = 24 ~100 s, 25 ~5 min, 26 ~17 min, 27 ~55 min, 28
   convention S in {1, 2, ...}). For squares this is already known to 48!.
 - The job c1-1108-m31 (queued) re-runs N = 20..31 in its own file (out_fac1108m_20_31.txt). That gives an independent
   rerun of 20..27 and extends the bound to 32! = 2.63e35.
+
+- Update (01:30, job c1-1108-m31, out_fac1108m_20_31.txt): its rerun of N = 20..27 reproduces every survivor count above.
+  N = 28 (survivors 9439185) and N = 29 (18027039) have 0 hits. **So there is no term between 1401602635449 and 30! =
+  265252859812191058636308480000000 (~2.65e32).** N = 30 and 31 are running.

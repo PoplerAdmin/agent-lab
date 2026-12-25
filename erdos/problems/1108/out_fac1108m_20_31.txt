@@ -1,0 +1,62 @@
+# 2026-12-25T01:16:36+00:00 fac1108.c sha256 8d20a61f7ad03999 fac1108m.c sha256 74a443b070d4e389 N0=20 N1=31
+fac1108 N=19 B=4757 primes=640 covers [1, (N+1)!) = [1, 2.432902e+18)
+start N=19 TOP=0 IT0=1 total=524288
+HIT 1 1
+HIT 8 6
+HIT 9 7
+HIT 32 e
+HIT 27 b
+HIT 25 9
+HIT 144 18
+HIT 128 16
+HIT 121 11
+HIT 841 31
+HIT 864 38
+HIT 729 27
+HIT 5184 58
+HIT 5041 41
+HIT 45369 c7
+HIT 45387 cb
+HIT 46208 f6
+HIT 46225 f9
+HIT 41067 ab
+HIT 40328 86
+HIT 403225 189
+HIT 363609 127
+HIT 3674889 2e7
+HIT 43954688 7f6
+HIT 6230694987 12cb
+HIT 1401602635449 7fc7
+DONE N=19 TOP=0 subsets=524287 survivors=61827 hits=26
+# 2026-12-25T01:16:36+00:00 level N=20
+fac1108m N=20 TOP=1 B=8745 primes=1090 L=9 H=10 covers [N!, (N+1)!)
+DONE N=20 TOP=1 subsets=524288 survivors=58157 hits=0 events=58
+# 2026-12-25T01:16:37+00:00 level N=21
+fac1108m N=21 TOP=1 B=16225 primes=1885 L=10 H=10 covers [N!, (N+1)!)
+DONE N=21 TOP=1 subsets=1048576 survivors=108671 hits=0 events=127
+# 2026-12-25T01:16:37+00:00 level N=22
+fac1108m N=22 TOP=1 B=30375 primes=3282 L=10 H=11 covers [N!, (N+1)!)
+DONE N=22 TOP=1 subsets=2097152 survivors=203792 hits=0 events=215
+# 2026-12-25T01:16:38+00:00 level N=23
+fac1108m N=23 TOP=1 B=57353 primes=5816 L=11 H=11 covers [N!, (N+1)!)
+DONE N=23 TOP=1 subsets=4194304 survivors=383487 hits=0 events=453
+# 2026-12-25T01:16:39+00:00 level N=24
+fac1108m N=24 TOP=1 B=109178 primes=10382 L=11 H=12 covers [N!, (N+1)!)
+DONE N=24 TOP=1 subsets=8388608 survivors=725496 hits=0 events=948
+# 2026-12-25T01:16:43+00:00 level N=25
+fac1108m N=25 TOP=1 B=209472 primes=18760 L=12 H=12 covers [N!, (N+1)!)
+DONE N=25 TOP=1 subsets=16777216 survivors=1371018 hits=0 events=1981
+# 2026-12-25T01:16:50+00:00 level N=26
+fac1108m N=26 TOP=1 B=404947 primes=34216 L=12 H=13 covers [N!, (N+1)!)
+DONE N=26 TOP=1 subsets=33554432 survivors=2602648 hits=0 events=3838
+# 2026-12-25T01:17:06+00:00 level N=27
+fac1108m N=27 TOP=1 B=788550 primes=63106 L=13 H=13 covers [N!, (N+1)!)
+DONE N=27 TOP=1 subsets=67108864 survivors=4952570 hits=0 events=7517
+# 2026-12-25T01:17:40+00:00 level N=28
+fac1108m N=28 TOP=1 B=1546351 primes=117403 L=13 H=14 covers [N!, (N+1)!)
+DONE N=28 TOP=1 subsets=134217728 survivors=9439185 hits=0 events=15046
+# 2026-12-25T01:19:05+00:00 level N=29
+fac1108m N=29 TOP=1 B=3053038 primes=220336 L=14 H=14 covers [N!, (N+1)!)
+DONE N=29 TOP=1 subsets=268435456 survivors=18027039 hits=0 events=30520
+# 2026-12-25T01:22:07+00:00 level N=30
+fac1108m N=30 TOP=1 B=6067426 primes=417162 L=14 H=15 covers [N!, (N+1)!)

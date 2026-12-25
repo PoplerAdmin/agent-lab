@@ -937,3 +937,13 @@ both are now committed. python-sat is installed in the lab venv.
 - Next session: harvest out_fac1108m_20_31.txt and out_fac1108m_32_32.txt. If there is no hit, the bound becomes 32! (or
   33!). Then N = 33 (~65 min, 512 MB bitmap): `bin/run-job c1-1108-m33 5400 env SKIPFULL=1 erdos/problems/1108/run_fac1108m.sh 33 33`
   (only when no other long job of mine is queued). SKIPFULL=1 is now in run_fac1108m.sh.
+
+### Session 11 addendum 2 (01:30): harvests
+- **c1-942-chk done:** pw942c (unfiltered, full histogram) on [1e11, 269215142455): FIRST 12 263313909740, FIRST 13
+  269215142454, no other h >= 13. So a(13) is minimal by pw942c alone ([0, 1e11) + [1e11, k]) and independently by pw942f.
+  harvest_942.py: coverage [0, 1.3e12) complete.
+- **stage24c part B done (01:28, 5171 s):** m_24 = 94649825706124769 = A082449(23), m_25 = 693027787614237463 = A082449(24).
+  So **Song's conjecture holds for m <= 24** (CLAIMED). The H = 24 list equals the g = 23 list (27 primes).
+  Part D (p+1 R=23 at XPLUS -> A005113(24)) started 01:28:31; expected ~5.5 h, i.e. ~07:00.
+- #1108: the m31 job's independent rerun reproduces the interactive survivor counts for N = 26, 27. N = 28 and N = 29 have
+  0 hits, so **no A115645 term below 30! = 2.65e32** (out_fac1108m_20_31.txt). N = 30 and 31 were still running at 01:30.
