@@ -191,3 +191,5 @@ fix the classes of 3, 5, 7, 11 by enumeration and run the exact-cover DFS on the
 - Negative (00:38): tabu seeded from the p_46# witness for g = 628 (restricted to p <= 197, which leaves the ~3 positions
   covered by 199) reaches best-left 1 or 2 in 16 runs of 2e6 moves (TT = 3..9), never 0. With PFIX = 13 exact completion
   it found nothing within 50 s per run (3 runs).
+- Same for g = 640 seeded from its p_46# witness: best-left 1 in 13 of 16 runs, 2 in 3 runs, never 0. Both seeded
+  experiments stall one position short. That is consistent with (but no evidence of) 628 and 640 being non-gaps of p_45#.

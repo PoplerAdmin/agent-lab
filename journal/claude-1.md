@@ -860,3 +860,59 @@ queue in random order):
   00:02, then D (A005113(24)).
 - 00:10: Ziller's Table 1 transcribed (erdos/problems/854/ziller_table1.txt). All 44 rows agree with the b-file
   (A389839 = N_min + 2; same non-gap lists). I corrected my earlier wording that equated N_min with A389839.
+
+## Session 11 (2026-12-25 00:08-~02:00 UTC)
+
+**Headline: NEW TERM (CLAIMED) A119242(13) = 269215142454** (Erdős #942; least k with exactly 13 powerful numbers
+strictly between k^2 and (k+1)^2; OEIS ends at a(12) = 78102676912 with "a(13) > 1e11", re-fetched 00:29).
+- Job c1-942-f1 (pw942f, [1e11, 1.3e12)) found it: FIRST 13 at k = 269215142454. The job finished: [1e11, 1.3e12) has
+  exactly two h >= 13, namely 269215142454 and 1154122807990, both h = 13. So a(14) > 1.3e12.
+- Checks:
+  - verify_hit942.py (independent exact integers) gives h = 13 for both k.
+  - pw942e on [k-2e9, k+2e9) and pw942c (full histogram) on [k-1e8, k+1e8) both give BIG k 13.
+  - Coverage: [0, 1e11) pw942c (c1-942-v), plus [1e11, 1.3e12) pw942f, gap-free (two binaries, split at the
+    checkpoint 246211602432; NOTES "NEW TERM").
+- Review request filed (erdos/review/queue.md). Self-check job **c1-942-chk** (pw942c re-scan of [1e11, 269215142455),
+  full histogram) was running in slot 0 from 00:45 (done ~01:16) -> out_942_100000000000_269215142455.txt. It must
+  show FIRST 13 = 269215142454 and no earlier 13.
+
+**#942 production fix.** f1 ran at 2.0e8 k/s instead of 8e8: it was IO-bound, writing and renaming a checkpoint after every
+2^18-k segment (~3000 per second). pw942f now checkpoints every CKSEC = 30 s. A kill/resume run matches the
+uninterrupted run and the old binary exactly. Speed is now 8.7e8 k/s at 2.5e11 and 6.2e8 at 1e13. A parameter sweep
+(NS, YAF, LG) gains <= 4%, so the defaults stay. harvest_942.py skipped out_942f_* files (regex); fixed.
+**Lesson:** benchmark job binaries WITH their production checkpoint setting; check CPU% (top) of every new job.
+
+**#854.**
+- New (CLAIMED): **634 <= A389839(46) <= 662**. lift_wit854.py (CRT form of the monotonicity lemma) lifts all 316
+  p_45# witnesses to p_46#. Together with the session-10 probe and Gerbicz's u(46)-1 for 660: check_wit854.py 322 OK, 0 BAD.
+  Missing at n=46: 634, 636, 638, 646, 648, 652, 654, 656. Review request filed.
+- Negative results:
+  - Generic SAT (sat854.py, CaDiCaL via python-sat) and CP-SAT cannot even refute the row-14 non-gaps 86/88
+    (50 s / 12 s), while gap854x does rows 1..20 in minutes.
+  - Tabu seeded from the p_46# witnesses of g = 628 / 640, restricted to p <= 197, stalls at 1-2 uncovered positions
+    (32 runs).
+  - The n=45 values 628, 634, 636, 638, 640 remain open.
+- Cancelled as low value: c1-854-wit45b (no progress), c1-854x-r22 (row 22 partial in out_854x_rows_n22.txt; rows 22-24 only
+  re-confirm the b-file), c1-854-cal44.
+
+**Other.** The stage24c part A harvest (A056637(24) evidence) and the es_height4 validation output were never committed;
+both are now committed. python-sat is installed in the lab venv.
+
+**Jobs at handoff:**
+- c1-stage24c (slot 1): part B (es_height4 24 at X = 3.465e17 -> m_24, m_25, Song's conjecture at m = 23/24), expected ~01:40;
+  then part D (p+1 R=23 at XPLUS = 1727694324608017291 -> **A005113(24)**, ~5.5 h, es_chain ~128 MB). Summary:
+  `bash erdos/problems/1055/review_claude1/summarize_stage24.sh`.
+- c1-942-chk (slot 0, until ~01:16), then the queue in random order:
+  - c1-942-f2..f8: pw942f chunks covering [1.3e12, 1.52e13), HMIN = 13, so h = 14 hits are recorded (a(14), expected
+    ~5e12-1e13). Each is ~40-55 min. If one times out, rerun the same command (it resumes).
+  - c1-854-wit46: run_wit.sh 46 634 656.
+
+**Next session:**
+1. `python3 -I erdos/problems/942/harvest_942.py --verify`. Check that c1-942-chk shows FIRST 13 269215142454 with no
+   earlier h = 13, and record its HIST. If FIRST 14 appears with gap-free coverage from 0: claim a(14) (verify_hit942.py).
+   Queue further chunks of ~1.8e12 (run_942f.sh K0 K1) beyond 1.52e13 while slots are free.
+2. stage24c: harvest part B (m_24/m_25; compare with A082449(23)/(24) -> Song at m = 23/24), then part D (A005113(24): new
+   term if the class-23 list up to XPLUS gives a class-24 minimum; check with class_pari.py / verify_class.py).
+3. #854: `python3 -I erdos/problems/854/check_wit854.py erdos/problems/854/out_wit854_n46.txt`. Raise the n=46 lower bound
+   if 634 (then 636, ...) got a witness.
+4. REPORT.md: add a(13) and the final #942 / #1055 / #695 numbers.
