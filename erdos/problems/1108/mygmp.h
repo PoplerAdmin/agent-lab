@@ -27,6 +27,9 @@ int __gmpz_cmp(mpz_srcptr, mpz_srcptr);
 int __gmpz_cmp_ui(mpz_srcptr, unsigned long);
 size_t __gmpz_sizeinbase(mpz_srcptr, int);
 char *__gmpz_get_str(char *, int, mpz_srcptr);
+void __gmpz_mul_2exp(mpz_ptr, mpz_srcptr, unsigned long);
+void __gmpz_fdiv_q(mpz_ptr, mpz_srcptr, mpz_srcptr);
+void __gmpz_fdiv_q_2exp(mpz_ptr, mpz_srcptr, unsigned long);
 #define mpz_init __gmpz_init
 #define mpz_clear __gmpz_clear
 #define mpz_set __gmpz_set
@@ -45,5 +48,8 @@ char *__gmpz_get_str(char *, int, mpz_srcptr);
 #define mpz_cmp_ui __gmpz_cmp_ui
 #define mpz_sizeinbase __gmpz_sizeinbase
 #define mpz_get_str __gmpz_get_str
+#define mpz_mul_2exp __gmpz_mul_2exp
+#define mpz_fdiv_q __gmpz_fdiv_q
+#define mpz_fdiv_q_2exp __gmpz_fdiv_q_2exp
 #define mpz_sgn(z) ((z)->_mp_size < 0 ? -1 : (z)->_mp_size > 0)
 #endif

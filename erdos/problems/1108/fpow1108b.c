@@ -187,7 +187,7 @@ int main(int argc, char **argv) {
   next:
     if (((i & 0xfff) == 0) && now() - tck > cksec) { tck = now(); printf("CK q=%d N=%d K=%d i=%llu ngood=%llu nhit=%llu secs=%.0f\n", q, N, K, (unsigned long long)(i + 1), (unsigned long long)ngood, (unsigned long long)nhit, now() - t0); fflush(stdout); }
   }
-  printf("DONE q=%d N=%d K=%d I0=%llu I1=%llu nH=%llu xsum=%.6g ngood=%llu nst2=%llu nhit=%llu secs=%.2f\n", q, N, K,
+  printf("DONE q=%d N=%d K=%d I0=%llu I1=%llu nH=%llu xsum=%.0f ngood=%llu nst2=%llu nhit=%llu secs=%.2f\n", q, N, K,
          (unsigned long long)I0, (unsigned long long)I1, (unsigned long long)nH, xsum, (unsigned long long)ngood, (unsigned long long)nst2, (unsigned long long)nhit, now() - t0);
   if (check2) printf("CHECK2 q=%d N=%d compared=%llu mismatches=0\n", q, N, (unsigned long long)nchk2);
   for (int j = 0; j < N - K; j++) mpz_clear(D[j]);
