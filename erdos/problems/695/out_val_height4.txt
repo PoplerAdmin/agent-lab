@@ -1,0 +1,46 @@
+sha256: es_height 751bede78742cf6e es_height4 202e239832fd46cb es_gpf 1b4ea562462945e4 es_gpf4 a613457a0ce025be  2026-12-24T19:03:34+00:00
+== es_height R = 1..13, X = 1e8
+OK es_height R=1 X=100000000 (orig 1 s, EXACT 0 s, prod 1 s; extra spurious nodes 0): nodes per level: 1 | HITS 2 
+OK es_height R=2 X=100000000 (orig 1 s, EXACT 1 s, prod 1 s; extra spurious nodes 0): nodes per level: 1 5 | HITS 3 5 17 257 65537 
+OK es_height R=3 X=100000000 (orig 14 s, EXACT 14 s, prod 4 s; extra spurious nodes 0): nodes per level: 1 5 651 | HITS 7 11 13 19 31 37 41 61 73 97 101 103 109 137 151 163 181 193 241 251 271 307 401 409 433
+OK es_height R=4 X=100000000 (orig 14 s, EXACT 15 s, prod 5 s; extra spurious nodes 51): nodes per level: 1 5 473 115498 | HITS 23 29 43 53 67 71 79 83 89 113 127 131 149 157 191 197 199 211 223 229 239 281 29
+OK es_height R=5 X=100000000 (orig 19 s, EXACT 23 s, prod 13 s; extra spurious nodes 235): nodes per level: 1 5 363 50123 1259978 | HITS 47 59 107 139 167 173 179 227 233 263 269 277 317 349 383 431 461 479 499 
+OK es_height R=6 X=100000000 (orig 22 s, EXACT 29 s, prod 21 s; extra spurious nodes 291): nodes per level: 1 5 297 24350 412146 2204647 | HITS 283 347 359 467 557 643 659 709 827 857 863 941 1019 1039 1063 1109
+OK es_height R=7 X=100000000 (orig 14 s, EXACT 19 s, prod 14 s; extra spurious nodes 188): nodes per level: 1 5 228 12434 151678 619198 1457472 | HITS 719 1319 1699 2039 2083 2447 2777 2803 2837 2999 3343 3779 4
+OK es_height R=8 X=100000000 (orig 7 s, EXACT 8 s, prod 6 s; extra spurious nodes 89): nodes per level: 1 5 173 6235 58145 194619 371969 550204 | HITS 1439 4079 7559 8629 10067 11213 13799 13967 14683 17257 
+OK es_height R=9 X=100000000 (orig 3 s, EXACT 4 s, prod 2 s; extra spurious nodes 27): nodes per level: 1 4 135 3388 22483 63278 105771 130978 141409 | HITS 2879 20147 25903 32633 34537 46049 57107 58733 633
+OK es_height R=10 X=100000000 (orig 2 s, EXACT 1 s, prod 2 s; extra spurious nodes 9): nodes per level: 1 4 103 1901 9691 21386 31298 34628 31513 26756 | HITS 34549 65267 86371 103613 120919 138059 149519 17
+OK es_height R=11 X=100000000 (orig 1 s, EXACT 1 s, prod 1 s; extra spurious nodes 0): nodes per level: 1 4 76 1047 4315 8133 9902 9433 7762 5599 4175 | HITS 138197 207227 621679 621883 633383 760079 829177 
+OK es_height R=12 X=100000000 (orig 1 s, EXACT 1 s, prod 1 s; extra spurious nodes 0): nodes per level: 1 4 55 566 1859 3138 3406 2836 1967 1368 900 586 | HITS 1266767 1520159 1827479 2029439 2486717 3316619
+OK es_height R=13 X=100000000 (orig 1 s, EXACT 1 s, prod 1 s; extra spurious nodes 0): nodes per level: 1 4 41 280 724 1168 1182 908 530 339 207 131 68 | HITS 14619833 14920303 18224639 21929749 24867247 255
+== es_height k = 16..23 at X = A056637(k-1)  2026-12-24T19:08:34+00:00
+OK es_height R=16 X=1432349099 (orig 6 s, EXACT 7 s, prod 6 s; extra spurious nodes 0): nodes per level: 1 4 42 244 508 794 822 677 406 231 127 62 21 9 1 1 | HITS 1432349099 
+OK es_height R=17 X=22111003847 (orig 7 s, EXACT 6 s, prod 6 s; extra spurious nodes 0): nodes per level: 1 4 83 880 2874 4953 5694 5102 3496 2091 1108 538 231 68 19 6 1 | HITS 22111003847 
+OK es_height R=18 X=110874748763 (orig 6 s, EXACT 6 s, prod 7 s; extra spurious nodes 2): nodes per level: 1 4 107 1553 5731 9833 11395 10109 7288 4500 2391 1152 512 165 43 15 3 2 | HITS 54560052479 11087474876
+OK es_height R=19 X=619108107719 (orig 6 s, EXACT 7 s, prod 6 s; extra spurious nodes 2): nodes per level: 1 4 136 2864 13191 23838 26788 23277 16615 10403 5884 2988 1310 465 148 29 11 5 1 | HITS 619108107719 
+OK es_height R=20 X=19811459447009 (orig 16 s, EXACT 16 s, prod 10 s; extra spurious nodes 135): nodes per level: 1 5 281 15011 131753 330863 424919 386355 291737 190714 113272 61030 29131 11572 3853 1090 307 89 28 4 
+OK es_height R=21 X=64750853277599 (orig 19 s, EXACT 19 s, prod 16 s; extra spurious nodes 186): nodes per level: 1 5 304 19814 194645 514505 660537 567166 391841 241257 138282 74201 36716 15241 5142 1470 390 105 33 7
+OK es_height R=22 X=866284735109723 (orig 117 s, EXACT 117 s, prod 53 s; extra spurious nodes 999): nodes per level: 1 5 465 58865 892981 3021727 4450005 4061100 2796192 1653342 920380 489220 244688 108931 41088 12935 35
+OK es_height R=23 X=2957807053316399 (orig 171 s, EXACT 164 s, prod 70 s; extra spurious nodes 1619): nodes per level: 1 5 504 78949 1358745 4920599 7518922 6958998 4710901 2607851 1322798 656915 315122 139885 54618 18053 
+== es_gpf R = 1..16, X = 3e9  2026-12-24T19:22:58+00:00
+OK es_gpf R=1 X=3000000000 (orig 1 s, EXACT 1 s, prod 1 s; extra spurious nodes 0): nodes per level: 1 | HITS 2 
+OK es_gpf R=2 X=3000000000 (orig 1 s, EXACT 1 s, prod 1 s; extra spurious nodes 0): nodes per level: 1 5 | HITS 3 5 17 257 65537 
+OK es_gpf R=3 X=3000000000 (orig 395 s, EXACT 408 s, prod 113 s; extra spurious nodes 5): nodes per level: 1 5 75608 | HITS 7 11 13 19 31 37 41 61 73 97 101 103 109 137 151 163 181 193 239 241 251 271 307 401 4
+OK es_gpf R=4 X=3000000000 (orig 434 s, EXACT 460 s, prod 150 s; extra spurious nodes 293): nodes per level: 1 5 30686 4665696 | HITS 23 29 43 53 67 71 79 83 89 113 127 131 149 157 191 197 199 211 223 229 281 293
+OK es_gpf R=5 X=3000000000 (orig 544 s, EXACT 641 s, prod 342 s; extra spurious nodes 2880): nodes per level: 1 5 14129 1601860 28968460 | HITS 47 59 107 139 167 173 179 227 233 263 269 277 317 349 383 431 461 499
+OK es_gpf R=6 X=3000000000 (orig 597 s, EXACT 775 s, prod 513 s; extra spurious nodes 4260): nodes per level: 1 5 7076 629794 8845258 47559893 | HITS 283 347 359 467 557 643 659 709 827 857 863 941 1019 1039 1063 
+OK es_gpf R=7 X=3000000000 (orig 434 s, EXACT 576 s, prod 396 s; extra spurious nodes 3394): nodes per level: 1 5 3581 265190 3073961 13389952 37345708 | HITS 719 1319 1699 2039 2083 2447 2777 2803 2837 2999 3343 
+OK es_gpf R=8 X=3000000000 (orig 219 s, EXACT 300 s, prod 207 s; extra spurious nodes 1797): nodes per level: 1 5 2050 112658 1128955 4267035 9927993 18178559 | HITS 1439 4079 7559 8629 10067 11213 13799 13967 146
+OK es_gpf R=9 X=3000000000 (orig 86 s, EXACT 116 s, prod 75 s; extra spurious nodes 854): nodes per level: 1 5 1244 54561 427654 1425902 2973142 4586810 5950434 | HITS 2879 20147 25903 32633 34537 46049 57107 5
+OK es_gpf R=10 X=3000000000 (orig 28 s, EXACT 36 s, prod 21 s; extra spurious nodes 284): nodes per level: 1 5 779 27320 183537 499837 931220 1298448 1423120 1395716 | HITS 34549 65267 86371 103613 120919 13805
+OK es_gpf R=11 X=3000000000 (orig 8 s, EXACT 11 s, prod 6 s; extra spurious nodes 100): nodes per level: 1 5 469 13928 81735 197117 309725 382428 378593 316709 262059 | HITS 138197 207227 621679 621883 633383
+OK es_gpf R=12 X=3000000000 (orig 3 s, EXACT 4 s, prod 2 s; extra spurious nodes 31): nodes per level: 1 5 298 6933 35988 79504 114150 119844 104959 79326 56801 41234 | HITS 1266767 1520159 1827479 2029439 
+OK es_gpf R=13 X=3000000000 (orig 2 s, EXACT 2 s, prod 1 s; extra spurious nodes 16): nodes per level: 1 4 200 3368 15350 31692 43489 41950 31259 20849 13654 8656 5602 | HITS 14619833 14920303 18224639 2192
+OK es_gpf R=14 X=3000000000 (orig 2 s, EXACT 1 s, prod 1 s; extra spurious nodes 5): nodes per level: 1 4 139 1618 6277 12228 16068 14788 10206 5993 3463 2056 1136 522 | HITS 36449279 53065907 59681213 690
+OK es_gpf R=15 X=3000000000 (orig 1 s, EXACT 1 s, prod 1 s; extra spurious nodes 0): nodes per level: 1 4 94 801 2531 4507 5611 4980 3207 1837 964 525 258 88 37 | HITS 377982107 437391349 716174549 7429226
+OK es_gpf R=16 X=3000000000 (orig 1 s, EXACT 1 s, prod 1 s; extra spurious nodes 0): nodes per level: 1 4 63 419 1030 1592 1820 1564 996 598 314 147 62 21 7 3 | HITS 1432349099 1749565397 2771868719 
+== es_gpf R = 20..22 at X = A082449(R-1)  2026-12-24T21:40:38+00:00
+OK es_gpf R=20 X=7242080052479 (orig 10 s, EXACT 10 s, prod 8 s; extra spurious nodes 45): nodes per level: 1 5 552 12999 59469 109661 131151 118376 88009 55933 33136 17623 8470 3212 1003 298 93 22 6 1 | HITS 72
+OK es_gpf R=21 X=64750853277599 (orig 19 s, EXACT 19 s, prod 13 s; extra spurious nodes 176): nodes per level: 1 5 1130 38371 214497 449817 567693 512193 365824 228589 133784 72711 36255 15102 5110 1461 388 105 33 
+OK es_gpf R=22 X=866284735109723 (orig 93 s, EXACT 96 s, prod 44 s; extra spurious nodes 910): nodes per level: 1 5 3190 155151 1097022 2691979 3740723 3566333 2561374 1545669 881484 476122 240671 107704 40755 12847
+OVERALL: ALL OK 2026-12-24T21:45:50+00:00
