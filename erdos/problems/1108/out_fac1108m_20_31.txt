@@ -60,3 +60,6 @@ fac1108m N=29 TOP=1 B=3053038 primes=220336 L=14 H=14 covers [N!, (N+1)!)
 DONE N=29 TOP=1 subsets=268435456 survivors=18027039 hits=0 events=30520
 # 2026-12-25T01:22:07+00:00 level N=30
 fac1108m N=30 TOP=1 B=6067426 primes=417162 L=14 H=15 covers [N!, (N+1)!)
+DONE N=30 TOP=1 subsets=536870912 survivors=34461209 hits=0 events=61292
+# 2026-12-25T01:30:07+00:00 level N=31
+fac1108m N=31 TOP=1 B=12134850 primes=796298 L=15 H=15 covers [N!, (N+1)!)
