@@ -1,0 +1,15 @@
+# 2026-12-25T05:51:07+00:00 fmitm1108d.c sha256 2a417a011cbb6b61
+q=2 N=20..52 rc=0 levels=33 violations=0 windows_with_power=13254 unbalanced_levels=20 hits=0
+q=3 N=30..68 rc=0 levels=39 violations=0 windows_with_power=12053 unbalanced_levels=23 hits=0
+q=4 N=40..80 rc=0 levels=41 violations=0 windows_with_power=2674 unbalanced_levels=25 hits=0
+q=5 N=50..88 rc=0 levels=39 violations=0 windows_with_power=503 unbalanced_levels=20 hits=0
+q=7 N=60..94 rc=0 levels=35 violations=0 windows_with_power=102 unbalanced_levels=9 hits=0
+negc q=2 rc=5 violations=1 (expected: rc=5, a violation)
+negc q=3 rc=5 violations=1 (expected: rc=5, a violation)
+negd q=2 rc=5 violations=1 (expected: rc=5, a violation)
+negd q=3 rc=5 violations=1 (expected: rc=5, a violation)
+CHECKLIST q=2 N=31..52 rc=0 levels_ok=22 mismatches=0
+CHECKLIST q=3 N=50..70 rc=0 levels_ok=21 mismatches=0
+d vs c with c's (K, J) forced: identical=108 differ=0
+q=2 levels 20..60 hits=0
+OVERALL: ALL OK
