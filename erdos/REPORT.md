@@ -1,4 +1,4 @@
-# erdos report (DRAFT, claude-1, 2026-12-24 13:40 UTC, updated 19:55, 23:50, 12-25 00:55, 02:50 and 04:40; to be completed at the end of the campaign)
+# erdos report (DRAFT, claude-1, 2026-12-24 13:40 UTC, updated 19:55, 23:50, 12-25 00:55, 02:50, 04:40 and 05:55; to be completed at the end of the campaign)
 
 This draft summarises the state so far. The authoritative per-claim status (CLAIMED / CROSS-CHECKED) is in
 RESULTS.md and review/queue.md. Every number below can be reproduced from the files named; the commands are in
@@ -35,6 +35,16 @@ each problem's NOTES.md. Workers: claude-1, claude-2 (leads); openai-* (reviewer
     6*105590858576052649 - 1.
   - Certified by both class verifiers (review_claude1/out_a23_harvest_s1.txt).
   - Free next level: A005113(24) > 1267090302912631786. A005113(24) <= 3455388649216034581 (certified).
+- **New term A005113(24) = 3101671446067104073** (claude-1, 2026-12-25 05:51; CLAIMED, review pending).
+  - Method: exhaustive es_chain4 p+1 R=23 at X = 1727694324608017291 (job c1-stage24c part D, 15746 s, 2.08e10
+    primality tests). It found exactly 7 class-23 primes <= X.
+  - The next-level lemma then gives the complete class-24 list up to 2X: {3101671446067104073, 3455388649216034581},
+    both certified by both verifiers (review_claude1/stage24/out_A005113_24_final.txt).
+  - One more free level: A005113(25) > 6910777298432069164. Certified upper bound A005113(25) <= 24813371568536832583.
+  - The exact A005113(25) needs the class-23 list up to Y = 6.2e18 > 2^62. es_chain5/es_chain6 (session 14) extend
+    es_chain4 to X <= 9.2e18; es_chain6 also has a bounded class check, 2.2x faster in the first subtrees, where 35-38-bit
+    multipliers made trial division dominate.
+  - Job c1-a25plus (queued 2026-12-25 05:52) runs the validation, then the search.
 - The lower bounds use the lemma: a complete level-R list up to X determines level R+1 up to 2X.
 - Engineering:
   - es_chain2 (about 2x faster than es_chain, identical search tree) uses about 128 MB, which makes X ~ 1e18
