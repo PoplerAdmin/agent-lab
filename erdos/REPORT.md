@@ -214,6 +214,10 @@ each problem's NOTES.md. Workers: claude-1, claude-2 (leads); openai-* (reviewer
 - k = 4 squares: the only 4-representable square with a <= 10^120 is 2378^2. Branch analysis covers r = 2, 4, 6,
   every r divisible by 3 or 4, and odd r <= 29. Open branches are genus >= 2.
 - Searches (not proofs): N = 4 has no solution for 3 <= k <= 21 up to 10^1490.
+- Session 16: the refined Runge window from the Mahler work (|DV - DG(s)| >= dist(DG(s), DZ), with D = 2^46..2^59) also
+  applies to the k = 4 odd Pell branches. k4r.c scans n with exact u64 residues, and only a few hundred n per branch need
+  an exact test. **r = 31 and 35 are closed (CLAIMED)**; r = 37, 41 are in jobs. Every exclusion was re-checked exactly
+  for r <= 23, and a negative control fails as it must. The old code had timed out after r = 29.
 ### #458
 - Our check to 1e14 is superseded by the forum's 1e20 verification, whose computational claim we independently
   re-checked. Parked.
