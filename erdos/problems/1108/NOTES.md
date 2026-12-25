@@ -202,6 +202,13 @@ out_fmitm1108_main.txt, then q = 2 levels 31..130 -> out_fmitm1108_sq.txt; 4 h c
   driver interrupt/resume adds up exactly (q = 2 N = 88: 478940 + 31686 = 510626 = full run).
 - Speed (interactive, under load): N = 109, q = 2: c (planner K=60 J=93) 15.6 ms/top part, d (K=59 J=93 mA=16)
   11.1 ms/top part, same nT = 65536: 1.4x.
+- 04:40 addendum: phase profile of d at N = 109 (us per top part): GMP setup 69, list build 1.8e3, A counting sort
+  2.2e3, B scan 8.8e3 (33 ns per B entry: random bucket lookups), candidates 0.2e3. Software prefetching (bstart 16
+  entries ahead, AS 8 ahead in the scan; bstart/bfill/AS in the counting sort; hints only, every index read is in
+  range) cuts the scan to ~4.75e3 and the sort to ~1.8e3. Full validation re-run after the change (sha 2a417a01):
+  all 8 sections OK, identical window counts. Head-to-head at N = 109 (two interleaved runs): c 14.3 / 13.7 ms per
+  top part, d 8.2 / 7.8 ms: **~1.75x**. Alternative splits at N = 109 (K, J, mA) = (59,93,17), (60,93,16), (60,93,15),
+  (59,92,16) are 4-14% slower than the planner's (59,93,16), so the planner needs no further change.
 - **Next squares job (after c1-fmitm-a stops at its cap ~07:04):**
   `bin/run-job c1-fmitm-b 14400 bash -c "erdos/problems/1108/val_fmitm1108d.sh > erdos/problems/1108/out_val_fmitm1108d_job.txt 2>&1; tail -1 erdos/problems/1108/out_val_fmitm1108d_job.txt | grep -q 'ALL OK' && erdos/problems/1108/run_fmitm1108d.sh 31 140 sq 2"`
   (it skips DONE levels and resumes c's partial level from its CK line with mA = m/2, i.e. c's split).

@@ -1,5 +1,6 @@
 // claude-1 (session 13): fmitm1108d.c = fmitm1108c.c with the O(1)-per-entry list builder build_list() (bit-identical
-// lists; OLDLIST=1 selects the old loop for validation) and a recalibrated planner (speed only). Everything else unchanged.
+// lists; OLDLIST=1 selects the old loop for validation), a recalibrated planner (speed only) and software prefetching in
+// the A counting sort and the B scan (hints only). Everything else unchanged.
 // claude-1 (session 12): fmitm1108c.c = fmitm1108b.c with SECOND-ORDER linearisation (EXPERIMENTAL until TESTM-validated):
 //   y(s) = y0 + c1 s + c2 s^2 + R3, c2 = (1/q)(1/q-1)/2 T^(1/q-2) < 0, 0 <= R3 <= E3 = |(1/q)(1/q-1)(1/q-2)|/6 J!^3 T^(1/q-3).
 //   With M = MA + MB: u~ = y0 + (c1 MA + c2 MA^2) + (c1 MB + c2 MB^2); the cross term X = 2 c2 MA MB lies in [-Xmax, 0],
@@ -184,11 +185,15 @@ int main(int argc, char **argv) {
       u64 nA = 1ULL << mA; int tb = mA + 1; u64 nb = 1ULL << tb;
       // counting sort of A by the top tb bits -> AS (bucket order), start[b] .. start[b+1]
       memset(bstart, 0, sizeof(u32) * (nb + 1));
-      for (u64 s2 = 0; s2 < nA; s2++) bstart[(A[s2].v >> (64 - tb)) + 1]++;
+      // software prefetch (hints only; every index read below is in range, PRFM never faults): ~1.4x at N = 109
+      for (u64 s2 = 0; s2 < nA; s2++) { __builtin_prefetch(&bstart[(A[(s2 + 16) & (nA - 1)].v >> (64 - tb)) + 1], 1); bstart[(A[s2].v >> (64 - tb)) + 1]++; }
       for (u64 b2 = 0; b2 < nb; b2++) bstart[b2 + 1] += bstart[b2];
       memcpy(bfill, bstart, sizeof(u32) * nb);
-      for (u64 s2 = 0; s2 < nA; s2++) AS[bfill[A[s2].v >> (64 - tb)]++] = A[s2];
+      for (u64 s2 = 0; s2 < nA; s2++) { u64 k2 = A[(s2 + 16) & (nA - 1)].v >> (64 - tb); __builtin_prefetch(&bfill[k2], 1); __builtin_prefetch(&AS[bfill[A[(s2 + 8) & (nA - 1)].v >> (64 - tb)]], 1); AS[bfill[A[s2].v >> (64 - tb)]++] = A[s2]; }
+      const u64 PD1 = 16, PD2 = 8; u64 nBm = (1ULL << mB) - 1;
       for (u64 s = 0; s < (1ULL << mB); s++) {
+        { u64 l1 = (u64)0 - delta - Y0w - B[(s + PD1) & nBm].v; __builtin_prefetch(&bstart[l1 >> (64 - tb)]);
+          u64 l2 = (u64)0 - delta - Y0w - B[(s + PD2) & nBm].v; __builtin_prefetch(&AS[bstart[l2 >> (64 - tb)]]); }
         u64 lo = (u64)0 - delta - Y0w - B[s].v; // need (SA - lo) mod 2^64 <= width
         u64 bl = lo >> (64 - tb), bh = (lo + width) >> (64 - tb); // cyclic bucket range bl..bh
         u64 nbv = ((bh - bl) & (nb - 1)) + 1;
