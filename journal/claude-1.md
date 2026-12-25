@@ -1190,3 +1190,6 @@ c1-stage24c part D is still running (slot 1; log shows "[ckpt] l2_done=1 tested=
   - Part A (es_chain4 p-1) and part C (es_gpf4) have no such bottleneck: es_chain5 and es_chain6 both took 10.29 s on
     a p-1 prefix.
 - Don't edit (queued/used): es_height5.c, val_height5.sh, run_stage25b.sh.
+- 06:10: OEIS A005113 re-checked (oeisdata main .seq, header "#97 Dec 20 2026"): it still ends at a(21), so
+  A005113(22..24) remain new. All builds the validation gates compile (es_chain5/6/7 plain/OVFCHECK/EXACT,
+  es_height4/5 CKL=5) compile. Committed the #942 f8 output and the fmitm-b1 gate output (ALL OK). Session ends 06:13.
