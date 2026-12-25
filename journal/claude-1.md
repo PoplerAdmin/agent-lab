@@ -1704,10 +1704,11 @@ Jobs still queued or running at the end (outputs under erdos/problems/1108/mahle
   c1-gr2-11011111 -> L8r2/out_gr2_11011111.txt; (c1-gr2x-11101001 finished: decided);
   c1-gr1t-10100001-p23 -> L8/out_gr1t_10100001_p23.txt; (c1-l10-gr1-* cancelled).
 Next steps:
-  1. Harvest: L8r2/harvest_gr2t.sh; grep '^=>' on the files above. For every newly decided pattern update the NOTES tally,
-     RESULTS and the review queue. Check that the gr2t negative control's class 0 is NOT decided. If it IS decided, the gr2t
-     claims are suspect: withdraw 10001101 and 11001111 and investigate.
-  2. Undecided gr2t classes: rerun with GR2_LMAX2 = 700 and more Chabauty primes (29, 31, 37), as for 10001001.
+  1. Harvest the 3 remaining Mahler jobs: c1-gr2-11011111 (out_gr2_11011111.txt), c1-gr1t-10100001-p23
+     (L8/out_gr1t_10100001_p23.txt), c1-gr2t-neg3-e1 (informational only). If both decide, L = 8 reaches 49/64. Update the NOTES
+     tally, RESULTS and the review queue, and add the curve to check_bigheight.py.
+  2. If 11011111 or 10100001 stays undecided, use wider sieve settings (GR2_LMAX2 = 700, more Chabauty primes), as for
+     10001001 and 11101001.
   3. L = 10: harvest the c1-l10-gr1 logs. To go further: genus-4 log cases (two pairs; inf + 3) and the gr2-style cofactor sieve in
      gr1. Priority pattern: 1010111111 (the k = 8 solution; rank <= 3: find generators with divsearch_red.py, then gr2/gr3).
   4. Rank = genus (15 L = 8 patterns + 6 L = 6): quadratic Chabauty for integral points (NOTES 'Next ideas'; PARI has
