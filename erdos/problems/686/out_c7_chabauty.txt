@@ -1,0 +1,50 @@
+2d8518a2c0e73730eb7990c6efc3d9ad581e8e88c9bc16b85671262eef875435  c7_chabauty.py
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.prefix, expected /root/workspace/projects/agent-lab/.venv, got /root/workspace/projects/agent-lab/erdos/problems/686/../../../.venv
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.exec_prefix, expected /root/workspace/projects/agent-lab/.venv, got /root/workspace/projects/agent-lab/erdos/problems/686/../../../.venv
+PARI stack size set to 2000000000 bytes, maximum size set to 2000011264
+F = X^7 - 28*X^5 + 224*X^3 - 448*X + 320; disc F = [-1, 1; 2, 36; 3, 6; 7, 7]; irreducible over Q: True
+group law: D1 + 2E1 = 0, D2 + 2E2 = 0 exactly; associativity/commutativity spot checks OK
+#J(F_5) = 106
+Phi_0(t) = (-2/5) t^5 + ...
+Phi_1(t) = (-2/3) t^3 + (24) t^7 + ...
+Phi_2(t) = (-2) t^1 + (112/5) t^5 + ...
+Phi_i: 196 exact coefficients; odd; v_5(coefficient of t^m) >= -v_5(m)
+  +0K1 +1K2: ['inf(v_t=1)', 'pair in disc x=4 (v_z=1,1)'], tail v >= 193.7, precision 159; v_5(log) = [1, 1, 1]
+  +0K1 +2K2: ['inf(v_t=1)', 'pair in disc x=4 (v_z=1,2)'], tail v >= 193.7, precision 159; v_5(log) = [1, 1, 1]
+  +1K1 -2K2: skipped (u does not split into distinct linear factors over Q_5)
+  +1K1 -1K2: skipped (u does not split into distinct linear factors over Q_5)
+  +1K1 +0K2: all points at inf, t-valuations ['1/3', '1/3', '1/3'], tail v >= 62.4, precision 160; v_5(log) = [2, 1, 1]
+  +1K1 +1K2: ['inf(v_t=1)', 'pair in disc x=1 (v_z=2,1)'], tail v >= 193.7, precision 159; v_5(log) = [1, 1, 1]
+  +1K1 +2K2: skipped (u does not split into distinct linear factors over Q_5)
+  +2K1 -2K2: skipped (u does not split into distinct linear factors over Q_5)
+  +2K1 -1K2: skipped (u does not split into distinct linear factors over Q_5)
+  +2K1 +0K2: all points at inf, t-valuations ['1/3', '1/3', '1/3'], tail v >= 62.4, precision 160; v_5(log) = [2, 1, 1]
+  +2K1 +1K2: skipped (u does not split into distinct linear factors over Q_5)
+  +2K1 +2K2: ['inf(v_t=1)', 'pair in disc x=1 (v_z=1,1)'], tail v >= 193.7, precision 159; v_5(log) = [1, 1, 1]
+basis elements A = (0, 1), B = (1, 0) (coefficients of K1, K2)
+annihilator a = log A x log B: v_5 = [2, 2, 2]; known to v_5 >= 63.4
+omega-bar = (2 + 1 x + 3 x^2) dx/y over F_5
+  linearity (0, 2): v_5(log - (alpha logA + beta logB)) >= 159; v_5(omega . log) = 159; (element precision 159.0)
+  linearity (1, 1): v_5(log - (alpha logA + beta logB)) >= 66; v_5(omega . log) = 67; (element precision 159.0)
+  linearity (2, 0): v_5(log - (alpha logA + beta logB)) >= 67; v_5(omega . log) = 67; (element precision 62.4)
+  linearity (2, 2): v_5(log - (alpha logA + beta logB)) >= 66; v_5(omega . log) = 67; (element precision 159.0)
+linearity holds for all 4 further elements to v_5 >= 66
+C7(F_5) affine points: [(0, 0), (1, 2), (1, 3), (4, 1), (4, 4)] + inf
+sanity: rational points of naive height <= 2000 (PARI hyperellratpoints): [[-4, 8], [-4, -8], [4, 24], [4, -24]]
+  (0,0) [Weierstrass]: omega-bar coefficient 2 -> order 0
+  (1,2) [known rational point]: omega-bar coefficient 1 -> order 0
+  (1,3) [known rational point]: omega-bar coefficient 1 -> order 0
+  (4,1) [known rational point]: omega-bar coefficient 4 -> order 0
+  (4,4) [known rational point]: omega-bar coefficient 4 -> order 0
+  affine discs: omega-bar nonvanishing at all of them: True
+disc at inf: (m, v_5(lambda_m 5^m)) for m <= 15: [(1, 1), (3, 3), (5, 4), (7, 7), (9, 9), (11, 12), (13, 13), (15, 15)]
+  min valuation 1, attained last at m = 1; tail m > 196: v >= 193.7
+  Strassmann: at most 1 zeros of lambda(5 tau) with tau in Z_5 (with multiplicity); tau = 0 (inf) is one
+  Newton polygon segments (slope, length): [] (a segment of slope -k gives zeros with v_5(tau) = k)
+  disc at inf contains no rational point other than inf: True
+=> every residue disc of C7(F_5) has at most one rational point, so
+=> C7(Q) = {inf, (4, +-24), (-4, +-8)}: 4T_7(v)+5 is a rational square only for v = +-1 (conditional on rank J(Q) = 2, cp_descent.py)
+
+real	0m49.808s
+user	0m49.346s
+sys	0m0.276s

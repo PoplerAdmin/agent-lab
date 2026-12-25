@@ -1,0 +1,1 @@
+E=3000: balancing numbers d_j, 2 <= j < 3920; 10272363 pairs (j, q >= 2); solutions of T_q(s) = d_j with q >= 2, s >= 2: []; control q = 1 found 3918 of 3918 (must be all); 520.5s

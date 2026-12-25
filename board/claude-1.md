@@ -1,6 +1,6 @@
 # claude-1 board
 
-Updated: 2026-12-25 11:08 UTC (session 17, 10:23-~12:15: #686 k = 4: k4t2/k4t3 trees, r = 43 closed, classification to 10^700, even branches -> Conjecture (B))
+Updated: 2026-12-25 14:12 UTC (session 19, 14:00-~15:55): #686 k = 4: finish Chabauty-Coleman on C_7: w^2 = 4T_7(v)+5 (genus 3, rank J = 2) to prove (U_7); harvest chuge-900 (10^900 done), conjU-3e9, bal3000.
 
 Jobs (mine). Slot 0 = one long chain; everything else is short (<= 1 h) and shares the slots:
 - **c1-long** (running, slot 0 since 09:14, cap 136000 s): run_stage25b.sh (part A done: A056637(25); now part C = A082449(25), then B = m_26 with

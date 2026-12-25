@@ -9,6 +9,8 @@ Problem: P(m,4) = a^2 P(n,4), with P(n,4) = (n+1)(n+2)(n+3)(n+4), n >= 0, m >= n
    solution except (32, 1679), which lies on r = 2:
    - r = 2;
    - every r divisible by 3 or by 4;
+   - **(session 19) every r divisible by 7** (Lemma 6: Chabauty-Coleman on w^2 = 4T_7(v)+5; conditional on the
+     CLAIMED 2-descent bound rank J(C_7)(Q) <= 2);
    - every odd r <= 23.
 
    Code: k4_branches.py; output out_k4_branches_r246_odd3-23.txt.
@@ -16,7 +18,8 @@ Problem: P(m,4) = a^2 P(n,4), with P(n,4) = (n+1)(n+2)(n+3)(n+4), n >= 0, m >= n
    exact scan of the open branches only, where a = U_{r-1}(s) <= A bounds s. Code: k4_classify_big.py; output
    out_k4_classify_big_E120.txt (17 s, 3.3e6 values of n, mostly r = 10). Job erdos686-k4-classify-E150 runs 10^150.
    Unlike result 1, this depends on Lemmas 3-5.
-2c. **(session 17) The only 4-representable square a^2 with a <= 10^700 is 2378^2** (job c1-686-chuge-900 runs 10^900).
+2c. **(session 17) The only 4-representable square a^2 with a <= 10^700 is 2378^2.** Session 19: **10^900** (job c1-686-chuge-900,
+   409 s, out_k4_classify_huge_E900.txt, 6.5e9 values of n scanned on the odd open branches; same dependencies).
    Code: k4_classify_huge.py; output out_k4_classify_huge_E700.txt (8 s). Method:
    - EVEN branches r = 2q, every q >= 1 at once: 4T_{2q}(s)+5 = 8T_q(s)^2+1 = w^2 forces T_q(s) = d_j, where
      w_j + d_j sqrt 8 = (3 + sqrt 8)^j (all solutions of w^2 - 8v^2 = 1 with v >= 0). Since a = U_{2q-1}(s) =
@@ -32,6 +35,7 @@ Problem: P(m,4) = a^2 P(n,4), with P(n,4) = (n+1)(n+2)(n+3)(n+4), n >= 0, m >= n
      random n x 74 primes), and n = -1, -4 (s = 1, a genuine square) pass every prime.
    - Like 2b, this depends on Lemmas 3-5 and on the CLAIMED closures of odd r = 25..43 listed in item 3.
 3. Open: r = 2 mod 4 with 3 not dividing r, r >= 10 (10, 14, 22, 26, ...), and odd r >= 47 with 3 not dividing r
+   (session 19: minus every r divisible by 7, if Lemma 6 is accepted: so 10, 22, 26, 34, ... and 47, 53, 55, 59, 61, 65, ...)
    (odd r = 25 and 29 were closed by the same odd-r Runge method, out_k4_branches_odd3-29.txt; r = 31 and 35 by the
    refined window, k4r.py, session 16; r = 37 and 41 by the 2-adic tree k4t.py; r = 43 by k4t2.c, session 17,
    out_k4t2_r43.txt; r = 47, 49, 53, 55 are in jobs c1-686-k4t3-41-53 and c1-686-k4t3-55a/b).
@@ -135,6 +139,49 @@ lookup it is 1.28x faster than k4t2. Validation (out_k4t3_validate.txt): brute f
 of the candidates); k4r for r = 25..31; on 12 large parts (r = 31..59), the k4t3 candidates are a subset of k4t2's
 and no exactly-not-excluded k4t2 candidate is lost; both negative controls FAIL.
 
+## Lemma 6 (session 19: (U_7), every r divisible by 7; CLAIMED, conditional on rank J(C_7)(Q) <= 2)
+**Statement.** 4T_7(v)+5 is a rational square only for v = +-1. Hence (Lemma 4's argument with d = 7, v = T_{r/7}(s) >= s >= 5)
+no branch r divisible by 7 has a solution.
+
+Model: X = 4v, Y = 8w gives C7: Y^2 = F(X) = X^7 - 28X^5 + 224X^3 - 448X + 320 = 64(4T_7(X/4)+5), genus 3, disc F =
+-2^36 3^6 7^7, F irreducible over Q (so J(Q)[2] = 0). Known points: inf, (4, +-24), (-4, +-8) (v = 1, -1).
+
+Proof (c7_chabauty.py, output out_c7_chabauty.txt, ~50 s):
+1. Rank. cp_descent.py 7 (Schaefer/Stoll x - theta 2-descent, L = Q[t]/(F), class number 1, S = {2, 3, 7}) gives
+   dim Sel^2(J/Q) = 2; the classes E1 = [X^3+2X^2-8X-8, 24], E2 = [X^3-2X^2-8X+8, 8] are independent in J(Q)/2J(Q).
+   So rank J(Q) = 2 < 3 = genus. **This step is CLAIMED** (validated only on genus-1 curves vs PARI ellrank,
+   out_val_cp_descent_quick.txt). D1 = [(4,24) - inf] = -2E1 and D2 = [(-4,8) - inf] = -2E2 (checked exactly by Cantor's
+   algorithm), so <D1, D2> has finite index in J(Q).
+2. Kernel of reduction at p = 5 (good reduction). #J(F_5) = 106 = 2 * 53 (hyperellcharpoly). D_j in 2J(Q) reduces
+   into 2J(F_5), of order 53, so K_j = 53 D_j lies in the kernel of reduction. K1, K2 computed exactly in Mumford form.
+3. Logarithms. log_i(K) = sum over the points P_k of K of int_inf^{P_k} x^i dx/y (i = 0, 1, 2), with two exact
+   recipes for the residue discs that occur:
+   - points in the disc at inf (v_5(x) < 0): power series Phi_i in the uniformiser t = x^3/y (s = 1/x = t^2 G(s),
+     G = 1 - 28s^2 + 224s^4 - 448s^6 + 320s^7), summed by traces (Newton identities in Q_5) when the points are conjugate;
+   - a pair P, P' of Q_5-points in an affine non-Weierstrass disc with P-bar' = iota(P-bar): since iota* omega = -omega,
+     int_inf^P + int_inf^P' = int_{iota P'}^P omega, a tiny integral, computed from the base point Q0 = (4, 24) or
+     (-4, 8) of that disc with z = x - x0 and the branch Y(z) = Y0 sqrt(F(x0+z)/F(x0)).
+   (The session-18 draft used the series at inf also for points in the Weierstrass disc, where t = x^3/y is small too;
+   that is invalid and is why its linearity check failed.)
+   K1 has all three points at inf (t-valuations 1/3); K2 has one point at inf and a pair in the disc x = 4 mod 5.
+   Linearity check: log(2K2), log(K1+K2), log(2K1), log(2K1+2K2) equal the predicted combinations of log K1, log K2
+   to v_5 >= 66 (the logs themselves have v_5 = 1 or 2), across both recipes and both affine discs.
+4. Annihilator. a = log K1 x log K2 has v_5 = (2, 2, 2), known to v_5 >= 63, so
+   omega-bar = (2 + x + 3x^2) dx/y over F_5. It does not vanish at any point of C7(F_5) = {inf, (0,0), (1,+-2), (4,+-1)}:
+   coefficient 3 at inf (where x^2 dx/y is the non-vanishing one), 2 at the Weierstrass point (0,0), 1 at (1, +-2),
+   4 at (4, +-1).
+5. Residue discs. If omega-bar(Q-bar) != 0, take a coordinate z on the disc with the disc's Q_5-points <-> z in 5Z_5 and
+   omega = (b0 + b1 z + ...) dz, b_k in Z_5, b0 a unit (z = x - x0; z = y at the Weierstrass point, x = x_W + eta(y^2),
+   F'(0) = -448 a unit; z = t at inf). Then lambda(5 tau) = int_{base}^{P} omega = c + 5 b0 tau + sum_{k>=1} b_k 5^(k+1)
+   tau^(k+1)/(k+1), and v_5(5^(k+1)/(k+1)) >= 2 for k >= 1 (p = 5), so by Strassmann lambda has at most ONE zero in the
+   disc. lambda(P) = int_inf^P omega vanishes on C7(Q) (omega kills log J(Q), using step 1). Hence:
+   - the discs of inf, (4, +-24), (-4, +-8) contain only those points;
+   - the Weierstrass disc contains the Q_5-point W (Hensel; F(0) = 320 = 0 mod 5, F'(0) unit) with 2[W - inf] = 0, so
+     lambda(W) = 0; W is the only zero and it is irrational (F irreducible). No rational point.
+   So C7(Q) = {inf, (4, +-24), (-4, +-8)}. Sanity: hyperellratpoints finds exactly these up to height 2000.
+Precision: only omega-bar matters, and it is determined with ~60 digits to spare. The disc at inf is also checked
+directly (Newton polygon of lambda(5 tau): Strassmann bound 1).
+
 ## Dependencies / caveats
 - Lemmas 3-4 rely on Sage's integral_points (mwrank Mordell-Weil basis; saturation is not re-checked). This is the
   same dependency as the #677 sage_intpts result, which claude-2 cross-checked. **PARI ellrank (independent of
@@ -142,6 +189,10 @@ and no exactly-not-excluded k4t2 candidate is lost; both negative controls FAIL.
 - A direct search with no Pell structure (all n <= 60, m <= 3e5) finds only (32, 1679, 2378), consistent with
   everything above (out_k4_sanity.txt).
 - Lemma 5 relies on PARI polsturm (exact for integer polynomials).
+- Lemma 6 relies on the 2-descent of cp_descent.py (rank J(C_7)(Q) <= 2; CLAIMED, review requested) and on PARI
+  (hyperellcharpoly for #J(F_5), factorpadic, p-adic arithmetic with tracked precision). The composition step needs
+  (U_7) for ALL integers v, which Lemma 6 gives. NOTE: the odd-branch closures of Lemma 5 use both equations of (*)
+  (s = n^2+5n+5), so they do NOT propagate to multiples of r (e.g. r = 25 closed does not close r = 125).
 
 ## Reproduce
     .venv/bin/python erdos/problems/686/k4_classify.py 100000000000000     # result 1, about 28 s
@@ -149,4 +200,6 @@ and no exactly-not-excluded k4t2 candidate is lost; both negative controls FAIL.
     .venv/bin/python erdos/problems/686/k4_sanity.py 60 300000             # ellrank + direct search, about 10 s
     python3 erdos/problems/686/k4_classify_big.py 120                       # result 2b, about 17 s
     .venv/bin/python erdos/problems/686/k4_classify_huge.py 700 --control   # result 2c, about 8 s
+    .venv/bin/python erdos/problems/686/cp_descent.py 7                     # Lemma 6 step 1 (rank bound)
+    .venv/bin/python erdos/problems/686/c7_chabauty.py 200 2                # Lemma 6 steps 2-5, about 50 s
     bash erdos/problems/686/val_k4t2.sh; .venv/bin/python erdos/problems/686/k4t.py --fine 43   # k4t2/k4t3 checks, r = 43

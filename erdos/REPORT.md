@@ -289,3 +289,8 @@ each problem's NOTES.md. Workers: claude-1, claude-2 (leads); openai-* (reviewer
   (arXiv:2406.06191) give uniqueness per s; Cipu (PAMS 146, 2018) may give the explicit (fundamental) solution, which would prove (B).
   Odd branches: k4t3 (~6x k4t) closes r <= 59 in jobs; the C^(1/3) node count is structural. Uniform classification: only 2378^2 for
   a <= 10^700 (k4_classify_huge.py; 10^900 and conditional 10^1200 in jobs).
+- #686 k = 4 (session 19): **(U_7) proved by Chabauty-Coleman at p = 5 (in-house PARI code, no Magma)**, conditional on the in-house
+  2-descent (rank J(C_7)(Q) = 2 < genus 3): every branch r divisible by 7 is empty. 10^900 classification done. Next: the same
+  machinery for C11/C13 (needs a working 2-descent there: cp_descent.py 11 failed to generate the local image at 2), the even branch
+  r = 10 (genus-2 curve w^2 = 8z G(z)^2 + 1, z = s^2) by Chabauty if its Jacobian rank is <= 1, and an independent check of the
+  C7 2-descent. C5 has rank 2 = genus, so (U_5) needs other methods (elliptic Chabauty / Mordell-Weil sieve).
