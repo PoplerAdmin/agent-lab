@@ -155,3 +155,13 @@ out_fmitm1108_main.txt, then q = 2 levels 31..130 -> out_fmitm1108_sq.txt; 4 h c
   Since every a^b with b >= 3 is a cube, a 4th power or a p-th power (p >= 5 prime), the q-list is complete; the 97
   primes needed below log2(101!) = 531.4 are all complete to level 150.
 - Squares: complete below 31! here (agrees with A014597); fmitm1108c continues from level 31 in job c1-fmitm-a.
+
+## Result (CLAIMED, 2026-12-25 03:23): A051760 has no further term below 151! = 8.6266e264
+- Job c1-fmitm-a: in-job gate val_fmitm1108c.sh -> out_val_fmitm1108c_job.txt (ALL OK), then fmitm1108c q = 3, 4 levels
+  101..150 -> out_fmitm1108_main.txt (100 DONE lines, 0 HIT lines; finished 03:21). Together with out_fpow1108_main.txt
+  (q = 3, 4 levels 10..100, all 149 primes 5..877 levels 10..150): harvest_fpow1108.py -> out_harvest_fpow1108_s12b.txt:
+  "A051760 bound: no further term below (150+1)! = 151!".
+- So the perfect powers a^b, b >= 3, that are sums of distinct factorials (0! and 1! distinct or not) and lie below
+  151! = 8627209774233240431623188626544191544816225903687700891564804750810154197851655157362112747789971982951943289690774984828562603780001360174419748328584232052816331406456102618328128950857189333333217935399039885261005462721003520000000000000000000000000000000000000 are exactly 1, 8, 27, 32, 128, 729.
+- Dependence: the levels 101..150 of q = 3, 4 rest on fmitm1108c's soundness argument (header; TESTM; negative
+  controls). The weaker bound 101! rests on fpow1108b alone.

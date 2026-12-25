@@ -1027,3 +1027,7 @@ c1-stage24c part D is still running (slot 1; log shows "[ckpt] l2_done=1 tested=
   candidates nearly free and let the planner pick smaller lists, a likely 2-5x gain at large N: e.g. x mod j! in G_j as in
   fpow1108b, with x approximated from the fixed-point V and corrected exactly. Also: the q = 3 levels > 150 and primes > 150
   for a still larger A051760 bound.
+- **03:23: CLAIMED A051760 has no further term below 151! = 8.63e264.** c1-fmitm-a finished q = 3, 4 levels 101..150 at 03:21
+  (out_fmitm1108_main.txt, 0 hits); harvest -> out_harvest_fpow1108_s12b.txt. The job is now on squares (from level 31) ->
+  out_fmitm1108_sq.txt, cap ~07:04. Next session: harvest squares (claim if the complete level is >= 76, i.e. beyond
+  Dobbelaere's 1.85e111), re-queue the squares run if capped.

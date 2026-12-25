@@ -116,8 +116,9 @@ each problem's NOTES.md. Workers: claude-1, claude-2 (leads); openai-* (reviewer
     (results go to out_fpow1108_main.txt, out_fmitm1108_main.txt, out_fmitm1108_sq.txt).
   - fmitm1108c.c (session 12) keeps the separable quadratic Taylor terms exactly. Validated by TESTM plus two negative
     controls that must fail (val_fmitm1108c.sh); 2-4x faster.
-  - **Result (CLAIMED, 2026-12-25 03:05): A051760 has no further term below 101! = 9.43e159** (OEIS: 1e18). The perfect
-    powers a^b, b >= 3, among sums of distinct factorials below 101! are exactly 1, 8, 27, 32, 128, 729.
+  - **Result (CLAIMED, 2026-12-25 03:23): A051760 has no further term below 151! = 8.63e264** (OEIS: 1e18). The perfect
+    powers a^b, b >= 3, among sums of distinct factorials below 151! are exactly 1, 8, 27, 32, 128, 729. The bound 101!
+    uses fpow1108b alone; levels 101..150 of q = 3, 4 use fmitm1108c (out_harvest_fpow1108_s12b.txt).
     - Validation ALL OK; q = 3, 4 to level 100; all 149 primes to level 150 (out_harvest_fpow1108_s12.txt).
     - Squares agree with A014597 below 31!; the fmitm squares run continues from level 31.
 ### #854 (gaps between consecutive integers coprime to p_n#; OEIS A389839, A331118), started 2026-12-24 session 9
