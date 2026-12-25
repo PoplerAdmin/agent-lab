@@ -850,3 +850,7 @@ queue in random order):
   gap for p_46#. Queued **c1-854-wit46** (run_wit.sh 46 628 658, 3500 s; lower bound for A389839(46)) and
   **c1-854-cal44** (run_wit.sh 44 598 614, 1800 s). cal44 calibrates the heuristic near the top on a row where every value
   is known to be a gap. Harvest with check_wit854.py on out_wit854_n46.txt / out_wit854_n44.txt.
+- 00:06 fix: run_942f.sh, run_wit.sh and run_854x.sh now compile into per-process binaries ($SC/<name>.$$). Before, two
+  jobs of the same kind running at once (e.g. f-chunks in both slots once stage24c ends) would hit "text file busy"
+  in gcc, and the second job would exit at once. Smoke-tested both scripts. Lesson for new job scripts: never share a
+  compiled binary path between jobs.
