@@ -1359,3 +1359,18 @@ observed h = 13 rate is ~4 per 5.3e12. If h = 14 is 25-40x rarer, a(14) ~ 4e13 w
   `grep '^HIT' | sort -un`, so the c1-stage25 -> c1-long restart loses no class-23 primes.
 - erdos/REPORT.md: session-16 negatives (per-delta Python window, #942 HMIN/segment tests) and next ideas (Mahler even
   lengths need genus-2 tools).
+
+### Session 16 addendum 2 (09:45-09:55): #686 k = 4, odd branches r = 31, 35 closed (CLAIMED)
+- The refined Runge window from runge_odd2 also applies to #686 k = 4 odd Pell branches: (DV)^2 = (DG(s))^2 + D^2 rem(s),
+  DV a multiple of D. New k4r.c (C scan over n with exact u64 residues of DG(s) mod D and a conservative float test)
+  plus k4r.py (exact setup as k4_branches.py, the same polsturm-certified plain bound B, exact checks of candidates and
+  of integer roots of rem below B; --verify re-checks every exclusion exactly; --part=i/np for contiguous n ranges).
+- Validation: B and n ranges equal k4_branches.py's for every odd r <= 29. --verify gives 0 wrong exclusions for
+  r <= 23. The negative control (K4R_NEGCTL=1, SR / 1e6) is flagged at r = 15, 19, 21. Output: out_k4r_odd3-29.txt.
+- **r = 31 (n < 2.1e8, 232 candidates) and r = 35 (n < 2.2e9, 513 candidates): no solutions.** (Interactive run of
+  93 s, a bit over the 60 s guideline; the same command is re-run in job c1-686-k4r-31-37 to produce the file.)
+- Jobs: c1-686-k4r-31-37 -> erdos/problems/686/out_k4r_r31_35_37.txt; c1-686-k4r-41-p0..p3 -> out_k4r_r41_p{0..3}of4.txt.
+  r = 43 would be ~4.9 h in 8 parts (not queued). r = 47 needs D = 2^69 > u64.
+- NOTES.md, proof_k4_squares.md ("Refinement"), RESULTS, REPORT and the review queue are updated.
+- Next session: when the jobs finish, check every part says "solutions (n, m): []", then update the open set in
+  RESULTS/proof (odd r >= 43).
