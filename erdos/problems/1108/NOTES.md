@@ -126,6 +126,19 @@ qsort + binary search; identical K, J, ncand, nx, nhit on every compared level) 
 planner (measured costs; it only picks K, J) another ~3x: q = 2 N = 80 4.0 s (was 11.3 s), q = 3 N = 125 8.5 s (was 35 s).
 Profile: the m+1 GMP divisions per top part are minor (0.4 s of 11 s at q = 2, N = 80); candidates and list building dominate.
 
+**fmitm1108c.c (second order, 02:45).** Keeps the separable quadratic Taylor terms exactly: y(s) = y0 + c1 s + c2 s^2 + R3
+with c2 < 0 and 0 <= R3 <= E3 = |(1/q)(1/q-1)(1/q-2)|/6 J!^3 T^(1/q-3). With M = MA + MB, the squares MA^2 and MB^2 are
+expanded over digit pairs (coefficients D_ij = 2^64 frac(|c2| k_i! k_j!), x2 off-diagonal, via one reciprocal per top part;
+error < 3 units each). Only the cross term 2 c2 MA MB (in [-Xmax, 0], Xmax = 2|c2| (K+mA)! J!) and R3 are slack. Necessary
+condition: frac(u~ + w + E3) <= w + E3 + Xmax. J! can now reach ~T^(5/6) instead of ~T^(3/4), so there are far fewer top parts.
+- Validation val_fmitm1108c.sh -> out_val_fmitm1108c.txt (ALL OK, 28 s): TESTM on q = 2, 3, 4, 5, 7 (187 levels, ~19k
+  windows containing a power, 0 violations). Negative controls FAIL as required: quadratic sign flipped -> violation;
+  E3 and X slack removed -> violation. So the test does exercise the new terms.
+- Speed vs fmitm1108b: q = 2 N = 80 1.05 s (4.0), q = 3 N = 125 2.5 s (8.5), q = 3 N = 150 ~170 s (~340),
+  q = 2 N = 95 ~21 s, N = 110 ~15 min, N = 120 ~4 h (estimates from 7 s samples).
+- c1-fmitm-a was re-queued (02:50) as: val_fmitm1108c.sh (gate: must end ALL OK) -> SRC=fmitm1108c.c run_fmitm1108.sh
+  101 150 main 3 4 -> SRC=fmitm1108c.c run_fmitm1108.sh 31 140 sq 2 (4 h cap). Resume = same command.
+
 **Jobs (queued 02:30):** c1-fpow-val (validation); c1-fpow-a (fpow1108b: q = 3, 4 to level 100, all primes 5..~1000
 to level 150, q = 2 to level 30 -> out_fpow1108_main.txt); c1-fmitm-a (fmitm: q = 3, 4 levels 101..150 ->
 out_fmitm1108_main.txt, then q = 2 levels 31..130 -> out_fmitm1108_sq.txt; 4 h cap, resumable with the same command).
