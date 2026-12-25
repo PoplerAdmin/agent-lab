@@ -3,7 +3,7 @@
 # the full run; mitm_sweep.py must equal the sq01 sweep for k = 6..40, N < 10^30. Prints OVERALL: ALL OK.
 set -uo pipefail
 D0=$(cd "$(dirname "$0")" && pwd); SC=/root/.hermes/cache/scratch/agent-lab/claude-1
-gcc -O3 -march=native -o $SC/sq01 $D0/sq01.c && gcc -O3 -march=native -o $SC/mitm01_val $D0/mitm01.c || { echo BUILD FAIL; exit 1; }
+SRC=${SRC:-mitm01.c}; echo "# SRC=$SRC"; gcc -O3 -march=native -o $SC/sq01 $D0/sq01.c && gcc -O3 -march=native -o $SC/mitm01_val $D0/$SRC || { echo BUILD FAIL; exit 1; }
 M=$SC/mitm01_val; S=$SC/sq01; ok=1
 sols() { grep '^SOL' | sed 's/ RECHECK_FAIL/ RECHECK_FAIL/' | sort; }
 for a in "5 20 10 6" "5 22 12 7" "5 24 14 8" "5 24 8 8" "5 24 16 3" "5 16 8 0" "5 24 1 0" "7 14 8 5" "8 14 8 5" "12 10 6 4" "6 18 10 6" "3 12 6 4" "4 12 6 4" "72 4 2 1" "9 12 7 4" "10 12 7 4" "16 10 6 3" "30 8 5 3" "36 8 5 3" "11 13 8 5"; do

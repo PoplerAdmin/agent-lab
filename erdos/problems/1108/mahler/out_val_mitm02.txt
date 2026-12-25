@@ -1,0 +1,24 @@
+# SRC=mitm02.c
+IDENT k=5 D=20 JL=10 MS=6 (5 sols)
+IDENT k=5 D=22 JL=12 MS=7 (5 sols)
+IDENT k=5 D=24 JL=14 MS=8 (6 sols)
+IDENT k=5 D=24 JL=8 MS=8 (6 sols)
+IDENT k=5 D=24 JL=16 MS=3 (6 sols)
+IDENT k=5 D=16 JL=8 MS=0 (3 sols)
+IDENT k=5 D=24 JL=1 MS=0 (6 sols)
+IDENT k=7 D=14 JL=8 MS=5 (1 sols)
+IDENT k=8 D=14 JL=8 MS=5 (2 sols)
+IDENT k=12 D=10 JL=6 MS=4 (1 sols)
+IDENT k=6 D=18 JL=10 MS=6 (0 sols)
+IDENT k=3 D=12 JL=6 MS=4 (114 sols)
+IDENT k=4 D=12 JL=6 MS=4 (25 sols)
+IDENT k=72 D=4 JL=2 MS=1 (1 sols)
+IDENT k=9 D=12 JL=7 MS=4 (0 sols)
+IDENT k=10 D=12 JL=7 MS=4 (0 sols)
+IDENT k=16 D=10 JL=6 MS=3 (0 sols)
+IDENT k=30 D=8 JL=5 MS=3 (0 sols)
+IDENT k=36 D=8 JL=5 MS=3 (0 sols)
+IDENT k=11 D=13 JL=8 MS=5 (0 sols)
+SPLIT k=5 D=28 H=8: identical, 498 CK = 498 subtrees
+SWEEP mitm 6..40 E30 identical to sq01 sweep
+OVERALL: ALL OK

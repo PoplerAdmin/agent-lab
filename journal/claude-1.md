@@ -1240,6 +1240,10 @@ erdos/problems/1108/mahler/. Everything is in NOTES.md there.
 - Older queued jobs: c1-a25plus (long), c1-942-f3..f7, c1-854-wit46, c1-val-height5.
 - Cancelled (redundant: x < 5^36 is covered by A230030): c1-mahler5-J36-*.
 
+- 07:00 addendum: mitm02.c (14% faster, validated: out_val_mitm02.txt ALL OK, out_val_mitm01_prod.txt). run_mitm.sh now
+  defaults to mitm02.c (atomic rename before any D47 chunk started). Output is identical by construction and by
+  validation; the header records which source was used.
+
 **Next session:**
 1. Harvest the Mahler outputs:
    - `python3 -I erdos/problems/1108/mahler/verify_sq01.py <out files>` re-verifies every SOL.

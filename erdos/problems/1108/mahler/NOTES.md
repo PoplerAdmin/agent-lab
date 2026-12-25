@@ -80,6 +80,15 @@ convention (0 in S) and also drops the trivial 1+k (max S > 2).
    - Crude heuristic: #families ~ (4/k)^(wd), so for k >= 6 large families are very unlikely. A family with small
      coefficients would already have appeared in result 2 for the swept bases.
 
+- **mitm02.c** (session 15, 07:00): mitm01 with table-driven digit arithmetic in the top DFS, 14% faster (gprof: top-DFS
+  digit arithmetic 44%, interval test 25%, join + checks ~10%). val_mitm01.sh with SRC=mitm02.c: ALL OK
+  (out_val_mitm02.txt). The production parameters (JL=26, MS=15) were checked against sq01b at x < 5^29 for both
+  versions (out_val_mitm01_prod.txt). run_mitm.sh now defaults to mitm02.c, and the header of every output records
+  the source and its sha256.
+  - The top prefix tree does not depend on D: the pruning test [s^2, s^2+2s] is scale-free. So there are 32143 depth-14
+    nodes for every D, a useful consistency check for the D47 chunks.
+  - A bigger speedup would need limb-packed (base k^13) arithmetic for s and s^2.
+
 ## Aside (not actionable: no posting)
 The OEIS A230030 %e line says 972799^2 = 111001100000110101111001100000110101 (base 5), but the correct expansion is
 111001100000110101 (18 digits; verify_sq01.py). The example string is doubled.

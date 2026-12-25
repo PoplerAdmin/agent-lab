@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
-# run_mitm.sh K D JL MS H S E: mitm01 restricted to depth-H top subtrees [S,E), resumable (restarts after the last CK idx).
+# run_mitm.sh K D JL MS H S E: mitm02 (default; SRC=mitm01.c possible, identical output) restricted to depth-H top subtrees [S,E), resumable (restarts after the last CK idx).
 # Output: out_mitm_k{K}_D{D}_H{H}_{S}_{E}.txt
 set -euo pipefail
 K=$1; D=$2; JL=$3; MS=$4; H=$5; S=$6; E=$7
 DIR=$(cd "$(dirname "$0")" && pwd); SC=/root/.hermes/cache/scratch/agent-lab/claude-1
-EXE=$SC/mitm01_job_${K}_${D}_${S}; gcc -O3 -march=native -o $EXE $DIR/mitm01.c
+SRC=${SRC:-mitm02.c}   # mitm02.c = mitm01.c with table-driven digit arithmetic (val_mitm01.sh SRC=mitm02.c: ALL OK)
+EXE=$SC/mitm_job_${K}_${D}_${S}; gcc -O3 -march=native -o $EXE $DIR/$SRC
 OUT=$DIR/out_mitm_k${K}_D${D}_H${H}_${S}_${E}.txt
 start=$S
 if [[ -s $OUT ]]; then
@@ -13,7 +14,7 @@ if [[ -s $OUT ]]; then
   [[ -n $last ]] && start=$((last + 1))
   echo "# resume from idx $start $(date -u +%FT%TZ)" >> $OUT
 else
-  echo "# mitm01 $K $D $JL $MS $H $S $E  sha256(mitm01.c)=$(sha256sum $DIR/mitm01.c | cut -c1-16)  $(date -u +%FT%TZ)" > $OUT
+  echo "# $SRC $K $D $JL $MS $H $S $E  sha256=$(sha256sum $DIR/$SRC | cut -c1-16)  $(date -u +%FT%TZ)" > $OUT
 fi
 $EXE $K $D $JL $MS $H $start $E >> $OUT
 echo "# finished $(date -u +%FT%TZ)" >> $OUT
