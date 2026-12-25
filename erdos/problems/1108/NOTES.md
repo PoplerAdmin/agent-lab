@@ -76,6 +76,9 @@ N = 23: 33 s. Extrapolated: N = 24 ~100 s, 25 ~5 min, 26 ~17 min, 27 ~55 min, 28
   (~8.22e33).** N = 31 started 01:30.
 - **Final (01:52): job c1-1108-m31 finished (rc=0). N = 31 (2^30 subsets, survivors 65989794, ~22 min) has 0 hits. No term
   below 32! = 263130836933693530167218012160000000 (~2.63e35).** Next: N = 32 (job c1-1108-m32 queued), N = 33.
+- **Update (session 12, 02:41): job c1-1108-m32 finished (rc=0, 52 min): N = 32 (2^31 subsets, survivors 126572479) has 0
+  hits. No term below 33! = 8683317618811886495518194401280000000 (~8.68e36) (CLAIMED; out_fac1108m_32_32.txt).**
+  N = 33 (~1.1 h, 512 MB bitmap) not queued; low priority now (the perfect-power searches below are the main line).
 
 ## Perfect powers x^q among sums of distinct factorials (session 12, 2026-12-25 02:00-)
 **Gap found.** OEIS A051760 (a^b with b >= 3 that are sums of distinct factorials: 1, 8, 27, 32, 128, 729) says only
