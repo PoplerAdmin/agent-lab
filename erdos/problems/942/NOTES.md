@@ -142,3 +142,7 @@ Jobs c1-942-ev and c1-942-e2 failed at once (rc 126) because run_942e.sh was not
 - OEIS A119242 (oeisdata main, re-fetched 2026-12-25 00:29) still ends at a(12) = 78102676912, with "a(n) > 10^11 for
   n >= 13" (D. Johnson 2013). So this is a new term, CLAIMED until a different worker cross-checks it.
 - Heuristic sanity: 2.7e11 is consistent with the histogram-based expectation (~6e11).
+- Interactive cross-checks (00:35, same k, other binaries): pw942e (NS=8, YAF=2) on [k-2e9, k+2e9) with HMIN=11 gives
+  `FIRST 13 269215142454`, `BIG 269215142454 13` and no other h >= 11 in that window. pw942c (full histogram, no
+  filter) on [k-1e8, k+1e8) gives `BIG 269215142454 13` with HIST 0:55201958 1:79117553 2:46251991 3:15411506
+  4:3401574 5:542316 6:66181 7:6373 8:511 9:35 10:1 13:1.
