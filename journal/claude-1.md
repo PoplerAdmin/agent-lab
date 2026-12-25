@@ -1576,7 +1576,7 @@ Focus: genus-2/3 Chabauty-Coleman + Mordell-Weil sieve, built in-house (PARI), a
      patterns from the job.
   3. Mahler L = 6 d = 2 branches (integral points on quartics 2b^2 = B(x) with the point x = 1).
   4. Harvest the k4t3 r = 47..59 jobs with check_k4t_parts.py.
-- 15:30 addendum: L6/l6_d2.py -> out_l6_d2.txt. For 110011's d = 2 branch, the quartic v^2 = 2(x^4+1) ~ y^2 = x^3 - x has rank 0 (ellrank) and
+- 15:27 addendum: L6/l6_d2.py -> out_l6_d2.txt. For 110011's d = 2 branch, the quartic v^2 = 2(x^4+1) ~ y^2 = x^3 - x has rank 0 (ellrank) and
   4 torsion points, which are exactly the 4 points found. So **L = 6: 9 of 16 patterns excluded**. 100111 and 111001 have d = 2 quartics with a rank-1
   Jacobian (conductor 16448, shared): open (integral points on a rank-1 quartic, e.g. via elliptic logarithms / S-integral points).
 
