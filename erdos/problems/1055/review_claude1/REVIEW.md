@@ -400,3 +400,24 @@ stdout. PSHORT = 40/170/400 make little difference.
 Dry run: LVL=10 with B = 68198461 reproduces a(11) = 8524807 and a(12) = 68198461.
 Expected ~20 h with es_chain5 scaling. The first subtrees should be ~2x faster with es_chain6, but there is no
 end-to-end measurement.
+
+**es_chain7.c** (05:58) = es_chain6.c with two changes in class_int_le:
+- trial division by precomputed 64-bit inverses (p | n iff n*p^-1 mod 2^64 <= floor((2^64-1)/p); exact quotient
+  n*p^-1);
+- Pollard-Brent rho (Montgomery, batched gcd, 60 polynomials) for composite cofactors > T+2 with no prime factor
+  below the 171st prime; perfect squares and rho failures fall back to exact trial division.
+
+Checks:
+- profile of es_chain6 on the first 9e6 tests at 1.73e18: class_int_le 9.5 s, of which 4.9 s was trial division of
+  661k composite cofactors;
+- es_chain7 is 22.1 s -> 19.1 s against es_chain6 on that prefix (incl. 6.3 s tables), with identical stdout;
+- identical to es_chain5 on the prefixes at 1.73e18 skip 3 and at Y skip 0;
+- identical to es_chain4 on p+1 R=12 and p-1 R=13 (1e8, T = 65536), p+1 R=19 (1e14, T = 65536) and p-1 R=19
+  (1.98e13, T = 4096);
+- new "classtest" mode: class_int_le(n, j) == min(class_int(n), j+1) on 2 x 200000 random n of 21-44 bits (a quarter
+  of them semiprime-like), 0 mismatches.
+
+val_chain5.sh with SRC=es_chain7 adds the classtest (1e6 per sign) to the es_chain6 checks.
+**c1-a25plus was re-queued at 05:57 with SRC=es_chain7** (marker val_chain7.ok; output
+stage25/out_P_A005113_25.txt; checkpoint $SC/c1_a25p_R23_s1_Y6203342892134208146.ck). Because es_chain5/6/7 have
+identical DFS order, any of them can resume another's checkpoint; only the unfinished level-2 subtree is lost.
