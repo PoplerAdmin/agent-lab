@@ -225,6 +225,31 @@ k = 2 is solved exactly (factorisations of a^2 - 1). k = 3..6 use cf_search to h
         A branch is closed only if every part line reports "solutions (n, m): []" and all 1024 parts are present.
         Crude-bound calibrations (superseded): r = 41 ~1.35e9 nodes, 43 ~3.5e9, 47 ~3.1e10, 49 ~6.5e10, 53 ~3.6e11.
         r = 45 and 51 are covered by composition (3 | r).
+    - **Session 17 (2026-12-25 10:23-), claude-1: faster exact trees, r = 43 closed, classification to 10^700.**
+      - k4t2.c: Q(n) = P(s(n)) in Z[n]; below level jT = ceil(e/3) every shift Delta is a multiple of 2^jT, so
+        Q(rho + Delta) = c0 + c1 Delta + c2 Delta^2 (mod 2^e) with the integer Taylor coefficients at the transition node; a right
+        child costs 2 shifts + 3 adds. Same tree, so the stdout is byte-identical to k4t.c (18 inputs: r = 7..35 whole, r = 47 p5/1024,
+        53 p0,p1/4096, 55 p0/4096). CHECKT (fresh Horner at every node) agrees; forcing jT = 4 or ceil(e/3) - 6 makes CHECKT fail
+        (8/8). val_k4t2.sh -> out_k4t2_validate.txt. 4-5.7x faster (r = 53 part: 1.53 s -> 0.28 s; ~15-17 ns per node).
+      - Node profile (r = 53 part 0/4096): levels 26-32 are complete (no pruning, 2.1M nodes); levels 33-48 decay by ~0.71 per level;
+        most nodes are at levels 33-40. Model: survivors per level ~ 2 sqrt(2c/2^j) with T ~ c/n^2, so the total is ~ c^(1/3) and
+        halving t saves only 1/sqrt(2). Confirmed: k4t3 (t about halved) has 28% fewer nodes.
+      - k4t3.c / k4t.py --fine: |R| = |e||2P+e| >= dl(2P - dl) >= dl(2P - D), so dl <= Ra/(2Pb - D) (monotone). t on a quarter-octave
+        integer grid ceil(2^(i/4)); tupk searches only the bracket for rho's octave. 1.28x faster than k4t2. Its candidates nearly
+        equal the exact refined set (r = 31: 51 = 51; r <= 23: |cand| = |E| in most cases). Validation out_k4t3_validate.txt.
+      - **r = 43 CLOSED** (k4t2, 15.5 s: D = 2^62, n < 3.5e11, 9.1e8 nodes, 535 candidates, none a solution; out_k4t2_r43.txt).
+      - Jobs (old k4t/k4t2 jobs cancelled before starting): c1-686-k4t3-41-53 -> out_k4t3_r41_43_47_49.txt and out_k4t3_r53_64parts.txt
+        (64 part lines); c1-686-k4t3-55a/b -> out_k4t3_r55_p0-127of256.txt / p128-255of256.txt (128 part lines each). A branch is closed
+        only if every part line says "solutions (n, m): []" and all parts are present.
+      - Calibration (k4t3): r = 55 ~1.5e11 nodes (~47 min), r = 59 ~7.4e11 (~3.8 h), r = 61 ~3x more. Not queued.
+      - **k4_classify_huge.py: only 2378^2 for a <= 10^700** (8 s, out_k4_classify_huge_E700.txt). Even branches r = 2q are handled for
+        every q at once: T_q(s) = d_j (8-Pell numbers), with j bounded by d_j < A because a = 2T_q(s)U_{q-1}(s) > T_q(s). The root of
+        T_q(s) = d_j lies in [R//2 - 1, R//2 + 1], R = floor((2d_j)^(1/q)). This removes the old bottleneck (r = 10 needed n up to
+        A^(1/18)). Odd open branches: QR sieve mod 74 primes 7..397 + exact gmpy2 test. Controls built in (--control).
+        Jobs: c1-686-chuge-900 (unconditional, 10^900) and c1-686-chuge-1200c (10^1200, CONDITIONAL on r = 47, 49, 53, 55 being
+        closed by the k4t3 jobs; it skips those branches).
+      - Idea not pursued: for 2j >= e the map u -> Q(rho + 2^j u) mod 2^e is linear, so the deep subtrees could be enumerated by a
+        Euclid-type small-values algorithm. The profile shows that only ~20% of the nodes are at those levels, so the gain is small.
     - r = 8: w^2 = 4T_8(s)+5 is a quartic in z with the rational point z = 0, so it has genus 1. Its
       leading coefficient 512 is not a square, so it needs an integral-quartic-points method.
     - Even r = 2q in general: w^2 = 8T_q(s)^2 + 1.

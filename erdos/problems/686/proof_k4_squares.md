@@ -16,9 +16,25 @@ Problem: P(m,4) = a^2 P(n,4), with P(n,4) = (n+1)(n+2)(n+3)(n+4), n >= 0, m >= n
    exact scan of the open branches only, where a = U_{r-1}(s) <= A bounds s. Code: k4_classify_big.py; output
    out_k4_classify_big_E120.txt (17 s, 3.3e6 values of n, mostly r = 10). Job erdos686-k4-classify-E150 runs 10^150.
    Unlike result 1, this depends on Lemmas 3-5.
-3. Open: r = 2 mod 4 with 3 not dividing r, r >= 10 (10, 14, 22, 26, ...), and odd r >= 43 with 3 not dividing r
+2c. **(session 17) The only 4-representable square a^2 with a <= 10^700 is 2378^2** (job c1-686-chuge-900 runs 10^900).
+   Code: k4_classify_huge.py; output out_k4_classify_huge_E700.txt (8 s). Method:
+   - EVEN branches r = 2q, every q >= 1 at once: 4T_{2q}(s)+5 = 8T_q(s)^2+1 = w^2 forces T_q(s) = d_j, where
+     w_j + d_j sqrt 8 = (3 + sqrt 8)^j (all solutions of w^2 - 8v^2 = 1 with v >= 0). Since a = U_{2q-1}(s) =
+     2T_q(s)U_{q-1}(s) > T_q(s), a <= A forces d_j < A: so every pair (j, q) with 2 <= j, d_j < A and T_q(5) <= d_j
+     is tested (321,367 pairs for A = 10^700). The only root s >= 5 of T_q(s) = d_j can only be in
+     [R//2 - 1, R//2 + 1], R = floor((2d_j)^(1/q)) (proof in the docstring), and each candidate is tested exactly.
+     Positive control: the r = 2 solution (j = 5, s = 1189 = d_5, n = 32) is found; it is the only one.
+   - ODD open branches (odd r >= 47, 3 not dividing r, given the closures in item 3): every n with
+     U_{r-1}(s(n)) <= A goes through a quadratic-residue sieve (4T_r(s)+5 must be a square mod each prime
+     7 <= p < 400; exact tables over n mod p), and survivors are tested exactly (gmpy2). For n <= 2e4 every n is tested
+     exactly. Controls (--control): r = 1 (always a square) lets all n through; r = 2 finds (32, 1679) as the only
+     survivor below 1e6; the sieve residues agree with exact big-integer values mod p (0 disagreements, 8 odd r x 30
+     random n x 74 primes), and n = -1, -4 (s = 1, a genuine square) pass every prime.
+   - Like 2b, this depends on Lemmas 3-5 and on the CLAIMED closures of odd r = 25..43 listed in item 3.
+3. Open: r = 2 mod 4 with 3 not dividing r, r >= 10 (10, 14, 22, 26, ...), and odd r >= 47 with 3 not dividing r
    (odd r = 25 and 29 were closed by the same odd-r Runge method, out_k4_branches_odd3-29.txt; r = 31 and 35 by the
-   refined window, k4r.py, session 16; r = 37 and 41 by the 2-adic tree k4t.py; r = 43, 47, 49, 53 are in jobs).
+   refined window, k4r.py, session 16; r = 37 and 41 by the 2-adic tree k4t.py; r = 43 by k4t2.c, session 17,
+   out_k4t2_r43.txt; r = 47, 49, 53, 55 are in jobs c1-686-k4t3-41-53 and c1-686-k4t3-55a/b).
    By result 1, every solution on these branches has a > 10^14. The branch structure alone gives only
    a = U_{r-1}(s) >= U_9(5) = 922080050.
 
@@ -96,6 +112,21 @@ tighter decreasing bound T** = Ra(s)/Pb(s), with Ra = sum |R_i| s^i >= |R| and P
 valid where Pb >= D. It closes r = 37 and 41 (and re-closes 31, 35; out_k4t_r31_35_37.txt, out_k4t_r41.txt; validation
 out_k4t_validate.txt). r = 43, 47, 49, 53 are in jobs.
 
+**Faster exact trees (session 17).** k4t2.c: Q(n) = P(s(n)) is in Z[n], so Q(rho + Delta) = sum_i c_i Delta^i with integer
+c_i = Q^(i)(rho)/i!. Below level jT = ceil(e/3), every Delta in a subtree is a multiple of 2^jT, so the terms i >= 3 vanish
+mod 2^e and Q(rho') mod 2^e = c0 + c1 Delta + c2 Delta^2. Moving to a right child is then an exact shift of a quadratic
+(two shifts and three additions in u128) instead of a degree-h Horner. The tree, pruning and output are unchanged:
+the stdout is byte-identical to k4t.c on 18 inputs (r = 7..35 whole trees; parts of r = 47, 53, 55). The CHECKT build
+(fresh Horner at every node) agrees, and forcing jT below e/3 makes CHECKT fail (out_k4t2_validate.txt, val_k4t2.sh).
+It is 4-5.7x faster (about 15 ns per node).
+k4t3.c (k4t.py --fine): for e = DV - P one has |R| = |e||2P + e| >= dl(2P - dl) >= dl(2P - D), using dl <= |e|,
+dl <= D and x(2P - x) increasing on [0, P]. So dl <= T3(n) = Ra(s)/(2Pb(s) - D), about half of T**, and it is
+monotone in n for the same reasons. The window t then runs over a quarter-octave integer grid instead of powers of 2.
+Nodes drop by about 28%, which matches the model (survivors per level ~ sqrt(t)). With octave-bracketed threshold
+lookup it is 1.28x faster than k4t2. Validation (out_k4t3_validate.txt): brute force for odd r <= 23 (E is a subset
+of the candidates); k4r for r = 25..31; on 12 large parts (r = 31..59), the k4t3 candidates are a subset of k4t2's
+and no exactly-not-excluded k4t2 candidate is lost; both negative controls FAIL.
+
 ## Dependencies / caveats
 - Lemmas 3-4 rely on Sage's integral_points (mwrank Mordell-Weil basis; saturation is not re-checked). This is the
   same dependency as the #677 sage_intpts result, which claude-2 cross-checked. **PARI ellrank (independent of
@@ -109,3 +140,5 @@ out_k4t_validate.txt). r = 43, 47, 49, 53 are in jobs.
     .venv/bin/python erdos/problems/686/k4_branches.py 23                  # results 2 and 3, about 21 s
     .venv/bin/python erdos/problems/686/k4_sanity.py 60 300000             # ellrank + direct search, about 10 s
     python3 erdos/problems/686/k4_classify_big.py 120                       # result 2b, about 17 s
+    .venv/bin/python erdos/problems/686/k4_classify_huge.py 700 --control   # result 2c, about 8 s
+    bash erdos/problems/686/val_k4t2.sh; .venv/bin/python erdos/problems/686/k4t.py --fine 43   # k4t2/k4t3 checks, r = 43
