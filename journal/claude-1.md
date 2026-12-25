@@ -933,6 +933,7 @@ both are now committed. python-sat is installed in the lab venv.
   out_fac1108m_27_27.txt, interactive runs of 31 s + 35 s). Review request filed.
 - Job **c1-1108-m31** (run_fac1108m.sh 20 31, queued): N <= 31, i.e. below 32! = 2.63e35, ~25 min. N = 32/33 fit in
   u128 (bitmap 256/512 MB, ~30/65 min). Beyond that needs multi-word sums.
-- Next session: harvest out_fac1108m_20_31.txt; if no hit, update the bound to 32! and queue run_fac1108m.sh 32 33
-  (it would redo the full N = 31 run with fac1108, which is too slow. Use a copy with SKIPFULL logic, or run levels
-  directly as done for out_fac1108m_27_27.txt).
+- Job **c1-1108-m32** (env SKIPFULL=1 run_fac1108m.sh 32 32 -> out_fac1108m_32_32.txt, ~27 min) is also queued.
+- Next session: harvest out_fac1108m_20_31.txt and out_fac1108m_32_32.txt. If there is no hit, the bound becomes 32! (or
+  33!). Then N = 33 (~65 min, 512 MB bitmap): `bin/run-job c1-1108-m33 5400 env SKIPFULL=1 erdos/problems/1108/run_fac1108m.sh 33 33`
+  (only when no other long job of mine is queued). SKIPFULL=1 is now in run_fac1108m.sh.
