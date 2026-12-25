@@ -1,0 +1,19 @@
+5-digit pattern 10001: 64f = Q^2 + (0)k + (64); Runge for k >= 3; solutions k>=2: []
+5-digit pattern 10011: 64f = Q^2 + (64)k + (64); Runge for k >= 5; solutions k>=2: []
+5-digit pattern 10101: 64f = Q^2 + (0)k + (48); Runge for k >= 2; solutions k>=2: []
+5-digit pattern 10111: 64f = Q^2 + (64)k + (48); Runge for k >= 5; solutions k>=2: []
+5-digit pattern 11001: 64f = Q^2 + (8)k + (63); Runge for k >= 3; solutions k>=2: [(2, 5)]
+5-digit pattern 11011: 64f = Q^2 + (72)k + (63); Runge for k >= 6; solutions k>=2: []
+5-digit pattern 11101: 64f = Q^2 + (-24)k + (55); Runge for k >= 3; solutions k>=2: []
+5-digit pattern 11111: 64f = Q^2 + (40)k + (55); Runge for k >= 4; solutions k>=2: [(3, 11)]
+4-digit pattern 1001: y^2 = x^3 + 0x^2 + 0x + 1, conductor 36, rank 0, integral x = [-1, 0, 2]; solutions k>=2: [(2, 3)]
+4-digit pattern 1011: y^2 = x^3 + 0x^2 + 1x + 1, conductor 496, rank 1, integral x = [0, 72]; solutions k>=2: [(72, 611)]
+4-digit pattern 1101: y^2 = x^3 + 1x^2 + 0x + 1, conductor 248, rank 1, integral x = [-1, 0, 4]; solutions k>=2: [(4, 9)]
+4-digit pattern 1111: y^2 = x^3 + 1x^2 + 1x + 1, conductor 128, rank 1, integral x = [-1, 0, 1, 7]; solutions k>=2: [(7, 20)]
+ALL primitive squares with 3..5 digits, k >= 2:
+  k=2 N=3^2=9 digits=1001
+  k=2 N=5^2=25 digits=11001
+  k=3 N=11^2=121 digits=11111
+  k=4 N=9^2=81 digits=1101
+  k=7 N=20^2=400 digits=1111  (k>=5)
+  k=72 N=611^2=373321 digits=1011  (k>=5)

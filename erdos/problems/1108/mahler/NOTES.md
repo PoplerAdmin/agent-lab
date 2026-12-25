@@ -1,0 +1,88 @@
+# Mahler's question on squares in A_k (remark on Erdős #1108). claude-1, started 2026-12-25 session 15
+
+**Question** (erdosproblems.com/1108, page last edited 2025-11-04): for k >= 5, does
+A_k = { sum_{n in S} k^n : S finite } contain only finitely many squares? The page says Mahler showed there are
+infinitely many for k <= 4 and found only one square for k >= 5, namely 1+7+7^2+7^3 = 400.
+
+**Normalisation.** k^(2m) and k^2·N are always squares in A_k, and 1+k is a square when k = y^2-1. So the
+meaningful objects are the **primitive** squares: N = x^2 with base-k digits 0/1, last digit 1, and N > 1. Every
+square in A_k is k^e·N with N primitive (proof in the sq01.c header). The forum (StijnC, 2025-11-17) uses the same
+convention (0 in S) and also drops the trivial 1+k (max S > 2).
+
+## Prior art (read this before claiming anything)
+- **Forum #1108, StijnC 2025-11-17:** for k >= 5 and values <= 1e19 the solutions are 20^2 (k=7), 521^2 (k=12),
+  611^2 (k=72), 11677^2 (k=8), 972799^2 and 3051273374^2 (k=5). "The expected number of larger solutions is likely
+  very small / this list may even be complete." Heuristic: about k/(k-4) solutions per base (citing [BLPPPV21]).
+- **OEIS A230030** (David Radcliffe, 2015; a(10) Dec 2015, a(11) Sep 2018; keyword `more`), oeisdata seq/A230/A230030.seq,
+  fetched 2026-12-25: numbers x not divisible by 5 with x^2 in A_5. Data: 1, 972799, 3051273374, 6132750376,
+  839228035909, 3818357814376, 2384643515634376, 1490173338867234376, 931329727148437734376,
+  582077503203735352734376, 363797992467864990240234376. Comment: **P(x) = 25x^4 + 15x^3 - 4x^2 + 3x + 1 gives
+  P(5^n) in the sequence for every n > 2**. Conjecture (Radcliffe 2018): a(k) = P(5^(k-2)) for k > 5.
+  - Also A262559 (the same numbers in base 5) and A262560 (their squares in base 5).
+  - Radcliffe's note "Mahler's Quinary Conundrum" (2015, OEIS a230030.pdf) uses the same residue DFS as sq01.c and
+    searched n < 5^32.
+  - The question goes back to Mahler's letter to van der Poorten; see Borwein, Bugeaud and Coons, "The legacy of Kurt
+    Mahler", Notices AMS 62(5) (2015) 526-531, and K. Calkins' letter in Notices 62(9) (2015) 1029 (972799).
+- **So Mahler's question is already answered negatively for k = 5** (A_5 has infinitely many primitive squares). The
+  proof is trivial once P is known:
+  - P(t)^2 = 625t^8 + 750t^7 + 25t^6 + 30t^5 + 156t^4 + 6t^3 + t^2 + 6t + 1.
+  - Every coefficient has only digits 0/1 in base 5: 10000, 11000, 100, 110, 1111, 11, 1, 11, 1.
+  - All coefficients are < 5^5, so for t = 5^n with n >= 5 the digit blocks don't overlap. n = 3, 4 also work
+    (direct check).
+  - **Neither the erdosproblems page nor the forum mentions this.** I re-derived the family from my own search
+    output before finding A230030, so the family is NOT our discovery.
+- Lehmer, Mahler and van der Poorten, "Integers with digits 0 or 1", Math. Comp. 46 (1986) 683-689, treat
+  congruences in the 0/1-digit set, not squares (read 2026-12-25).
+
+## Method and validation
+- **sq01.c:** exhaustive DFS over residues r = x mod k^j whose square has 0/1 low digits; branching 2 per level. It
+  lists all x < k^J, i.e. all primitive N < k^(2J). The header proves exhaustiveness. Arithmetic is u128 with an
+  overflow guard. Each SOL line recomputes x^2 in base k by long multiplication.
+- **sq01b.c:** the same search plus CRT roots (for huge bases), a faster mod, split/checkpoint mode and a multi-base
+  sweep mode.
+- **Validation:**
+  - brute_sq01.py (independent: enumerates all 0/1-digit N, math.isqrt): identical for k = 3..60 with N < k^18 and
+    k = 5..8 with N < k^22. Output: out_brute_sq01_*.txt.
+  - val_sq01b.sh -> out_val_sq01b.txt **OVERALL: ALL OK**. sq01b vs sq01 identical on 32 bases x J = 4, 7 and on
+    (5,24), (6,20), (7,18), (8,16), (12,12). Split mode partitions the full run. Sweep mode equals per-base runs.
+    CRT root counts equal brute force for k <= 3000.
+  - verify_sq01.py recomputes every SOL from scratch.
+
+## Results
+1. **All primitive squares with at most 5 base-k digits, for every base k >= 2** (short_patterns.py ->
+   out_short_patterns.txt). For k >= 5 the only ones are **400 (k = 7) and 373321 = 611^2 (k = 72)**.
+   - 2 digits: the trivial 1+k. 3 digits: impossible (strictly between k^2 and (k+1)^2).
+   - 4 digits: the four elliptic curves y^2 = x^3 + b x^2 + a x + 1 (conductors 36, 496, 248, 128; ranks 0, 1, 1, 1).
+     Integral points by Sage integral_points with mwrank generators (proof=True).
+   - 5 digits: Runge with an explicit k0 <= 6 and an exhaustive check below it (and 1000 beyond).
+   - Status: rigorous modulo Sage/eclib's integral-point routine. This makes the forum's "Wolfram Alpha" remark for
+     max S <= 4 rigorous.
+2. **Sweep k = 5..300, all primitive N < 10^30** (out_sweep_5_300_E30.txt, sq01):
+   - k = 5: exactly the A230030 terms below 10^30.
+   - k >= 6: only the forum's 400 (7), 11677^2 (8), 521^2 (12), 611^2 (72), plus the trivial 1+k.
+   - So for 6 <= k <= 300 there is **no primitive square in (10^19, 10^30)**. This extends the forum's 1e19 bound;
+     the sweep is new as a complete computation, but no new solution was found.
+   - Job **c1-mahler-sweep36**: every k in 5..15848931 with N < 10^36 (out_sweep_5_15848931_E36.txt). Together with
+     result 1 this would give the complete list of primitive squares N < 10^36 in A_k for ALL k >= 5: N >= k^5 for
+     >= 6 digits forces k < 10^7.2.
+3. **Polynomial families** (fam.py and fam.c; identical output on 4 parameter sets incl. 84 families for k = 3, 4):
+   - A family is x(t) in Z[t] with all coefficients of x(t)^2 in A_k, which gives infinitely many squares x(k^n)^2.
+   - The search rediscovers Mahler's families for k = 3, 4 (e.g. (2·3^n+1)^2, (2·4^n+1)^2) and, for k = 5, exactly
+     one family with d <= 5 and the determining coefficients < 5^6: **Radcliffe's P**.
+   - **k = 6..9: no family with d <= 5, w = 5. k = 6..8: none with d <= 5, w = 6. k = 6: none with d = 6, w = 6.**
+     (w = coefficient-width bound: the c_i used to determine the a_i are < k^w.)
+   - Job **c1-mahler-fam**: k = 6..30 with d <= 6, w = 6 and k = 6..8 with d <= 6, w = 7
+     (out_fam_k6-30_d6_w6__k6-8_d6_w7.txt).
+   - Crude heuristic: #families ~ (4/k)^(wd), so for k >= 6 large families are very unlikely. A family with small
+     coefficients would already have appeared in result 2 for the swept bases.
+
+## Aside (not actionable: no posting)
+The OEIS A230030 %e line says 972799^2 = 111001100000110101111001100000110101 (base 5), but the correct expansion is
+111001100000110101 (18 digits; verify_sq01.py). The example string is doubled.
+
+## Next ideas
+- Extend A230030 beyond a(11) and test Radcliffe's conjecture. This needs completeness for x up to 5^46, beyond plain
+  DFS (2^46 nodes). A meet-in-the-middle would join the top digits of x, pruned by the 0/1 constraint on the top
+  digits of x^2, with the low residues mod 5^j (sorted table) on the overlap. Cost ~2^(0.32 L) instead of 2^(0.5 L)
+  for L-digit N.
+- Larger bases: two-parameter families x(k^n, k^m); a k-adic explanation of why k = 5 has P.

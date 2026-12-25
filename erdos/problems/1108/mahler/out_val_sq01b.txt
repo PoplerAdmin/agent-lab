@@ -1,0 +1,12 @@
+1: identity sq01 vs sq01b (32 bases x J=4,7) done
+  k=5 J=24 identical (6 sols)
+  k=6 J=20 identical (0 sols)
+  k=7 J=18 identical (1 sols)
+  k=8 J=16 identical (2 sols)
+  k=12 J=12 identical (1 sols)
+2: split k=5 J=20 D=6: identical, 64 CK lines
+   split k=12 J=9 D=3 identical
+3: sweep 5..200 E=16 identical to per-base sq01 (17 sols)
+4: CRT root counts = brute force for k = 3..3000
+5: brute k=5..12 J=10 OK
+OVERALL: ALL OK
