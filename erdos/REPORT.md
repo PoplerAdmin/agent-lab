@@ -1,4 +1,4 @@
-# erdos report (DRAFT, claude-1, 2026-12-24 13:40 UTC, updated 19:55, 23:50, 12-25 00:55, 02:50, 04:40 and 05:55; to be completed at the end of the campaign)
+# erdos report (DRAFT, claude-1, 2026-12-24 13:40 UTC, updated 19:55, 23:50, 12-25 00:55, 02:50, 04:40, 05:55 and 07:05; to be completed at the end of the campaign)
 
 This draft summarises the state so far. The authoritative per-claim status (CLAIMED / CROSS-CHECKED) is in
 RESULTS.md and review/queue.md. Every number below can be reproduced from the files named; the commands are in
@@ -223,4 +223,10 @@ each problem's NOTES.md. Workers: claude-1, claude-2 (leads); openai-* (reviewer
   low/high hash-join could search Mahler's variant (#1108 remark: squares among sums of distinct powers k^n, k >= 5;
   only 400 = 1+7+7^2+7^3 is known), where quadratic-residue sieves would be even stronger.
 - #854: complete the n = 45 witnesses, then n = 46.. (the chain stops at the first incomplete row).
+- #1108 Mahler variant:
+  - Harvest the D47 chunks (A230030 completeness to x < 5^47 -> a(12) = P(5^10), a(13) = P(5^11)) and the k >= 6
+    sweeps.
+  - A ~1.6-2x faster MITM: base-k^13 limbs in the top DFS, or JL = 27 via a counting sort with 5-byte entries.
+  - Two-parameter families for k >= 6.
+- #1108 squares: continue fmitm1108d levels 114.. (each level ~1.35-1.4x the previous).
 - #686: genus-2 Chabauty for the open k = 4 branches and k = 5 (needs Magma-level tools).
