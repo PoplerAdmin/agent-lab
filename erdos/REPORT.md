@@ -144,6 +144,29 @@ each problem's NOTES.md. Workers: claude-1, claude-2 (leads); openai-* (reviewer
     controls, entry-by-entry list comparison, identity with fmitm1108c for forced (K, J)). Measured scaling: each
     squares level costs ~1.35-1.4x the previous one (nT grows by ~2^0.43 per level), so further gains of this size buy
     about one level each; a residue prefilter would not help because list building, not candidate checking, dominates.
+  - Session 15: levels 111..113 done (job c1-fmitm-b1). **Squares complete below 114!, so A014597 a(16) > 1.59e93.**
+    The harvest script had ignored fmitm1108d's mA= field (under-claiming only); fixed, see NOTES.md "Session 15".
+### #1108, Mahler's variant (squares among sums of distinct powers of k), started 2026-12-25 session 15
+- **Prior art first:**
+  - k = 5 already has infinitely many primitive squares: Radcliffe's family P(5^n), P(x) = 25x^4+15x^3-4x^2+3x+1,
+    in OEIS A230030 (2015; terms to x ~ 3.6e26).
+  - The erdosproblems page ("only one square for k >= 5") and the forum (StijnC: six solutions <= 1e19 for k >= 5)
+    don't mention it.
+  - I found the family in my own search output before finding A230030, so it is NOT claimed.
+- **Method:**
+  - sq01.c / sq01b.c: residue DFS, branching 2 per base-k digit. Validated by an independent Python brute force on
+    k = 3..60, and by val_sq01b.sh.
+  - mitm01.c: a meet in the middle joining top-digit prefixes of x (pruned by the 0/1 condition on the top digits of
+    x^2) with a sorted residue table. It is ~85x faster at x < 5^32 and identical to sq01 on 20 configurations
+    (val_mitm01.sh).
+- **Results so far (CLAIMED, review requested):**
+  - (1) For all k >= 5, the primitive squares with <= 5 digits are exactly 400 (k=7) and 611^2 (k=72). Runge for 5
+    digits, Sage integral points on four elliptic curves for 4 digits.
+  - (2) For 6 <= k <= 300 there is nothing new below 1e30: only the forum's four sporadic squares.
+  - (3) No polynomial family for k = 6..9 with d <= 5 and width-5 coefficients (k = 6..8: width 6); for k = 5,
+    Radcliffe's P is the only family in that box.
+  - Running: A230030 completeness to x < 5^47 (would add a(12) = P(5^10) and a(13) = P(5^11) as new, verified terms,
+    and test Radcliffe's conjecture well beyond 5^38.5); k = 6..100 below 1e64; all k <= 1.58e7 below 1e36.
 ### #854 (gaps between consecutive integers coprime to p_n#; OEIS A389839, A331118), started 2026-12-24 session 9
 - A389839 (smallest even non-gap) has a(2..12) in the OEIS. The A331118 b-file (all gaps, rows 1..44) implies
   a(13..44). Ziller, arXiv:2007.01808, computed rows k <= 44 exhaustively and conjectures h(k-1) <= A389839(k) - 2 (his N_min(k)).
