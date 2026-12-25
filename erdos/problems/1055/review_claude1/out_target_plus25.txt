@@ -1,0 +1,20 @@
+# claude-1, 2026-12-25 05:00 UTC (session 13): looking for a class-25 p+1 bound B <= 2^64-3, so that the two-free-level
+# argument (q <= (B+3)/4 <= 2^62) would let one u64 es_chain4 p+1 R=23 run decide A005113(25). NEGATIVE so far.
+# es_target.c sha256 92ade74c5c153a24 (NON-exhaustive, multipliers <= CCAP): CCAP=<C> es_target 1 R 4611686018427387903 16777216
+tgt23_16: NONE: no class-23 prime <= 4611686018427387903 time 0.9 s 
+tgt23_32: NONE: no class-23 prime <= 4611686018427387903 time 1.2 s 
+tgt23_48: HIT 2237329551703317131 MIN 2237329551703317131 (class-23 primes <= X found: 1) time 4.5 s 
+tgt23_64: HIT 2237329551703317131 MIN 2237329551703317131 (class-23 primes <= X found: 1) time 14.2 s 
+tgt23_80: HIT 2237329551703317131 HIT 3979372173040751141 MIN 2237329551703317131 (class-23 primes <= X found: 2) time 35.4 s 
+tgt24_32: NONE: no class-24 prime <= 4611686018427387903 time 1.1 s 
+tgt24_48: NONE: no class-24 prime <= 4611686018427387903 time 3.6 s 
+tgt24_64: NONE: no class-24 prime <= 4611686018427387903 time 10.7 s 
+tgt24_80: NONE: no class-24 prime <= 4611686018427387903 time 24.3 s 
+tgt25_48: NONE: no class-25 prime <= 4611686018427387903 time 3.0 s 
+tgt25_64: NONE: no class-25 prime <= 4611686018427387903 time 7.8 s 
+# New class-23 p+1 primes (both certified class 23 by class_pari.py 1 and verify_class.py 1): 2237329551703317131, 3979372173040751141
+# plus25_try.py: seeds = the 7 part-D class-23 p+1 primes + these 2; r = c q - 1 <= (2^64-2)/2, then p = d r - 1 <= 2^64-3:
+class-24 candidates r <= (LIM+1)/2: [(3101671446067104073, 1550835723033552037, 2), (3455388649216034581, 1727694324608017291, 2)]
+class-25 p+1 candidates <= 2^64-3: []
+# => no class-25 p+1 prime <= 2^64-3 reachable from the known class-23 primes; the best certified bound stays
+#    A005113(25) <= 24813371568536832583 (out_bound_higher_plus.txt). After part D completes the class-23 list to 1.73e18, rerun plus25_try.py with it.

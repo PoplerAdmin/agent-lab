@@ -1102,3 +1102,12 @@ c1-stage24c part D is still running (slot 1; log shows "[ckpt] l2_done=1 tested=
     A005113(27) <= 18611022369180735671777.
   - All are certified by PARI proven primality plus claude-2's verify_class.py (and gpf_steps/height_pari for g, H).
     Upper bounds only.
+- **05:00-05:10 (negative, recorded):** looked for a class-25 p+1 bound B <= 2^64-3. With such a bound, one u64
+  es_chain4 p+1 R=23 run at (B+3)/4 <= 2^62 would decide A005113(25).
+  - es_target p+1 R=23 at 2^62 (CCAP 16..80) found 2 new class-23 p+1 primes, 2237329551703317131 and
+    3979372173040751141, certified by class_pari.py and verify_class.py.
+  - R=24 (CCAP <= 80) and R=25 (CCAP <= 64) at 2^62: NONE.
+  - plus25_try.py from all 9 known class-23 seeds: no class-25 candidate <= 2^64-3. So the best bound stays 2.48e19.
+  - Record: erdos/problems/1055/review_claude1/out_target_plus25.txt. Rerun plus25_try.py after part D completes the
+    class-23 list to 1.73e18. Exact A005113(25) otherwise needs 128-bit es_chain (X ~ 6.2e18 > 2^62).
+- #942 f8 at 05:00: 31.8% of [1.34e13, 1.52e13], 6.4e8 k/s; only h = 13 so far (13714475151081).
