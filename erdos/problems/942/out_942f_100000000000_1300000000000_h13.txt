@@ -8,3 +8,7 @@ filter: S = first 8 squarefree y (up to 13), candidates need h_R >= 5
 buckets: NB=2048 streams=336866
 FIRST 13 269215142454
 BIG 269215142454 13
+BIG 1154122807990 13
+RSUM 016796bfb516df46 reported 2 candidates 24615086 exact-checks 182649966 margin 0.00231 fixed-fallbacks 440 XB 24817115336
+DONE up to K1=1300000000000
+# 2026-12-25T00:44:45+00:00 rc=0

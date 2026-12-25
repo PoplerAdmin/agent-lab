@@ -146,3 +146,8 @@ Jobs c1-942-ev and c1-942-e2 failed at once (rc 126) because run_942e.sh was not
   `FIRST 13 269215142454`, `BIG 269215142454 13` and no other h >= 11 in that window. pw942c (full histogram, no
   filter) on [k-1e8, k+1e8) gives `BIG 269215142454 13` with HIST 0:55201958 1:79117553 2:46251991 3:15411506
   4:3401574 5:542316 6:66181 7:6373 8:511 9:35 10:1 13:1.
+- c1-942-f1 finished (00:44:45, rc=0, DONE up to K1 = 1.3e12): [1e11, 1.3e12) contains exactly two k with h >= 13,
+  269215142454 and 1154122807990, both with h = 13 (the second also checked by verify_hit942.py: h = 13). So the
+  coverage for h >= 13 is now gap-free on [0, 1.3e12), and a(14) > 1.3e12.
+- c1-942-chk (pw942c re-scan of [1e11, 269215142455)) started 00:44:58, ~9.1e7 k/s, expected done ~01:16.
+  f2..f8 (pw942f, [1.3e12, 1.52e13), HMIN = 13: a(14) search) are requeued after it.

@@ -188,3 +188,6 @@ fix the classes of 3, 5, 7, 11 by enumeration and run the exact-cover DFS on the
   u(46) - 1, verified), `check_wit854.py out_wit854_n46_lifted.txt out_wit854_n46.txt` gives 322 OK, 0 BAD.
   Every even g <= 632 is a gap of p_46#, so A389839(46) >= 634; the upper bound is j(p_46#) + 2 = 662.
 - Still without witness at n = 46: 634, 636, 638, 646, 648, 652, 654, 656. Job c1-854-wit46 (run_wit.sh 46 634 656) works on these.
+- Negative (00:38): tabu seeded from the p_46# witness for g = 628 (restricted to p <= 197, which leaves the ~3 positions
+  covered by 199) reaches best-left 1 or 2 in 16 runs of 2e6 moves (TT = 3..9), never 0. With PFIX = 13 exact completion
+  it found nothing within 50 s per run (3 runs).
