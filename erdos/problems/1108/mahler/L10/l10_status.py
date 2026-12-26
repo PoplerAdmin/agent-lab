@@ -40,6 +40,10 @@ if os.path.exists(f"{here}/out_quartic_branches_L10.txt"):  # session 25: degree
     mq = re.search(r"EXCLUDED \(all branches.*?\): \d+: (\[.*?\])", open(f"{here}/out_quartic_branches_L10.txt").read())
     for p in ast.literal_eval(mq.group(1)):
         excl.setdefault(p, []).append("quartic(rank 0)")
+if os.path.exists(f"{here}/out_combine_branches_L10.txt"):  # session 25: branch-wise red_branches + quartic (unconditional)
+    mc = re.search(r"combination.*?: \d+: (\[.*?\])", open(f"{here}/out_combine_branches_L10.txt").read())
+    for p in ast.literal_eval(mc.group(1)):
+        excl.setdefault(p, []).append("red_branches+quartic")
 excl.setdefault("1000000001", []).append("Mihailescu")
 allp = ["1" + format(i, "08b") + "1" for i in range(256)]
 n_ex = sum(1 for p in allp if p in excl)
