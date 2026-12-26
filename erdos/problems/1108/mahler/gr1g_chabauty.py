@@ -768,6 +768,7 @@ def parallel(w, Lb, p):
 
 
 DROP = [pari(x) for x in __import__("os").environ.get("GR1G_DROP_X", "").split(",") if x]
+WDISC = __import__("os").environ.get("GR1G_WDISC") == "1"  # session 25: Weierstrass-disc exclusion (see main loop)
 if DROP:  # NEGATIVE CONTROL ONLY: hide the known points with these x from the targets (B is unchanged); must NOT decide
     print(f"NEGATIVE CONTROL: hiding known points with x in {[str(x) for x in DROP]}")
     known = [(x, y) for x, y in known if x not in DROP]
@@ -789,7 +790,28 @@ for p in PRIMES:
     print(f"    omega-bar nonvanishing at all {len(keys)} known reductions: {nz}")
     if not nz:
         continue
-    sv = sieve_for(p, keys)
+    if WDISC:
+        # session 25 (opt-in GR1G_WDISC=1): Weierstrass discs. p does not divide disc F, so every root x0 of F mod p is
+        # simple and lifts (Hensel) to W = (theta, 0) in C(Q_p); [W - inf] is 2-torsion, so int_inf^W omega = 0. In the
+        # y-uniformizer, x - theta is a power series in y^2 over Z_p, and an annihilating omega_ann = (b0 + b1 y^2 + ...) dy
+        # has b0 = 2 a.w(theta) / F'(theta), a unit iff w(x0) is not parallel to Lbar (same test as above). Then
+        # lambda(p t) = p b0 t + sum_{j >= 1} b_j p^(2j+1) t^(2j+1) / (2j+1) with v_p(p^(2j+1)/(2j+1)) >= 2 (p >= 3), so
+        # by Strassmann the disc contains exactly one zero, namely W, which is not rational (F is irreducible). Such a
+        # disc contains no rational point, so its J(F_p)-class may be treated like a target class in the sieve.
+        assert p >= 3 and discF % p != 0 and pari.polisirreducible(FQ)
+        J = data[p][3]
+        wk = dict(keys)
+        for x0 in range(p):
+            if int(pari.lift(pari.subst(FQ * pari.Mod(1, p), "X", x0))) == 0:
+                w0 = [pow(x0, i, p) for i in range(G)]
+                if not parallel(w0, Lbar, p):
+                    wk[J.key(J.reduce(pari(f"Mod(1,{p})*(X-{x0})"), pari.Pol(pari(f"Mod(0,{p})"), "X")))] = ("W", x0)
+                    print(f"    Weierstrass disc x = {x0} mod {p}: omega-bar nonvanishing, only zero is the non-rational W -> no rational point")
+                else:
+                    print(f"    Weierstrass disc x = {x0} mod {p}: omega-bar vanishes, disc NOT excluded")
+        sv = sieve_for(p, wk)
+    else:
+        sv = sieve_for(p, keys)
     if sv is None:
         print(f"    sieve for p = {p}: not conclusive")
         continue
