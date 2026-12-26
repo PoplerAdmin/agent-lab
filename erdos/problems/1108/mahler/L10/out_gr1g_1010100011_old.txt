@@ -1,0 +1,25 @@
+PARI stack size set to 2000000000 bytes, maximum size set to 2000011264
+F = X^9 + X^7 + X^5 + X + 1; disc = [23, 2; 1318841, 1]
+Phi_i leading terms: ['0', '-2/5*t^5', '-2/3*t^3', '-4/5*t^5 - 2*t']
+known affine rational points (naive height <= 1000): [('0', '1'), ('0', '-1')] + inf
+base class B = [(0,1) - inf] = (X, 1): x - theta image not a square in L, so B is not in 2J(Q)
+odd part of gcd of #J(F_l), l in [3, 5, 7, 11, 13, 17, 19, 29, 31, 37, 41, 43]: 1 (J(Q)[2] = 0 since F is irreducible)
+sieve primes (ord B-bar <= 40000): [(3, 40), (5, 278), (7, 2050), (11, 17338), (13, 7768), (17, 27098)]
+trying p = 3 (#J = 80, ord B = 40)
+    p = 3: 1K skipped (deg u != 2 (split-pair log implemented for two points only); trace: roots reduce to x-coordinates outside F_p)
+    p = 3: 2K skipped (deg u != 2 (split-pair log implemented for two points only); trace: roots reduce to x-coordinates outside F_p)
+    p = 3: 3K skipped (deg u != 2 (split-pair log implemented for two points only); trace: roots reduce to x-coordinates outside F_p)
+    p = 3: 4K skipped (deg u != 2 (split-pair log implemented for two points only); trace: roots reduce to x-coordinates outside F_p)
+    p = 3: 5K skipped (deg u != 2 (split-pair log implemented for two points only); trace: roots reduce to x-coordinates outside F_p)
+    p = 3: 6K skipped (deg u != 2 (split-pair log implemented for two points only); trace: roots reduce to x-coordinates outside F_p)
+    p = 3: Chabauty data not obtained
+trying p = 5 (#J = 556, ord B = 278)
+    p = 5: 1K (K = 278B): trace log: x0 = 4 x2 (v_z >= 2, F(x0) non-square) + x0 = 3 x2 (v_z >= 1, F(x0) non-square), precision 115.0, v_p(log) = [1, 1, 1, 1]
+    p = 5: 2K (K = 278B): trace log: x0 = 3 x2 (v_z >= 1, F(x0) non-square) + x0 = 4 x2 (v_z >= 1, F(x0) non-square), precision 115.0, v_p(log) = [1, 1, 1, 1]
+    p = 5: 3K (K = 278B): trace log: x0 = 4 x2 (v_z >= 1, F(x0) non-square) + x0 = 3 x2 (v_z >= 1, F(x0) non-square), precision 115.0, v_p(log) = [1, 1, 1, 1]
+    p = 5: 4K (K = 278B): trace log: x0 = 3 x2 (v_z >= 1, F(x0) non-square) + x0 = 4 x2 (v_z >= 2, F(x0) non-square), precision 115.0, v_p(log) = [1, 1, 1, 1]
+    p = 5: log K / p^1 mod p = [2, 1, 3, 4] (annihilators: a with a . Lbar = 0); linearity v_p >= 115
+    omega-bar nonvanishing at all 3 known reductions: True
+      sieve step: + l = 11 (ord 17338), modulus 2409982, 29 survivors, 1 bad classes
+    sieve for p = 5: not conclusive
+trying p = 7 (#J = 2050, ord B = 2050)

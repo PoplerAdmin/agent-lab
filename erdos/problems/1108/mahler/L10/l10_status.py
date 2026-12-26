@@ -25,7 +25,7 @@ if os.path.exists(f"{here}/out_cover_ec.txt"):
     for m in re.finditer(r"^(\d{10}): E = .*\n.*-> EXCLUDED", open(f"{here}/out_cover_ec.txt").read(), re.M):
         excl.setdefault(m.group(1), []).append("elliptic(cover t = X^3)")
 for fn in sorted(os.listdir(here)):
-    m = re.match(r"out_(gr1g|gr1tg|gr1t2g|gr2g)_(\d{10})\.txt$", fn)
+    m = re.match(r"out_(gr1g|gr1tg|gr1t2g|gr2g)_(\d{10})(?:_wide)?\.txt$", fn)  # _wide: session 25 GR1G_NMAX runs
     if m and re.search(r"^=> C\(Q\)", open(f"{here}/{fn}").read(), re.M):
         excl.setdefault(m.group(2), []).append(m.group(1))
     # session 25: gr2t2g (three Q-factors, rank 2) decides a pattern only if ALL FOUR classes eps = 0..3 are decided

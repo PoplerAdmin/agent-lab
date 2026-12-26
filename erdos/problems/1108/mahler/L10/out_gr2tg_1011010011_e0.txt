@@ -253,3 +253,9 @@ Chabauty at p = 23 (sieve modulus 23, primes [(23, 1)])
     p = 23: 1E1 + 0E2 = 190B1 + -68B2: trace log: x0 in F_23^2 (X^2 + 9*X + 9) x4 (v_z >= 1/2), precision 96.8, v_p(log) = [1, 1, 1, 1]
     p = 23: 0E1 + 1E2 = 70B1 + 200B2: trace log: x0 = 12 x2 (v_z >= 1) + Weierstrass x0 = 6 x2 (v_y >= 1/2) [working precision 480], precision 87.0, v_p(log) = [1, 1, 1, 1]
     p = 23: 1E1 + 1E2 = 260B1 + 132B2: trace log: Weierstrass x0 = 22 x2 (v_y >= 1/2) + x0 = 16 x2 (v_z >= 1, F(x0) non-square) [working precision 480], precision 87.0, v_p(log) = [1, 1, 1, 1]
+    p = 23: 1E1 + -1E2 = 120B1 + -268B2: trace log: x0 in F_23^2 (X^2 + 20*X + 1) x4 (v_z >= 1/2), precision 96.8, v_p(log) = [2, 1, 1, 1]
+    p = 23: log E1, log E2 from combos (0, 1), (1, -1); linearity on 2 further combos: v_p >= 87
+    p = 23: reduction of the saturated span of log J(Q) mod p: [[7, 3, 2, 1], [7, 4, 5, 9]]
+    some annihilating omega-bar is nonvanishing at each of the 3 known reductions: True
+    odd saturation needed at [5, 1069]: {5: (23, 127), 1069: None}
+=> CLASS eps = 0: NOT decided by this run

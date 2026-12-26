@@ -33,7 +33,9 @@ FQ = pari(sys.argv[1])
 DEG = int(pari.poldegree(FQ))
 assert DEG % 2 == 1 and DEG >= 5 and pari.pollead(FQ) == 1 and pari.polisirreducible(FQ)
 G = (DEG - 1) // 2
-NMAX = 40000
+NMAX = int(__import__("os").environ.get("GR1G_NMAX", "40000"))  # session 25: env override; orders > 40000 use BSGS
+MAXMOD = int(__import__("os").environ.get("GR1G_MAXMOD", str(3 * 10**6)))  # session 25: sieve modulus cap (default as before)
+LIFTCAP = int(__import__("os").environ.get("GR1G_LIFTCAP", "0"))  # session 25: cap on len(cand) * (new/mod) per sieve step (0 = none)
 X = pari("X")
 PRIMES = [int(x) for x in sys.argv[2].split(",")] if len(sys.argv) > 2 else [l for l in range(3, 60) if pari.isprime(l)]
 M = int(sys.argv[3]) if len(sys.argv) > 3 else 200
@@ -133,6 +135,31 @@ def curve_points(l):
         fx = int(pari.lift(pari.subst(FQ * pari.Mod(1, l), "X", x)))
         pts += [(x, y) for y in range(l) if (y * y - fx) % l == 0]
     return pts
+
+
+def goodk_bsgs(J, Bl, n, l):
+    """session 25: {k mod n : k*Bl in AJ(C(F_l))} by baby-step giant-step, one discrete log per F_l-point (the brute loop
+    over k < n is O(n) Cantor steps; this is O(sqrt(#pts * n))). Identical output to the brute loop (val_goodk_bsgs.py)."""
+    divs = [J.ZERO] + [J.reduce(pari(f"Mod(1,{l})*(X-{x})"), pari.Pol(pari(f"Mod({y},{l})"), "X")) for (x, y) in curve_points(l)]
+    mb = min(n, int(math.isqrt(len(divs) * n)) + 1)
+    baby = {}
+    P = J.ZERO
+    for j in range(mb):
+        baby.setdefault(J.key(P), j)
+        P = J.add(P, Bl)
+    step = J.neg(P)  # -mb * Bl
+    out = set()
+    for Q in divs:
+        R = Q
+        for i in range((n + mb - 1) // mb):
+            j = baby.get(J.key(R))
+            if j is not None:
+                k = i * mb + j
+                assert k < n and J.key(J.mul(k, Bl)) == J.key(Q)
+                out.add(k)
+                break
+            R = J.add(R, step)
+    return out
 
 
 def aj_images(l, J):
@@ -360,12 +387,15 @@ for l in SIEVE:
     if n > NMAX:
         continue
     imgs = aj_images(l, J)
-    goodk = set()
-    P = J.ZERO
-    for k in range(n):
-        if J.key(P) in imgs:
-            goodk.add(k)
-        P = J.add(P, Bl)
+    if n > 40000:  # session 25 (only reachable with GR1G_NMAX > 40000)
+        goodk = goodk_bsgs(J, Bl, n, l)
+    else:
+        goodk = set()
+        P = J.ZERO
+        for k in range(n):
+            if J.key(P) in imgs:
+                goodk.add(k)
+            P = J.add(P, Bl)
     data[l] = (N, n, goodk, J, Bl, imgs)
 SIEVE = sorted(data)
 print(f"sieve primes (ord B-bar <= {NMAX}): {[(l, data[l][1]) for l in SIEVE]}")
@@ -411,7 +441,7 @@ def known_keys(p):
     return keys, "ok"
 
 
-def sieve_for(p, keys, maxmod=3 * 10**6):
+def sieve_for(p, keys, maxmod=MAXMOD):
     np_ = data[p][1]
     J = data[p][3]
     Bl = data[p][4]
@@ -435,7 +465,7 @@ def sieve_for(p, keys, maxmod=3 * 10**6):
             if l in use or math.gcd(n, mod) == 1:
                 continue
             new = mod * n // math.gcd(mod, n)
-            if new > maxmod:
+            if new > maxmod or (LIFTCAP and len(cand) * (new // mod) > LIFTCAP):
                 continue
             lifted = [k + j * mod for k in cand for j in range(new // mod)]
             kept = [k for k in lifted if k % n in data[l][2]]

@@ -1,0 +1,23 @@
+# val_goodk_bsgs.py runs (session 25, 2026-12-26T00:55:10Z); default gr1g regression on 1000100111 (p = 3..19): output identical to out_gr1g_1000100111.txt except the PARI banner
+## F = X^9 + X^7 + X^5 + X + 1 (pattern 1010100011), NMAXBRUTE = 3000
+PARI stack size set to 2000000000 bytes, maximum size set to 2000011264
+F = X^9 + X^7 + X^5 + X + 1; disc = [23, 2; 1318841, 1]
+l =   3 B : #J = 80, ord = 40, |goodk| = 4: OK
+l =   3 2B: #J = 80, ord = 20, |goodk| = 2: OK
+l =   5 B : #J = 556, ord = 278, |goodk| = 4: OK
+l =   5 2B: #J = 556, ord = 139, |goodk| = 1: OK
+l =   7 B : #J = 2050, ord = 2050, |goodk| = 7: OK
+l =   7 2B: #J = 2050, ord = 1025, |goodk| = 5: OK
+=> 6 OK, 0 FAIL; negative control (wrong base point) differs at 3 primes (NEGATIVE CONTROL OK)
+## F = X^9 + X^8 + 1 (pattern 1100000001), NMAXBRUTE = 20000
+PARI stack size set to 2000000000 bytes, maximum size set to 2000011264
+F = X^9 + X^8 + 1; disc = [5, 1; 197, 1; 410353, 1]
+l =   3 B : #J = 144, ord = 72, |goodk| = 5: OK
+l =   3 2B: #J = 144, ord = 36, |goodk| = 3: OK
+l =   7 B : #J = 3167, ord = 3167, |goodk| = 11: OK
+l =   7 2B: #J = 3167, ord = 3167, |goodk| = 11: OK
+l =  11 B : #J = 14114, ord = 14114, |goodk| = 11: OK
+l =  11 2B: #J = 14114, ord = 7057, |goodk| = 7: OK
+l =  13 B : #J = 40770, ord = 6795, |goodk| = 7: OK
+l =  13 2B: #J = 40770, ord = 6795, |goodk| = 7: OK
+=> 8 OK, 0 FAIL; negative control (wrong base point) differs at 4 primes (NEGATIVE CONTROL OK)
