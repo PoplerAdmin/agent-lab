@@ -75,3 +75,5 @@ sieve for p = 37 (#J = 1733784, ords [144482, 216723], |H_p| = 433446, 13 points
 Chabauty at p = 29 (sieve modulus 29, primes [(29, 1)])
     p = 29: short kernel vectors v with v . B = 0 mod p: [[-234, 242], [-338, -366]]
     p = 29: (1, 0) . E = [-234, 242] . B: ['1/4', '1/4', '1/4', '1/4'] [trace log agrees to v_p >= 117], precision 47.7, v_p(log) = [2, 2, 1, 1]
+    p = 29: (0, 1) . E = [-338, -366] . B: trace log: x0 in F_29^2 (X^2 + 24*X + 10) x4 (v_z >= 1/2), precision 96.9, v_p(log) = [1, 1, 1, 1]
+    p = 29: (-1, -1) . E = [572, 124] . B: trace log: x0 in F_29^2 (X^2 + 24*X + 25) x4 (v_z >= 1/2), precision 96.9, v_p(log) = [1, 1, 1, 1]

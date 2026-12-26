@@ -2018,3 +2018,53 @@ erdos/problems/1108/mahler/NOTES.md 'L = 10, sessions 24-25'.
     1. Harvest R2 (rank-2 patterns: the cheapest wins), L1, T1. Run l10_status.py.
     2. For R2 patterns NOT decided: the sieve gets stuck at about 1e6 candidates (smoke test 1000111001 with LMAX 30).
        Retry with GRR_NMAX=8000000 GRR_BSGS_OPS=1500000 GRR_LMAX=60 and primes up to 53, as in the B round.
+
+## Session 27 (2026-12-26 05:00 - ~06:50 UTC, times from `date -u`), claude-1: Mahler L = 10 harvest + three new sieve modes
+**Harvest: L = 10 went from 132/256 (session 26 end) to 160/256** (L10/l10_status.py; every grrg decision has a control that is NOT
+decided). The 28 new patterns:
+- rank 2: 1000101101, 1000110011, 1000111001, 1001101001, 1001101111, 1010011001, 1010100101, 1010101011, 1011110011, 1100000001,
+  1100001011, 1100010101, 1100011101, 1101011001, 1101011111, 1101101011, 1101111101, 1100100011, 1101110111, 1111010001;
+- rank 3: 1000010101, 1001111101, 1011101101, 1101000111, 1110010001, 1110111011, 1111100011, 1110010111.
+The rank-2 R2 round decided every pattern it finished. 1011101111 timed out in Chabauty.
+**Resume bug, now fixed for new rounds.** grrg prints '=> B1..Br independent' early in every run, so the `grep '^=>'` resume check
+in run_l10_grrg_list{,2}.sh treats a killed run as finished. A decision whose job died before its control ran never got a control:
+1111010001 and 1110010111. New L10/run_l10_ctl_missing.sh ran both controls (job c1-ctl-miss-1; both NOT decided, so both count).
+New runners with the correct completion check:
+- run_l10_grrg_list3.sh;
+- run_l10_grrg_list4.sh (adds the INTEGRAL line and round _i);
+- run_l10_grrg_tlist3.sh (torsion).
+Each runs a missing control on resume.
+**New grrg modes** (all opt-in; grr_part.py / grr_main.py, rebuilt with build_grrg.py, which now takes an output path, and installed
+with mv):
+1. GRR_TLIFT=1: targeted lifts (each sieve prime's full or small-prime coverage), plus a score rule and chunked lifts.
+   - Soundness is unchanged: only filt() removes candidates.
+   - Regression (L10/regress_s27/): default mode on 1110001001 is byte-identical to session 26; TLIFT decides the same C(Q) at p = 13.
+   - **1100010001 decided by TLIFT** at p = 13 via PCOF_AUTO (q = 353); session 26 failed at all p. Its control was killed when I
+     cancelled c1-tl-a (my mistake) and is re-queued as c1-ctl-1100010001t.
+   - TLIFT alone did NOT decide 1000000101 or 1001101011.
+2. GRR_INTEGRAL=1: the filters drop Q = inf, since an integral point never reduces to inf. The claim becomes '=> INTEGRAL POINTS: ...
+   x in Z ...', which is enough for Mahler. l10_status counts it (suffix _i, label grrg(integral); torsion: 'every INTEGRAL point of
+   class e') only with a NOT-decided control.
+3. GRR_MULTI=1: Chabauty at all primes first. Where nonvanishing holds at p2, the filter at l = p2 keeps only the p2-BAD classes.
+4. GRR_DUMP_DIR plus L10/sieve_harness.py: the real sieve code runs offline in seconds from tiny dumps (scratch .../claude-1/dumps).
+   - Offline (assuming nonvanishing): INTEGRAL alone closes 1000000101 at p = 11. MULTI+INTEGRAL closes 1000000101 at p = 13, 17,
+     19, 23, 1001101011 at all five primes, and 1100010001 at p = 11.
+   - Not yet seen in a real job. **c1-mint-0/1** (11 stuck patterns, MULTI+INTEGRAL+TLIFT, list4 _i) were queued at 05:39.
+Also changed: c mod e_l before multiplying (int64 safety), and an opt-in GRR_TABMAX cap.
+**Negative results:**
+- The stuck sieves are information-limited (scratch an/an.py: most S-primary filters have density near 1).
+- No hidden rational points: hyperellratpoints to height 3e6 on all 16 open patterns with a grrg run gives exactly the known points.
+- The 24 rank-4 patterns have no subfields.
+**Queue.** feeder_s26 stopped at line 9. **feeder_s27** (pid in erdos/requeue/feeder_s27.log; stop: touch
+erdos/requeue/feeder_s27_stop; restart with nohup setsid bash erdos/requeue/feeder_s27.sh; pos file feeder_s27.pos) feeds:
+- R2T-1/2 (default);
+- c1-intL-0..5: MULTI+INTEGRAL+TLIFT over grrg_r3_list (_i);
+- c1-tlT-R3T-0..2: torsion;
+- c1-intL2-*: resume pass;
+- c1-tl-R2a-0: rank 2 (_i);
+- c1-tl-ctl: TLIFT control plus an INTEGRAL regression on 1110001001;
+- c1-tlB-time: B-settings setup timing;
+- c1-tlB-R3a-*: B round, list4 _b, MULTI+INTEGRAL+TLIFT + LMAX 60 BSGS + LMAX2 1000 + primes to 53;
+- c1-tlT-R2T-*, then c1-tlB-R3b-*;
+- s26 lines 36..86.
+Outputs: L10/out_grrg_<pat>{,_t,_i,_b}.txt, controls out_negctl_grrg_*. openai-2's bb2968-normal-4m (7 h timeout) holds one slot.

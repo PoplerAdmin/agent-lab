@@ -1,0 +1,19 @@
+PARI stack size set to 2000000000 bytes, maximum size set to 2000011264
+F = X^9 + X^6 + X^3 + X^2 + X + 1; disc = [3, 1; 5, 2; 67, 1; 73529, 1]
+Phi_i leading terms: ['0', '-2/5*t^5', '-2/3*t^3', '-2*t']
+B1 = (X, 1)
+B2 = (X^3 - 3*X^2 - 1, -16*X^2 - 2*X - 6)
+T = (X + 1, 0) (Weierstrass divisor of X + 1)
+=> B1..B2, T independent in J(Q)/2J(Q) (all 7 nonzero combinations non-square); with dim Sel^2 = 3 and J(Q)[2] = Z/2: rank J(Q) = 2 and G = <B1..B2, T> has odd index m in J(Q)
+CLASS eps = 0: this run treats the rational points Q with m[Q - inf] in eps T + <B1..B2>
+known affine rational points (naive height <= 1000): [('0', '1'), ('0', '-1')] + inf; Weierstrass: ['-1']
+odd part of gcd of #J(F_l), l in [7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47]: 1 (J(Q)[2] = Z/2 from the factorisation of F)
+  l = 7: #J = 1690, ords [845, 338], tower d = [845, 2], |H| = 1690, exponent 1690, AJ hits 6, density 0.0036
+  l = 11: #J = 20240, ords [5060, 460], tower d = [5060, 2], |H| = 10120, exponent 5060, AJ hits 10, density 0.0010
+  l = 13: #J = 31624, ords [7906, 7906], tower d = [7906, 2], |H| = 15812, exponent 7906, AJ hits 8, density 0.0005
+  l = 17: #J = 76528, ords [19132, 9566], tower d = [19132, 2], |H| = 38264, exponent 19132, AJ hits 9, density 0.0002
+  l = 19: #J = 116520, ords [9710, 14565], tower d = [9710, 3], |H| = 29130, exponent 29130, AJ hits 8, density 0.0003
+  l = 23: #J = 285720, ords [71430, 142860], tower d = [71430, 2], |H| = 142860, exponent 142860, AJ hits 15, density 0.0001
+  l = 29: #J = 964404, ords [241101, 2709], tower d = [241101, 1], |H| = 241101, exponent 241101, AJ hits 13, density 0.0001
+  l = 31: #J = 851960, ords [21299, 212990], tower d = [21299, 10], |H| = 212990, exponent 212990, AJ hits 12, density 0.0001
+  l = 37: skipped (group too large for the enumeration cap)

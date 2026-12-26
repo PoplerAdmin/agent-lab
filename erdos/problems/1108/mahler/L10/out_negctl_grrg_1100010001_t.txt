@@ -1,0 +1,17 @@
+PARI stack size set to 2000000000 bytes, maximum size set to 2000011264
+F = X^9 + X^8 + X^4 + 1; disc = [5, 1; 47, 1; 89, 1; 23059, 1]
+Phi_i leading terms: ['0', '-2/5*t^5', '-4/5*t^5 - 2/3*t^3', '-2/5*t^5 - 2/3*t^3 - 2*t']
+B1 = (X, 1)
+B2 = (X - 1, 2)
+B3 = (X^2 + X + 1, -1)
+=> B1..B3 independent in J(Q)/2J(Q) (all 7 nonzero combinations have non-square x - theta image); with dim Sel^2 = 3 and J(Q)[2] = 0: rank J(Q) = 3 and G = <B1..B3> has odd index m in J(Q)
+NEGATIVE CONTROL: known points with x in ['0'] hidden; a correct run must NOT decide C(Q)
+known affine rational points (naive height <= 1000): [('1', '2'), ('1', '-2'), ('-3/4', '593/512'), ('-3/4', '-593/512')] + inf; Weierstrass: []
+odd part of gcd of #J(F_l), l in [3, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43]: 1 (J(Q)[2] = 0 from the factorisation of F)
+  l = 3: #J = 162, ords [9, 54, 27], tower d = [9, 18, 1], |H| = 162, exponent 54, AJ hits 5, density 0.0309
+  l = 7: #J = 4052, ords [2026, 1013, 4052], tower d = [2026, 1, 2], |H| = 4052, exponent 4052, AJ hits 11, density 0.0027
+  l = 11: #J = 25764, ords [12882, 4294, 2147], tower d = [12882, 2, 1], |H| = 25764, exponent 12882, AJ hits 17, density 0.0007
+  l = 13: #J = 25416, ords [8472, 12708, 25416], tower d = [8472, 3, 1], |H| = 25416, exponent 25416, AJ hits 13, density 0.0005
+  l = 17: #J = 104228, ords [52114, 52114, 52114], tower d = [52114, 1, 1], |H| = 52114, exponent 52114, AJ hits 17, density 0.0003
+  l = 19: #J = 159236, ords [79618, 79618, 79618], tower d = [79618, 1, 2], |H| = 159236, exponent 79618, AJ hits 23, density 0.0001
+  l = 23: #J = 323420, ords [80855, 32342, 161710], tower d = [80855, 2, 2], |H| = 323420, exponent 161710, AJ hits 28, density 0.0001
