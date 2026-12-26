@@ -68,6 +68,30 @@ for pat in sorted({m.group(1) for fn in os.listdir(f"{here}/../L10") for m in [r
            for v in re.findall(r"^=> CLASS eps = \d: every .*\(conditional on dim Sel\^2 = (\d+)", open(f"{here}/../L10/{fn}").read(), re.M)}
     if ok and S_sc and S_g == {int(S_sc.group(1))} and not any(_Fr(x).denominator == 1 and _Fr(x) >= 5 for x in xs):
         excl.setdefault(pat, []).append("grrg(torsion, genus 5)")
+# session 30: the same with a T-SHIFTED basis (L12/basis_t.py, L10/run_g5_basis.sh; suffixes _b / _bt). The class partition depends on
+# the basis, so both classes must come from runs with IDENTICAL generator lines ('B1 = ...', 'B2 = ...', ...), never mixed with the
+# standard-basis outputs above; each class decision needs its own control that is NOT decided.
+for pat in sorted({m.group(1) for fn in os.listdir(f"{here}/../L10") for m in [re.match(r"out_grrg_(\d{12})_e[01]_bt?\.txt$", fn)] if m}):
+    ok, xs, gl, Ss = True, [], set(), set()
+    for e in (0, 1):
+        found = None
+        for sfx in ("_b", "_bt"):
+            fo, fn_ = f"{here}/../L10/out_grrg_{pat}_e{e}{sfx}.txt", f"{here}/../L10/out_negctl_grrg_{pat}_e{e}{sfx}.txt"
+            txt = open(fo).read() if os.path.exists(fo) else ""
+            mm = re.search(rf"^=> CLASS eps = {e}: every (?:rational|INTEGRAL) point of class {e} is in \{{inf\}} \+ (\[.*?\]) \+ Weierstrass.*?\(conditional on dim Sel\^2 = (\d+)", txt, re.M)
+            if mm and os.path.exists(fn_) and re.search(r"^=> CLASS eps = \d: NOT decided", open(fn_).read(), re.M):
+                found = mm
+                gl.add(tuple(re.findall(r"^B\d+ = .*$", txt, re.M)))
+                Ss.add(int(mm.group(2)))
+                break
+        if not found:
+            ok = False
+            break
+        xs += [x for x, y in _ast.literal_eval(found.group(1))]
+    sc = f"{here}/scan/rd_{pat}.txt"
+    S_sc = re.search(r"^=> F = [^:]*: dim Sel\^2 = (\d+), dim J\(Q\)\[2\] = 1;", open(sc).read(), re.M) if os.path.exists(sc) else None
+    if ok and len(gl) == 1 and S_sc and Ss == {int(S_sc.group(1))} and not any(_Fr(x).denominator == 1 and _Fr(x) >= 5 for x in xs):
+        excl.setdefault(pat, []).append("grrg(torsion, genus 5, T-shift basis)")
 red = []
 for b in range(1024):
     s = "1" + format(b, "010b") + "1"
