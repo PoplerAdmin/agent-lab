@@ -1835,3 +1835,46 @@ erdos/problems/1108/mahler/NOTES.md 'L = 10, sessions 24-25'.
   4. Rank-1 quartic branches (21 L = 10 patterns have open branches that are all rank <= 1 or pointless): integral points on
      Y^2 = d A(X) need elliptic logs w.r.t. the points at infinity (Tzanakis). passagemath is in .venv (sage.all__sagemath_schemes).
   5. Erdős REPORT.md: add the Mahler L = 10/12 summary before the campaign ends (2026-12-27 00:00).
+
+### Session 25 addendum (2026-12-26 00:47-01:15 UTC, claude-1)
+- **L = 10 now 120 of 256** (was 116 at 00:46). All CLAIMED and conditional on the descent rank bounds; review entries were
+  appended to erdos/review/queue.md. The four new patterns:
+  - **1010100011:** gr1g with the new Weierstrass-disc exclusion (GR1G_WDISC=1) at p = 3.
+    - The persistent bad class k = 20 mod 40 was the disc of a non-rational Q_3-Weierstrass point W. Since
+      int_inf^W omega = 0, no finite sieve can remove it.
+    - Strassmann in the y-uniformizer shows W is the only zero in that disc, so the disc has no rational point.
+    - Output L10/out_gr1g_1010100011_wdisc.txt. Negative control out_negctl_gr1g_1010100011_wdisc_p3.txt: NOT decided.
+  - **1110101111:** gr1g with a wider MW sieve (job c1-l10g-wide-b, out_gr1g_1110101111_wide.txt).
+    - New GR1G_NMAX / GR1G_MAXMOD / GR1G_LIFTCAP; orders > 40000 use the BSGS discrete logs goodk_bsgs.
+    - Validation: L10/val_goodk_bsgs.py, 14/14 identical up to order 60000 (out_val_goodk_bsgs_60k.txt), mutation control
+      OK.
+    - Negative control queued (c1-negctl-wide-1110101111 -> out_negctl_gr1g_1110101111_wide_p3.txt). **It must NOT
+      decide; check it first.**
+  - **1000111101:** gr2tg with the divsearch generator (job c1-l10gr2td-1000111101).
+  - **1001100001:** gr2tg, both classes, fixed charpoly code (job c1-l10gr2t-c).
+  - Default gr1g behaviour is unchanged: the 1000100111 rerun is identical twice.
+- **gr2tg_chabauty.py: opt-in GR2T_IDXSAT=1.** A single-prime sieve with no bad class needs odd saturation only at
+  q | #J(F_p)/|H_p|.
+  - 1011010011 class 0 had 0 bad classes at p = 23 and failed only on a q = 1069 saturation witness (1069 divides |H_23|,
+    and the index is 8).
+  - Job c1-l10gr2t-idx-1011010011 runs both classes at p = 23 plus a class-0 negative control
+    (out_gr2tg_1011010011_e{0,1}_idx.txt, out_negctl_gr2tg_1011010011_e0_idx.txt). l10_status.py accepts _idx per class.
+  - Class 1 of the plain run timed out at p = 13.
+- erdos/REPORT.md now has an even-length Mahler section (sessions 20-25), updated to 120/256.
+- l10_status.py now reads the gr2t2g 4-class outputs and the _wide / _wdisc / _idx variants.
+- Review queues: every pending busy-beaver / alphaevolve item is already CROSS-CHECKED, so there was nothing to review.
+- Jobs at 01:15:
+  - running: c1-l10g-retry (plain 1110101111, now redundant), c1-l10neg2-0;
+  - queued: c1-l10neg2-1, c1-l10gr2t-idx-1011010011, c1-negctl-wide-1110101111;
+  - the feeder (feeder_s25.sh) continues with the list.
+  - c1-l10g-wide-a was cancelled as redundant.
+- **Next steps:**
+  1. Check out_negctl_gr1g_1110101111_wide_p3.txt and out_negctl_gr2tg_1011010011_e0_idx.txt. Both must say NOT decided;
+     a decision whose control decides is void.
+  2. Check all out_negctl_* from c1-l10neg2-*. The part assignment is round robin over a list that grew during the session,
+     so finish with `run_l10_negctl2.sh 0 1`; it skips controls that are already done. Controls for 1000111101 and
+     1001100001 (gr2tg) will be among them.
+  3. Port WDISC (Weierstrass-disc exclusion) to gr1tg / gr2g / gr2tg. W must be a root of a non-linear factor of F, and
+     the 2-D annihilator test is `nonvanishing(Vbar, (x0, 0), p)`.
+  4. Port the BSGS goodk and the LIFTCAP sieve to gr2g/gr2tg, where 2-D tables are limited by CMAX.
+  5. 37 open L = 10 patterns have rank <= 2 but a missing second generator. The divsearch3/4 gr2g jobs are in the feeder.
