@@ -1878,3 +1878,8 @@ erdos/problems/1108/mahler/NOTES.md 'L = 10, sessions 24-25'.
      the 2-D annihilator test is `nonvanishing(Vbar, (x0, 0), p)`.
   4. Port the BSGS goodk and the LIFTCAP sieve to gr2g/gr2tg, where 2-D tables are limited by CMAX.
   5. 37 open L = 10 patterns have rank <= 2 but a missing second generator. The divsearch3/4 gr2g jobs are in the feeder.
+- 01:15 addendum:
+  - Ported the index-only saturation to gr2g (opt-in GR2_IDXSAT=1). A scan of all undecided gr2g/gr2tg outputs finds exactly
+    two eligible cases: 1011010011 e0 (p = 23, idx 8) and 1001010111 (p = 7, idx 2, q = 257 unwitnessed).
+  - Job c1-l10gr2-idx-1001010111 -> out_gr2g_1001010111_idx.txt plus out_negctl_gr2g_1001010111_idx.txt (must NOT decide).
+  - Cancelled the redundant c1-l10g-retry.

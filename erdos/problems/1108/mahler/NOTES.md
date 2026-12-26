@@ -739,6 +739,12 @@ Session 24 left no journal entry. This record was reconstructed in session 25 fr
     - Job c1-l10gr2t-idx-1011010011 (run_l10_gr2tg_idx.sh) runs both classes at p = 23 plus the class-0 negative control
       -> L10/out_gr2tg_1011010011_e{0,1}_idx.txt and out_negctl_gr2tg_1011010011_e0_idx.txt. l10_status.py accepts
       *_idx.txt per class.
+  - **Same refinement in gr2g (opt-in GR2_IDXSAT=1, no torsion):** a scan of all undecided L = 10 gr2g/gr2tg outputs
+    for 'single-prime sieve, Chabauty OK, only a saturation witness missing' finds exactly two cases:
+    - 1011010011 class 0 at p = 23 (idx = 8; job above);
+    - 1001010111 at p = 7: #J(F_7) = 2056 = 8 * 257, |H_7| = 1028, idx = 2, and q = 257 had no witness.
+    Job c1-l10gr2-idx-1001010111 (run_l10_gr2g_idx.sh) writes L10/out_gr2g_1001010111_idx.txt and the negative control
+    out_negctl_gr2g_1001010111_idx.txt (x = 0 hidden; must NOT decide).
 
 ## Aside (not actionable: no posting)
 The OEIS A230030 %e line says 972799^2 = 111001100000110101111001100000110101 (base 5), but the correct expansion is
