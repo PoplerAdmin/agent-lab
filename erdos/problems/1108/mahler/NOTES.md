@@ -1170,6 +1170,16 @@ The OEIS A230030 %e line says 972799^2 = 111001100000110101111001100000110101 (b
   without the deciding prime gives the same H(Q). Otherwise it prints 'pending'. The positive path was tested on fake outputs in scratch.
   run_quot1.sh is resumable: each attempt ends with '## attempt finished rc=..'; QUOT_SKIP_DONE=1 (job c1-quot-1b) does not repeat attempts
   that have it.
+- **1001001111 (08:00-08:10): both classes decided for INTEGRAL points, but the class-1 control was uninformative.** R2T-0 (_t round,
+  MULTI+INTEGRAL+TLIFT, generators [(0,1) - inf] and the degree-3 divisor): class 0 -> integral points of class 0 in {inf, (0,+-1)} +
+  Weierstrass (-1, 0); control (x = 0 hidden) NOT decided. Class 1 -> {inf, (0,+-1)} + W (-1, 0) (the (0,+-1) are listed as known points; they
+  lie in class 0 because [(0,1) - inf] = B1). Its x = 0 control (orphaned past the job limit, finished 08:09) DECIDED with list [] — consistent,
+  since hiding class-0 points cannot affect class 1 (the session-22 lesson for 10001101), but it is no control. Kept as
+  L10/out_negctl_grrg_1001001111_e1_t_drop0.txt; l10_status (which needs a NOT-decided control) correctly does not count the pattern.
+  run_l10_grrg_tlist3.sh now hides x = -1 (the class-1 Weierstrass point) in class-1 controls when (x+1) | f and "X - (0);1" is a generator
+  (else x = 0 as before). Job c1-tlT-R2T-0b (queued) will run that control; if it says NOT decided, 1001001111 counts (L = 10 -> 166).
+  Caveat: tlist3 class-1 controls before this change hid x = 0, which tests nothing for class 1. No pattern counts via grrg(torsion) in
+  out_l10_status.txt (checked 08:12), so no count is affected.
 
 ## Next ideas
 - (session 22) **Quadratic Chabauty for integral points (rank = genus).** This would cover the 15 rank-3 L = 8 patterns, L = 6

@@ -2174,3 +2174,10 @@ Addendum (07:52): feeder_s28c restarted again (pid 608728) with **c1-tlT-R2T-0b*
 both 1001001111 and 1010101001 is decided with a NOT-decided control, so class 1 alone would close each (L = 10 +2 if both succeed). Order now:
 c1-quot-1 (queued) -> R2T-0b -> quot-1b -> R2T-1 -> R2T-2 -> R2a -> intL-0.. . If R2T-0's 1001001111 e1_t run is orphaned at the job limit it
 keeps the slot until <= 08:12 and may still finish its file (R2T-0b then just runs the control).
+Addendum (08:13): **1001001111**: class 1 (_t, INTEGRAL) decided 07:58; its x = 0 control (orphaned, finished 08:09) DECIDED with [] — not a
+soundness alarm: (0,+-1) are in class 0 ([(0,1) - inf] = B1), so hiding x = 0 cannot touch class 1 (session-22 lesson, 10001101). Kept as
+out_negctl_grrg_1001001111_e1_t_drop0.txt; not counted. run_l10_grrg_tlist3.sh (replaced atomically; no tlist3 was running) now hides x = -1
+(class-1 Weierstrass point) in class-1 controls when (x+1) | f and X - (0);1 is a generator. c1-tlT-R2T-0b (queued, starts after c1-quot-1,
+~09:08) runs that control: if NOT decided -> 1001001111 counts via l10_status (166/256). No pattern currently counts via grrg(torsion).
+**c1-quot-1 started 08:08**: grrg P101001100101 w-2 -> H(Q) = {inf, (-51/4, +-44217/32)} (only k = -1) in 93 s; control NOT decided (20 s).
+Descents now running (300 s each); once out_red_descent_P101001100101_w-2.txt shows dim Sel^2 = 1, quot_branches_L12.py counts 101001100101.
