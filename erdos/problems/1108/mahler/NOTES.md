@@ -604,6 +604,14 @@ Session 24 left no journal entry. This record was reconstructed in session 25 fr
   - Jobs c1-l10d3-<pat> (L10/run_l10_div3.sh: gr2g for irreducible F, gr2tg for both classes otherwise; dependent candidates are
     kept as *_d3dep<j>.txt).
   - The [1, 4, 4] patterns 1000110001 and 1011110111 (rank 1-2, J(Q)[2] = (Z/2)^2) need a gr2t2g (not written).
+- **Degree-4 second generators (divsearch3.py with DS_DEG=4, B = 6 -> L10/out_divsearch4_B6.txt, 3 s).** All 10 open
+  1 <= rank <= 2 patterns without a degree-2 or degree-3 hit are irreducible, and all 10 have degree-4 candidates (u monic quartic,
+  coefficients <= 6).
+  - Interactive: 1000110011 with B2 = (X^4 - X^3 + X^2 + X - 1, -X^3 + 2X^2 - 2) passes gr2g's independence test, so
+    rank J(Q) = 2 exactly.
+  - Jobs c1-l10d4-<pat> (run_l10_div3.sh PAT 3300 out_divsearch4_B6.txt).
+  - So every open 1 <= rank <= 2 L = 10 pattern now has a candidate second generator (degree 2, 3 or 4), except the 2 [1, 4, 4]
+    patterns, which are excluded anyway.
 - **Negative controls, all decisions:** L10/run_l10_negctl2.sh PART NPARTS (jobs c1-l10neg2-0..3) replaces run_l10_negctl.sh.
   - It uses the deciding Chabauty prime for gr2g. The old script took the last 'sieve for p' line, which was the wrong prime.
   - It adds gr2tg class-0 controls and skips controls that are already done.

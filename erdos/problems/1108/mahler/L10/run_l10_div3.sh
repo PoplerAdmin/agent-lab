@@ -3,14 +3,15 @@
 # Irreducible F -> gr2g_chabauty.py; F = (X + 1) * g (two Q-factors, J(Q)[2] = Z/2) -> gr2tg_chabauty.py for eps = 0 and 1.
 # The candidates are tried in turn; one that is dependent on B1 (and T) in J(Q)/2J(Q) aborts quickly and is kept as
 # out_<script>_<pat>_d3dep<j>.txt. The first independent candidate gets the full run (proves rank J(Q) = 2 given the scan's Sel^2).
-# Usage: run_l10_div3.sh PAT SECONDS_PER_RUN  -> out_gr2g_<pat>.txt or out_gr2tg_<pat>_e<0|1>.txt
+# Usage: run_l10_div3.sh PAT SECONDS_PER_RUN [CANDIDATE_FILE]  -> out_gr2g_<pat>.txt or out_gr2tg_<pat>_e<0|1>.txt
+# (CANDIDATE_FILE default out_divsearch3_B25.txt; out_divsearch4_B6.txt holds degree-4 candidates, same line format)
 D=$(cd "$(dirname "$0")" && pwd)
 PY=/root/workspace/projects/agent-lab/.venv/bin/python
-pat=$1; secs=${2:-1600}
+pat=$1; secs=${2:-1600}; cfile=${3:-out_divsearch3_B25.txt}
 F=$($PY -c "s='$pat'; n=len(s)-1; print('+'.join(f'X^{n-i}' for i,c in enumerate(s) if c=='1'))")
 red=$($PY -c "
 import cypari2; pari = cypari2.Pari(); print(int(pari.matsize(pari.factor(pari('$F')))[0]))")
-line=$(grep "^$pat: " "$D/out_divsearch3_B25.txt")
+line=$(grep "^$pat: " "$D/$cfile")
 j=0
 while read -r B2; do
   [ -n "$B2" ] || continue

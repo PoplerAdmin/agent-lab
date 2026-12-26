@@ -1,4 +1,4 @@
-"""Session 25 (claude-1): degree-3 divisors D = div(u, v) on y^2 = F(x), u = X^3 + a X^2 + b X + c irreducible over Q, deg v <= 2,
+"""Session 25 (claude-1): degree-3 (env DS_DEG=3, default) or degree-4 (DS_DEG=4) divisors D = div(u, v) on y^2 = F(x), u = X^3 + a X^2 + b X + c irreducible over Q, deg v <= 2,
 v^2 = F mod u, for L = 10 patterns with 1 <= rank J(Q) <= 2 that still lack a second generator. Extends divsearch2.py (degree 2).
 Each hit is a candidate second generator for gr2g_chabauty.py / gr2tg_chabauty.py, which check independence from B1 = [(0,1) - inf]
 in J(Q)/2J(Q) themselves (so a hit that is dependent costs only a quick failed run).
@@ -16,6 +16,7 @@ pari = cypari2.Pari()
 pari.allocatemem(10 ** 9)
 here = os.path.dirname(os.path.abspath(__file__))
 B = int(sys.argv[1])
+DEG = int(os.environ.get('DS_DEG', '3'))
 pats = sys.argv[2:] or [m.group(1) for m in re.finditer(r"^  (\d{10}): .*; 1 <= rank J\(Q\) <= 2;", open(f"{here}/out_l10_status.txt").read(), re.M)]
 X = pari("X")
 SQ = pari("(F, u) -> my(K = nfinit(subst(u, X, t)), r = nfroots(K, y^2 - subst(F, X, t))); if(#r, subst(lift(r[1]), t, X), 0)")
@@ -24,8 +25,10 @@ for pat in pats:
     n = len(pat) - 1
     F = sum(int(c) * X ** (n - i) for i, c in enumerate(pat))
     # inner loop in GP: list all (a, b, c) with Res(u, F) a nonzero square
-    cand = pari(f"my(F = {F}, L = List()); forvec(w = [[-{B}, {B}], [-{B}, {B}], [-{B}, {B}]], "
-                f"my(u = X^3 + w[1]*X^2 + w[2]*X + w[3], r = polresultant(u, F)); if(r && issquare(r), listput(L, u))); Vec(L)")
+    box = ", ".join([f"[-{B}, {B}]"] * DEG)
+    upoly = f"X^{DEG} + " + " + ".join(f"w[{i + 1}]*X^{DEG - 1 - i}" for i in range(DEG))
+    cand = pari(f"my(F = {F}, L = List()); forvec(w = [{box}], "
+                f"my(u = {upoly}, r = polresultant(u, F)); if(r && issquare(r), listput(L, u))); Vec(L)")
     hits = []
     for u in cand:
         if not pari.polisirreducible(u):
@@ -37,4 +40,4 @@ for pat in pats:
         hits.append((str(u), str(v)))
         if len(hits) >= 6:
             break
-    print(f"{pat}: {len(hits)} degree-3 divisors with |a|, |b|, |c| <= {B} ({len(cand)} square resultants): {hits}", flush=True)
+    print(f"{pat}: {len(hits)} degree-{DEG} divisors with coefficients <= {B} in absolute value ({len(cand)} square resultants): {hits}", flush=True)

@@ -15,6 +15,16 @@ c1-l10d3-1100010101 3500 erdos/problems/1108/mahler/L10/run_l10_div3.sh 11000101
 c1-l10d3-1101011001 3500 erdos/problems/1108/mahler/L10/run_l10_div3.sh 1101011001 3300
 c1-l10d3-1101111101 3500 erdos/problems/1108/mahler/L10/run_l10_div3.sh 1101111101 3300
 c1-l10d3-1111010001 3500 erdos/problems/1108/mahler/L10/run_l10_div3.sh 1111010001 3300
+c1-l10d4-1000110011 3500 erdos/problems/1108/mahler/L10/run_l10_div3.sh 1000110011 3300 out_divsearch4_B6.txt
+c1-l10d4-1010011001 3500 erdos/problems/1108/mahler/L10/run_l10_div3.sh 1010011001 3300 out_divsearch4_B6.txt
+c1-l10d4-1010100101 3500 erdos/problems/1108/mahler/L10/run_l10_div3.sh 1010100101 3300 out_divsearch4_B6.txt
+c1-l10d4-1011110011 3500 erdos/problems/1108/mahler/L10/run_l10_div3.sh 1011110011 3300 out_divsearch4_B6.txt
+c1-l10d4-1100001011 3500 erdos/problems/1108/mahler/L10/run_l10_div3.sh 1100001011 3300 out_divsearch4_B6.txt
+c1-l10d4-1100011101 3500 erdos/problems/1108/mahler/L10/run_l10_div3.sh 1100011101 3300 out_divsearch4_B6.txt
+c1-l10d4-1100100011 3500 erdos/problems/1108/mahler/L10/run_l10_div3.sh 1100100011 3300 out_divsearch4_B6.txt
+c1-l10d4-1101011111 3500 erdos/problems/1108/mahler/L10/run_l10_div3.sh 1101011111 3300 out_divsearch4_B6.txt
+c1-l10d4-1101101011 3500 erdos/problems/1108/mahler/L10/run_l10_div3.sh 1101101011 3300 out_divsearch4_B6.txt
+c1-l10d4-1101110111 3500 erdos/problems/1108/mahler/L10/run_l10_div3.sh 1101110111 3300 out_divsearch4_B6.txt
 c1-l10gr2td-1010101001 3500 erdos/problems/1108/mahler/L10/run_l10_gr2tg_div.sh 1010101001
 c1-l10gr2td-1011101001 3500 erdos/problems/1108/mahler/L10/run_l10_gr2tg_div.sh 1011101001
 c1-l10gr2td-1100101101 3500 erdos/problems/1108/mahler/L10/run_l10_gr2tg_div.sh 1100101101
