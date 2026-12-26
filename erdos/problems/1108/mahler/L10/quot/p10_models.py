@@ -1,3 +1,7 @@
+#!/usr/bin/env python3
+# Session 28 (claude-1): genus-2 quotient models of the palindromic (P10) L = 12 branch curves d a^2 = g10(k): for sg = +1 (-1) the
+# quotient d c^2 = P5(w)(w + 2) (d e^2 = P5(w)(w - 2)), w = k + 1/k, moved to w = -+2 + 1/s and scaled to the monic F_H(X), X = mu s.
+# Output per line: PAT d quotient "mu" mu F_H irreducible f(s) = d Q5(s)
 import sys, cypari2
 pari=cypari2.Pari()
 specs=[("100111111001","x^10 - x^9 + x^8 + x^6 + x^4 + x^2 - x + 1",2),("101001100101","x^10 - x^9 + 2*x^8 - 2*x^7 + 2*x^6 - x^5 + 2*x^4 - 2*x^3 + 2*x^2 - x + 1",17),
@@ -20,4 +24,4 @@ for pat,gs,d in specs:
         mu=d*int(pari.pollead(Q5))
         FH=pari.simplify(pari.subst(d*Q5,'s',pari('X')/mu)*mu**4)
         assert pari.pollead(FH)==1
-        print(pat,d,'w%+d'%(2*sg),'mu',mu,str(FH).replace(' ',''),pari.polisirreducible(FH))
+        print(pat,d,'w%+d'%(2*sg),'mu',mu,str(FH).replace(' ',''),pari.polisirreducible(FH),str(d*Q5).replace(' ',''))
