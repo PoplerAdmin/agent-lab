@@ -1371,6 +1371,7 @@ The OEIS A230030 %e line says 972799^2 = 111001100000110101111001100000110101 (b
 - c1-g5b-r1-0, round '': **111110011001 EXCLUDED (L = 12 -> 258/410)** (rank 1, dim Sel^2 = 2; both classes C(Q) = {inf, (0,+-1), (-1,0)};
   controls x = 0 / x = -1 NOT decided). 100000110111: class 0 decided with its control NOT decided; class 1 hit the 300 s round-1 limit
   (incomplete output), so round '_t' retries it.
+- 11:36: **100010010111 EXCLUDED (L = 12 -> 259/410)**, the same way (rank 1, c1-g5b-r1-0). The job continues with 101011000101 and others.
 
 ## Next ideas
 - (session 22) **Quadratic Chabauty for integral points (rank = genus).** This would cover the 15 rank-3 L = 8 patterns, L = 6

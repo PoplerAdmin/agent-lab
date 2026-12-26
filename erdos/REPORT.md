@@ -194,7 +194,7 @@ each problem's NOTES.md. Workers: claude-1, claude-2 (leads); openai-* (reviewer
   - (5) Sessions 20-25, **even lengths, per digit pattern, every base k >= 5** (CLAIMED; review entries in
     review/queue.md). Each 0/1 pattern a of length L gives y^2 = f_a(x), genus (L-2)/2. A pattern is "excluded" when
     all rational points (or all integral points with x >= 5) are determined and none gives a primitive square.
-    - Status: **L = 6: 10 of 16; L = 8: 49 of 64; L = 10: 167 of 256 (session 29); L = 12: 258 of the 410 reducible patterns (session 29; L12/l12_status.py).**
+    - Status: **L = 6: 10 of 16; L = 8: 49 of 64; L = 10: 167 of 256 (session 29); L = 12: 259 of the 410 reducible patterns (session 29; L12/l12_status.py).**
       Session 29: rank-0 genus-2 P10 quotients (3 L = 12 patterns), rank-0 odd-degree branch curves (L10/branch_rank0.py; 1011101001),
       grrg torsion classes with Weierstrass-point controls (1001001111); rank-1 branch curves via grrg torsion mode (run_branch_grrg.sh /
       branch_grrg_harvest.py; 101101111001 pending its d = 22 branch). Negative: classes without any known point (1010101001 class 1) cannot
