@@ -43,6 +43,11 @@ for l, dct in dump["data"].items():
     g.table = np.zeros(tuple(g.d), dtype=bool)
     if len(dct["hits"]):
         g.table[tuple(dct["hits"].T)] = True
+    g.table_aff = None
+    if "hits_aff" in dct:  # GRR_INTEGRAL dumps (session 27)
+        g.table_aff = np.zeros(tuple(g.d), dtype=bool)
+        if len(dct["hits_aff"]):
+            g.table_aff[tuple(dct["hits_aff"].T)] = True
     data[l] = g
 
 src = open(os.path.join(HERE, "..", "grr_part.py")).read()
@@ -56,7 +61,7 @@ for node in tree.body:
     elif isinstance(node, ast.Assign) and any(isinstance(t, ast.Name) and t.id in want_a for t in node.targets):
         nodes.append(node)
 G = {"np": np, "math": math, "os": os, "time": time, "pari": pari, "R": dump["R"], "data": data, "SIEVE": dump["SIEVE"],
-     "PCOF_ENV": dump["PCOF_ENV"], "__name__": "harness"}
+     "PCOF_ENV": dump["PCOF_ENV"], "INTEGRAL": dump.get("INTEGRAL", False), "__name__": "harness"}
 exec(compile(ast.Module(body=nodes, type_ignores=[]), "grr_part.py(extract)", "exec"), G)
 missing = want_f - set(G)
 assert not missing, missing

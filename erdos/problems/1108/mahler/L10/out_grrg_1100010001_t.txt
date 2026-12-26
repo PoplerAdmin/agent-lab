@@ -1,0 +1,84 @@
+PARI stack size set to 2000000000 bytes, maximum size set to 2000011264
+F = X^9 + X^8 + X^4 + 1; disc = [5, 1; 47, 1; 89, 1; 23059, 1]
+Phi_i leading terms: ['0', '-2/5*t^5', '-4/5*t^5 - 2/3*t^3', '-2/5*t^5 - 2/3*t^3 - 2*t']
+B1 = (X, 1)
+B2 = (X - 1, 2)
+B3 = (X^2 + X + 1, -1)
+=> B1..B3 independent in J(Q)/2J(Q) (all 7 nonzero combinations have non-square x - theta image); with dim Sel^2 = 3 and J(Q)[2] = 0: rank J(Q) = 3 and G = <B1..B3> has odd index m in J(Q)
+known affine rational points (naive height <= 1000): [('0', '1'), ('0', '-1'), ('1', '2'), ('1', '-2'), ('-3/4', '593/512'), ('-3/4', '-593/512')] + inf; Weierstrass: []
+odd part of gcd of #J(F_l), l in [3, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43]: 1 (J(Q)[2] = 0 from the factorisation of F)
+  l = 3: #J = 162, ords [9, 54, 27], tower d = [9, 18, 1], |H| = 162, exponent 54, AJ hits 5, density 0.0309
+  l = 7: #J = 4052, ords [2026, 1013, 4052], tower d = [2026, 1, 2], |H| = 4052, exponent 4052, AJ hits 11, density 0.0027
+  l = 11: #J = 25764, ords [12882, 4294, 2147], tower d = [12882, 2, 1], |H| = 25764, exponent 12882, AJ hits 17, density 0.0007
+  l = 13: #J = 25416, ords [8472, 12708, 25416], tower d = [8472, 3, 1], |H| = 25416, exponent 25416, AJ hits 13, density 0.0005
+  l = 17: #J = 104228, ords [52114, 52114, 52114], tower d = [52114, 1, 1], |H| = 52114, exponent 52114, AJ hits 17, density 0.0003
+  l = 19: #J = 159236, ords [79618, 79618, 79618], tower d = [79618, 1, 2], |H| = 159236, exponent 79618, AJ hits 23, density 0.0001
+  l = 23: #J = 323420, ords [80855, 32342, 161710], tower d = [80855, 2, 2], |H| = 323420, exponent 161710, AJ hits 28, density 0.0001
+  l = 29: #J = 626357, ords [626357, 626357, 626357], tower d = [626357, 1, 1], |H| = 626357, exponent 626357, AJ hits 25, density 0.0000
+  l = 31: #J = 984339, ords [109371, 984339, 109371], tower d = [109371, 9, 1], |H| = 984339, exponent 984339, AJ hits 35, density 0.0000
+  l = 37: skipped (group too large for the enumeration cap)
+S-primary sieve data (S = [2, 3, 5, 7, 11, 13, 19, 47, 71, 103, 113, 157, 353, 367]): 37 primes l in [40, 400]
+sieve for p = 11 (#J = 25764, ords [12882, 4294, 2147], |H_p| = 25764, 17 points of C(F_p) with AJ in H_p)
+    sieve at p = 11: 10 bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)
+      Smith invariants of Lambda_p: [12882, 2, 1]; start: moduli [12882, 2, 1], 10 bad candidates
+      tlift 1: ('target', 3) growth 2187: moduli [38646, 54, 27], 10 -> 230 candidates (estimate 221, score 0.40, 0 s)
+      tlift 2: ('single', 2, 2) growth 2: moduli [38646, 54, 54], 230 -> 112 candidates (estimate 112, score -1.04, 1 s)
+      tlift 3: ('target', ('s', 71)) growth 4: moduli [38646, 108, 108], 112 -> 142 candidates (estimate 142, score 0.17, 1 s)
+      tlift 4: ('single', 0, 2) growth 2: moduli [77292, 108, 108], 142 -> 166 candidates (estimate 166, score 0.23, 1 s)
+      tlift 5: ('ptarget', ('s', 109)) growth 3125: moduli [1932300, 540, 2700], 166 -> 868 candidates (estimate 643, score 0.17, 2 s)
+      tlift 6: ('single', 1, 5) growth 5: moduli [1932300, 2700, 2700], 868 -> 556 candidates (estimate 556, score -0.28, 2 s)
+      tlift 7: ('target', ('s', 151)) growth 1331: moduli [21255300, 29700, 29700], 556 -> 592 candidates (estimate 482, score -0.02, 2 s)
+      tlift 8: ('ptarget', 13) growth 8: moduli [42510600, 59400, 59400], 592 -> 226 candidates (estimate 226, score -0.46, 2 s)
+      tlift 9: ('target', ('s', 127)) growth 1444: moduli [85021200, 1128600, 2257200], 226 -> 242 candidates (estimate 313, score 0.04, 3 s)
+      tlift 10: ('single', 1, 2) growth 2: moduli [85021200, 2257200, 2257200], 242 -> 112 candidates (estimate 112, score -1.11, 3 s)
+      tlift 11: ('single', 1, 2) growth 2: moduli [85021200, 4514400, 2257200], 112 -> 74 candidates (estimate 74, score -0.60, 3 s)
+      tlift 12: ('target', ('s', 107)) growth 686: moduli [595148400, 31600800, 31600800], 74 -> 36 candidates (estimate 33, score -0.12, 3 s)
+      tlift 13: ('single', 0, 3) growth 3: moduli [1785445200, 31600800, 31600800], 36 -> 36 candidates (estimate 36, score 0.00, 3 s)
+      tlift 14: ('single', 0, 3) growth 3: moduli [5356335600, 31600800, 31600800], 36 -> 36 candidates (estimate 36, score 0.00, 3 s)
+      tlift 15: ('target', ('s', 61)) growth 2197: moduli [69632362800, 410810400, 410810400], 36 -> 546 candidates (estimate 520, score 0.35, 3 s)
+      tlift 16: ('target', ('s', 59)) growth 64: moduli [278529451200, 1643241600, 1643241600], 546 -> 4680 candidates (estimate 4536, score 0.51, 3 s)
+      tlift 17: ('single', 0, 7) growth 7: moduli [1949706158400, 1643241600, 1643241600], 4680 -> 32760 candidates (estimate 32760, score 1.00, 3 s)
+      tlift 18: ('target', ('s', 229)) growth 49: moduli [1949706158400, 11502691200, 11502691200], 32760 -> 262080 candidates (estimate 262080, score 0.53, 4 s)
+      tlift 19: ('single', 0, 11) growth 11: moduli [21446767742400, 11502691200, 11502691200], 262080 -> 2882880 candidates (estimate 2882880, score 1.00, 4 s)
+      tlift stuck: 2882880 candidates mod [21446767742400, 11502691200, 11502691200], no admissible lift
+    sieve for p = 11: not conclusive
+sieve for p = 13 (#J = 25416, ords [8472, 12708, 25416], |H_p| = 25416, 13 points of C(F_p) with AJ in H_p)
+    sieve at p = 13: 6 bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)
+      Smith invariants of Lambda_p: [25416, 1, 1]; start: moduli [25416, 1, 1], 6 bad candidates
+      tlift 1: ('target', 3) growth 486: moduli [76248, 6, 27], 6 -> 90 candidates (estimate 90, score 0.44, 0 s)
+      tlift 2: ('target', ('s', 199)) growth 6: moduli [76248, 18, 54], 90 -> 60 candidates (estimate 60, score -0.23, 1 s)
+      tlift 3: ('target', ('s', 71)) growth 4: moduli [76248, 36, 108], 60 -> 70 candidates (estimate 70, score 0.11, 1 s)
+      tlift 4: ('single', 2, 2) growth 2: moduli [76248, 36, 216], 70 -> 84 candidates (estimate 84, score 0.26, 1 s)
+      tlift 5: ('ptarget', ('s', 109)) growth 3125: moduli [381240, 900, 5400], 84 -> 498 candidates (estimate 536, score 0.23, 2 s)
+      tlift 6: ('single', 1, 2) growth 2: moduli [381240, 1800, 5400], 498 -> 448 candidates (estimate 448, score -0.15, 2 s)
+      tlift 7: ('target', ('s', 43)) growth 1331: moduli [4193640, 19800, 59400], 448 -> 196 candidates (estimate 179, score -0.13, 2 s)
+      tlift 8: ('single', 1, 2) growth 2: moduli [4193640, 39600, 59400], 196 -> 154 candidates (estimate 154, score -0.35, 2 s)
+      tlift 9: ('target', ('s', 269)) growth 20: moduli [41936400, 39600, 118800], 154 -> 72 candidates (estimate 72, score -0.25, 2 s)
+      tlift 10: ('target', ('s', 107)) growth 2744: moduli [587109600, 554400, 1663200], 72 -> 0 candidates (estimate 0, score -0.63, 2 s)
+Chabauty at p = 13 (sieve modulus [587109600, 554400, 1663200], primes [(('s', 101), 1), (('s', 107), 1), (('s', 109), 353), (('s', 127), 19), (('s', 127), 38), (('s', 137), 3337), (('s', 151), 1), (('s', 151), 11), (('s', 157), 1), (('s', 157), 5), (('s', 163), 1), (('s', 167), 1), (('s', 181), 1), (('s', 191), 1), (('s', 191), 11), (('s', 199), 1), (('s', 227), 1), (('s', 227), 11), (('s', 229), 7), (('s', 251), 247), (('s', 269), 1), (('s', 283), 1), (('s', 293), 1), (('s', 317), 19), (('s', 317), 266), (('s', 317), 532), (('s', 337), 1), (('s', 373), 1), (('s', 41), 47), (('s', 43), 1), (('s', 59), 112), (('s', 59), 4), (('s', 59), 56), (('s', 61), 104), (('s', 61), 13), (('s', 61), 26), (('s', 61), 52), (('s', 71), 1), (('s', 71), 2), (('s', 83), 63), (('s', 83), 9), (11, 2147), (13, 1), (19, 3619), (19, 517), (23, 16171), (3, 1), (31, 36457)])
+    p = 13: short kernel vectors v with v . B = 0 mod p: [[19, -19, 7], [5, 6, 27], [-17, -26, 17]]
+    p = 13: (1, 0, 0) . E = [19, -19, 7] . B: trace log: x0 in F_13^2 (X^2 + 2*X + 7) x4 (v_z >= 1/2), precision 96.4, v_p(log) = [1, 1, 3, 1]
+    p = 13: (0, 1, 0) . E = [5, 6, 27] . B: trace log: x0 = 3 x2 (v_z >= 1) + x0 = 8 x2 (v_z >= 1, F(x0) non-square), precision 117.0, v_p(log) = [1, 1, 1, 1]
+    p = 13: (0, 0, 1) . E = [-17, -26, 17] . B: trace log: x0 in F_13^2 (X^2 + 7) x4 (v_z >= 1/2), precision 96.4, v_p(log) = [1, 1, 1, 1]
+    p = 13: (-1, -1, 0) . E = [-24, 13, -34] . B: trace log: x0 = 10 x2 (v_z >= 1) + x0 = 5 x2 (v_z >= 1, F(x0) non-square), precision 117.0, v_p(log) = [1, 1, 1, 1]
+    p = 13: (-1, 0, -1) . E = [-2, 45, -24] . B: trace log: x0 in F_13^2 (X^2 + 5) x4 (v_z >= 1/2), precision 96.4, v_p(log) = [1, 2, 1, 2]
+    p = 13: log E_i from combos [(-1, -1, 0), (-1, 0, -1), (0, 0, 1)]; linearity on 2 further combos: v_p >= 117
+    p = 13: reduction of the saturated span of log J(Q) mod p: [[10, 4, 0, 11], [8, 6, 4, 4], [12, 9, 7, 2]]
+    some annihilating omega-bar is nonvanishing at each of the 7 known reductions: True
+    odd saturation needed at [3, 5, 7, 11, 353]: {3: (11, 101, 229), 5: (23, 97, 163), 7: (19, 59, 107), 11: (37, 43, 127), 353: None}
+    PCOF_AUTO: re-sieving at p = 13 with cp = parts of e_p at [353]
+    sieve at p = 13: 6 bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)
+      PCOF: working with cp H_p, cp = 353: moduli [72, 1, 1], 6 bad classes (separate from the 7 known)
+      Smith invariants of Lambda_p: [25416, 1, 1]; start: moduli [72, 1, 1], 6 bad candidates
+      tlift 1: ('target', 3) growth 486: moduli [216, 6, 27], 6 -> 90 candidates (estimate 90, score 0.44, 0 s)
+      tlift 2: ('target', ('s', 199)) growth 6: moduli [216, 18, 54], 90 -> 60 candidates (estimate 60, score -0.23, 1 s)
+      tlift 3: ('target', ('s', 71)) growth 4: moduli [216, 36, 108], 60 -> 70 candidates (estimate 70, score 0.11, 1 s)
+      tlift 4: ('single', 2, 2) growth 2: moduli [216, 36, 216], 70 -> 84 candidates (estimate 84, score 0.26, 1 s)
+      tlift 5: ('target', ('s', 109)) growth 3125: moduli [1080, 900, 5400], 84 -> 498 candidates (estimate 346, score 0.18, 2 s)
+      tlift 6: ('single', 1, 2) growth 2: moduli [1080, 1800, 5400], 498 -> 448 candidates (estimate 448, score -0.15, 2 s)
+      tlift 7: ('single', 0, 5) growth 5: moduli [5400, 1800, 5400], 448 -> 374 candidates (estimate 374, score -0.11, 2 s)
+      tlift 8: ('target', ('s', 43)) growth 1331: moduli [59400, 19800, 59400], 374 -> 174 candidates (estimate 75, score -0.22, 2 s)
+      tlift 9: ('target', ('s', 269)) growth 8: moduli [118800, 39600, 118800], 174 -> 72 candidates (estimate 72, score -0.42, 2 s)
+      tlift 10: ('target', ('s', 107)) growth 2744: moduli [1663200, 554400, 1663200], 72 -> 0 candidates (estimate 0, score -0.63, 2 s)
+    PCOF_AUTO: sieve primes [(('s', 101), 1), (('s', 107), 1), (('s', 109), 353), (('s', 127), 19), (('s', 127), 38), (('s', 137), 3337), (('s', 151), 1), (('s', 151), 11), (('s', 157), 1), (('s', 157), 5), (('s', 163), 1), (('s', 167), 1), (('s', 181), 1), (('s', 191), 1), (('s', 191), 11), (('s', 199), 1), (('s', 227), 1), (('s', 227), 11), (('s', 229), 7), (('s', 251), 247), (('s', 269), 1), (('s', 269), 2), (('s', 283), 1), (('s', 293), 1), (('s', 317), 19), (('s', 317), 266), (('s', 317), 532), (('s', 337), 1), (('s', 373), 1), (('s', 41), 47), (('s', 43), 1), (('s', 59), 112), (('s', 59), 4), (('s', 59), 56), (('s', 61), 104), (('s', 61), 13), (('s', 61), 26), (('s', 61), 52), (('s', 71), 1), (('s', 71), 2), (('s', 83), 63), (('s', 83), 9), (11, 2147), (13, 353), (19, 3619), (19, 517), (23, 16171), (3, 1), (31, 36457)]; odd saturation needed at [3, 5, 7, 11]: {3: (11, 101, 229), 5: (23, 97, 163), 7: (19, 59, 107), 11: (37, 43, 127)}
+=> C(Q) = {inf} + [('0', '1'), ('0', '-1'), ('1', '2'), ('1', '-2'), ('-3/4', '593/512'), ('-3/4', '-593/512')] (conditional on rank J(Q) <= 3, i.e. dim Sel^2 = 3)

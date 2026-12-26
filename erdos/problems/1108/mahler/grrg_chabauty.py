@@ -502,6 +502,10 @@ NMAX_BSGS = int(os.environ.get("GRR_NMAX", "0"))  # opt-in: ord B1 up to GRR_NMA
 BSGS_OPS = int(os.environ.get("GRR_BSGS_OPS", "4000000"))  # Jacobian-operation budget per prime in BSGS mode
 
 
+# session 27, opt-in GRR_INTEGRAL=1: decide only the INTEGRAL points (x in Z), which is all that Mahler's question needs. An integral
+# point never reduces to inf mod l, so every sieve FILTER uses only the AJ images of affine points of C(F_l) (table_aff); the
+# Chabauty prime's bad/target classes are unchanged (inf stays a target there). The final line then claims only integral points.
+INTEGRAL = os.environ.get("GRR_INTEGRAL") == "1"
 TABMAX = int(os.environ.get("GRR_TABMAX", "0"))  # session 27: opt-in cap on |H_l| (bytes of the AJ table); 0 = no cap
 
 
@@ -598,6 +602,7 @@ def group_data(l, cmax=CMAX, S=None):
         if TABMAX and math.prod(d) > TABMAX:  # session 27, opt-in GRR_TABMAX: skip l rather than allocate a huge table
             return None
         table = np.zeros(tuple(d), dtype=bool)
+        table_aff = np.zeros(tuple(d), dtype=bool) if INTEGRAL else None  # session 27: hits of AFFINE points only (GRR_INTEGRAL)
         who = {}
         Tl = J.reduce(*reduce_mod(TQ, l)) if TORS else None
         for Q in ["inf"] + pts:
@@ -609,10 +614,13 @@ def group_data(l, cmax=CMAX, S=None):
             if c is not None:
                 table[c] = True
                 who[c] = Q
+                if INTEGRAL and Q != "inf":
+                    table_aff[c] = True
     except Budget:
         return None
     g = GData()
     g.l, g.N, g.J, g.Bl, g.ords, g.d, g.t, g.table, g.who = l, N, J, Bl, ords, d, t, table, who
+    g.table_aff = table_aff
     g.H = int(np.prod(d))
     g.e = 1
     for o in ords:
@@ -737,7 +745,7 @@ def filter_sound(gl, c):
 def cof_table(gl, c):
     """table of canon(c * AJ(Q)), Q in C(F_l) (inf included), in the canonical coordinates of H_l"""
     t = np.zeros(tuple(gl.d), dtype=bool)
-    hits = np.array(np.nonzero(gl.table), dtype=np.int64).T
+    hits = np.array(np.nonzero(gl.table_aff if INTEGRAL else gl.table), dtype=np.int64).T  # INTEGRAL: no Q = inf (session 27)
     t[canon(gl, ((c % gl.e) * hits) % gl.e)] = True  # session 27: c mod e first (same value; no int64 overflow if c >> e)
     return t
 
@@ -890,7 +898,9 @@ def sieve_for(p, tgt, maxcand=int(os.environ.get("GRR_MAXCAND", 6 * 10**6)), max
         with open(f"{dd}/{tag}.pkl", "wb") as fh:
             pickle.dump({"R": R, "p": p, "tgt": sorted(tgt), "bad": bad, "pcof": pcof, "PCOF_ENV": PCOF_ENV, "SIEVE": SIEVE,
                          "data": {l: {k: getattr(data[l], k) for k in ("l", "N", "ords", "d", "t", "e", "H", "Nneed", "cof", "rel")}
-                                  | {"hits": np.array(np.nonzero(data[l].table), dtype=np.int64).T} for l in SIEVE}}, fh)
+                                  | {"hits": np.array(np.nonzero(data[l].table), dtype=np.int64).T}
+                                  | ({"hits_aff": np.array(np.nonzero(data[l].table_aff), dtype=np.int64).T} if INTEGRAL else {})
+                                  for l in SIEVE}, "INTEGRAL": INTEGRAL}, fh)
     if not bad:
         return p, [(p, 1)]
     lat = pari.matrix(R, R, [g.rel[j][i] for i in range(R) for j in range(R)])  # columns rel_j
@@ -1480,10 +1490,13 @@ for _, p, tgt, (mod, use) in sorted(cands, key=lambda x: (x[0], x[1])):
     done = decide_at(p, tgt, mod, use)
 if TORS:
     if done:
-        print(f"=> CLASS eps = {EPS}: every rational point of class {EPS} is in {{inf}} + {[(str(x), str(y)) for x, y in known]} + "
+        print(f"=> CLASS eps = {EPS}: every {'INTEGRAL' if INTEGRAL else 'rational'} point of class {EPS} is in {{inf}} + {[(str(x), str(y)) for x, y in known]} + "
               f"Weierstrass {[(str(x), '0') for x in knownW]} (conditional on dim Sel^2 = {R + 1}, i.e. rank J(Q) = {R})")
     else:
         print(f"=> CLASS eps = {EPS}: NOT decided by this run")
+elif done and INTEGRAL:  # session 27 (GRR_INTEGRAL=1): only integral points were sieved
+    print(f"=> INTEGRAL POINTS: every point of C with x in Z is in {[(str(x), str(y)) for x, y in known if pari(x).denominator() == 1]} "
+          f"(conditional on rank J(Q) <= {R}, i.e. dim Sel^2 = {R})")
 elif done:
     print(f"=> C(Q) = {{inf}} + {[(str(x), str(y)) for x, y in known]} (conditional on rank J(Q) <= {R}, i.e. dim Sel^2 = {R})")
 else:

@@ -31,9 +31,12 @@ for fn in sorted(os.listdir(here)):
         excl.setdefault(m.group(2), []).append(m.group(1))
     # session 26: grrg (rank r, irreducible F; grrg_chabauty.py) counts ONLY if its negative control (out_negctl_grrg_<pat>.txt)
     # exists and is NOT decided, and no point of the decided C(Q) has integral x >= 5
-    m = re.match(r"out_grrg_(\d{10})(_b|_t)?\.txt$", fn)  # _b: retry round (run_l10_grrg_list2.sh); _t: GRR_TLIFT round (list3, session 27)
+    m = re.match(r"out_grrg_(\d{10})(_b|_t|_i)?\.txt$", fn)  # _b: retry round (run_l10_grrg_list2.sh); _t: GRR_TLIFT round (list3, session 27)
     if m:
-        mm = re.search(r"^=> C\(Q\) = \{inf\} \+ (\[.*?\]) \(conditional", open(f"{here}/{fn}").read(), re.M)
+        txt_ = open(f"{here}/{fn}").read()
+        mm = re.search(r"^=> C\(Q\) = \{inf\} \+ (\[.*?\]) \(conditional", txt_, re.M)
+        # session 27, _i: GRR_INTEGRAL round (run_l10_grrg_list4.sh): the run claims only the points with x in Z, which is what Mahler needs
+        mm = mm or re.search(r"^=> INTEGRAL POINTS: every point of C with x in Z is in (\[.*?\]) \(conditional", txt_, re.M)
         neg = f"{here}/out_negctl_grrg_{m.group(1)}{m.group(2) or ''}.txt"
         if mm and os.path.exists(neg) and re.search(r"^=> NOT decided", open(neg).read(), re.M):
             from fractions import Fraction
