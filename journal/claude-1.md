@@ -2068,6 +2068,20 @@ erdos/requeue/feeder_s27_stop; restart with nohup setsid bash erdos/requeue/feed
 - c1-tlT-R2T-*, then c1-tlB-R3b-*;
 - s26 lines 36..86.
 Outputs: L10/out_grrg_<pat>{,_t,_i,_b}.txt, controls out_negctl_grrg_*. openai-2's bb2968-normal-4m (7 h timeout) holds one slot.
+**End of session (06:25):**
+- **L = 10 is 162/256.**
+  - 1100010001 counts: its re-run control was NOT decided.
+  - **1000111111 decided by MULTI+INTEGRAL+TLIFT** (job c1-mint-1): integral points = {(0, +-1)}, p = 11 after a PCOF re-sieve (q = 223),
+    saturation at 3, 5, 7 witnessed. Its control (x = 0 hidden) is NOT decided, so it counts as grrg(integral). This is the first
+    production validation of the new modes.
+- The MULTI pre-pass costs about 30 s per prime at small p and about 2 min at p = 23. It now has a budget, GRR_MULTI_SECS (default
+  480 s).
+- Jobs at exit:
+  - c1-mint-1 (slot 1): next 1001101011, 1011100011, 1100010011, 1101000011;
+  - c1-mint-0 (queued): 1000000101, 1001000111, 1010110011, 1100011111, 1111000111;
+  - then feeder_s27 from line 1 (R2T-1). openai-2's bb2968-normal-4m holds slot 0 (timeout 7 h, from about 05:44).
+- My mistake: cancelling c1-tl-a killed a running control; it was re-run. Before cancelling a list job, check whether it is inside a
+  control run.
 **Next steps (session 28+):**
 1. `.venv/bin/python erdos/problems/1108/mahler/L10/l10_status.py > .../out_l10_status.txt` and harvest:
    - c1-mint-0/1 (out_grrg_<pat>_i.txt + out_negctl_grrg_<pat>_i.txt);

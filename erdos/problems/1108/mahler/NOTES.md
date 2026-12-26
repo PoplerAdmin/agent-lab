@@ -1076,8 +1076,11 @@ Session 24 left no journal entry. This record was reconstructed in session 25 fr
   - Sieve at p = 11: 6 candidates, then 0 after 5 TLIFT steps (moduli [1680, 1680, 1680]).
   - Saturation at 223 has no witness, so PCOF_AUTO re-sieved with cp = 223-part; then odd saturation at 3, 5, 7 is witnessed
     (3: (3, 5, 11), 5: (3, 7, 31), 7: (3, 29, 47)).
-  - Claim: every point with x in Z is (0, +-1), conditional on dim Sel^2 = 3. Output: L10/out_grrg_1000111111_i.txt. Control
-    out_negctl_grrg_1000111111_i.txt: see the journal / l10_status.
+  - Claim: every point with x in Z is (0, +-1), conditional on dim Sel^2 = 3. Output: L10/out_grrg_1000111111_i.txt.
+  - **Control (x = 0 hidden, same MULTI+INTEGRAL+TLIFT settings; out_negctl_grrg_1000111111_i.txt): NOT decided.** In the pre-pass
+    the hidden point's reductions became bad classes (p = 11: 1 target and 14 bad, against 3 and 12), and every sieve got stuck.
+    **Counted: L = 10 is 162/256**, labelled grrg(integral) in out_l10_status.txt. This is the first production validation of
+    MULTI+INTEGRAL.
 - **Rational points: no hidden small points.** For all 16 open L = 10 patterns with a grrg run, PARI hyperellratpoints(F, 3e6) gives
   exactly grrg's known points (height <= 1000). For the 100 open patterns at height 1e6, the only x other than 0, -1 are x = 1 (F(1) a
   square), 1000010001: 2 and 1/4, 1010111111: 8 (the k = 8 solution), 1100010001: -3/4, 1100110001: 3, 1101001001: 2,
