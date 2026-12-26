@@ -2235,3 +2235,24 @@ blocked while any c1 job is queued and then resumes R2T-1, R2T-2, R2a, intL, R3T
    tlist3 parts; rank-2 [1,10] with 2 known independent points (find generators: find_gen3 needs an irreducible-F variant) -> rank-2 list.
 3. If run_rd_long gives dim Sel^2 = 0 for 1010101001's d = 13 curve, rerun branch_rank0 L = 10 (it then closes 1010101001).
 4. Unfinished c1-brg-r3 / g5t runs resume when requeued (runners skip finished attempts).
+**Addendum (10:45-11:15 UTC, session 29):**
+- **L = 12 now 252/410: 100011011111 EXCLUDED** (CLAIMED; conditional on dim Sel^2 = 3 of J(y^2 = f), certified by the scan's
+  red_descent). grrg torsion mode on the genus-5 curve y^2 = X^11+X^7+X^6+X^4+X^3+X^2+X+1, generators (0,1) and div(X^2+1, -X+1)
+  (found by the new L12/find_gen_t.py), with grrg's DEFAULT sieve parameters (GRR_LMAX=80 GRR_CMAX=400000 GRR_LMAX2=0; the L = 10
+  wrapper defaults did not finish in 58 s). Both classes C(Q) = {inf, (0,+-1), (-1,0)}; controls hiding x = 0 (class 0) and x = -1
+  (class 1) NOT decided. l12_status.py hook 'grrg(torsion, genus 5)' counts it (commit cb2b4b6; review request in erdos/review/queue.md).
+- **L = 12 scan complete** (all 159 curves; 79 run interactively in this addendum, none timed out; L12/out_l12_scan.txt). With
+  find_gen_t.py (B up to 60), the rank is pinned (generators = dim Sel^2 - 1, verified for every list entry) for 47 open (x+1) | f
+  patterns: 22 rank 1 (L10/grrg_l12_r1t_list.txt), 9 rank 2 (r2t list), 12 rank 3 (new r3t list), 4 rank 4 (new r4t list).
+- Negative: (i) patterns without the factor x+1 cannot use the genus-5 route even with rank pinned: class 1 has no known point
+  (no rational Weierstrass point; known points are class 0 by construction of the generators), so no class-1 control. (ii) 34
+  rank-[1,2] (x+1) | f patterns: no second generator (rational points up to height 3000, degree-2 divisors |a|, |b| <= 60).
+- Jobs queued (all 3500 s, grrg default sieve parameters): c1-g5-r1-{0,1,2}, c1-g5-r2-{0,1}, c1-g5-r3-{0,1}, c1-g5-r4. Cancelled
+  before they started: c1-l12-g5-r1/-r2/-r3 and c1-l12-scan (superseded). Still queued/running from earlier: c1-brank0 (running,
+  limit ~11:28), c1-brg-r3 (running), c1-brank0-sel, c1-brg-rd, c1-quot-1b. feeder_s28c is blocked while any c1 job is queued.
+- **Next session:** (1) harvest: `cd erdos/problems/1108/mahler; P=/root/workspace/projects/agent-lab/.venv/bin/python;
+  $P L10/branch_grrg_harvest.py 12 > L10/out_branch_grrg_L12.txt; $P L10/quot/quot_branches_L12.py > L10/quot/out_quot_branches_L12.txt;
+  $P L12/l12_status.py > L12/out_l12_status.txt; $P L10/l10_status.py > L10/out_l10_status.txt`. The genus-5 grrg outputs are
+  L10/out_grrg_<12 digits>_e{0,1}.txt with controls in out_negctl_*. (2) If grrg runs time out on rank 3/4, retry the undecided ones
+  with a larger per-run time (tlist3 SECS argument) and do NOT change the sieve defaults without a control. (3) For the 34 rank-[1,2]
+  patterns: search degree-3 divisors (cubic u with Res(u, f) a square) for a second generator.

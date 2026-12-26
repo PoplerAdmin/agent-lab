@@ -1306,6 +1306,28 @@ The OEIS A230030 %e line says 972799^2 = 111001100000110101111001100000110101 (b
   patterns incl. 5 from scan slices 7-9) and c1-l12-g5-r2 (the 5 rank-2 patterns; 100011011111 is skipped as done).
 - Scan: 10/20 slices done interactively (~80 of 159 patterns); the rest in c1-l12-scan.
 
+### Session 29, 11:00-11:15: L = 12 scan complete; 47 genus-5 grrg attempts queued
+- The red_descent scan of all 159 open reducible L = 12 curves is complete (the remaining ~79 were run interactively, one descent per
+  call, < 40 s each; none timed out). Summary from cache: L12/out_l12_scan.txt (158 lines; 100011011111 is closed). By
+  (dim J(Q)[2], rank bounds, (x+1) | f?) over the 158 open patterns:
+  rank exactly 1: 22 with (x+1) | f (all in grrg_l12_r1t_list.txt), 4 without; rank [1,2]: 43 with (x+1) | f, 6 without;
+  [1,3]: 27 + 8; [1,4]: 5; [2,2]: 7 (no x+1); [2,3]: 8 + 7; [2,4]: 5 + 4; [3,3]: 3; [3,4]: 6; J[2] = (Z/2)^2: 3.
+- find_gen_t.py (B = 40-60, H = 2000-3000) on every (x+1) | f pattern with rank upper bound >= 2: rank pinned (generators = dim
+  Sel^2 - 1) for 9 open rank-2 patterns (grrg_l12_r2t_list.txt, 10 entries incl. the closed 100011011111; +100001101101, 101111011111, 110111101001, 111011011001, 111110001101),
+  12 rank-3 (new grrg_l12_r3t_list.txt) and 4 rank-4 (new grrg_l12_r4t_list.txt). A consistency check confirmed every list entry
+  has #generators = dim Sel^2 - 1 from the scan (48 entries, 0 mismatches). 111001110011 (dim Sel^2 = 5, 3 generators found) was put
+  on the rank-3 list by mistake and then removed. No second generator: 34 rank-[1,2] patterns. Fewer than dim Sel^2 - 1 classes:
+  the rest of the [1,3]/[1,4] patterns.
+- **Patterns without the factor x+1 ([2,9], [4,7], ...) cannot use this route** even when the rank is pinned (e.g. 101011110111,
+  110111101011, 111111100011: rank exactly 2 with the points (0, +-1), (1, +-3)). With B1 = [(0,1) - inf] and B2 = [(1,3) - inf], every
+  known point is in class 0 by construction, and class 1 has no known point because there is no rational Weierstrass point. So class 1
+  cannot be controlled. A control would need a known point P with [P - inf] = (combination of B_i) + T.
+- Jobs (grrg default sieve parameters, tlist3 runner; class-1 control hides x = -1, class-0 control hides x = 0): c1-g5-r1-{0,1,2}
+  (22 rank-1), c1-g5-r2-{0,1} (10 rank-2), c1-g5-r3-{0,1} (12 rank-3, 900 s per run), c1-g5-r4 (4 rank-4, 1200 s per run). The
+  older c1-l12-g5-r1/-r2/-r3 and c1-l12-scan were cancelled before they started (they are superseded by these jobs). l12_status.py's
+  'grrg(torsion, genus 5)' hook counts a pattern only when both classes are decided, both controls are NOT decided, there is no
+  integral x >= 5, and grrg's assumed dim Sel^2 equals the scan's.
+
 ## Next ideas
 - (session 22) **Quadratic Chabauty for integral points (rank = genus).** This would cover the 15 rank-3 L = 8 patterns, L = 6
   100111 and the 5 irreducible L = 6 rank-2 patterns (21 curves, all monic odd degree; only integral x = k is needed).
