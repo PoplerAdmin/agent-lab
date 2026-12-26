@@ -1084,6 +1084,17 @@ for p in PRIMES:
     if tgt is None:
         print(f"p = {p}: skipped ({why})")
         continue
+    if os.environ.get("GR2_WDISC") == "1":
+        # session 25 (opt-in): Weierstrass discs as in gr1g (GR1G_WDISC). F is irreducible and p does not divide disc F,
+        # so every root x0 of F mod p is simple and lifts to a NON-rational W = (theta, 0) in C(Q_p) with int_inf^W = 0
+        # (2-torsion). If some annihilating omega-bar is nonzero at (x0, 0) (the same nonvanishing() test, required below
+        # for every target before p is used), Strassmann in the uniformizer y shows that W is the only zero in its disc,
+        # so the disc has no rational point; its class is therefore treated as a target.
+        assert pari.polisirreducible(FQ) and discF % p != 0 and p >= 3
+        for c, Q in data[p].who.items():
+            if Q != "inf" and int(Q[1]) % p == 0 and c not in tgt:
+                tgt[c] = Q
+                print(f"p = {p}: Weierstrass point ({Q[0]}, 0) mod p has AJ in H_p: its disc is a target (nonvanishing checked later)")
     print(f"sieve for p = {p} (#J = {data[p].N}, ord B1 = {data[p].n1}, ord B2 = {data[p].n2}, |H_p| = {data[p].n1 * data[p].b0}, "
           f"{int(data[p].table.sum())} points of C(F_p) with AJ in H_p)", flush=True)
     sv = sieve_for(p, tgt)

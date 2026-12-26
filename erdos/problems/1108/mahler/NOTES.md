@@ -745,6 +745,19 @@ Session 24 left no journal entry. This record was reconstructed in session 25 fr
     - 1001010111 at p = 7: #J(F_7) = 2056 = 8 * 257, |H_7| = 1028, idx = 2, and q = 257 had no witness.
     Job c1-l10gr2-idx-1001010111 (run_l10_gr2g_idx.sh) writes L10/out_gr2g_1001010111_idx.txt and the negative control
     out_negctl_gr2g_1001010111_idx.txt (x = 0 hidden; must NOT decide).
+  - **gr2g opt-in GR2_WDISC=1:** Weierstrass-disc targets, as in gr1g.
+    - Every class c in data[p].who whose F_p-point is (x0, 0) becomes a target.
+    - The existing check 'some annihilating omega-bar is nonvanishing at every target' (nonvanishing(), required
+      before p is used) is exactly the Strassmann condition in the y-uniformizer. W is non-rational because F is
+      irreducible.
+    - Diagnostic (scratch wdiag.py; AJ((x0, 0)) in H_p?): 1110101101 at l = 7 (x0 = 1), 1111101001 at l = 11 and 13
+      (x0 = 2). So Weierstrass-type bad classes occur in the timed-out rank-2 runs.
+    - Jobs c1-l10gr2w-1110101101 and c1-l10gr2w-1111101001 (run_l10_gr2g_wdisc.sh: WDISC + IDXSAT, then a negative
+      control at the deciding prime) write L10/out_gr2g_<pat>_wdisc.txt and out_negctl_gr2g_<pat>_wdisc.txt.
+    - Untested before queueing beyond py_compile. The new code is only reachable with the env set, so default runs are
+      unchanged. Check the control first.
+    - If these decide, the feeder's c1-l10gr2x-1110101101 / -1111101001 lines are redundant (stop the feeder, drop
+      them).
 
 ## Aside (not actionable: no posting)
 The OEIS A230030 %e line says 972799^2 = 111001100000110101111001100000110101 (base 5), but the correct expansion is

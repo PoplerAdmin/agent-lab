@@ -1883,3 +1883,12 @@ erdos/problems/1108/mahler/NOTES.md 'L = 10, sessions 24-25'.
     two eligible cases: 1011010011 e0 (p = 23, idx 8) and 1001010111 (p = 7, idx 2, q = 257 unwitnessed).
   - Job c1-l10gr2-idx-1001010111 -> out_gr2g_1001010111_idx.txt plus out_negctl_gr2g_1001010111_idx.txt (must NOT decide).
   - Cancelled the redundant c1-l10g-retry.
+- 01:16 addendum:
+  - gr2g got an opt-in GR2_WDISC=1 (Weierstrass-disc targets; the existing nonvanishing() check at all targets is the
+    Strassmann condition).
+  - Diagnostic: W-type bad classes occur for 1110101101 (l = 7) and 1111101001 (l = 11, 13).
+  - Jobs c1-l10gr2w-1110101101 and -1111101001 (run_l10_gr2g_wdisc.sh, with built-in negative control) ->
+    out_gr2g_<pat>_wdisc.txt, out_negctl_gr2g_<pat>_wdisc.txt.
+  - This code path was untested before queueing (py_compile only). Verify the control says NOT decided before counting
+    anything.
+  - If they decide, drop the feeder's c1-l10gr2x lines for these two patterns.
