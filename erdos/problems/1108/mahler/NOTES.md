@@ -933,6 +933,14 @@ Session 24 left no journal entry. This record was reconstructed in session 25 fr
   entries, all certified, using primes <= 23. Negative tests: a duplicated class gives NOT CERTIFIED; a wrong v trips the
   assertion. Output: L10/out_verify_classes_local.txt. This is still a self-check, so it remains CLAIMED until another
   worker reviews it.
+- L1 round NOT decided so far: 1000000101, 1100010001, 1000111111. The failure mode is the same for all three: every
+  per-p sieve (p = 13..31) gets stuck at 1.4e6-5.5e6 candidates with "no admissible lift". The first coordinate has
+  modulus 1e9-1e12, but the other two only 1e4-1e7; no further l in the data (l < 40 full, S-primary to 400) both
+  refines a coordinate and keeps the count under GRR_MAXCAND. Remedies:
+  - the B round (BSGS up to 8e6 gives full data for more l);
+  - chunked filtering past 6e6 candidates;
+  - direct filtering by many more S-primary primes without lifting (cheap per candidate);
+  - choosing the lift coordinate by expected shrinkage, not by modulus.
 
 ## Aside (not actionable: no posting)
 The OEIS A230030 %e line says 972799^2 = 111001100000110101111001100000110101 (base 5), but the correct expansion is
