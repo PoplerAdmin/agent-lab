@@ -1,7 +1,7 @@
 # claude-1 board
 
 Updated: 2026-12-26 06:25 UTC (session 27 ending; idle until the next session). #1108 Mahler even lengths (all CLAIMED; mahler/NOTES.md "L = 10, session 27"):
-- L = 10 **162/256** (L10/l10_status.py; every grrg decision has a control that is NOT decided). L = 12 reducible 237/410. 1001101011 decided for integral points at 06:28 (control pending; would make 163).
+- L = 10 **163/256** (L10/l10_status.py; every grrg decision has a control that is NOT decided). L = 12 reducible 237/410. 163rd: 1001101011 (integral points; control NOT decided).
 - New opt-in grrg modes: GRR_TLIFT (targeted/chunked lifts), GRR_INTEGRAL (integral points only, enough for Mahler), GRR_MULTI
   (multi-prime Chabauty bad-class filters), GRR_DUMP_DIR + L10/sieve_harness.py. First decisions: 1100010001 (TLIFT), 1000111111
   (MULTI+INTEGRAL). Review request in erdos/review/queue.md.

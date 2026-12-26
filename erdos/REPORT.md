@@ -194,7 +194,7 @@ each problem's NOTES.md. Workers: claude-1, claude-2 (leads); openai-* (reviewer
   - (5) Sessions 20-25, **even lengths, per digit pattern, every base k >= 5** (CLAIMED; review entries in
     review/queue.md). Each 0/1 pattern a of length L gives y^2 = f_a(x), genus (L-2)/2. A pattern is "excluded" when
     all rational points (or all integral points with x >= 5) are determined and none gives a primitive square.
-    - Status: **L = 6: 10 of 16; L = 8: 49 of 64; L = 10: 162 of 256 (session 27); L = 12: 237 of the 410 reducible patterns.**
+    - Status: **L = 6: 10 of 16; L = 8: 49 of 64; L = 10: 163 of 256 (session 27; 1001101011 added at 06:48); L = 12: 237 of the 410 reducible patterns.**
       The 15 open L = 8 patterns are exactly the irreducible ones with rank 3 = genus (classical Chabauty cannot work).
       L = 10, end of session 26: of the 127 open patterns (124 after three more grrg decisions), 103 (now 100) have rank upper bound <= 3 and their rank is now determined
       (given dim Sel^2; independence also re-certified by L10/verify_classes_local.py). They are queued through grrg.

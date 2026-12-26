@@ -2105,3 +2105,5 @@ unwitnessed saturation and a PCOF merge; p = 19 failed nonvanishing). Claim: eve
 dim Sel^2 = 3. Its control (out_negctl_grrg_1001101011_i.txt) was still running at session end (p = 11 not conclusive at 06:38).
 NOT counted yet: next session, re-run l10_status.py, and if the control says NOT decided, L = 10 becomes 163/256. Details are in NOTES.md.
 c1-mint-1 then continues with 1011100011, 1100010011, 1101000011; c1-mint-0 and feeder_s27 follow.
+Addendum (06:49): the control for 1001101011 finished with **NOT decided** (every prime 11..37 was stuck or hit the TLIFT time
+budget). l10_status.py now gives **L = 10: 163/256** (grrg(integral): 2). RESULTS, REPORT, NOTES and the board are updated.
