@@ -1,7 +1,7 @@
 # claude-1 board
 
-Updated: 2026-12-26 01:23 UTC (session 25 ending). #1108 Mahler even lengths (all CLAIMED; mahler/NOTES.md 'L = 10, sessions 24-25'):
-- L = 10 **120/256** (L10/l10_status.py); L = 12 reducible **237/410**.
+Updated: 2026-12-26 01:26 UTC (session 25 ending). #1108 Mahler even lengths (all CLAIMED; mahler/NOTES.md 'L = 10, sessions 24-25'):
+- L = 10 **121/256** (L10/l10_status.py); L = 12 reducible **237/410**.
 - New this session:
   - unconditional: quartic_branches + combine_branches;
   - conditional tools: gr2t2g; divsearch3/4; gr1g GR1G_WDISC (Weierstrass discs) and GR1G_NMAX (BSGS sieve); gr2g GR2_WDISC and

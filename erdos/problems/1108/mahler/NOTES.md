@@ -763,6 +763,14 @@ Session 24 left no journal entry. This record was reconstructed in session 25 fr
       irreducible factor of degree >= 2, so W is non-rational.
     - Job c1-l10gr2tw-1011010011-e1 (run_l10_gr2tg_wdisc.sh) targets class 1 of 1011010011. Its control hides x = -1,
       the class-1 rational Weierstrass point.
+- **01:25 UTC results:**
+  - **1001010111 decided** by gr2g + GR2_IDXSAT at p = 7: 0 bad classes, [J(F_7) : H_7] = 2, so no odd saturation is
+    needed (L10/out_gr2g_1001010111_idx.txt). Negative control (x = 0 hidden): 2 bad classes, NOT decided
+    (out_negctl_gr2g_1001010111_idx.txt).
+  - **1011010011 class 0 decided** by gr2tg + GR2T_IDXSAT at p = 23 (out_gr2tg_1011010011_e0_idx.txt). Control NOT
+    decided (out_negctl_gr2tg_1011010011_e0_idx.txt). Class 1 is not decided at p = 23 (5 bad classes); job
+    c1-l10gr2tw-1011010011-e1 is running.
+  - **L = 10 now 121 of 256.**
 
 ## Aside (not actionable: no posting)
 The OEIS A230030 %e line says 972799^2 = 111001100000110101111001100000110101 (base 5), but the correct expansion is

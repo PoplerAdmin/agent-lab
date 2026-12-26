@@ -1914,3 +1914,4 @@ erdos/problems/1108/mahler/NOTES.md 'L = 10, sessions 24-25'.
   - Class 1 at p = 23 is NOT decided (5 bad classes, as expected).
   - So 1011010011 now needs only class 1: job c1-l10gr2tw-1011010011-e1, WDISC + IDXSAT, all primes, running.
   - negctl2 part 0 is done: 12 controls, all NOT decided.
+- 01:26: **1001010111 decided** (gr2g + GR2_IDXSAT at p = 7, index 2; control NOT decided). **L = 10 now 121 of 256.**
