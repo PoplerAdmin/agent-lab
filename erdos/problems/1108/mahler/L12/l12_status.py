@@ -49,7 +49,7 @@ for bf in sorted(glob.glob(f"{here}/../L10/out_branch_grrg_L12.txt")):
 import ast as _ast
 from fractions import Fraction as _Fr
 for pat in sorted({m.group(1) for fn in os.listdir(f"{here}/../L10") for m in [re.match(r"out_grrg_(\d{12})_e[01](?:_t)?\.txt$", fn)] if m}):
-    ok, xs = True, []
+    ok, xs, gl0 = True, [], set()  # session 30: gl0 = generator lines of the two deciding runs; they must agree (same class partition)
     for e in (0, 1):
         found = None
         for sfx in ("", "_t"):
@@ -57,6 +57,7 @@ for pat in sorted({m.group(1) for fn in os.listdir(f"{here}/../L10") for m in [r
             mm = os.path.exists(fo) and re.search(rf"^=> CLASS eps = {e}: every (?:rational|INTEGRAL) point of class {e} is in \{{inf\}} \+ (\[.*?\]) \+ Weierstrass", open(fo).read(), re.M)
             if mm and os.path.exists(fn_) and re.search(r"^=> CLASS eps = \d: NOT decided", open(fn_).read(), re.M):
                 found = mm
+                gl0.add(tuple(re.findall(r"^B\d+ = .*$", open(fo).read(), re.M)))
                 break
         if not found:
             ok = False
@@ -66,7 +67,7 @@ for pat in sorted({m.group(1) for fn in os.listdir(f"{here}/../L10") for m in [r
     S_sc = re.search(r"^=> F = [^:]*: dim Sel\^2 = (\d+), dim J\(Q\)\[2\] = 1;", open(sc).read(), re.M) if os.path.exists(sc) else None
     S_g = {int(v) for fn in os.listdir(f"{here}/../L10") if re.match(rf"out_grrg_{pat}_e[01](?:_t)?\.txt$", fn)
            for v in re.findall(r"^=> CLASS eps = \d: every .*\(conditional on dim Sel\^2 = (\d+)", open(f"{here}/../L10/{fn}").read(), re.M)}
-    if ok and S_sc and S_g == {int(S_sc.group(1))} and not any(_Fr(x).denominator == 1 and _Fr(x) >= 5 for x in xs):
+    if ok and len(gl0) == 1 and S_sc and S_g == {int(S_sc.group(1))} and not any(_Fr(x).denominator == 1 and _Fr(x) >= 5 for x in xs):
         excl.setdefault(pat, []).append("grrg(torsion, genus 5)")
 # session 30: the same with a T-SHIFTED basis (L12/basis_t.py, L10/run_g5_basis.sh; suffixes _b / _bt). The class partition depends on
 # the basis, so both classes must come from runs with IDENTICAL generator lines ('B1 = ...', 'B2 = ...', ...), never mixed with the

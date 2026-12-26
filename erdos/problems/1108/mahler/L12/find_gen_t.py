@@ -17,6 +17,7 @@ pari = cypari2.Pari()
 pari.allocatemem(10 ** 9)
 X = pari("X")
 SQ = pari("(F, u) -> my(K = nfinit(subst(u, X, t)), r = nfroots(K, y^2 - subst(F, X, t))); if(#r, subst(lift(r[1]), t, X), 0)")
+SQ2 = pari("(F, w) -> my(d = poldegree(w), c = pollead(w), wt = c^(d-1) * subst(w, X, t / c), K = nfinit(wt), r = nfroots(K, y^2 - subst(F, X, t / c))); if(#r, subst(lift(r[1]), t, c * X), 0)")
 B, H = int(sys.argv[1]), int(sys.argv[2])
 NT = int(os.environ.get("FG_NT", "3"))
 for pat in sys.argv[3:]:
@@ -100,6 +101,33 @@ for pat in sys.argv[3:]:
                 assert pari.Mod(v * v - F, u) == 0
                 tried3 += 1
                 try_add(f"{u};{v}", img_u(u))
+    # session 30: opt-in FG_CAND=<file pattern with {pat}>: candidate divisors from divfilter.c (lines 'c w_{d-1} ... w_0', the integer
+    # polynomial w = c X^d + ...; u = w / c). Each candidate is checked EXACTLY here: w irreducible, Res(u, F) a nonzero square, and
+    # v with v^2 = F mod u from nfroots in Q(beta), beta = c alpha a root of the monic integer c^(d-1) w(t / c).
+    triedc = 0
+    cand = os.environ.get("FG_CAND", "")
+    if cand and os.path.exists(cand.format(pat=pat)):
+        for line in open(cand.format(pat=pat)):
+            if len(chosen) >= NT:
+                break
+            cs = [int(t) for t in line.split()]
+            if not cs:
+                continue
+            d = len(cs) - 1
+            w = sum(cs[i] * X ** (d - i) for i in range(d + 1))
+            if not pari.polisirreducible(w):
+                continue
+            u = w / cs[0]
+            r = pari.polresultant(u, F)
+            if r == 0 or not pari.issquare(r):
+                continue
+            v = SQ2(F, w)
+            if v == 0:
+                continue
+            v = v % u
+            assert pari.Mod(v * v - F, u) == 0
+            triedc += 1
+            try_add(f"{u};{v}", img_u(u))
     print(f"{pat}: {len(chosen)} independent classes incl. T ({npts} from T + rational points (height <= {H}), {tried} degree-2 divisors "
           f"with |a|, |b| <= {B} tested" + (f", {tried3} degree-3 divisors with |a|, |b|, |c| <= {B3}" if B3 else "") +
-          f"): {'|'.join(s for s, _ in chosen if s != 'T')}", flush=True)
+          (f", {triedc} FG_CAND divisors" if cand else "") + f"): {'|'.join(s for s, _ in chosen if s != 'T')}", flush=True)
