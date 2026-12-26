@@ -17,6 +17,10 @@ build_grrg.py).
   5. Odd saturation at q: functionals v -> (N/q)(v . B) from primes l with v_q(#J(F_l)) = 1 spanning (F_q^r)^*.
 Output: C(Q) = {inf} + known points (PARI hyperellratpoints, height <= 1000), conditional on dim Sel^2 = r.
 Usage: [GRR_LMAX=80] grrg_chabauty.py 'F(X)' 'u1;v1|u2;v2|...' [p1,p2,... [M]]
+Opt-in GRR_WDISC=1: Weierstrass discs as targets (as gr2g GR2_WDISC).
+Opt-in GRR_PCOF=q1,..: at the Chabauty prime sieve on cp H_p (cp = q-parts of e_p) so that no saturation at these q is
+  needed (requires the q-parts of J(F_p) inside H_p and bad classes separate from known ones mod cp); filters kill q-parts.
+Opt-in GRR_PCOF_AUTO=1: if saturation fails at p only at some q, re-sieve at p with those q divided out (PCOF).
 Negative control: GRR_DROP_X=x1,x2 hides the known points with these x (the run must then NOT decide).
 Regression: with r = 2 it must reproduce gr2g decisions (see L10/out_grrg_regress_*.txt).
 """

@@ -1,0 +1,7 @@
+[2026-12-26T02:12:29+00:00] feeder started (pid 3428220), resuming after line 0
+[2026-12-26T02:12:32+00:00] queue c1-grrg-L1-0 (3500 s)
+run-job: queued 'c1-grrg-L1-0' (pid 3431678, timeout 3500s). Log: /root/workspace/projects/agent-lab/jobs/c1-grrg-L1-0.log
+[2026-12-26T02:13:54+00:00] stop file found; exiting before line 2
+[2026-12-26T02:13:57+00:00] feeder started (pid 3437040), resuming after line 1
+[2026-12-26T02:14:01+00:00] queue c1-grrg-L1-1 (3500 s)
+run-job: queued 'c1-grrg-L1-1' (pid 3440509, timeout 3500s). Log: /root/workspace/projects/agent-lab/jobs/c1-grrg-L1-1.log

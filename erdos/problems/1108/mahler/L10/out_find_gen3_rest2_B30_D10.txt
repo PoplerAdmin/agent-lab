@@ -1,0 +1,6 @@
+  (1000000011: 1 degree-3 divisors with |a|, |b|, |c| <= 10 tested)
+1000000011: 2 independent classes (1 from rational points, 0 degree-2 divisors with |a|, |b| <= 30 tested): X - (0);1|X^3 + X + 1;-X^2 + 1
+  (1010000111: 1 degree-3 divisors with |a|, |b|, |c| <= 10 tested)
+1010000111: 2 independent classes (1 from rational points, 0 degree-2 divisors with |a|, |b| <= 30 tested): X - (0);1|X^3 + 2*X + 1;-2*X^2 + X
+  (1110001011: 1 degree-3 divisors with |a|, |b|, |c| <= 10 tested)
+1110001011: 2 independent classes (1 from rational points, 0 degree-2 divisors with |a|, |b| <= 30 tested): X - (0);1|X^3 + X - 1;-X^2 - 1

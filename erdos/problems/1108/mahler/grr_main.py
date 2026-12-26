@@ -94,6 +94,16 @@ for p in PRIMES:
     if tgt is None:
         print(f"p = {p}: skipped ({why})")
         continue
+    if os.environ.get("GRR_WDISC") == "1":
+        # opt-in, as gr2g GR2_WDISC: F irreducible, p does not divide disc F, so a root x0 of F mod p lifts to a NON-rational
+        # Weierstrass point W with int_inf^W omega = 0 (2-torsion); if some annihilating omega-bar is nonzero at (x0, 0) (the
+        # nonvanishing() test, required below for every target), Strassmann in the uniformizer y shows that W is the only
+        # zero in its disc, so the disc has no rational point; its class is treated as a target.
+        assert pari.polisirreducible(FQ) and discF % p != 0 and p >= 3
+        for c, Q in data[p].who.items():
+            if Q != "inf" and int(Q[1]) % p == 0 and c not in tgt:
+                tgt[c] = Q
+                print(f"p = {p}: Weierstrass point ({Q[0]}, 0) mod p has AJ in H_p: its disc is a target (nonvanishing checked later)")
     print(f"sieve for p = {p} (#J = {data[p].N}, ords {data[p].ords}, |H_p| = {data[p].H}, "
           f"{int(data[p].table.sum())} points of C(F_p) with AJ in H_p)", flush=True)
     sv = sieve_for(p, tgt)
@@ -122,6 +132,22 @@ for _, p, tgt, (mod, use) in sorted(cands, key=lambda x: (x[0], x[1])):
     if all(sat[q] is not None for q in need):
         done = True
         break
+    failed = [q for q in need if sat[q] is None]
+    if os.environ.get("GRR_PCOF_AUTO") == "1" and failed:
+        # opt-in: redo the sieve at p with the unwitnessed q divided out (see PCOF in sieve_for); Chabauty data unchanged
+        print(f"    PCOF_AUTO: re-sieving at p = {p} with cp = parts of e_p at {failed}", flush=True)
+        sv2 = sieve_for(p, tgt, pcof=failed)
+        if sv2 is None:
+            print(f"    PCOF_AUTO: sieve at p = {p} not conclusive")
+            continue
+        use2 = sv2[1]
+        need2 = sorted(set(q for (l, c) in use2 for q in map(int, pari.factor(data[l].Nneed)[0])
+                           if int(pari.valuation(data[l].Nneed, q)) > int(pari.valuation(c, q))) - {2})
+        sat2 = {q: (sat[q] if q in sat and sat[q] is not None else saturated_at(q)) for q in need2}
+        print(f"    PCOF_AUTO: sieve primes {use2}; odd saturation needed at {need2}: {sat2}")
+        if all(sat2[q] is not None for q in need2):
+            done = True
+            break
 if done:
     print(f"=> C(Q) = {{inf}} + {[(str(x), str(y)) for x, y in known]} (conditional on rank J(Q) <= {R}, i.e. dim Sel^2 = {R})")
 else:

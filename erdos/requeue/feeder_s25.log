@@ -9,3 +9,10 @@
 [2026-12-26T00:40:48+00:00] feeder started (pid 3084799), resuming after line 0
 [2026-12-26T00:45:29+00:00] stop file found; exiting before line 1
 [2026-12-26T00:45:50+00:00] feeder started (pid 3104300), resuming after line 0
+[2026-12-26T00:54:09+00:00] queue c1-l10gr2t-c (3500 s)
+run-job: queued 'c1-l10gr2t-c' (pid 3139451, timeout 3500s). Log: /root/workspace/projects/agent-lab/jobs/c1-l10gr2t-c.log
+[2026-12-26T01:03:59+00:00] queue c1-l10neg2-0 (3500 s)
+run-job: queued 'c1-l10neg2-0' (pid 3177216, timeout 3500s). Log: /root/workspace/projects/agent-lab/jobs/c1-l10neg2-0.log
+[2026-12-26T01:07:31+00:00] queue c1-l10neg2-1 (3500 s)
+run-job: queued 'c1-l10neg2-1' (pid 3190835, timeout 3500s). Log: /root/workspace/projects/agent-lab/jobs/c1-l10neg2-1.log
+[2026-12-26T02:12:02+00:00] stop file found; exiting before line 4

@@ -281,6 +281,10 @@ def cof_table(gl, c):
     return t
 
 
+PCOF_ENV = [int(q) for q in os.environ.get("GRR_PCOF", "").split(",") if q]
+assert all(q % 2 == 1 and pari.isprime(q) for q in PCOF_ENV)
+
+
 def elem_order(gl, vec):
     """order in H_l of the element sum vec_j B_j-bar"""
     n = gl.e
@@ -290,13 +294,14 @@ def elem_order(gl, vec):
     return n
 
 
-def sieve_for(p, tgt, maxcand=int(os.environ.get("GRR_MAXCAND", 6 * 10**6)), maxmod=10**12):
+def sieve_for(p, tgt, maxcand=int(os.environ.get("GRR_MAXCAND", 6 * 10**6)), maxmod=10**12, pcof=None):
     """bad candidates as in gr2g, but in Smith coordinates at p (session 26): U Lambda_p-matrix V = diag(D), new coordinates
     w = U v (v = U^-1 w, i.e. generators B'_i = sum_j (U^-1)_ji B_j), so that Lambda_p = {w : w_i = 0 mod D_i} and the bad
     classes at p are exactly #bad vectors w mod D. Candidates are w mod Mv (one modulus per coordinate, D_i | M_i).
     Filter at l: c_l = lcm_i ord_l(B'_i) / gcd(ord_l(B'_i), M_i), so c_l M_i B'_i = 0 in J(F_l) and c_l (w . B') depends
     only on w mod Mv; require c_l (w . B') in c_l AJ(C(F_l)) (same soundness rule filter_sound as gr2g). Lifts: one
     coordinate modulus M_i -> q M_i at a time (sampled estimate)."""
+    PCOF = PCOF_ENV if pcof is None else pcof
     g = data[p]
     bad = [tuple(int(x) for x in c) for c in zip(*np.nonzero(g.table)) if tuple(int(x) for x in c) not in tgt]
     print(f"    sieve at p = {p}: {len(bad)} bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)")
@@ -316,6 +321,27 @@ def sieve_for(p, tgt, maxcand=int(os.environ.get("GRR_MAXCAND", 6 * 10**6)), max
     UIp = np.array([[x % g.e for x in row] for row in UI], dtype=np.int64)
     cc = canon(g, (W % g.e) @ UIp.T % g.e)
     assert [tuple(int(z[k]) for z in cc) for k in range(len(W))] == bad, "Smith coordinates inconsistent"
+    cp = 1
+    if PCOF:
+        # session 26 (opt-in GRR_PCOF=q1,q2,..): work with cp H_p, cp = the PCOF-part of e_p, so that no saturation at these q
+        # is needed. Rational points reduce into H_p if the q-parts of J(F_p) lie in H_p (filter_sound(g, cp)). A rational
+        # point Q-bar that is not a known reduction has cp AJ(Q-bar) in cp AJ(bad); in Smith coordinates cp (v - c) in
+        # Lambda_p iff U (v - c) = 0 mod D_i / gcd(D_i, cp). Every bad class must stay separate from every known class.
+        for q in PCOF:
+            while g.e % (cp * q) == 0:
+                cp *= q
+        if cp > 1:
+            if not filter_sound(g, cp):
+                print(f"      PCOF: a q-part (cp = {cp}) of J(F_p) is not inside H_p; p not usable")
+                return None
+            Mv = [Dg[i] // math.gcd(Dg[i], cp) for i in range(R)]
+            Wb = {tuple(sum(Uz[i][j] * c[j] for j in range(R)) % max(Mv[i], 1) for i in range(R)) for c in bad}
+            Wk = {tuple(sum(Uz[i][j] * c[j] for j in range(R)) % max(Mv[i], 1) for i in range(R)) for c in tgt}
+            if Wb & Wk:
+                print(f"      PCOF: cp = {cp} merges a bad class with a known class; p not usable")
+                return None
+            W = np.array(sorted(Wb), dtype=np.int64)
+            print(f"      PCOF: working with cp H_p, cp = {cp}: moduli {Mv}, {len(W)} bad classes (separate from the {len(Wk)} known)")
     UIl = {l: np.array([[x % data[l].e for x in row] for row in UI], dtype=np.int64) for l in SIEVE}
     ordB = {l: [elem_order(data[l], [UI[j][i] for j in range(R)]) for i in range(R)] for l in SIEVE}
     print(f"      Smith invariants of Lambda_p: {Dg}; start: moduli {Mv}, {len(W)} bad candidates", flush=True)
@@ -326,6 +352,10 @@ def sieve_for(p, tgt, maxcand=int(os.environ.get("GRR_MAXCAND", 6 * 10**6)), max
             o = ordB[l][i]
             f = o // math.gcd(o, Mv_[i])
             c = c * f // math.gcd(c, f)
+        for q in PCOF:  # PCOF: kill the q-part, so that this filter never needs saturation at q
+            k = int(pari.valuation(data[l].Nneed, q)) - int(pari.valuation(c, q))
+            if k > 0:
+                c *= q ** k
         return c
 
     def filt(W, Mv_, used, verbose=True):
@@ -369,7 +399,8 @@ def sieve_for(p, tgt, maxcand=int(os.environ.get("GRR_MAXCAND", 6 * 10**6)), max
             for i in range(R):
                 f = ordB[l][i] // math.gcd(ordB[l][i], Mv[i])
                 for q in map(int, pari.factor(f)[0]) if f > 1 else []:
-                    opts.add((i, q))
+                    if q not in PCOF:
+                        opts.add((i, q))
         best = None
         for (i, q) in sorted(opts):
             if Mv[i] * q > maxmod or len(W) * q > maxcand:
@@ -393,7 +424,7 @@ def sieve_for(p, tgt, maxcand=int(os.environ.get("GRR_MAXCAND", 6 * 10**6)), max
         Mv[i] *= q
         print(f"      lift coordinate {i} by {q}: moduli {Mv}, {len(W)} candidates (estimate after filters {est:.0f})", flush=True)
         W = filt(W, Mv, used)
-    use = sorted(EFFECTIVE | {(p, 1)}, key=str)
+    use = sorted(EFFECTIVE | {(p, cp)}, key=str)
     return Mv, use
 
 
@@ -418,13 +449,23 @@ def functional(l, q):
     return tuple(dl[J.key(x)] for x in gs)
 
 
-def saturated_at(q, lmax=400, qmax=30000):
+import functools
+nJ = functools.lru_cache(maxsize=None)(nJ)  # session 26: cache #J(F_l) (rebinds the global used by group_data / functional)
+SAT_L = None
+
+
+def saturated_at(q, lmax=None, qmax=30000):
     """q does not divide [J(Q) : G] if the functionals from primes l with v_q(#J(F_l)) = 1 span the dual of F_q^R:
     if q P = v . B with v not in q Z^R, then v mod q lies in the kernel of every such functional."""
     if q > qmax:
         return None
+    if lmax is None:
+        lmax = int(os.environ.get("GRR_SATLMAX", "400"))  # larger values need hyperellcharpoly at large l (slow: ~1 s per prime at l ~ 800)
+    global SAT_L
+    if SAT_L is None or SAT_L[-1] < lmax:
+        SAT_L = [l for l in range(3, lmax + 1) if pari.isprime(l) and discF % l != 0]
     rows, ls = [], []
-    for l in good_l:
+    for l in SAT_L:
         if l > lmax:
             break
         w = functional(l, q)
