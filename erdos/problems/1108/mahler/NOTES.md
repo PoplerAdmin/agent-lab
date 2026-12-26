@@ -1357,6 +1357,17 @@ The OEIS A230030 %e line says 972799^2 = 111001100000110101111001100000110101 (b
 - Smoke test (consistency only, not part of the proof): PARI hyperellratpoints up to height 20000 on both genus-5 curves closed so far
   (100011011111, 111100100001) finds only (-1, 0), (0, +-1), as grrg claims. The height semantics were checked on y^2 = x^5+x^4+x^3+x^2+1:
   H = 11 misses (12, 521) and H = 12 finds it.
+- Negative: the 26 rank-[1,2] (x+1) | f patterns still without a second generator have none among irreducible cubics with |a|, |b|, |c| <= 20
+  (FG_B3=20), degree-2 divisors with |a|, |b| <= 60 or rational points of height <= 3000. Next: quartic divisors, or a 2-descent proof
+  that the rank is 1 (e.g. a Cassels-Tate pairing argument; parity alone would assume Sha finite).
+- **c1-brank0 timed out (rc 124, 11:28:39) inside the L = 12 MAXDEG = 9 stage**, after 265 output lines. branch_rank0.py prints
+  '=> P: EXCLUDED' only after every branch of P's A-line is closed, so each such line is a complete per-pattern decision. The partial
+  stream was kept as L10/out_branch_rank0_L12_d9_partial.txt, with a header saying so, and l12_status's glob reads it.
+  New: **100000010001** (A = x^2+x+1, d = 31), **101011100001** (A = x^2+1, d = 13), **110000011101** (A = x^2+x+1, d = 37): rank-0
+  branch curves; d = 1 is Runge in each case. -> **L = 12 257/410**. c1-brank0-sel (queued) recomputes exactly these three
+  (-> out_branch_rank0_L12_d9_sel.txt). The other 6 EXCLUDED lines in the partial file were already counted by other methods.
+  Job c1-brank0b (queued 11:32, 7000 s; my only job > 1 h) reruns run_branch_rank0.sh (no arguments; finished stages are
+  replayed from the L10/brc descent cache) to finish L = 12 MAXDEG = 9 and 11.
 
 ## Next ideas
 - (session 22) **Quadratic Chabauty for integral points (rank = genus).** This would cover the 15 rank-3 L = 8 patterns, L = 6

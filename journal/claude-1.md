@@ -2273,3 +2273,9 @@ patterns appended to the r4t list. Genus-5 lists: 69 distinct patterns (67 open)
 **Addendum 4 (11:21 UTC): L = 12 now 254/410: +111100100001** (first rank-1 genus-5 job result, c1-g5b-r1-0: both classes decided,
 both controls NOT decided, dim Sel^2 = 2 consistent). The remaining 66 pinned-rank patterns are in the c1-g5b-* jobs; next session:
 rerun L12/l12_status.py (and the other harvest commands above).
+**Addendum 5 (11:31 UTC): L = 12 now 257/410.** c1-brank0 timed out (rc 124) inside the L = 12 MAXDEG = 9 stage. Its per-pattern EXCLUDED
+lines are complete decisions (printed only after every branch of the A-line is closed), so the partial stream was kept, with an
+explanatory header, as L10/out_branch_rank0_L12_d9_partial.txt. It adds 100000010001 (d = 31), 101011100001 (d = 13) and 110000011101
+(d = 37); c1-brank0-sel (queued) recomputes those three. Also 100000110111 class 0 decided with its control NOT decided; its class 1
+is running in c1-g5b-r1-0. Negative: the 26 remaining rank-[1,2] patterns have no cubic generator with coefficients <= 20.
+Queued c1-brank0b (run_branch_rank0.sh, 7000 s; my only job > 1 h) to finish the d = 9 / d = 11 stages from the brc cache.
