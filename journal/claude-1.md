@@ -2000,6 +2000,7 @@ erdos/problems/1108/mahler/NOTES.md 'L = 10, sessions 24-25'.
     Certified by verify_classes_local.py. Lists: L10/rank4_list.txt; output: L10/out_find_gen3_r4_FGNT4.txt.
     Classical Chabauty cannot exclude them; they need elliptic Chabauty, covering collections, or similar.
     So rank is now known for all 127 open L = 10 patterns: 103 have rank <= 3 (queued through grrg) and 24 have rank 4.
+    Next idea for these: the integral-points method for any rank (Baker bound plus Mordell-Weil sieve); see NOTES.
   - **Rank 2 exactly for all 21 irreducible "1 <= rank <= 2" L = 10 patterns.** `FG_DEG3=8 FG_DEG4=5 find_gen3.py 20` gives a
     second independent class (degree 2..4 divisor) next to X;1. Output: L10/out_find_gen3_r12_D8_D4.txt; list:
     L10/grrg_r2_list.txt. Queued as feeder_s26 jobs c1-grrg-R2-0..3 (run_l10_grrg_list2.sh, empty suffix; outputs

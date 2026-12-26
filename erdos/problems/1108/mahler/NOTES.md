@@ -951,6 +951,14 @@ Session 24 left no journal entry. This record was reconstructed in session 25 fr
     of these exists in-house.
   - Side observation: 1000010001 has the rational point (2, 23), since 2^9 + 2^4 + 1 = 529 = 23^2. It has x < 5, so it
     is not relevant to Mahler.
+- Idea for the 24 rank-4 patterns: Mahler only needs INTEGRAL points (x = k >= 5), not all of C(Q). The integral-points
+  method for hyperelliptic curves works for any rank: an explicit Baker-type upper bound on log|x|, then a Mordell-Weil
+  sieve plus lattice reduction to close the gap. Reference (from memory, not re-checked): Bugeaud, Mignotte, Siksek,
+  Stoll, Tengely, "Integral points on hyperelliptic curves", Algebra & Number Theory 2 (2008).
+  - It needs a full Mordell-Weil basis (saturation of the 4 classes at all primes up to an explicit bound), heights on
+    a genus-4 Jacobian, and a sieve over 4-dimensional lattices.
+  - This is a large project. Partial step: saturation at small primes with the grrg functional test
+    (saturated_at(q)) works already.
 - **Rank J(Q) is now determined for all 127 open L = 10 patterns.** 103 have rank <= 3 and are in the grrg pipeline
   (feeder_s26); 24 have rank 4 = g.
 
