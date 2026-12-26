@@ -1,0 +1,88 @@
+PARI stack size set to 2000000000 bytes, maximum size set to 2000011264
+F = X^9 + X^5 + X^4 + X^3 + X^2 + 1; disc = [11, 2; 59, 1; 199, 1; 941, 1]
+Phi_i leading terms: ['0', '-2/5*t^5', '-2/3*t^3', '-2*t']
+B1 = (X, 1)
+B2 = (X^2 - X - 1, -5*X - 2)
+T = (X + 1, 0) (Weierstrass divisor of X + 1)
+images of a B1 + b B2 + c T squares in L? [((0, 0, 1), False), ((0, 1, 0), False), ((0, 1, 1), False), ((1, 0, 0), False), ((1, 0, 1), False), ((1, 1, 0), False), ((1, 1, 1), False)]
+=> B1, B2, T independent in J(Q)/2J(Q); with dim Sel^2 = 3 and J(Q)[2] = Z/2: J(Q)/2J(Q) = <B1, B2, T>, rank J(Q) = 2, and G = <B1, B2, T> has odd index m in J(Q)
+CLASS eps = 0: this run treats the rational points Q with m[Q - inf] in eps T + <B1, B2>
+known affine rational points (naive height <= 1000): [('0', '1'), ('0', '-1')] + inf; Weierstrass: ['-1']
+odd part of gcd of #J(F_l), l in [3, 5, 7, 13, 17, 19, 23, 29, 31, 37, 41, 43]: 1
+  l = 3: #J = 84, ord B1 = 42, ord B2 = 14, |H| = 42, exponent 42, AJ hits 3, density 0.0714
+  l = 5: #J = 1092, ord B1 = 273, ord B2 = 91, |H| = 273, exponent 273, AJ hits 5, density 0.0183
+  l = 7: #J = 2456, ord B1 = 1228, ord B2 = 307, |H| = 1228, exponent 1228, AJ hits 4, density 0.0033
+  l = 13: #J = 21144, ord B1 = 3524, ord B2 = 3524, |H| = 3524, exponent 3524, AJ hits 3, density 0.0009
+  l = 17: #J = 61812, ord B1 = 15453, ord B2 = 30906, |H| = 30906, exponent 30906, AJ hits 9, density 0.0003
+  l = 19: #J = 167220, ord B1 = 4645, ord B2 = 5574, |H| = 27870, exponent 27870, AJ hits 6, density 0.0002
+  l = 23: #J = 329472, ord B1 = 41184, ord B2 = 20592, |H| = 82368, exponent 41184, AJ hits 7, density 0.0001
+  l = 29: #J = 673012, ord B1 = 336506, ord B2 = 336506, |H| = 336506, exponent 336506, AJ hits 15, density 0.0000
+  l = 31: #J = 997104, ord B1 = 166184, ord B2 = 62319, |H| = 498552, exponent 498552, AJ hits 21, density 0.0000
+  l = 37: #J = 2414768, ord B1 = 301846, ord B2 = 301846, |H| = 603692, exponent 301846, AJ hits 21, density 0.0000
+  l = 41: #J = 3178230, ord B1 = 317823, ord B2 = 1589115, |H| = 1589115, exponent 1589115, AJ hits 29, density 0.0000
+  l = 43: #J = 4191228, ord B1 = 349269, ord B2 = 698538, |H| = 2095614, exponent 698538, AJ hits 28, density 0.0000
+  l = 47: skipped (group too large for the enumeration cap)
+  l = 53: skipped (group too large for the enumeration cap)
+smooth-part sieve data (S = [2, 3, 5, 7, 11, 13, 17, 101, 307, 881, 929]): 16 primes l in [60, 300]
+    p = 13: 3 of 4 known reductions have AJ - 0 T-bar in H_p (targets of class 0)
+sieve for p = 13 (#J = 21144, ord B1 = 3524, ord B2 = 3524, |H_p| = 3524, 3 points of C(F_p) with AJ in H_p)
+    sieve at p = 13: 0 bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)
+    p = 7: 4 of 4 known reductions have AJ - 0 T-bar in H_p (targets of class 0)
+sieve for p = 7 (#J = 2456, ord B1 = 1228, ord B2 = 307, |H_p| = 1228, 4 points of C(F_p) with AJ in H_p)
+    sieve at p = 7: 0 bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)
+    p = 5: 3 of 4 known reductions have AJ - 0 T-bar in H_p (targets of class 0)
+sieve for p = 5 (#J = 1092, ord B1 = 273, ord B2 = 91, |H_p| = 273, 5 points of C(F_p) with AJ in H_p)
+    sieve at p = 5: 2 bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)
+      start: modulus 273, 546 bad candidates
+      filter l = 3 (mod gcd(e_l, M) = 21): 78 left
+      filter l = 23 (mod gcd(e_l, M) = 39): 14 left
+      filter l = ('s', 73) (mod gcd(e_l, M) = 13): 12 left
+      filter l = ('s', 283) (mod gcd(e_l, M) = 91): 0 left
+    p = 3: 3 of 4 known reductions have AJ - 0 T-bar in H_p (targets of class 0)
+sieve for p = 3 (#J = 84, ord B1 = 42, ord B2 = 14, |H_p| = 42, 3 points of C(F_p) with AJ in H_p)
+    sieve at p = 3: 0 bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)
+    p = 17: 3 of 4 known reductions have AJ - 0 T-bar in H_p (targets of class 0)
+sieve for p = 17 (#J = 61812, ord B1 = 15453, ord B2 = 30906, |H_p| = 30906, 9 points of C(F_p) with AJ in H_p)
+    sieve at p = 17: 6 bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)
+      start: modulus 30906, 185436 bad candidates
+      filter l = 3 (mod gcd(e_l, M) = 6): 92718 left
+      filter l = 19 (mod gcd(e_l, M) = 6): 72114 left
+      filter l = 23 (mod gcd(e_l, M) = 18): 20604 left
+      filter l = ('s', 149) (mod gcd(e_l, M) = 102): 12120 left
+      filter l = ('s', 173) (mod gcd(e_l, M) = 18): 9494 left
+      filter l = ('s', 233) (mod gcd(e_l, M) = 34): 8080 left
+      filter l = ('s', 283) (mod gcd(e_l, M) = 202): 1272 left
+      filter l = ('s', 293) (mod gcd(e_l, M) = 306): 188 left
+      lift by 2: modulus 61812, 752 candidates (estimate after filters 0)
+      filter l = 13 (mod gcd(e_l, M) = 4): 616 left
+      filter l = 23 (mod gcd(e_l, M) = 36): 308 left
+      filter l = ('s', 83) (mod gcd(e_l, M) = 36): 274 left
+      filter l = ('s', 149) (mod gcd(e_l, M) = 204): 150 left
+      filter l = ('s', 167) (mod gcd(e_l, M) = 12): 60 left
+      filter l = ('s', 293) (mod gcd(e_l, M) = 612): 0 left
+    p = 19: 4 of 4 known reductions have AJ - 0 T-bar in H_p (targets of class 0)
+sieve for p = 19 (#J = 167220, ord B1 = 4645, ord B2 = 5574, |H_p| = 27870, 6 points of C(F_p) with AJ in H_p)
+    sieve at p = 19: 2 bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)
+      start: modulus 27870, 55740 bad candidates
+      filter l = 3 (mod gcd(e_l, M) = 6): 27870 left
+      filter l = 23 (mod gcd(e_l, M) = 6): 9290 left
+      filter l = 41 (mod gcd(e_l, M) = 15): 7432 left
+      filter l = 43 (mod gcd(e_l, M) = 6): 0 left
+    p = 23: 3 of 4 known reductions have AJ - 0 T-bar in H_p (targets of class 0)
+sieve for p = 23 (#J = 329472, ord B1 = 41184, ord B2 = 20592, |H_p| = 82368, 7 points of C(F_p) with AJ in H_p)
+    sieve at p = 23: 4 bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)
+      start: modulus 41184, 82368 bad candidates
+      filter l = 3 (mod gcd(e_l, M) = 6): 54912 left
+      filter l = 5 (mod gcd(e_l, M) = 39): 4224 left
+      filter l = 17 (mod gcd(e_l, M) = 18): 0 left
+Chabauty at p = 3 (sieve modulus 3, primes [(3, 1)])
+    p = 3: short kernel vectors (a, b) with a B1 + b B2 = 0 mod p: [(3, 3), (-6, 8)]
+    p = 3: 1E1 + 0E2 = 3B1 + 3B2: trace log: x0 in F_3^2 (X^2 + X + 2) x4 (v_z >= 1/2), precision 93.7, v_p(log) = [1, 2, 1, 1]
+    p = 3: 0E1 + 1E2 = -6B1 + 8B2: trace log: Weierstrass x0 = 1 x4 (v_y >= 1/3) [working precision 480], precision 85.0, v_p(log) = [2, 1, 1, 2]
+    p = 3: 1E1 + 1E2 = -3B1 + 11B2: trace log: Weierstrass x0 = 2 x4 (v_y >= 1/4) [working precision 480], precision 85.0, v_p(log) = [1, 1, 2, 1]
+    p = 3: 1E1 + -1E2 = 9B1 + -5B2: trace log: x0 = 0 x2 (v_z >= 1) + Weierstrass x0 = 1 x2 (v_y >= 1) [working precision 480], precision 85.0, v_p(log) = [1, 1, 1, 1]
+    p = 3: log E1, log E2 from combos (0, 1), (1, -1); linearity on 2 further combos: v_p >= 85
+    p = 3: reduction of the saturated span of log J(Q) mod p: [[2, 0, 2, 1], [0, 2, 1, 0]]
+    some annihilating omega-bar is nonvanishing at each of the 3 known reductions: True
+    odd saturation needed at [3, 7]: {3: (3, 31), 7: (3, 5)}
+=> CLASS eps = 0: every rational point of class 0 is in {inf} + [('0', '1'), ('0', '-1')] + Weierstrass [('-1', '0')] (conditional on dim Sel^2 = 3, i.e. rank J(Q) = 2)

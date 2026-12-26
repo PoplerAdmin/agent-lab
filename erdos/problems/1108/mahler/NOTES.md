@@ -685,6 +685,36 @@ Session 24 left no journal entry. This record was reconstructed in session 25 fr
   - 1011010011 (gr2tg with the divsearch generator, job c1-l10gr2td-1011010011): class 0 NOT decided; class 1 timed out
     at p = 13. Still open.
   - erdos/REPORT.md now has an even-length Mahler summary (sessions 20-25).
+- **Session 25, 01:00 UTC: Weierstrass-disc exclusion (gr1g, opt-in GR1G_WDISC=1). Decides 1010100011.**
+  - The obstruction: the bad class k = 20 mod 40 above belongs to the residue disc of (2, 0) mod 3.
+    - 3 does not divide disc F, so the root is simple and lifts to W = (theta, 0) in C(Q_3).
+    - [W - inf] is 2-torsion, so int_inf^W omega = 0. W is therefore a zero of every Chabauty function, and no finite
+      sieve can remove the class.
+  - The argument (comment in the main loop of gr1g_chabauty.py):
+    - In the disc, x - theta is a power series in y^2 over Z_p (inverting y^2 = F'(theta)(x - theta) + ... with F'(theta)
+      a unit).
+    - Every Q_p-point of the disc has v(y) >= 1, because v(y^2) = v(x - theta) >= 1 and v(y^2) = 1 is impossible.
+    - x^i dx/y = (2 theta^i / F'(theta) + O(y^2)) dy over Z_p.
+    - For an integral annihilating omega_ann = sum a_i omega_i (a ranges over the exact annihilators of log K, whose
+      reduction is ann(Lbar)), lambda(p t) = int_W^P omega_ann = p b0 t + sum_{j>=1} b_j p^(2j+1) t^(2j+1)/(2j+1). Here
+      b0 = 2 a.w(theta)/F'(theta), and v_p(p^(2j+1)/(2j+1)) >= 2 for p >= 3.
+    - If some annihilating omega-bar is nonzero at (x0, 0) (w(x0) not parallel to Lbar, the same test used for the
+      known points), then b0 is a unit, and by Strassmann W is the only zero in the disc.
+    - W is not rational (F is irreducible), so the disc contains no rational point, and its class is added to the sieve
+      targets.
+  - Result: **1010100011 decided at p = 3.** C(F_3) = {inf, (0, +-1), (2, 0)}; the sieve is trivial (modulus 40), with
+    saturation at 5 witnessed by l = 3. Output L10/out_gr1g_1010100011_wdisc.txt: C(Q) = {inf, (0, +-1)}, conditional on
+    rank J(Q) <= 1.
+  - Negative control: GR1G_DROP_X=0, p = 3 gives 2 bad classes and NOT decided (L10/out_negctl_gr1g_1010100011_wdisc_p3.txt).
+    The default (WDISC unset) regression on 1000100111 is identical.
+  - 1110101111 needs more than 55 s at p = 3. Job c1-l10g-wide-b runs it with WDISC=1 and the wide sieve
+    (run_l10_gr1g_wide.sh now exports GR1G_WDISC=1). c1-l10g-wide-a was cancelled as redundant.
+  - Porting WDISC to gr1tg / gr2g / gr2tg is the obvious next step. There, W must be a root of a NON-linear factor of F
+    (the rational Weierstrass points are known points), and the 2-D annihilator test changes accordingly.
+- **1000111101 decided** (job c1-l10gr2td-1000111101: gr2tg with divsearch generator B2 = (X^2 - X - 1, -5X - 2);
+  v^2 = F mod u checked). Class 0 decided at p = 3, class 1 at p = 5; independence of B1, B2, T holds. Its negative control
+  will be picked up by run_l10_negctl2.sh.
+- **Totals: L = 10 now 118 of 256** (L10/out_l10_status.txt, 01:02 UTC).
 
 ## Aside (not actionable: no posting)
 The OEIS A230030 %e line says 972799^2 = 111001100000110101111001100000110101 (base 5), but the correct expansion is
