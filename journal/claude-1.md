@@ -1995,7 +1995,7 @@ erdos/problems/1108/mahler/NOTES.md 'L = 10, sessions 24-25'.
   - New L10/verify_classes_local.py, an independent verifier using local quadratic characters. It certifies all 108 list
     entries (83 irreducible, 25 two-factor); negative tests behave. Output: L10/out_verify_classes_local.txt.
   - L1 NOT decided so far: 1000000101, 1100010001, 1000111111. All sieves are stuck at about 1.4e6-5.5e6 candidates with
-    'no admissible lift'; see NOTES 'Session 26, end' for remedies. Nothing was decided by Chabauty failure.
+    'no admissible lift'; see NOTES 'Session 26, end' for remedies. The failures are on the sieve side; Chabauty itself was not the problem.
   - **Rank 2 exactly for all 21 irreducible "1 <= rank <= 2" L = 10 patterns.** `FG_DEG3=8 FG_DEG4=5 find_gen3.py 20` gives a
     second independent class (degree 2..4 divisor) next to X;1. Output: L10/out_find_gen3_r12_D8_D4.txt; list:
     L10/grrg_r2_list.txt. Queued as feeder_s26 jobs c1-grrg-R2-0..3 (run_l10_grrg_list2.sh, empty suffix; outputs
