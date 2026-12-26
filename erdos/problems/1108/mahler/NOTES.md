@@ -1081,6 +1081,17 @@ Session 24 left no journal entry. This record was reconstructed in session 25 fr
     the hidden point's reductions became bad classes (p = 11: 1 target and 14 bad, against 3 and 12), and every sieve got stuck.
     **Counted: L = 10 is 162/256**, labelled grrg(integral) in out_l10_status.txt. This is the first production validation of
     MULTI+INTEGRAL.
+- **Second MULTI+INTEGRAL+TLIFT decision (job c1-mint-1, 06:28): 1001101011 decided for integral points; CONTROL PENDING, so NOT
+  counted yet.** This pattern was stuck under TLIFT alone.
+  - Pre-pass: nonvanishing holds at p = 11, 13, 17, 23, 29, 31 and fails at 19 and 37.
+  - p = 11, 13, 17: the sieve closes, but saturation is unwitnessed (1321; 37 and 107; 131 and 163), and the PCOF_AUTO re-sieve fails
+    because cp merges a bad class with a known class. p = 19: nonvanishing fails.
+  - **p = 23:** 22 bad candidates; filters at 11 and 17 (MULTI bad-only tables) leave 6, and 5 TLIFT steps leave 0
+    (moduli [32899680, 15840, 15840]). Nonvanishing holds at all 4 known reductions. Odd saturation at 3, 5, 11, 31, 67 is witnessed
+    (3: (11, 47, 67), 5: (19, 29, 61), 11: (41, 79, 97), 31: (23, 37, 223), 67: (7, 23, 89)).
+  - Claim: every point with x in Z is (0, +-1), conditional on dim Sel^2 = 3. Output: L10/out_grrg_1001101011_i.txt.
+  - Control out_negctl_grrg_1001101011_i.txt was started at 06:28. At 06:38: pre-pass done (p = 11: 1 target and 4 bad, against 3 and 2),
+    and the p = 11 sieve was not conclusive. **Count it only once l10_status.py sees '=> NOT decided' there.**
 - **Rational points: no hidden small points.** For all 16 open L = 10 patterns with a grrg run, PARI hyperellratpoints(F, 3e6) gives
   exactly grrg's known points (height <= 1000). For the 100 open patterns at height 1e6, the only x other than 0, -1 are x = 1 (F(1) a
   square), 1000010001: 2 and 1/4, 1010111111: 8 (the k = 8 solution), 1100010001: -3/4, 1100110001: 3, 1101001001: 2,

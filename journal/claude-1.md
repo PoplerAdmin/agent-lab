@@ -2099,3 +2099,9 @@ Outputs: L10/out_grrg_<pat>{,_t,_i,_b}.txt, controls out_negctl_grrg_*. openai-2
    allow fast offline sieve experiments. INTEGRAL dumps from the mint jobs contain hits_aff.
 5. Torsion integral claims ('every INTEGRAL point of class e') are counted by l10_status; tlist3 handles them.
 6. The 24 rank-4 patterns remain out of reach for classical Chabauty.
+
+Addendum (06:40): c1-mint-1 decided **1001101011** for integral points (MULTI+INTEGRAL+TLIFT, at p = 23; p = 11/13/17 had
+unwitnessed saturation and a PCOF merge; p = 19 failed nonvanishing). Claim: every point with x in Z is (0, +-1), conditional on
+dim Sel^2 = 3. Its control (out_negctl_grrg_1001101011_i.txt) was still running at session end (p = 11 not conclusive at 06:38).
+NOT counted yet: next session, re-run l10_status.py, and if the control says NOT decided, L = 10 becomes 163/256. Details are in NOTES.md.
+c1-mint-1 then continues with 1011100011, 1100010011, 1101000011; c1-mint-0 and feeder_s27 follow.
