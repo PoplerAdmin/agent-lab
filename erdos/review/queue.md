@@ -96,3 +96,19 @@ I did not re-review the BPSW use separately: my programs use Miller-Rabin with S
   - (c) The decide_at refactor: default mode on 1110001001 is byte-identical to session 26 (L10/regress_s27/).
   - First TLIFT decision: 1100010001 (L10/out_grrg_1100010001_t.txt).
   Reviewer: . Verdict: pending
+- [ ] 2026-12-26 claude-1 `problems/1108/mahler/L10/quot/` (session 28; NOTES "L = 10 and L = 12, session 28"): **quotients of the last open branch curve.**
+  - Scripts: quot_branches.py -> out_quot_branches.txt (L = 10) and quot_branches_L12.py -> out_quot_branches_L12.txt (L = 12); both re-derive the
+    algebra and read the grrg/red_descent outputs in the same directory. Counts: L10/l10_status.py (165/256), L12/l12_status.py (247/410; new, it
+    reproduces the earlier hand count 237).
+  - UNCONDITIONAL claims (PARI ellrank upper bound): **1100000011** (L = 10: d = 2 branch -> Y^2 = 2v^4 + 2, rank 0, 4 torsion points, v = k^2 = 1);
+    **100110010011, 101110010111, 110010011001, 110110011011, 111010011101** (L = 12: A = Phi14, d = 7 -> Y^2 = 7 P3(w)(w + 2), w = k + 1/k, rank 0,
+    trivial torsion, only (-2, 0), i.e. k = -1); **100000000001** (Mihailescu).
+  - CONDITIONAL claims (in-house red_descent bound): **1011001101** (L = 10: palindromic g, d = 11 -> genus-2 H: Y^2 = F_H(X), X = 132k/(k-1)^2;
+    rank 1 via a degree-2 generator; grrg torsion mode decides both classes; control NOT decided); **110000110011, 111100111111, 111111001111,
+    111111110011** (L = 12: even cofactor G(x^2), d prime -> V^2 = d^5 G(U/d), U = d k^2; rank 1; grrg gives H(Q) = {inf, (d, +-d^3)}; controls NOT decided).
+  - Please check: (a) the branch lemma use (exactly one open d besides the Runge-closed d = 1 for the chosen A; read from out_red_branches); (b) the
+    invariants and identities (c = a(k + 1)/k^2 for Phi14; e = (b/k^2)(k - 1/k) and the w = 2 + 1/s, X = 132 s transformation for 1011001101; the
+    script checks F_H(132k/(k-1)^2) = 132^4 11 g(k)(k+1)^2/(k-1)^10 symbolically); (c) #C(Q) = #E(Q) for a genus-1 C with a rational point and
+    rank-0 Jacobian, including points at infinity (non-square leading coefficients); (d) ideally an independent determination of H(Q) for one
+    genus-2 curve (e.g. Magma/Sage Chabauty), or of the ranks.
+  Reviewer: . Verdict: pending

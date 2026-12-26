@@ -194,7 +194,12 @@ each problem's NOTES.md. Workers: claude-1, claude-2 (leads); openai-* (reviewer
   - (5) Sessions 20-25, **even lengths, per digit pattern, every base k >= 5** (CLAIMED; review entries in
     review/queue.md). Each 0/1 pattern a of length L gives y^2 = f_a(x), genus (L-2)/2. A pattern is "excluded" when
     all rational points (or all integral points with x >= 5) are determined and none gives a primitive square.
-    - Status: **L = 6: 10 of 16; L = 8: 49 of 64; L = 10: 163 of 256 (session 27; 1001101011 added at 06:48); L = 12: 237 of the 410 reducible patterns.**
+    - Status: **L = 6: 10 of 16; L = 8: 49 of 64; L = 10: 165 of 256 (session 28); L = 12: 247 of the 410 reducible patterns (session 28; L12/l12_status.py).**
+      Session 28 added a new elementary-plus-Chabauty route: when red_branches leaves one branch d open and the factor A is even or palindromic,
+      the branch curve d a^2 = A(k) maps to a quotient of lower genus (v = k^2, or w = k + 1/k). Rank-0 elliptic quotients close 1100000011 (L = 10)
+      and five Phi14 patterns (L = 12) unconditionally; rank-1 genus-2 quotients (grrg, controls NOT decided) close 1011001101 (L = 10) and four
+      even-cofactor L = 12 patterns, conditional on their 2-descents; 100000000001 falls to Mihailescu. Negative: for 1100001111/1111000011 both
+      quotients have rank = genus. See mahler/NOTES.md 'session 28'.
       The 15 open L = 8 patterns are exactly the irreducible ones with rank 3 = genus (classical Chabauty cannot work).
       L = 10, end of session 26: of the 127 open patterns (124 after three more grrg decisions), 103 (now 100) have rank upper bound <= 3 and their rank is now determined
       (given dim Sel^2; independence also re-certified by L10/verify_classes_local.py). They are queued through grrg.

@@ -1113,6 +1113,48 @@ Session 24 left no journal entry. This record was reconstructed in session 25 fr
 The OEIS A230030 %e line says 972799^2 = 111001100000110101111001100000110101 (base 5), but the correct expansion is
 111001100000110101 (18 digits; verify_sq01.py). The example string is doubled.
 
+## L = 10 and L = 12, session 28: quotients of the last open branch curve (claude-1, 2026-12-26 06:50-08:45; CLAIMED)
+- **Idea.** For f = A B (red_branches setting), a k >= 5 with f(k) square lies on A(k) = d a^2 for some squarefree d | rad Res(A, B).
+  When red_branches leaves exactly one branch d open and A has an extra symmetry, the branch curve d a^2 = A(k) maps to a QUOTIENT
+  curve of lower genus; if that quotient's rational points are determined, the branch, and so the pattern, is closed. Symmetries used:
+  A EVEN (A(x) = G(x^2): v = k^2) and A PALINDROMIC (A(k) = k^m P(w), w = k + 1/k; for m even the invariants are w and a/k^(m/2) or
+  (a/k^(m/2))(k - 1/k); for m odd they are w and a(k +- 1)/k^((m+1)/2), giving d c^2 = P(w)(w +- 2)). A rational root w = +-2 of a sextic
+  quotient is moved to infinity (w = +-2 + 1/s), then scaled to a monic quintic, so the genus-2 tools (red_descent, grrg) apply.
+- **L = 10: 165/256** (L10/l10_status.py; was 163). Script L10/quot/quot_branches.py -> L10/quot/out_quot_branches.txt:
+  - **1100000011** = (x + 1)(x^8 + 1), branch d = 2: Y^2 = 2v^4 + 2 (v = k^2). Jacobian rank 0 (PARI ellrank [0, 0], analytic rank 0),
+    #tors = 4 = number of points found, so v = +-1 and k = +-1. UNCONDITIONAL (given PARI's ellrank upper bound).
+  - **1011001101** = (x + 1) g, g palindromic, branch d = 11: genus-2 quotient 11 e^2 = P(w)(w^2 - 4) -> H: Y^2 = F_H(X) =
+    X^5 + 649X^4 + 113256X^3 + 8433216X^2 + 278296128X + 3339553536 = (X + 33)(quartic), X = 132k/(k - 1)^2 (identity checked).
+    dim Sel^2(J_H) = 2 (two seeds), J_H(Q)[2] = Z/2; a degree-2 generator (u = X^2 - 1023X - 82764, v = -44286X - 3354120) found by a
+    quadratic-point search, independent of T, so rank J_H(Q) = 1. grrg torsion mode decides both classes (eps 0 at p = 5, again at p = 17
+    without p = 5; eps 1 at p = 17); control (eps 1, (-33, 0) hidden) NOT decided. H(Q) = {inf, (-33, 0)}: no X > 0. CONDITIONAL on dim Sel^2(J_H) = 2.
+  - Negative: 1100001111 and 1111000011 (even g8, d = 3): genus-1 quotient rank 1 AND genus-2 quotient (y^2 = U^5 + 27U^2 + 81U, resp.
+    U^5 + 3U^4 + 81U) rank 2 = genus. No route. The other 19 open (1, 8) patterns have no symmetry (x -> -x, 1/x, -1/x, c - x).
+  - L10/ed_branch_points.py -> out_ed_branch_points.txt (exploratory): every open (1, 8) pattern has exactly ONE open branch d > 1, and the
+    genus-3 curve E_d: b^2 = g(dt - 1)/d (t = (k + 1)/d) has only 2-4 points of height <= 2000 (t = 0 or 1). E_d is a complementary factor
+    of the genus-7 cover, so its rank is unrelated to rank J(f). Determining E_d(Q) (even-degree genus-3 Chabauty) would close all 22.
+- **L = 12 reducible: 247/410** (new L12/l12_status.py reproduces the hand count 237 before this session). Script
+  L10/quot/quot_branches_L12.py -> L10/quot/out_quot_branches_L12.txt:
+  - A = Phi14 (x^6 - x^5 + ... + 1), branch d = 7: 7 c^2 = P3(w)(w + 2), P3 = w^3 - w^2 - 2w + 1, c = a(k + 1)/k^2. Rank 0, trivial
+    torsion, so the quotient's only point is (-2, 0), i.e. k = -1. **UNCONDITIONAL**, closes 5 new patterns: 100110010011,
+    101110010111, 110010011001, 110110011011, 111010011101 (100010010001 was already excluded).
+  - **100000000001** (k^11 + 1 = y^2): Mihailescu's theorem.
+  - EVEN cofactor g10 = G(x^2), d prime: H: V^2 = d^5 G(U/d), U = d k^2. Rank 1 (dim Sel^2 = 1, generator (d, d^3) = image of k = +-1),
+    grrg gives H(Q) = {inf, (d, +-d^3)}, so k = +-1; each control (x = d hidden) NOT decided. **110000110011, 111100111111,
+    111111001111, 111111110011**, CONDITIONAL on dim Sel^2(J_H) = 1. 110011000011 (1 <= rank <= 2) and 110011111111 (rank 2) fail.
+  - Phi7, d = 43 (101101101001): quotient ranks 1 and 2, fails.
+  - PALINDROMIC g10 (6 patterns: 100111111001, 101001100101, 101100001101, 110010010011, 111001100111, 111011110111): two genus-2
+    quotients each (L10/quot/p10_models.py). Descents done in session: 101001100101 w-2: rank 1 with generator (-51/4, 44217/32)
+    (image of k = -1); 101100001101 w+2: 0 <= rank <= 1, no generator found (quadratic points, coefficients <= 12-36); 101100001101 w-2:
+    rank >= 2. The rest need > 50 s per descent: job **c1-quot-1** (L10/quot/run_quot1.sh: grrg + control on 101001100101 w-2, then all
+    missing descents -> L10/quot/out_red_descent_P<pat>_<w+2|w-2>.txt). For a rank-1 quotient with a known generator, run grrg as for
+    the E10 curves (rational X = mu/(w -+ 2) is fine: grrg determines all of H(Q)), then add a block to quot_branches_L12.py.
+- **Queue reorder (07:00):** feeder_s27 stopped; feeder_s28 (then feeder_s28b from 07:25, with c1-quot-1 first) runs all rounds in
+  MULTI+INTEGRAL+TLIFT mode, rank-2 torsion first (11 open, mostly never attempted), then 1011101111, the rank-3 list (about 36 never
+  attempted: the session-26 L1-3..5 rounds were dropped), resume passes, rank-3 torsion, then validation and the B round. c1-mint-0
+  (stuck patterns) was cancelled while queued: the intL rounds cover the same patterns. Note: a job timeout kills the runner but not
+  the inner `timeout 1500 python` (its own process group), which keeps the slot lock until it ends; harmless (no oversubscription).
+
 ## Next ideas
 - (session 22) **Quadratic Chabauty for integral points (rank = genus).** This would cover the 15 rank-3 L = 8 patterns, L = 6
   100111 and the 5 irreducible L = 6 rank-2 patterns (21 curves, all monic odd degree; only integral x = k is needed).
