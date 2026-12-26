@@ -1,0 +1,4 @@
+(a)/(b) all words of length <= 14, e = 0: accepted 24279, refused 8488 (literal: 3062 undefined, 5426 returns); (a) mismatches 0; (b) mismatches 0
+(c) counting identity on all 524287 words of length <= 18: mismatches 0
+(d) separation lemma: 130048 (u, S, v) cases, |u| <= 8, |v| <= 8, S in [Smin, Smin+3]: mismatches 0; negative control (odd v): 25472 failures (expected > 0)
+TOTAL mismatches 0

@@ -1,0 +1,3 @@
+(e1) generic terminal sections |u| <= 3, |v| <= 5 (K(v) = 3 mod 4), g <= 50, b <= 6: {'cases': 24150, 'pred_halt': 2352, 'pred_halt_ok': 2352, 'pred_ret': 7676, 'pred_ret_ok': 7676, 'notE': 0, 'Nodd': 0, 'small_g': 13510, 'small_g_halt': 0, 'between': 612, 'between_halt': 0, 'vrefuse': 350}
+     halt head offsets (literal head - 2|u|): {-1: 2352};  mismatches 0
+TOTAL mismatches 0

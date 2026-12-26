@@ -1,0 +1,18 @@
+  case 0: P= h= t=0 |u|=1 |v|=3 N(0)=24 halting k (large j): [2, 6, 10, 12, 14]
+  case 1: P=100 h=00 t=2 |u|=9 |v|=23 N(0)=98 halting k (large j): [1, 5, 7, 9, 13]
+  case 2: P=11 h=111 t=3 |u|=3 |v|=56 N(0)=216 halting k (large j): [2, 6, 10, 12, 14]
+  case 3: P= h=0 t=1 |u|=2 |v|=8 N(0)=40 halting k (large j): [2, 4, 6, 10, 12, 14]
+  case 4: P= h= t=0 |u|=1 |v|=3 N(0)=24 halting k (large j): [2, 6, 10, 12, 14]
+  case 5: P=11 h= t=0 |u|=3 |v|=3 N(0)=24 halting k (large j): [2, 6, 10, 12, 14]
+  case 6: P=1 h=11 t=2 |u|=3 |v|=23 N(0)=98 halting k (large j): [1, 5, 7, 9, 13]
+  case 7: P= h=01 t=2 |u|=2 |v|=23 N(0)=98 halting k (large j): [1, 5, 7, 9, 13]
+  case 8: P=0 h= t=0 |u|=2 |v|=3 N(0)=24 halting k (large j): [2, 6, 10, 12, 14]
+  case 9: P=11 h=01 t=2 |u|=7 |v|=23 N(0)=98 halting k (large j): [1, 5, 7, 9, 13]
+  case 10: P=1 h= t=0 |u|=2 |v|=3 N(0)=24 halting k (large j): [2, 6, 10, 12, 14]
+  case 11: P=1011 h= t=0 |u|=5 |v|=3 N(0)=24 halting k (large j): [2, 6, 10, 12, 14]
+  case 12: P= h= t=0 |u|=1 |v|=3 N(0)=24 halting k (large j): [2, 6, 10, 12, 14]
+  case 13: P= h=101 t=3 |u|=1 |v|=56 N(0)=216 halting k (large j): [2, 6, 10, 12, 14]
+  case 14: P=111 h=00 t=2 |u|=4 |v|=23 N(0)=98 halting k (large j): [1, 5, 7, 9, 13]
+  case 15: P=0100 h=11 t=2 |u|=6 |v|=23 N(0)=98 halting k (large j): [1, 5, 7, 9, 13]
+(e2) 16 constructions, k <= 16: 595 literal sweeps checked; mismatches 0
+TOTAL mismatches 0
