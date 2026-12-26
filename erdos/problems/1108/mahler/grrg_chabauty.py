@@ -502,6 +502,9 @@ NMAX_BSGS = int(os.environ.get("GRR_NMAX", "0"))  # opt-in: ord B1 up to GRR_NMA
 BSGS_OPS = int(os.environ.get("GRR_BSGS_OPS", "4000000"))  # Jacobian-operation budget per prime in BSGS mode
 
 
+TABMAX = int(os.environ.get("GRR_TABMAX", "0"))  # session 27: opt-in cap on |H_l| (bytes of the AJ table); 0 = no cap
+
+
 def group_data(l, cmax=CMAX, S=None):
     """H_l = <B1-bar..Br-bar> in J(F_l) as a tower H^(1) = <B1> < H^(2) < ... < H^(r): d_i = least d >= 1 with
     d B_i in H^(i-1) (d_1 = ord B1), and d_i B_i = sum_{j<i} t_ij B_j with 0 <= t_ij < d_j. Every element of H_l is
@@ -592,6 +595,8 @@ def group_data(l, cmax=CMAX, S=None):
             else:
                 raise AssertionError("ord B_i * B_i not located (impossible)")
         pts = curve_points(l)
+        if TABMAX and math.prod(d) > TABMAX:  # session 27, opt-in GRR_TABMAX: skip l rather than allocate a huge table
+            return None
         table = np.zeros(tuple(d), dtype=bool)
         who = {}
         Tl = J.reduce(*reduce_mod(TQ, l)) if TORS else None

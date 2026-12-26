@@ -23,3 +23,14 @@ run-job: queued 'c1-grrg-L1-2' (pid 3505175, timeout 3500s). Log: /root/workspac
 [2026-12-26T02:40:29+00:00] feeder started (pid 3538795), resuming after line 3
 [2026-12-26T02:43:45+00:00] stop file found; exiting before line 4
 [2026-12-26T02:43:49+00:00] feeder started (pid 3549988), resuming after line 3
+[2026-12-26T03:12:35+00:00] queue c1-grrg-R2-0 (3500 s)
+run-job: queued 'c1-grrg-R2-0' (pid 3656091, timeout 3500s). Log: /root/workspace/projects/agent-lab/jobs/c1-grrg-R2-0.log
+[2026-12-26T03:33:04+00:00] queue c1-grrg-R2-1 (3500 s)
+run-job: queued 'c1-grrg-R2-1' (pid 3727375, timeout 3500s). Log: /root/workspace/projects/agent-lab/jobs/c1-grrg-R2-1.log
+[2026-12-26T04:15:06+00:00] queue c1-grrg-R2-2 (3500 s)
+run-job: queued 'c1-grrg-R2-2' (pid 3880946, timeout 3500s). Log: /root/workspace/projects/agent-lab/jobs/c1-grrg-R2-2.log
+[2026-12-26T04:31:47+00:00] queue c1-grrg-R2-3 (3500 s)
+run-job: queued 'c1-grrg-R2-3' (pid 3940635, timeout 3500s). Log: /root/workspace/projects/agent-lab/jobs/c1-grrg-R2-3.log
+[2026-12-26T04:42:40+00:00] queue c1-grrg-R2T-0 (3500 s)
+run-job: queued 'c1-grrg-R2T-0' (pid 3980510, timeout 3500s). Log: /root/workspace/projects/agent-lab/jobs/c1-grrg-R2T-0.log
+[2026-12-26T05:23:32+00:00] stop file found; exiting before line 9
