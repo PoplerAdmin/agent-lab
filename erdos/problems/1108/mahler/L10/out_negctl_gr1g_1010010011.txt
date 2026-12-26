@@ -1,0 +1,17 @@
+PARI stack size set to 2000000000 bytes, maximum size set to 2000011264
+F = X^9 + X^7 + X^4 + X + 1; disc = [937, 1; 1445581, 1]
+Phi_i leading terms: ['0', '-2/5*t^5', '-2/3*t^3', '-4/5*t^5 - 2*t']
+known affine rational points (naive height <= 1000): [('0', '1'), ('0', '-1')] + inf
+base class B = [(0,1) - inf] = (X, 1): x - theta image not a square in L, so B is not in 2J(Q)
+odd part of gcd of #J(F_l), l in [3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41]: 1 (J(Q)[2] = 0 since F is irreducible)
+sieve primes (ord B-bar <= 40000): [(3, 25), (5, 252), (7, 1804), (11, 211), (13, 36032), (17, 33296), (29, 24634)]
+NEGATIVE CONTROL: hiding known points with x in ['0']
+trying p = 3 (#J = 75, ord B = 25)
+    p = 3: 1K (K = 25B): trace log: x0 = 1 x4 (v_z >= 1/2, F(x0) non-square), precision 93.7, v_p(log) = [2, 1, 1, 3]
+    p = 3: 2K (K = 25B): trace log: x0 = 1 x4 (v_z >= 1/2, F(x0) non-square), precision 93.7, v_p(log) = [2, 1, 1, 3]
+    p = 3: 3K (K = 25B): trace log: x0 = 1 x4 (v_z >= 1/2, F(x0) non-square), precision 93.7, v_p(log) = [3, 2, 2, 4]
+    p = 3: 4K (K = 25B): trace log: x0 = 1 x4 (v_z >= 1/2, F(x0) non-square), precision 93.7, v_p(log) = [2, 1, 1, 3]
+    p = 3: log K / p^1 mod p = [0, 1, 2, 0] (annihilators: a with a . Lbar = 0); linearity v_p >= 99
+    omega-bar nonvanishing at all 1 known reductions: True
+    sieve for p = 3: not conclusive
+=> NOT decided by this run

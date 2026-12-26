@@ -17,3 +17,4 @@ trying p = 3 (#J = 126, ord B = 126)
 trying p = 5 (#J = 554, ord B = 554)
     p = 5: 1K (K = 554B): trace log: x0 = 0 x2 (v_z >= 1) + x0 = 4 x2 (v_z >= 1, F(x0) non-square), precision 116.0, v_p(log) = [1, 1, 1, 1]
     p = 5: 2K (K = 554B): trace log: x0 = 0 x2 (v_z >= 1) + x0 = 4 x2 (v_z >= 1, F(x0) non-square), precision 116.0, v_p(log) = [1, 1, 1, 1]
+    p = 5: 3K (K = 554B): trace log: x0 = 0 x2 (v_z >= 1) + x0 = 4 x2 (v_z >= 1, F(x0) non-square), precision 116.0, v_p(log) = [1, 1, 1, 1]
