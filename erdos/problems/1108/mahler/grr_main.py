@@ -85,11 +85,14 @@ if os.environ.get("GRR_CHAB_ONLY"):  # TEST ONLY: Chabauty step at the given pri
                 print(f"    TEST p = {p}: nonvanishing at known reductions: {[nonvanishing(Vb, xy, p) for xy in tgt.values()]}")
     print("=> TEST ONLY (GRR_CHAB_ONLY): no decision")
     sys.exit(0)
+CHAB = {}
+
+
 def decide_at(p, tgt, mod, use):
     """Chabauty + saturation (+ PCOF_AUTO re-sieve) at p for a conclusive sieve; True iff decided (session 27: was the body of
     the candidate loop; same statements, 'continue' -> return False, 'done = True; break' -> return True)"""
     print(f"Chabauty at p = {p} (sieve modulus {mod}, primes {use})", flush=True)
-    Vbar = chabauty_r(p)
+    Vbar = CHAB[p] if p in CHAB else chabauty_r(p)  # session 27: cached by the GRR_MULTI pre-pass
     if Vbar is None:
         print(f"    p = {p}: Chabauty data not obtained")
         return False
@@ -125,16 +128,14 @@ def decide_at(p, tgt, mod, use):
     return False
 
 
-done = False
-cands = []
-tried = set()
-for p in PRIMES:
+def targets_at(p):
+    """targets (known reductions, plus WDISC discs) at p, or None (session 27: was the head of the main loop, same statements)"""
     if p not in data or p == 2:
-        continue
+        return None
     tgt, why = known_keys(p)
     if tgt is None:
         print(f"p = {p}: skipped ({why})")
-        continue
+        return None
     if os.environ.get("GRR_WDISC") == "1":
         # opt-in, as gr2g GR2_WDISC: F irreducible, p does not divide disc F, so a root x0 of F mod p lifts to a NON-rational
         # Weierstrass point W with int_inf^W omega = 0 (2-torsion); if some annihilating omega-bar is nonzero at (x0, 0) (the
@@ -147,6 +148,42 @@ for p in PRIMES:
             if Q != "inf" and int(Q[1]) % p == 0 and c not in tgt and int(Q[0]) % p not in lin_roots:
                 tgt[c] = Q
                 print(f"p = {p}: Weierstrass point ({Q[0]}, 0) mod p has AJ in H_p: its disc is a target (nonvanishing checked later)")
+    return tgt
+
+
+MULTI = os.environ.get("GRR_MULTI") == "1"
+TGT = {}
+if MULTI:
+    # session 27, opt-in GRR_MULTI=1: Chabauty at EVERY prime first. Where an annihilating omega-bar is nonvanishing at all targets of
+    # p2 (each target disc then holds no rational point other than its known point, or none for a WDISC disc), an unknown rational
+    # point reduces mod p2 to a p2-BAD point. So the sieve filter at l = p2 (when sieving at another prime p) may use the bad classes
+    # only (data[p2].table_bad = AJ hits minus target classes; full data at p2, AJ injective on C(F_p2)). Any decision that used such a
+    # filter rests on Chabauty at p2 as well; those primes are listed in 'primes' (EFFECTIVE) and in the MULTI line printed here.
+    for p2 in PRIMES:
+        t2 = targets_at(p2)
+        if t2 is None:
+            continue
+        TGT[p2] = t2
+        Vb2 = chabauty_r(p2)
+        if Vb2 is None:
+            print(f"MULTI: p = {p2}: Chabauty data not obtained")
+            continue
+        CHAB[p2] = Vb2
+        nz2 = all(nonvanishing(Vb2, xy, p2) for xy in t2.values())
+        if nz2:
+            assert data[p2].cof == 1
+            tb = data[p2].table.copy()
+            for c in t2:
+                tb[c] = False
+            data[p2].table_bad = tb
+        print(f"MULTI: p = {p2}: nonvanishing at all {len(t2)} targets: {nz2}" + (f"; its filter keeps only the {int(tb.sum())} bad classes" if nz2 else ""), flush=True)
+done = False
+cands = []
+tried = set()
+for p in PRIMES:
+    tgt = TGT[p] if p in TGT else targets_at(p)
+    if tgt is None:
+        continue
     print(f"sieve for p = {p} (#J = {data[p].N}, ords {data[p].ords}, |H_p| = {data[p].H}, "
           f"{int(data[p].table.sum())} points of C(F_p) with AJ in H_p)", flush=True)
     sv = sieve_for(p, tgt)

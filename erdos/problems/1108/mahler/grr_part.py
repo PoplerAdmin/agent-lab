@@ -144,6 +144,7 @@ BSGS_OPS = int(os.environ.get("GRR_BSGS_OPS", "4000000"))  # Jacobian-operation 
 # point never reduces to inf mod l, so every sieve FILTER uses only the AJ images of affine points of C(F_l) (table_aff); the
 # Chabauty prime's bad/target classes are unchanged (inf stays a target there). The final line then claims only integral points.
 INTEGRAL = os.environ.get("GRR_INTEGRAL") == "1"
+CUR_P = [None]  # prime currently being sieved (sieve_for), for GRR_MULTI
 TABMAX = int(os.environ.get("GRR_TABMAX", "0"))  # session 27: opt-in cap on |H_l| (bytes of the AJ table); 0 = no cap
 
 
@@ -383,7 +384,11 @@ def filter_sound(gl, c):
 def cof_table(gl, c):
     """table of canon(c * AJ(Q)), Q in C(F_l) (inf included), in the canonical coordinates of H_l"""
     t = np.zeros(tuple(gl.d), dtype=bool)
-    hits = np.array(np.nonzero(gl.table_aff if INTEGRAL else gl.table), dtype=np.int64).T  # INTEGRAL: no Q = inf (session 27)
+    tb = getattr(gl, "table_bad", None)
+    if tb is not None and gl.l != CUR_P[0]:
+        hits = np.array(np.nonzero(tb), dtype=np.int64).T  # GRR_MULTI (session 27): Chabauty holds at l, so only l-bad classes
+    else:
+        hits = np.array(np.nonzero(gl.table_aff if INTEGRAL else gl.table), dtype=np.int64).T  # INTEGRAL: no Q = inf (session 27)
     t[canon(gl, ((c % gl.e) * hits) % gl.e)] = True  # session 27: c mod e first (same value; no int64 overflow if c >> e)
     return t
 
@@ -524,6 +529,7 @@ def sieve_for(p, tgt, maxcand=int(os.environ.get("GRR_MAXCAND", 6 * 10**6)), max
     only on w mod Mv; require c_l (w . B') in c_l AJ(C(F_l)) (same soundness rule filter_sound as gr2g). Lifts: one
     coordinate modulus M_i -> q M_i at a time (sampled estimate)."""
     PCOF = PCOF_ENV if pcof is None else pcof
+    CUR_P[0] = p  # session 27 (GRR_MULTI): the filter at l = p itself keeps its full table
     g = data[p]
     bad = [tuple(int(x) for x in c) for c in zip(*np.nonzero(g.table)) if tuple(int(x) for x in c) not in tgt]
     print(f"    sieve at p = {p}: {len(bad)} bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)")

@@ -1055,6 +1055,21 @@ Session 24 left no journal entry. This record was reconstructed in session 25 fr
     use INTEGRAL+TLIFT.
   - Not yet regression-tested on a decided pattern (next session: run 1110001001 with GRR_INTEGRAL=1, which should give the INTEGRAL
     claim with the same known integral points).
+- **New opt-in GRR_MULTI=1: multi-prime Chabauty filters** (the classical combination of Chabauty at several primes with the MW sieve).
+  - grr_main first computes Chabauty data at every prime p2 in PRIMES and the nonvanishing test at all of p2's targets (known reductions
+    plus WDISC discs). Where it holds, each target disc contains no rational point except its known one (none for a WDISC disc), so an
+    unknown rational (or integral) point reduces mod p2 to a p2-BAD point. When sieving at another prime p, the filter at l = p2 uses only
+    the bad classes (data[p2].table_bad = AJ hits minus target classes; full data, AJ injective).
+  - A decision that used such a filter rests on Chabauty at p2 too: the (p2, c) pairs appear in 'primes', and the 'MULTI: p = ..' lines
+    record the nonvanishing results. The Chabauty data are cached and reused by decide_at.
+  - Offline (h_multi.py in scratch, with the inf-removed integral dumps, ASSUMING nonvanishing at the other primes): **all of p = 13, 17,
+    19, 23 for 1000000101 close instantly** (p = 11 closed with INTEGRAL alone).
+  - Smoke test (LMAX 14): the pre-pass runs. Nonvanishing holds at p = 11 for 1000000101 (5 targets, 5 bad classes). Chabauty takes
+    about 25-40 s per prime.
+  - Default mode is unchanged by construction: TGT/CHAB stay empty, and targets_at holds the old loop-head statements. It is NOT
+    re-regressed after this last refactor; run regress_s27/run_regress.sh again next session.
+  - Jobs: c1-mint-0/1 (11 stuck patterns, MULTI+INTEGRAL+TLIFT, list4 _i) replace c1-int-0/1. All INTEGRAL rounds in feeder_s27 now
+    carry GRR_MULTI=1.
 - **Rational points: no hidden small points.** For all 16 open L = 10 patterns with a grrg run, PARI hyperellratpoints(F, 3e6) gives
   exactly grrg's known points (height <= 1000). For the 100 open patterns at height 1e6, the only x other than 0, -1 are x = 1 (F(1) a
   square), 1000010001: 2 and 1/4, 1010111111: 8 (the k = 8 solution), 1100010001: -3/4, 1100110001: 3, 1101001001: 2,
