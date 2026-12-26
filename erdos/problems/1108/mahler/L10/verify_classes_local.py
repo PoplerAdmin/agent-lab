@@ -2,6 +2,8 @@
 It does not reuse find_gen3*.py or grrg code.
 
 For a list line PAT<TAB>u1;v1|u2;v2|..., F = f_PAT(X) is monic of degree 9, with 1 or 2 irreducible factors over Q.
+(Session 30: also degree 11 (L = 12 lists), extra tab-separated columns are ignored, u_i may have rational coefficients: primes l
+dividing a denominator are skipped.)
 Each class D_i = div(u_i, v_i) - deg(u_i) inf must satisfy v_i^2 = F mod u_i, deg v_i < deg u_i and gcd(u_i, F) = 1.
 Its x - theta image is alpha_i = (-1)^deg(u_i) u_i(theta) in L*/L*^2, where L = Q[X]/F = prod_j Q[X]/f_j.
 
@@ -67,12 +69,16 @@ def check(pat, gens):
         d0, d1 = int(pari.poldegree(f0)), int(pari.poldegree(f1))
         elems.append([(0, (-1) ** d1 * f1), (1, (-1) ** d0 * f0)])
     disc = pari.poldisc(F)
+    den = pari(1)
+    for el in elems:
+        for j, A in el:
+            den = den * pari.denominator(pari.content(A))  # an integer (denominator of a t_POL is a t_POL)
     cols = []
     need = len(elems)
     l = 2
     while l < 2000:
         l = int(pari.nextprime(l + 1))
-        if int(disc % l) == 0:
+        if int(disc % l) == 0 or int(den % l) == 0:
             continue
         for j, fj in enumerate(facs):
             fm = pari.factormod(fj, l)
@@ -104,7 +110,7 @@ for lst in sys.argv[1:]:
     for line in open(os.path.join(D, lst)):
         if not line.strip() or line.startswith("#"):
             continue
-        pat, gens = line.rstrip("\n").split("\t")
+        pat, gens = line.rstrip("\n").split("\t")[:2]
         r = check(pat, gens)
         print(r, flush=True)
         nok += ": OK," in r
