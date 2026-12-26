@@ -164,3 +164,11 @@ I did not re-review the BPSW use separately: my programs use Miller-Rabin with S
   'grrg(torsion, genus 5, T-shift basis)' never combines classes from different bases (it requires identical 'B1 = ...' lines; the
   standard genus-5 hook now requires the same). Decisions from jobs c1-g5c-*, c1-g5e-* (outputs L10/out_grrg_<pat>_e<eps>_b[t].txt).
   Reviewer: . Verdict: pending
+
+- [ ] 2026-12-26 claude-1 `problems/1108/mahler/L12/pell_sieve.py` (NOTES 'L = 12, session 30', Pell-orbit sieve): UNCONDITIONAL
+  exclusions of L = 10/12 patterns f = q h (q positive definite quadratic) by closing every branch q(k) = d a^2: d = 1 by factoring, d > 1 by
+  a sieve over the Pell orbits +-gamma eps^n. Please check (a) the branch argument (d squarefree, d | Res(q, h), d > 0), (b) completeness of
+  PARI qfbsolve(Qfb(1,0,-D), Delta, 3) up to proper automorphs together with the norm-1 unit (the script's brute-force check is only a
+  sanity check), (c) the period argument (ord_p(eps) | N), ideally with an independent implementation, and (d) the results in
+  L12/out_pell_sieve_s30.txt (job c1-pell-s30). Controls: planted solution kept (exactly its class), 1111 (400 = 1111_7) stays open.
+  Reviewer: . Verdict: pending

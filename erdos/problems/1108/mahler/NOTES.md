@@ -1438,6 +1438,24 @@ The OEIS A230030 %e line says 972799^2 = 111001100000110101111001100000110101 (b
   c1-l10r3-0..5 (run_g5_irr_rounds.sh: round '' with grrg's DEFAULT sieve parameters, never used at L = 10 before, then '_t') and
   c1-l10r3t-0/1 (run_g5_rounds.sh) in erdos/requeue/feeder_s30c.sh (12:22; feeder_s30b stopped before it queued anything).
   Interactive: 1000011111 class 0 (rank 2 + Z/2, quartic generator) not finished in 57 s with the default parameters.
+- **NEW UNCONDITIONAL METHOD: Pell-orbit sieve on the branches of a positive definite quadratic factor (L12/pell_sieve.py).**
+  f = q h, q = X^2 + bX + c with disc < 0. For integral k with f(k) = y^2: q(k) = d a^2, h(k) = d b^2, d > 0 squarefree, d | Res(q, h).
+  With X = 2k + b: X^2 - 4d a^2 = Delta (= b^2 - 4c < 0). d = 1: finitely many X (factor Delta), each k tested directly. d > 1: all
+  integral solutions are +-gamma eps^n (n in Z; gamma from PARI qfbsolve(Qfb(1,0,-4d), Delta, 3), eps = norm-1 fundamental unit of
+  Z[sqrt(4d)]); completeness is checked by brute force (every k in [-BF, BF] with q(k) = d a^2 lies on a generated orbit). Sieve: for
+  primes p not dividing 2 D Delta with ord_p(eps) | N (N = 43243200), the classes n mod N with d h(k_n) a non-square mod p are impossible;
+  if all classes of all (gamma, +-) die, the branch has NO integral point. If every branch of q is closed, the pattern is EXCLUDED for all
+  k >= 5, unconditionally (no descent, no Chabauty). This also removes the "pointless class" obstacle: the single-coset [2,9] patterns'
+  open branch is exactly such a q-branch.
+  Validation: (1) planted-solution control (PS_TEST=1: h shifted so that the smallest conic k becomes a solution): on 100010000001 the
+  sieve keeps EXACTLY the class n = 0 of the planted k = 5 for both representatives and kills everything else; (2) real data: pattern 1111
+  (400 = 1111_7, f = (x+1)(x^2+1), solutions k = 1, 7 on the d = 2 branch) stays OPEN (5 surviving classes per orbit); (3) the brute-force
+  orbit completeness check passed for every branch run so far (e.g. 14 conic k in [-1e5, 1e5] for 1111's d = 2 branch).
+  Interactive preliminary run (BF = 3e5) on the first 8 open L = 12 targets: EXCLUDED 100000101111, 100010000001, 100010111001,
+  100111010001, 101100101011, 101101010101 (16 primes <= 89 suffice for 100010000001's d = 31 branch); not excluded 100011111111,
+  101011110111. The authoritative run is job **c1-pell-s30** (L12/pell_targets_s30.txt: control 1111, the 2 open L = 10 patterns with
+  such a factor (1010101001, 1111110111) and the 41 open L = 12 ones; output L12/out_pell_sieve_s30.txt). New hooks 'pell-sieve' in
+  L12/l12_status.py and L10/l10_status.py read L12/out_pell_sieve*.txt (tested with stand-in files in the scratch tree).
 - Negative results: (i) c1-brg-r3b (rank-3 genus-4 d = 3 branch curve of 101011110111, 3300 s per run) NOT decided: the TLIFT sieve is
   stuck at p = 23, 29, 31, 37 ('no admissible lift'). c1-brg-r3a (the same for 100011111111) was cancelled after ~10 min for that
   reason; both patterns are now in the T-shift lists as genus-5 curves instead. (ii) The 14 open [2,9] patterns whose known points lie
