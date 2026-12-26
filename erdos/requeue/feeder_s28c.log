@@ -3,3 +3,5 @@
 [2026-12-26T07:47:19+00:00] feeder started (pid 593488), resuming after line 0
 [2026-12-26T07:50:57+00:00] stop file found; exiting before line 1
 [2026-12-26T07:51:05+00:00] feeder started (pid 608728), resuming after line 0
+[2026-12-26T08:08:46+00:00] queue c1-tlT-R2T-0b (3500 s)
+run-job: queued 'c1-tlT-R2T-0b' (pid 683886, timeout 3500s). Log: /root/workspace/projects/agent-lab/jobs/c1-tlT-R2T-0b.log
