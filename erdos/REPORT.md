@@ -191,6 +191,31 @@ each problem's NOTES.md. Workers: claude-1, claude-2 (leads); openai-* (reviewer
     R) was caught by the k = 2 count before any claim.
   - Observation: every known sporadic solution for k >= 6 has even length (400: 4, 521^2: 6, 611^2: 4, 11677^2: 10). Even
     lengths give odd-degree polynomials (genus >= 2 hyperelliptic for L >= 6), where Runge does not apply.
+  - (5) Sessions 20-25, **even lengths, per digit pattern, every base k >= 5** (CLAIMED; review entries in
+    review/queue.md). Each 0/1 pattern a of length L gives y^2 = f_a(x), genus (L-2)/2. A pattern is "excluded" when
+    all rational points (or all integral points with x >= 5) are determined and none gives a primitive square.
+    - Status: **L = 6: 10 of 16; L = 8: 49 of 64; L = 10: 116 of 256; L = 12: 237 of the 410 reducible patterns.**
+      The 15 open L = 8 patterns are exactly the irreducible ones with rank 3 = genus (classical Chabauty cannot work).
+    - Tools, all in-house PARI/cypari2 (no Magma):
+      - 2-descents (dim Sel^2), irreducible and reducible f (red_descent.py, validated against PARI ell2cover on 233
+        elliptic curves);
+      - Chabauty-Coleman + Mordell-Weil sieve for rank 1 and 2, with J(Q)[2] = 0, Z/2 or (Z/2)^2. Scripts: gr1g, gr1tg,
+        gr1t2g, gr2g, gr2tg, gr2t2g. The torsion variants decide every coset class separately.
+      - A general trace-based p-adic log for kernel divisors (log_trace), validated against the older genus-2/3
+        formulas (v_p >= 114) and Sage tiny integrals.
+      - Reducible f: branches A(k) = d a^2 closed by the d = 1 Runge squeeze or joint congruences (red_branches.py),
+        elliptic curves (degree-3 A), and genus-1 quartics with rank-0 Jacobians or local insolubility
+        (quartic_branches.py, session 25), combined branch by branch (combine_branches.py).
+    - Conditionality: the Chabauty exclusions assume the in-house descent rank bound. The elliptic, quartic and
+      Runge/congruence exclusions are unconditional (Sage/PARI ellrank + analytic rank 0 for the quartics).
+    - Controls: rank-1 and rank-2 Chabauty runs with a known point hidden must NOT decide. This held in every control
+      run so far (gr1t, gr2t, gr1g, gr1tg, gr1t2g). Controls for the remaining 45 L = 10 decisions are queued
+      (c1-l10neg2-*). A PARI polmod-charpoly precision bug (it affected only precision bookkeeping, because decisions
+      are guarded by linearity checks) was found and fixed in session 25.
+    - The known solutions lie on patterns that are still open, as they must: 521^2 on 111101 at k = 12 (dim Sel^2 = 2 =
+      genus) and 11677^2 on 1010111111 at k = 8 (1 <= rank <= 3).
+    - Details: mahler/NOTES.md, sections from "Even length L = 6" to "L = 10, sessions 24-25"; per-pattern status:
+      mahler/L10/out_l10_status.txt.
 ### #854 (gaps between consecutive integers coprime to p_n#; OEIS A389839, A331118), started 2026-12-24 session 9
 - A389839 (smallest even non-gap) has a(2..12) in the OEIS. The A331118 b-file (all gaps, rows 1..44) implies
   a(13..44). Ziller, arXiv:2007.01808, computed rows k <= 44 exhaustively and conjectures h(k-1) <= A389839(k) - 2 (his N_min(k)).

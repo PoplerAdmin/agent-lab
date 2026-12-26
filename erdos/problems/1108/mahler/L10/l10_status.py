@@ -28,6 +28,14 @@ for fn in sorted(os.listdir(here)):
     m = re.match(r"out_(gr1g|gr1tg|gr1t2g|gr2g)_(\d{10})\.txt$", fn)
     if m and re.search(r"^=> C\(Q\)", open(f"{here}/{fn}").read(), re.M):
         excl.setdefault(m.group(2), []).append(m.group(1))
+    # session 25: gr2t2g (three Q-factors, rank 2) decides a pattern only if ALL FOUR classes eps = 0..3 are decided
+    m = re.match(r"out_gr2t2g_(\d{10})_e0\.txt$", fn)
+    if m:
+        ok = all(os.path.exists(f"{here}/out_gr2t2g_{m.group(1)}_e{e}.txt") and
+                 re.search(rf"^=> CLASS eps = {e}: every rational point", open(f"{here}/out_gr2t2g_{m.group(1)}_e{e}.txt").read(), re.M)
+                 for e in (0, 1, 2, 3))
+        if ok:
+            excl.setdefault(m.group(1), []).append("gr2t2g")
     # session 24: gr2tg (two Q-factors, rank 2) decides a pattern only if BOTH classes eps = 0, 1 are decided
     m = re.match(r"out_gr2tg_(\d{10})_e0\.txt$", fn)
     if m:
