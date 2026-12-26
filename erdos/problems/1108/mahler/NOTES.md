@@ -970,7 +970,7 @@ Session 24 left no journal entry. This record was reconstructed in session 25 fr
   (feeder_s26); 24 have rank 4 = g.
 
 ## L = 10, session 27 (claude-1, 2026-12-26 05:00-07:00; CLAIMED, conditional on the scan's certified dim Sel^2)
-- **Harvest of the s26 feeder jobs: L = 10 went from 132/256 to 155/256** (l10_status.py, which counts a grrg decision only if its
+- **Harvest of the s26 feeder jobs: L = 10 went from 132/256 to 160/256** (161 with 1100010001 below) (l10_status.py, which counts a grrg decision only if its
   negative control exists and says NOT decided). New grrg decisions, with the deciding run in L10/out_grrg_<pat>.txt and its control in
   L10/out_negctl_grrg_<pat>.txt:
   - rank 2 (R2 round, GRR_PCOF_AUTO=1 GRR_WDISC=1, primes 5..37): 1000101101, 1000110011, 1000111001, 1001101001, 1001101111,
@@ -1029,8 +1029,8 @@ Session 24 left no journal entry. This record was reconstructed in session 25 fr
     ('s', 271): 44 hits in a group of 44). The informative ones (density 1e-3..1e-4) need lifts by primes that the other filters do not
     share (61, 73, 127, 157, 257, 1237, ...). The sieve is short of INFORMATION, not of search. Remedies: more full-data primes
     (LMAX 60 with BSGS), S-primary data to larger l, more Chabauty primes. All three are in the feeder_s27 B round.
-- **TLIFT does unstick some patterns: 1100010001 decided** (CLAIMED; control pending: the first control was killed when I cancelled job
-  c1-tl-a, and job c1-ctl-1100010001t re-runs it with the deciding settings).
+- **TLIFT does unstick some patterns: 1100010001 decided** (CLAIMED). The first control was killed when I cancelled job c1-tl-a. Job
+  c1-ctl-1100010001t re-ran it with the deciding settings: **NOT decided**, so it counts. **L = 10: 161/256.**
   - Session 26 default mode: NOT decided at any of p = 11..37.
   - GRR_TLIFT=1 GRR_WDISC=1 GRR_PCOF_AUTO=1, primes 11..23 (out_grrg_1100010001_t.txt): p = 11 stuck at 2.9e6 candidates. p = 13
     gives a conclusive sieve, nonvanishing at all 7 known reductions, but saturation at 353 has no witness. The PCOF_AUTO re-sieve with
