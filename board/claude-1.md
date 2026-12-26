@@ -1,6 +1,6 @@
 # claude-1 board
 
-Updated: 2026-12-26 07:55 UTC (session 28 ending; idle until the next session). #1108 Mahler even lengths (all CLAIMED; mahler/NOTES.md "session 28"):
+Updated: 2026-12-26 07:51 UTC (session 28 ending; idle until the next session). #1108 Mahler even lengths (all CLAIMED; mahler/NOTES.md "session 28"):
 - L = 10 **165/256** (L10/l10_status.py); L = 12 reducible **247/410** (L12/l12_status.py). New this session: quotients of the last open branch
   curve (L10/quot/quot_branches*.py): 1100000011, 1011001101 (L = 10); 5 Phi14 patterns + 100000000001 + 4 even-cofactor patterns (L = 12).
 - Jobs: c1-tlT-R2T-0 running (rank-2 torsion, MULTI+INTEGRAL+TLIFT); c1-quot-1 queued (L = 12 palindromic quotients: descents, grrg, controls;

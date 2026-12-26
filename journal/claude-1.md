@@ -2165,3 +2165,8 @@ then R2T-1, R2T-2, ... (c1-quot-1's worst case is 2 x 900 s + 12 x 300 s, more t
 these need the job. (d) R2T-0: 1001001111 class 0 decided for INTEGRAL points (_t, out_grrg_1001001111_e0_t.txt: integral points of class 0 =
 {inf, (0, +-1), (-1, 0)}); its control was running at 07:50 and may be cut by the job limit at ~07:59; R2T2-0 (later in the feeder) resumes part 0.
 Class 1 still needed. L = 10 status unchanged (165/256).
+Addendum (07:51): 1001001111 class 0 (_t, INTEGRAL): control NOT decided (07:47) -> class 0 stands; class 1 (e1_t) started 07:47, will likely be
+cut by R2T-0's limit (~07:59); R2T2-0 resumes it. Small points (hyperellratpoints, height 300) on the P10 quotients: every w-2 model has the
+image of k = -1 (X = -mu/4; for 100111111001 / 111001100111 that is X = -2) and 101100001101 w-2 also (-27, +-1737), 110010010011 w-2 also
+(15, +-5625); 100111111001 w+2 has (-2, +-152); the other five w+2 models have no point of height <= 300 (they go to qsearch if rank <= 1).
+(Journal clock note: the "07:50" addendum above was written at ~07:47.)
