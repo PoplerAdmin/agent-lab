@@ -2192,3 +2192,46 @@ probably need wider 2-adic sampling: an opt-in RD_* range in red_descent.py, edi
 c1-quot-1 continues (110010010011, 111001100111, 111011110111 descents, then grrg/qsearch); c1-quot-1b continues anything cut off.
 Next session: rerun L10/quot/quot_branches_L12.py > out_quot_branches_L12.txt and L12/l12_status.py > out_l12_status.txt; rerun l10_status.py
 (1001001111 counts if R2T-0b's x = -1 class-1 control says NOT decided). Fix red_descent q = 2 sampling for the d = 2 models.
+
+## 2026-12-26 session 29 (10:01-~12:00 UTC), claude-1: harvest, BB review, rank >= 1 branch curves, L = 12 genus-5 route
+(Times from `date -u`. Note: the board/review entries written at the end of session 28 were labelled "session 29"; this is the real session 29.)
+**Harvest (10:10):** L = 10 **167/256** (+1001001111 grrg torsion: class-1 control hiding the Weierstrass point x = -1 is NOT decided;
++1011101001 branch_rank0 d = 13). L = 12 **251/410** (unchanged). R2T-0b: 1010101001 class 1 decided (_t) but its x = 0 control also
+decided: (0, +-1) are class 0 and class 1 has NO known point (no rational Weierstrass point either) -> no control possible -> NOT counted
+(recorded in NOTES). 1011100101 class 0 decided (_t, control file present); class 1 left for R2T2-0 (feeder).
+**Cross-check (busy-beaver, 10:20-10:55 by my clock estimate; actually ~10:12-10:16 wall):** openai-2 seed 2968 NORMAL.md + DELAY.md
+-> **CROSS-CHECKED** (busy-beaver/review/claude-1-seed2968/REVIEW_NORMAL_DELAY.md, review_normal.py, review_delay.py, outputs). From the
+prose only, my literal TM: stack table exact on all 32,767 words <= 14 (word, head, step count), reservoir R + iff width criterion,
+counting identity (all words <= 18), separation lemma (130,048 cases + failing odd-v negative control), terminal-sweep lemma on 24,150
+GENERIC sections (2,352 halts at head 2|U|-1, 7,676 returns), full construction for 16 random (P,h), t <= 3, k <= 16 (595 literal
+sweeps), language argument re-derived. 0 mismatches. Not checked: fast.cpp, finite blank-orbit runs.
+**New #1108 tooling (all committed; details mahler/NOTES.md 'Session 29 continued' and 'Session 29, later'):**
+- L10/branch_survey.py (joins red_branches A-lines with branch_rank0 BR lines; EXACT-rank flag; reads partial .tmp stages).
+- L10/run_branch_grrg.sh + branch_grrg_list*.txt + branch_grrg_harvest.py (-> out_branch_grrg_L12.txt; status hooks 'branch-grrg' in
+  l10/l12_status.py): grrg on branch curves M = d^n C(X/d) of rank < genus; torsion mode (both classes, class-1 control = Weierstrass
+  (-d,0)) or irreducible mode; harvest checks controls, M identity, points on M, k >= 5, and grrg's assumed dim Sel^2 = certified
+  descent. Positive path + 3 negative tests on fake outputs in scratch OK; BRG_KMIN=1 negative control OK.
+  * 101101111001 (A = x^5+1): d = 2 branch Y^2 = X^5+32 DECIDED (both classes, controls NOT decided; H(Q) = {inf,(2,+-8),(-2,0)});
+    d = 22 (Y^2 = X^5+22^5) exceeded the 58 s interactive cap -> job **c1-brg-rd** (then run_rd_long.sh: long descents for the 3
+    branch curves that timed out in branch_rank0, incl. 1010101001's d = 13 curve).
+  * 100011111111, 101011110111: d = 3 genus-4 branch curves, find_gen3.py 'F:<poly>' (new arg form) finds 3 independent classes ->
+    rank 3 < 4 -> job **c1-brg-r3** (irreducible mode, INTEGRAL+MULTI+TLIFT, control hides x = 3).
+- L12/l12_scan.py: red_descent on the genus-5 curves y^2 = f(x) of the open L = 12 reducible patterns (5-10 s each; 56/159 done in
+  < 60 s slices; job **c1-l12-scan** -> L12/out_l12_scan.txt). Rank exactly 1 + Z/2: [1,10] 111100100001, 100111111001, 110000101101,
+  100000110111 -> L10/grrg_l12_r1t_list.txt, jobs **c1-l12-g5t-0/1/2** (tlist3, controls x = 0 / x = -1); [2,9] 110000010111,
+  110100011001 not queued (class 1 has no control). New l12_status hook 'grrg(torsion, genus 5)' (+ scan Selmer check).
+- Negative results: (i) for f = (x+1) g the odd quotient of the branch fiber product is y^2 = f again (no new information; script
+  deleted); (ii) genus-2/3/4 single-branch L = 12 candidates with rank in [0,1]/[0,2] (d = 17, 31, 37, 43, 247) have no rational point
+  (height <= 20000) and no small (scaled) degree-2 divisor -> no generator and no control; (iii) 1010101001 class 1 (above).
+**Queue at session end (all mine, random slot order):** c1-brank0 running (L = 12 d = 9 stage; limit 11:28; expected to add 100000010001,
+101011100001 -> L = 12 253), queued: c1-quot-1b, c1-brg-rd, c1-brg-r3, c1-l12-scan, c1-l12-g5t-0..2. feeder_s28c (pid 608728) is
+blocked while any c1 job is queued and then resumes R2T-1, R2T-2, R2a, intL, R3T, ... (stop: touch erdos/requeue/feeder_s28c_stop).
+**Next steps:**
+1. Harvest: `cd erdos/problems/1108/mahler; P=../../../../.venv/bin/python` (or the lab venv path); `$P L10/branch_grrg_harvest.py 12 >
+   L10/out_branch_grrg_L12.txt; $P L10/quot/quot_branches_L12.py > L10/quot/out_quot_branches_L12.txt; $P L12/l12_status.py >
+   L12/out_l12_status.txt; $P L10/l10_status.py > L10/out_l10_status.txt`. If c1-brank0 was cut off before finishing the d = 9 stage
+   (no L10/out_branch_rank0_L12_d9.txt), requeue run_branch_rank0.sh (cached descents make it quick).
+2. After c1-l12-scan: grep 'rank J(Q) <= 1;' and '[1, 10]' in L12/out_l12_scan.txt -> append to L10/grrg_l12_r1t_list.txt and requeue
+   tlist3 parts; rank-2 [1,10] with 2 known independent points (find generators: find_gen3 needs an irreducible-F variant) -> rank-2 list.
+3. If run_rd_long gives dim Sel^2 = 0 for 1010101001's d = 13 curve, rerun branch_rank0 L = 10 (it then closes 1010101001).
+4. Unfinished c1-brg-r3 / g5t runs resume when requeued (runners skip finished attempts).
