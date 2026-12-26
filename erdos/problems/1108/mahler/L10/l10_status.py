@@ -53,7 +53,7 @@ for fn in sorted(os.listdir(here)):
             found = None
             for sfx in ("", "_t"):
                 fo, fn_ = f"{here}/out_grrg_{pat}_e{e}{sfx}.txt", f"{here}/out_negctl_grrg_{pat}_e{e}{sfx}.txt"
-                mm = os.path.exists(fo) and re.search(rf"^=> CLASS eps = {e}: every rational point of class {e} is in \{{inf\}} \+ (\[.*?\]) \+ Weierstrass", open(fo).read(), re.M)
+                mm = os.path.exists(fo) and re.search(rf"^=> CLASS eps = {e}: every (?:rational|INTEGRAL) point of class {e} is in \{{inf\}} \+ (\[.*?\]) \+ Weierstrass", open(fo).read(), re.M)  # INTEGRAL: GRR_INTEGRAL runs (session 27)
                 if mm and os.path.exists(fn_) and re.search(r"^=> CLASS eps = \d: NOT decided", open(fn_).read(), re.M):
                     found = mm
                     break

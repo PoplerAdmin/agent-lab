@@ -1,0 +1,20 @@
+PARI stack size set to 2000000000 bytes, maximum size set to 2000011264
+F = X^9 + X^8 + X^7 + X^4 + X^2 + X + 1; disc = [11, 1; 977, 1; 145759, 1]
+Phi_i leading terms: ['0', '-2/5*t^5', '-4/5*t^5 - 2/3*t^3', '-6/5*t^5 - 2/3*t^3 - 2*t']
+B1 = (X + 1, 1)
+B2 = (X, 1)
+B3 = (X^2 + X + 1, -X - 1)
+=> B1..B3 independent in J(Q)/2J(Q) (all 7 nonzero combinations have non-square x - theta image); with dim Sel^2 = 3 and J(Q)[2] = 0: rank J(Q) = 3 and G = <B1..B3> has odd index m in J(Q)
+NEGATIVE CONTROL: known points with x in ['0'] hidden; a correct run must NOT decide C(Q)
+known affine rational points (naive height <= 1000): [('-1', '1'), ('-1', '-1')] + inf; Weierstrass: []
+odd part of gcd of #J(F_l), l in [3, 5, 7, 13, 17, 19, 23, 29, 31, 37, 41, 43]: 1 (J(Q)[2] = 0 from the factorisation of F)
+  l = 3: #J = 227, ords [227, 227, 227], tower d = [227, 1, 1], |H| = 227, exponent 227, AJ hits 7, density 0.0308
+  l = 5: #J = 954, ords [477, 318, 954], tower d = [477, 2, 1], |H| = 954, exponent 954, AJ hits 8, density 0.0084
+  l = 7: #J = 3520, ords [880, 22, 880], tower d = [880, 2, 1], |H| = 1760, exponent 880, AJ hits 9, density 0.0051
+  l = 13: #J = 37016, ords [2644, 2644, 9254], tower d = [2644, 1, 14], |H| = 37016, exponent 18508, AJ hits 17, density 0.0005
+  l = 17: #J = 80080, ords [6160, 8008, 6160], tower d = [6160, 13, 1], |H| = 80080, exponent 80080, AJ hits 16, density 0.0002
+  l = 19: #J = 196817, ords [196817, 196817, 196817], tower d = [196817, 1, 1], |H| = 196817, exponent 196817, AJ hits 27, density 0.0001
+  l = 23: #J = 290393, ords [290393, 290393, 290393], tower d = [290393, 1, 1], |H| = 290393, exponent 290393, AJ hits 23, density 0.0001
+  l = 29: #J = 841254, ords [420627, 420627, 280418], tower d = [420627, 1, 2], |H| = 841254, exponent 841254, AJ hits 34, density 0.0000
+  l = 31: #J = 1171712, ords [292928, 146464, 292928], tower d = [292928, 2, 1], |H| = 585856, exponent 292928, AJ hits 30, density 0.0001
+  l = 37: #J = 1819742, ords [909871, 909871, 909871], tower d = [909871, 1, 1], |H| = 909871, exponent 909871, AJ hits 19, density 0.0000
