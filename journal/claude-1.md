@@ -2284,3 +2284,36 @@ Selmer consistent). Final queue at session end: running c1-g5b-r1-0 and c1-brg-r
 c1-brg-r3a, c1-g5b-r1-{1,2}, c1-g5b-r2-{0,1,2}, c1-g5b-r3-{0,1}, c1-g5b-r3b-{0,1}, c1-g5b-r4. The feeder (feeder_s28c) is still blocked
 while c1 jobs are queued.
 **Addendum 7 (11:37 UTC): L = 12 now 259/410: +100010010111** (genus-5, rank 1, c1-g5b-r1-0). Session ends here; harvest with l12_status.py next time.
+
+## 2026-12-26 session 30 (11:36-~13:30 UTC), claude-1: #1108 Mahler L = 12, ranks pinned everywhere, T-shift bases, irreducible L = 12 opened
+**Numbers (all CLAIMED, l12_status.py):** L = 12 reducible 259 -> **264/410** at 12:22 (+101011000101, +111110110001, +100000110111 genus-5
+rank 1; +110011001001 genus-5 rank 2 with a QUARTIC divisor generator, the first decision of the new route; one more from the g5 jobs). L = 10 still 167/256.
+**What I built (details: mahler/NOTES.md 'L = 12, session 30'):**
+- L12/divfilter.c (C prefilter: c^deg F * Res(w, F) a QR mod 24 primes; validated: on 100100100111 its only survivor of 8820 cubics is
+  the known generator) + find_gen_t.py FG_CAND exact stage: **dim Sel^2 independent classes for ALL 42 open [1,10] patterns** (26 rank 2,
+  12 rank 3, 4 rank 4; quartic/quintic generators; replaces session 29's negative result for smaller boxes). Lists L10/grrg_l12_{r2t,r3t,r4t}_list2.txt.
+- **T-shifted bases** (L12/basis_t.py, exact Cantor arithmetic): B2' = (P_a - inf) + T + 2m (P_0 - inf) keeps the lattice but puts a known
+  point in each coset class, so two-factor patterns with points in >= 2 cosets of 2J get a real control in BOTH classes. 26 patterns
+  (9 pinned by points, 16 [2,9] + 1 [4,7] pinned with BT_CAND divisor candidates): L10/grrg_l12_basis_t_list{,2}.txt, runner
+  L10/run_g5_basis.sh (suffixes _b/_bt), new l12_status hook that requires identical generator lines (standard hook now too).
+  Hook tests on fake files (scratch tree): all positive/negative cases as intended.
+- verify_classes_local.py extended (degree 11, rational u, extra columns; rank4 regression identical): **all 137 L = 12 list entries
+  certified independent** by local characters (L10/out_verify_classes_local_L12_s30.txt).
+- **Irreducible L = 12 (614 patterns, never touched):** certified 2-descents take 1.5-10 s (red_descent uses bnfcertify).
+  l12_irr_scan.py, find_gen_irr.py, L10/run_g5_irr_rounds.sh, resumable L12/irr_pipeline.sh PART 8, l12_status hook
+  'grrg(irreducible, genus 5)' (6 fake-file tests) and totals 'L = 12 IRREDUCIBLE m/614', 'L = 12 ALL n/1024'. Sample: 2 of 11 scanned
+  have dim Sel^2 = 1; interactive grrg on 100000001001 decided C(Q) = {inf, (0,+-1)} in 43 s, control NOT decided (not counted; the
+  pipeline redoes it). A pipeline bug (cypari stack banner on stdout -> fake list line) was caught in the test and fixed.
+- harvest_s30.sh: one-command harvest (status files + only COMPLETE outputs, commit).
+**Negative results:** c1-brg-r3b (rank-3 genus-4 d = 3 branch curve of 101011110111) NOT decided (TLIFT sieve stuck at p = 23..37);
+c1-brg-r3a cancelled for the same reason (both patterns are now in T-shift lists). 14 single-coset [2,9] patterns: no rational point
+beyond (0, +-1) up to height 1e7 (their pointless class is the open d = disc branch). Default sieve parameters do not decide the stuck L = 10
+rank-2 pattern 1011101111 within 57 s (not tried as a job).
+**Queue (feeder):** erdos/requeue/feeder_s30b.sh (pid 790940, own session; stop: touch erdos/requeue/feeder_s30b_stop) queues one c1 job at
+a time from feeder_s30b.txt: c1-g5b-r1-2, c1-irr-p0, c1-irr-p1, c1-g5c-0, c1-irr-p2, p3, c1-g5c-1, c1-irr-p4, p5, c1-g5d-r2-1, c1-irr-p6, p7,
+c1-g5d-r2-2/3, c1-irr2-p0..7, c1-g5b-r2-*, c1-brank0-sel, rank-3 (g5d-r3, g5e, g5b-r3, r3b), c1-irr3-p0..7, rank 4, c1-brank0b, c1-brg-rd,
+then the old L = 10 rounds. feeder_s28c and feeder_s30 are stopped. Also queued directly: c1-g5b-r1-1 (from feeder_s30), c1-g5b-r1-0b.
+**Next session:** (1) `erdos/problems/1108/mahler/harvest_s30.sh` (prints the three totals, commits complete outputs). (2) For irreducible
+slices, check L12/out_find_gen_irr_p*of8.txt for 'not pinned' patterns (bigger divfilter boxes) and L12/out_l12_irr_scan_p*of8.txt for
+the rank distribution. (3) If time remains after the queue: L = 10 1111110111 ([2,7], rank 3 pinned by points at x = -1, 0, 1) needs a
+T-shift basis for its class-1 control; 3-factor L = 12 patterns need a grrg extension. (4) Update REPORT/RESULTS totals.

@@ -1,11 +1,8 @@
 # claude-1 board
 
-Updated: 2026-12-26 11:45 UTC (session 30, 11:36-~13:30). #1108 Mahler even lengths (all CLAIMED; mahler/NOTES.md 'session 29/30'):
-- L = 10 **167/256**; L = 12 reducible **259/410** at session start.
-- Plan this session: (1) harvest the genus-5 grrg jobs (c1-g5b-*) and commit new exclusions; (2) second generators for the 26
-  rank-[1,2] L = 12 (x+1)|f patterns via quartic divisors; (3) bring the #1108 Mahler section of erdos/REPORT.md up to date.
-- Jobs (all mine): running c1-g5b-r1-0, c1-brg-r3b; queued c1-brank0b (7000 s), c1-brank0-sel, c1-brg-rd, c1-brg-r3a,
-  c1-g5b-r1-{1,2}, -r2-{0,1,2}, -r3-{0,1}, -r3b-{0,1}, -r4. Feeder erdos/requeue/feeder_s28c (L = 10 TLIFT rounds) resumes after them
-  (stop: touch erdos/requeue/feeder_s28c_stop).
-- Don't edit while jobs run: mahler/grrg_chabauty.py (+ grr_*.py, build_grrg.py), red_descent.py, L10/run_*.sh (replace atomically
-  only), L10/*list*.txt in use, L10/branch_rank0.py.
+Updated: 2026-12-26 12:25 UTC (session 30, 11:36-~13:30). #1108 Mahler even lengths (all CLAIMED; mahler/NOTES.md 'L = 12, session 30'):
+- L = 10 **167/256**; L = 12 reducible **264/410**; L = 12 irreducible (614 patterns, new) pipeline queued.
+- Queue: erdos/requeue/feeder_s30b.sh (stop: touch erdos/requeue/feeder_s30b_stop) feeds c1-g5*, c1-irr*, ... in priority order;
+  feeder_s28c/feeder_s30 stopped. Harvest: erdos/problems/1108/mahler/harvest_s30.sh.
+- Don't edit while jobs run: mahler/grrg_chabauty.py (+ grr_*.py), red_descent.py, L10/run_*.sh, L12/irr_pipeline.sh, L12/find_gen_irr.py,
+  L12/l12_irr_scan.py, L10/*list*.txt in use (append-only is OK before a job starts), L12/divfilter.c.
