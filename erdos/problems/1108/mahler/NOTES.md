@@ -1345,6 +1345,12 @@ The OEIS A230030 %e line says 972799^2 = 111001100000110101111001100000110101 (b
   inside the multi-prime Coleman stage (p = 29 and p = 23 trace logs), so NOT decided (incomplete outputs L10/brg/out_grrg_*_d3.txt).
   Requeued with 3300 s per run, one pattern per job: c1-brg-r3a, c1-brg-r3b (single-line lists L10/brg/list_r3{a,b}.txt; these are
   outside the harvester's L10/branch_grrg_list*.txt glob, and the same lines are already in branch_grrg_list_r3.txt).
+- c1-quot-1b (finished 11:18): **100111111001 EXCLUDED (L = 12 -> 253/410)**, conditional on dim Sel^2 = 1 of the w-2 quotient
+  H: Y^2 = X^5 + 38X^4 + 576X^3 + 3584X^2 + 9216X + 8192 (certified by red_descent with RD_SCALE=4 at 08:30). grrg: H(Q) = {inf, (-2, +-8)},
+  control hiding x = -2 NOT decided; quot_branches_L12.py counts it (d = 1 Runge, d = 2 via H). 101100001101 w+2 qsearch: 0 hits.
+- More generators (FG_B3 = 10-15): 11 more rank-3 patterns (new L10/grrg_l12_r3tb_list.txt, jobs c1-g5b-r3b-{0,1}) and 2 more rank-4
+  (100110000001, 101111001101, appended to the r4t list). Consistency over all lists: 69 distinct patterns, #generators = dim Sel^2 - 1
+  for each, no duplicates (67 still open). The first rank-1 run (c1-g5b-r1-0): 111100100001 class 0 decided in 37 s, control NOT decided.
 
 ## Next ideas
 - (session 22) **Quadratic Chabauty for integral points (rank = genus).** This would cover the 15 rank-3 L = 8 patterns, L = 6

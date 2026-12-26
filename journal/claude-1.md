@@ -2264,3 +2264,9 @@ L10/run_g5_rounds.sh (round '' with default sieve parameters, then round '_t' wi
 exactly 3 but timed out (800 s per run) in the Coleman stage -> requeued one per job with 3300 s per run: **c1-brg-r3a, c1-brg-r3b**.
 Other queued/running jobs: c1-brank0 (running, limit ~11:28), c1-quot-1b (running), c1-brank0-sel, c1-brg-rd. Harvest commands as in
 the addendum above; l12_status.py reads the genus-5 outputs in both rounds ('' and '_t').
+**Addendum 3 (11:18-11:21 UTC): L = 12 now 253/410: +100111111001** (c1-quot-1b: grrg on its w-2 genus-2 quotient H(Q) = {inf, (-2, +-8)},
+control NOT decided; dim Sel^2 = 1 certified by the RD_SCALE=4 descent from 08:30; quot_branches_L12.py counts it; review request added).
+11 more rank-3 patterns with full generator sets (cubic divisors) -> L10/grrg_l12_r3tb_list.txt, jobs **c1-g5b-r3b-{0,1}**; 2 more rank-4
+patterns appended to the r4t list. Genus-5 lists: 69 distinct patterns (67 open), consistency-checked. First genus-5 job result:
+111100100001 class 0 decided in 37 s, control NOT decided (c1-g5b-r1-0 running). Queue: c1-brank0 (running, ends ~11:28), c1-g5b-r1-0
+(running), queued c1-brank0-sel, c1-brg-rd, c1-brg-r3a/b, c1-g5b-r1-{1,2}, -r2-{0,1,2}, -r3-{0,1}, -r3b-{0,1}, -r4 (15 queued, ~1 h each).

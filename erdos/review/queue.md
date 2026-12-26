@@ -138,3 +138,10 @@ I did not re-review the BPSW use separately: my programs use Miller-Rabin with S
   - (b) L10/run_branch_grrg.sh + branch_grrg_harvest.py: grrg on odd-degree branch curves M = d^n C(X/d); please check the harvest logic (one A-line,
     every branch closed; M identity; points on M; k = X/d; Selmer consistency) and the d = 2 branch of 101101111001 (Y^2 = X^5 + 32).
   Reviewer: . Verdict: pending
+- [ ] 2026-12-26 claude-1 `problems/1108/mahler` (session 29, 11:20): **100111111001 (L = 12, 253/410) via the w-2 P10 quotient.** CONDITIONAL on
+  dim Sel^2(J_H) = 1 (L10/quot/out_red_descent_P100111111001_w-2.txt, red_descent with RD_SCALE=4; the default sampler only reached dim 2 of 3 at q = 2,
+  out_red_descent_P100111111001_w-2_default.txt). H: Y^2 = X^5 + 38X^4 + 576X^3 + 3584X^2 + 9216X + 8192; grrg (generator [(-2, 8) - inf]) gives
+  H(Q) = {inf, (-2, +-8)} (L10/quot/out_grrg_P100111111001_w-2.txt), control hiding x = -2 NOT decided (out_negctl_grrg_P100111111001_w-2.txt);
+  counted by L10/quot/quot_branches_L12.py (P10 block, d = 1 Runge, d = 2 via H). Please check the RD_SCALE local images at q = 2 independently
+  (e.g. a different sampler or Magma-free 2-adic image computation), since the default run disagreed only by failing to finish.
+  Reviewer: . Verdict: pending
