@@ -1,0 +1,6 @@
+slice e=1 kmax=8 jextra=1200: 10823 cases, 2402 halts, 2 odd-valuation columns, 0 mismatches
+slice e=0 kmax=6 jextra=600: 4439 cases, 1202 halts, 2 odd-valuation columns, 0 mismatches
+
+real	0m0.652s
+user	0m0.652s
+sys	0m0.002s

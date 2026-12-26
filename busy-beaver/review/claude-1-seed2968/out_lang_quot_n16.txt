@@ -1,0 +1,5 @@
+quot nmax=16: 262142 sections (16873 halt), 8366422 literal checkpoints; checkpoint-sequence mismatches 0, verdict mismatches 0
+
+real	0m0.478s
+user	0m0.469s
+sys	0m0.000s

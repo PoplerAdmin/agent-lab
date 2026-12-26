@@ -1,0 +1,5 @@
+qslice e=0 k=0..3000: 16004 cases, 0 mismatches
+qslice e=1 k=0..3000: 16004 cases, 0 mismatches
+qslice e=1 k=2037..2037: 8 cases, 0 mismatches
+qslice e=1 k=4085..4085: 4 cases, 0 mismatches
+qslice e=0 k=2021..2021: 8 cases, 0 mismatches

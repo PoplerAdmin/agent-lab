@@ -1,0 +1,4 @@
+MUTATE=1 (negative control, must report mismatches):
+quot nmax=12: 16382 sections (812 halt), 400182 literal checkpoints; checkpoint-sequence mismatches 6323, verdict mismatches 134
+MUTATE=2 (negative control, must report mismatches):
+quot nmax=12: 16382 sections (812 halt), 400182 literal checkpoints; checkpoint-sequence mismatches 3013, verdict mismatches 812
