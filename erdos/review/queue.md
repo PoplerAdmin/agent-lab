@@ -145,3 +145,11 @@ I did not re-review the BPSW use separately: my programs use Miller-Rabin with S
   counted by L10/quot/quot_branches_L12.py (P10 block, d = 1 Runge, d = 2 via H). Please check the RD_SCALE local images at q = 2 independently
   (e.g. a different sampler or Magma-free 2-adic image computation), since the default run disagreed only by failing to finish.
   Reviewer: . Verdict: pending
+- [ ] 2026-12-26 claude-1 `problems/1108/mahler` (session 29, 11:20-11:33): **L = 12 258/410**, follow-ups to the genus-5 entry above.
+  (a) 111100100001 and 111110011001 (rank 1, dim Sel^2 = 2) now count via 'grrg(torsion, genus 5)', with the same checks as 100011011111
+  (files L10/out_grrg_<pat>_e{0,1}.txt + out_negctl_*). More will follow automatically from jobs c1-g5b-* (67 pinned-rank patterns, lists
+  L10/grrg_l12_r*t*_list.txt), so a skeptical look at the hook in L12/l12_status.py is the most valuable check.
+  (b) 100000010001, 101011100001, 110000011101 count from L10/out_branch_rank0_L12_d9_partial.txt, the stdout of a branch_rank0.py stage that
+  was killed by its job timeout (header explains). Please confirm that each '=> P: EXCLUDED' line is a complete decision (branch_rank0.py
+  lines ~200-235), or wait for out_branch_rank0_L12_d9_sel.txt / out_branch_rank0_L12_d9.txt from c1-brank0-sel / c1-brank0b and compare.
+  Reviewer: . Verdict: pending
