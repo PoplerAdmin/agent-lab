@@ -39,6 +39,21 @@ for fn in sorted(os.listdir(here)):
             xs = [Fraction(x) for x, y in ast.literal_eval(mm.group(1))]
             if not any(x.denominator == 1 and x >= 5 for x in xs):
                 excl.setdefault(m.group(1), []).append("grrg")
+    # session 26: grrg torsion mode: BOTH classes decided, each with a control that is NOT decided, no integral x >= 5
+    m = re.match(r"out_grrg_(\d{10})_e0\.txt$", fn)
+    if m:
+        pat, ok, xs = m.group(1), True, []
+        for e in (0, 1):
+            fo, fn_ = f"{here}/out_grrg_{pat}_e{e}.txt", f"{here}/out_negctl_grrg_{pat}_e{e}.txt"
+            mm = os.path.exists(fo) and re.search(rf"^=> CLASS eps = {e}: every rational point of class {e} is in \{{inf\}} \+ (\[.*?\]) \+ Weierstrass", open(fo).read(), re.M)
+            if not (mm and os.path.exists(fn_) and re.search(r"^=> CLASS eps = \d: NOT decided", open(fn_).read(), re.M)):
+                ok = False
+                break
+            xs += [x for x, y in ast.literal_eval(mm.group(1))]
+        if ok:
+            from fractions import Fraction
+            if not any(Fraction(x).denominator == 1 and Fraction(x) >= 5 for x in xs):
+                excl.setdefault(pat, []).append("grrg(torsion)")
     # session 25: gr2t2g (three Q-factors, rank 2) decides a pattern only if ALL FOUR classes eps = 0..3 are decided
     m = re.match(r"out_gr2t2g_(\d{10})_e0\.txt$", fn)
     if m:

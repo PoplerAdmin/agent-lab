@@ -21,6 +21,8 @@ Opt-in GRR_WDISC=1: Weierstrass discs as targets (as gr2g GR2_WDISC).
 Opt-in GRR_PCOF=q1,..: at the Chabauty prime sieve on cp H_p (cp = q-parts of e_p) so that no saturation at these q is
   needed (requires the q-parts of J(F_p) inside H_p and bad classes separate from known ones mod cp); filters kill q-parts.
 Opt-in GRR_PCOF_AUTO=1: if saturation fails at p only at some q, re-sieve at p with those q divided out (PCOF).
+Session 26: F with exactly TWO Q-factors (J(Q)[2] = Z/2 = <T>, T = (f0, 0)) is the torsion mode of gr2tg: set
+  GRR_EPS = 0 / 1; a run decides one coset class; the pattern needs both classes decided ('=> CLASS eps = e: every ...').
 Negative control: GRR_DROP_X=x1,x2 hides the known points with these x (the run must then NOT decide).
 Regression: with r = 2 it must reproduce gr2g decisions (see L10/out_grrg_regress_*.txt).
 """

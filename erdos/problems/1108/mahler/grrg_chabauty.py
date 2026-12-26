@@ -21,6 +21,8 @@ Opt-in GRR_WDISC=1: Weierstrass discs as targets (as gr2g GR2_WDISC).
 Opt-in GRR_PCOF=q1,..: at the Chabauty prime sieve on cp H_p (cp = q-parts of e_p) so that no saturation at these q is
   needed (requires the q-parts of J(F_p) inside H_p and bad classes separate from known ones mod cp); filters kill q-parts.
 Opt-in GRR_PCOF_AUTO=1: if saturation fails at p only at some q, re-sieve at p with those q divided out (PCOF).
+Session 26: F with exactly TWO Q-factors (J(Q)[2] = Z/2 = <T>, T = (f0, 0)) is the torsion mode of gr2tg: set
+  GRR_EPS = 0 / 1; a run decides one coset class; the pattern needs both classes decided ('=> CLASS eps = e: every ...').
 Negative control: GRR_DROP_X=x1,x2 hides the known points with these x (the run must then NOT decide).
 Regression: with r = 2 it must reproduce gr2g decisions (see L10/out_grrg_regress_*.txt).
 """
@@ -33,7 +35,7 @@ pari = cypari2.Pari()
 pari.allocatemem(2 * 10**9)
 FQ = pari(sys.argv[1])
 DEG = int(pari.poldegree(FQ))
-assert DEG % 2 == 1 and DEG >= 5 and pari.pollead(FQ) == 1 and pari.polisirreducible(FQ)
+assert DEG % 2 == 1 and DEG >= 5 and pari.pollead(FQ) == 1
 G = (DEG - 1) // 2
 NMAX = 40000
 X = pari("X")
@@ -373,46 +375,95 @@ def parse_cls(s):
     return JQ.reduce(u, v % u)
 
 
-def is_sq_L(elt):
-    return int(pari.matsize(pari(f"nffactor(nfL, y^2 - ({elt}))"))[0]) > 1
+_fa = pari.factor(FQ)
+FAC = sorted([_fa[0][i] for i in range(int(pari.matsize(_fa)[0]))], key=lambda f: int(pari.poldegree(f)))
+assert all(int(_fa[1][i]) == 1 for i in range(int(pari.matsize(_fa)[0]))), "F not squarefree"
+TORS = len(FAC) == 2  # session 26: 2-torsion mode (as gr2tg): F = f0 f1, J(Q)[2] = Z/2 = <T>, T = (f0, 0), deg f0 <= g
+assert len(FAC) <= 2, "at most two Q-factors supported"
+EPS = int(os.environ.get("GRR_EPS", "-1"))
+if TORS:
+    assert EPS in (0, 1), "two Q-factors: set GRR_EPS = 0 or 1 (one run per coset class)"
+    assert int(pari.poldegree(FAC[0])) <= G
+else:
+    EPS = 0
+FAC_T = [pari.subst(f, "X", "t") for f in FAC]
+for _i, _f in enumerate(FAC_T):
+    pari(f"nfK{_i} = nfinit({_f})")
+
+
+def is_sq_L(cs):
+    """cs = components in L = prod K_i (K_i = Q[t]/f_i); square iff square in every component"""
+    for i, (x, f) in enumerate(zip(cs, FAC_T)):
+        if int(pari.poldegree(f)) == 1:
+            if not pari.issquare(pari(f"Mod({x},{f})").lift()):
+                return False
+        elif int(pari.matsize(pari(f"nffactor(nfK{i}, y^2 - ({x}))"))[0]) == 1:
+            return False
+    return True
+
+
+def cmul(a, b):
+    return [pari(f"lift(Mod(({x})*({y}),{f}))") for x, y, f in zip(a, b, FAC_T)]
 
 
 def ximg(Dd):
     u = Dd[0]
-    return pari.lift(pari.Mod(pari.subst(u, "X", pari("t")) * (-1) ** int(pari.poldegree(u)), pari.subst(FQ, "X", "t")))
+    assert int(pari.poldegree(pari.gcd(u, FQ))) == 0, "class support meets a Weierstrass point"
+    e = pari.subst(u, "X", pari("t")) * (-1) ** int(pari.poldegree(u))
+    return [pari(f"lift(Mod({e},{f}))") for f in FAC_T]
 
 
-pari(f"nfL = nfinit(subst({FQ}, X, t))")
 JQ = Jac(FQ)
 BS = [parse_cls(s) for s in sys.argv[2].split("|")]
 R = len(BS)
 assert 1 <= R < G, "need 1 <= rank < genus"
-MODT = pari.subst(FQ, "X", "t")
 IM = [ximg(B) for B in BS]
 for i, B in enumerate(BS):
     print(f"B{i + 1} = {B}")
-# independence in J(Q)/2J(Q): the x - theta map is a homomorphism to L*/L*^2; every nonzero combination must be a non-square
-for mask in range(1, 2 ** R):
-    prod = pari(1)
+GENS = list(BS)
+if TORS:
+    f0 = FAC[0]
+    d0 = int(pari.poldegree(f0))
+    TQ = JQ.reduce(pari.Pol(f0, "X"), pari.Pol(0 * f0, "X"))
+    assert not JQ.iszero(TQ) and JQ.iszero(JQ.add(TQ, TQ))
+    # image of T (support at the roots of f0): component 0 uses (-1)^(d0-1) f1, component 1 uses (-1)^d0 f0 (as gr2tg)
+    imgT = [pari(f"lift(Mod(({(-1) ** (d0 - 1)})*({FAC_T[1]}),{FAC_T[0]}))"), pari(f"lift(Mod(({(-1) ** d0})*({FAC_T[0]}),{FAC_T[1]}))")]
+    assert pari.issquare(pari(f"norm(Mod({imgT[0]},{FAC_T[0]}))") * pari(f"norm(Mod({imgT[1]},{FAC_T[1]}))"))
+    IM.append(imgT)
+    print(f"T = {TQ} (Weierstrass divisor of {f0})")
+# independence in J(Q)/2J(Q): the x - theta map is an injective homomorphism to L*/L*^2; no nonzero combination may be a square
+NG = len(IM)
+for mask in range(1, 2 ** NG):
+    prod = [pari(1)] * len(FAC_T)
     S = JQ.ZERO
-    for i in range(R):
+    for i in range(NG):
         if mask >> i & 1:
-            prod = pari.lift(pari.Mod(prod * IM[i], MODT))
-            S = JQ.add(S, BS[i])
+            prod = cmul(prod, IM[i])
+            if i < R:
+                S = JQ.add(S, BS[i])
     sq1 = is_sq_L(prod)
-    sq2 = is_sq_L(ximg(S)) if not JQ.iszero(S) else True
-    assert sq1 == sq2, "x - theta image of the sum disagrees with the product of the images"
-    assert not sq1, f"combination {mask:b} of the B_i is in 2J(Q): not independent in J(Q)/2J(Q)"
-print(f"=> B1..B{R} independent in J(Q)/2J(Q) (all {2 ** R - 1} nonzero combinations have non-square x - theta image); "
-      f"with dim Sel^2 = {R} and J(Q)[2] = 0: rank J(Q) = {R} and G = <B1..B{R}> has odd index m in J(Q)")
+    if not TORS:
+        sq2 = is_sq_L(ximg(S)) if not JQ.iszero(S) else True
+        assert sq1 == sq2, "x - theta image of the sum disagrees with the product of the images"
+    assert not sq1, f"combination {mask:b} of the generators is in 2J(Q): not independent in J(Q)/2J(Q)"
+if TORS:
+    print(f"=> B1..B{R}, T independent in J(Q)/2J(Q) (all {2 ** NG - 1} nonzero combinations non-square); with dim Sel^2 = {R + 1} "
+          f"and J(Q)[2] = Z/2: rank J(Q) = {R} and G = <B1..B{R}, T> has odd index m in J(Q)")
+    print(f"CLASS eps = {EPS}: this run treats the rational points Q with m[Q - inf] in eps T + <B1..B{R}>")
+else:
+    print(f"=> B1..B{R} independent in J(Q)/2J(Q) (all {2 ** R - 1} nonzero combinations have non-square x - theta image); "
+          f"with dim Sel^2 = {R} and J(Q)[2] = 0: rank J(Q) = {R} and G = <B1..B{R}> has odd index m in J(Q)")
 rp = pari.hyperellratpoints(FQ, 1000)
-known = [(pari(P[0]), pari(P[1])) for P in rp]
+known = [(pari(P[0]), pari(P[1])) for P in rp if pari(P[1]) != 0]
+knownW = [pari(P[0]) for P in rp if pari(P[1]) == 0]
 if os.environ.get("GRR_DROP_X"):  # NEGATIVE CONTROL ONLY: pretend the points with these x are unknown (the run must then fail)
     drop = [pari(t) for t in os.environ["GRR_DROP_X"].split(",")]
     known = [(x, y) for x, y in known if x not in drop]
+    knownW = [x for x in knownW if x not in drop]
     print(f"NEGATIVE CONTROL: known points with x in {[str(t) for t in drop]} hidden; a correct run must NOT decide C(Q)")
-print("known affine rational points (naive height <= 1000):", [(str(x), str(y)) for x, y in known], "+ inf")
-assert all(y != 0 for x, y in known)
+print("known affine rational points (naive height <= 1000):", [(str(x), str(y)) for x, y in known], "+ inf; Weierstrass:",
+      [str(x) for x in knownW])
+assert TORS or not knownW
 
 good_l = [l for l in range(3, 400) if pari.isprime(l) and discF % l != 0]
 tors = 0
@@ -420,7 +471,7 @@ for l in good_l[:12]:
     tors = math.gcd(tors, nJ(l))
 while tors % 2 == 0:
     tors //= 2
-print(f"odd part of gcd of #J(F_l), l in {good_l[:12]}: {tors} (J(Q)[2] = 0 since F is irreducible)")
+print(f"odd part of gcd of #J(F_l), l in {good_l[:12]}: {tors} (J(Q)[2] = {'Z/2' if TORS else '0'} from the factorisation of F)")
 assert tors == 1, "odd torsion not excluded"
 
 
@@ -503,8 +554,12 @@ def group_data(l, cmax=CMAX, S=None):
         pts = curve_points(l)
         table = np.zeros(tuple(d), dtype=bool)
         who = {}
+        Tl = J.reduce(*reduce_mod(TQ, l)) if TORS else None
         for Q in ["inf"] + pts:
-            T = J.ZERO if Q == "inf" else J.mul(cof, J.reduce(pari(f"Mod(1,{l})*(X-{Q[0]})"), pari.Pol(pari(f"Mod({Q[1]},{l})"), "X")))
+            T = J.ZERO if Q == "inf" else J.reduce(pari(f"Mod(1,{l})*(X-{Q[0]})"), pari.Pol(pari(f"Mod({Q[1]},{l})"), "X"))
+            if EPS:
+                T = J.add(T, Tl)  # AJ(Q) - eps T-bar = AJ(Q) + eps T-bar (2T = 0)
+            T = J.mul(cof, T)
             c = locate(T, R)
             if c is not None:
                 table[c] = True
@@ -594,7 +649,7 @@ def known_keys(p):
     J = g.J
     tgt = {}
     keys = {}
-    for Q, xy in [("inf", "inf")] + [(None, P) for P in known]:
+    for Q, xy in [("inf", "inf")] + [(None, P) for P in known] + [("W", (xW, pari(0))) for xW in knownW]:
         if Q == "inf":
             D, red = J.ZERO, "inf"
         else:
@@ -602,7 +657,7 @@ def known_keys(p):
             if x != 0 and int(pari.valuation(x, p)) < 0:
                 return None, "a known affine point reduces to inf"
             xb, yb = int(pari.lift(pari.Mod(x, p))), int(pari.lift(pari.Mod(y, p)))
-            if yb == 0:
+            if yb == 0 and Q != "W":
                 return None, "a known point reduces to a Weierstrass point"
             D, red = J.reduce(pari(f"Mod(1,{p})*(X-{xb})"), pari.Pol(pari(f"Mod({yb},{p})"), "X")), (xb, yb)
         k = J.key(D)
@@ -613,7 +668,9 @@ def known_keys(p):
     for c, Q in g.who.items():
         if (Q if Q == "inf" else tuple(Q)) in reds:
             tgt[c] = Q
-    if len(tgt) != len(keys):
+    if TORS:
+        print(f"    p = {p}: {len(tgt)} of {len(keys)} known reductions have AJ - {EPS} T-bar in H_p (targets of class {EPS})")
+    elif len(tgt) != len(keys):
         return None, "a known point's AJ image not found in H_p (inconsistent)"
     return tgt, "ok"
 
@@ -1183,9 +1240,11 @@ for p in PRIMES:
         # Weierstrass point W with int_inf^W omega = 0 (2-torsion); if some annihilating omega-bar is nonzero at (x0, 0) (the
         # nonvanishing() test, required below for every target), Strassmann in the uniformizer y shows that W is the only
         # zero in its disc, so the disc has no rational point; its class is treated as a target.
-        assert pari.polisirreducible(FQ) and discF % p != 0 and p >= 3
+        # torsion mode: roots of a LINEAR Q-factor lift to rational Weierstrass points (knownW targets), not used here
+        assert discF % p != 0 and p >= 3 and all(pari.polisirreducible(f) for f in FAC)
+        lin_roots = [int(pari.lift(pari.Mod(-pari.polcoef(f, 0, "X"), p))) for f in FAC if int(pari.poldegree(f)) == 1]
         for c, Q in data[p].who.items():
-            if Q != "inf" and int(Q[1]) % p == 0 and c not in tgt:
+            if Q != "inf" and int(Q[1]) % p == 0 and c not in tgt and int(Q[0]) % p not in lin_roots:
                 tgt[c] = Q
                 print(f"p = {p}: Weierstrass point ({Q[0]}, 0) mod p has AJ in H_p: its disc is a target (nonvanishing checked later)")
     print(f"sieve for p = {p} (#J = {data[p].N}, ords {data[p].ords}, |H_p| = {data[p].H}, "
@@ -1232,7 +1291,13 @@ for _, p, tgt, (mod, use) in sorted(cands, key=lambda x: (x[0], x[1])):
         if all(sat2[q] is not None for q in need2):
             done = True
             break
-if done:
+if TORS:
+    if done:
+        print(f"=> CLASS eps = {EPS}: every rational point of class {EPS} is in {{inf}} + {[(str(x), str(y)) for x, y in known]} + "
+              f"Weierstrass {[(str(x), '0') for x in knownW]} (conditional on dim Sel^2 = {R + 1}, i.e. rank J(Q) = {R})")
+    else:
+        print(f"=> CLASS eps = {EPS}: NOT decided by this run")
+elif done:
     print(f"=> C(Q) = {{inf}} + {[(str(x), str(y)) for x, y in known]} (conditional on rank J(Q) <= {R}, i.e. dim Sel^2 = {R})")
 else:
     print("=> NOT decided by this run")

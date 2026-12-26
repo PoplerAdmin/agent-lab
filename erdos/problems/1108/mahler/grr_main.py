@@ -99,9 +99,11 @@ for p in PRIMES:
         # Weierstrass point W with int_inf^W omega = 0 (2-torsion); if some annihilating omega-bar is nonzero at (x0, 0) (the
         # nonvanishing() test, required below for every target), Strassmann in the uniformizer y shows that W is the only
         # zero in its disc, so the disc has no rational point; its class is treated as a target.
-        assert pari.polisirreducible(FQ) and discF % p != 0 and p >= 3
+        # torsion mode: roots of a LINEAR Q-factor lift to rational Weierstrass points (knownW targets), not used here
+        assert discF % p != 0 and p >= 3 and all(pari.polisirreducible(f) for f in FAC)
+        lin_roots = [int(pari.lift(pari.Mod(-pari.polcoef(f, 0, "X"), p))) for f in FAC if int(pari.poldegree(f)) == 1]
         for c, Q in data[p].who.items():
-            if Q != "inf" and int(Q[1]) % p == 0 and c not in tgt:
+            if Q != "inf" and int(Q[1]) % p == 0 and c not in tgt and int(Q[0]) % p not in lin_roots:
                 tgt[c] = Q
                 print(f"p = {p}: Weierstrass point ({Q[0]}, 0) mod p has AJ in H_p: its disc is a target (nonvanishing checked later)")
     print(f"sieve for p = {p} (#J = {data[p].N}, ords {data[p].ords}, |H_p| = {data[p].H}, "
@@ -148,7 +150,13 @@ for _, p, tgt, (mod, use) in sorted(cands, key=lambda x: (x[0], x[1])):
         if all(sat2[q] is not None for q in need2):
             done = True
             break
-if done:
+if TORS:
+    if done:
+        print(f"=> CLASS eps = {EPS}: every rational point of class {EPS} is in {{inf}} + {[(str(x), str(y)) for x, y in known]} + "
+              f"Weierstrass {[(str(x), '0') for x in knownW]} (conditional on dim Sel^2 = {R + 1}, i.e. rank J(Q) = {R})")
+    else:
+        print(f"=> CLASS eps = {EPS}: NOT decided by this run")
+elif done:
     print(f"=> C(Q) = {{inf}} + {[(str(x), str(y)) for x, y in known]} (conditional on rank J(Q) <= {R}, i.e. dim Sel^2 = {R})")
 else:
     print("=> NOT decided by this run")

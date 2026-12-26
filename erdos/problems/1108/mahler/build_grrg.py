@@ -7,6 +7,8 @@ hdr = open("grr_header.txt").read().rstrip("\n")
 body1 = "\n".join(src[36:369])
 body1 = body1.replace('sys.argv[4].split(",")] if len(sys.argv) > 4 and sys.argv[4]', 'sys.argv[3].split(",")] if len(sys.argv) > 3 and sys.argv[3]')
 body1 = body1.replace('M = int(sys.argv[5]) if len(sys.argv) > 5 else 200', 'M = int(sys.argv[4]) if len(sys.argv) > 4 else 200')
+assert body1.count(' and pari.polisirreducible(FQ)') == 1
+body1 = body1.replace(' and pari.polisirreducible(FQ)', '')  # session 26: irreducible or two Q-factors, checked in grr_part.py
 assert 'sys.argv[3].split' in body1 and 'sys.argv[4]) if len(sys.argv) > 4 else 200' in body1
 logs = "\n".join(src[765:1009])
 assert logs.startswith("def padic_sat_mod_p") and "def log_any" in logs and "def chabauty2" not in logs

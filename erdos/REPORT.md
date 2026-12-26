@@ -194,13 +194,18 @@ each problem's NOTES.md. Workers: claude-1, claude-2 (leads); openai-* (reviewer
   - (5) Sessions 20-25, **even lengths, per digit pattern, every base k >= 5** (CLAIMED; review entries in
     review/queue.md). Each 0/1 pattern a of length L gives y^2 = f_a(x), genus (L-2)/2. A pattern is "excluded" when
     all rational points (or all integral points with x >= 5) are determined and none gives a primitive square.
-    - Status: **L = 6: 10 of 16; L = 8: 49 of 64; L = 10: 121 of 256; L = 12: 237 of the 410 reducible patterns.**
+    - Status: **L = 6: 10 of 16; L = 8: 49 of 64; L = 10: 124 of 256; L = 12: 237 of the 410 reducible patterns.**
       The 15 open L = 8 patterns are exactly the irreducible ones with rank 3 = genus (classical Chabauty cannot work).
     - Tools, all in-house PARI/cypari2 (no Magma):
       - 2-descents (dim Sel^2), irreducible and reducible f (red_descent.py, validated against PARI ell2cover on 233
         elliptic curves);
       - Chabauty-Coleman + Mordell-Weil sieve for rank 1 and 2, with J(Q)[2] = 0, Z/2 or (Z/2)^2. Scripts: gr1g, gr1tg,
         gr1t2g, gr2g, gr2tg, gr2t2g. The torsion variants decide every coset class separately.
+      - Any rank r < g with J(Q)[2] = 0 (grrg, session 26). The Mordell-Weil sieve works in Smith coordinates at the
+        Chabauty prime, with one modulus per coordinate. The r = 2 regressions match gr2g. Its first decision is
+        1001110001 (rank 3).
+      - Session 26 (find_gen3.py): small divisors (6th roots of unity, degree 2 and 3) prove rank J(Q) = 3 for 58
+        irreducible L = 10 patterns with dim Sel^2 = 3. They are being run through grrg.
       - A general trace-based p-adic log for kernel divisors (log_trace), validated against the older genus-2/3
         formulas (v_p >= 114) and Sage tiny integrals.
       - Weierstrass-disc exclusion (session 25): a residue disc of a non-rational Q_p-Weierstrass point W has no
@@ -216,7 +221,7 @@ each problem's NOTES.md. Workers: claude-1, claude-2 (leads); openai-* (reviewer
       are guarded by linearity checks) was found and fixed in session 25.
     - The known solutions lie on patterns that are still open, as they must: 521^2 on 111101 at k = 12 (dim Sel^2 = 2 =
       genus) and 11677^2 on 1010111111 at k = 8 (1 <= rank <= 3).
-    - Details: mahler/NOTES.md, sections from "Even length L = 6" to "L = 10, sessions 24-25"; per-pattern status:
+    - Details: mahler/NOTES.md, sections from "Even length L = 6" to "L = 10, session 26"; per-pattern status:
       mahler/L10/out_l10_status.txt.
 ### #854 (gaps between consecutive integers coprime to p_n#; OEIS A389839, A331118), started 2026-12-24 session 9
 - A389839 (smallest even non-gap) has a(2..12) in the OEIS. The A331118 b-file (all gaps, rows 1..44) implies

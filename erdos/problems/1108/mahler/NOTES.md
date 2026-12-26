@@ -823,6 +823,59 @@ Session 24 left no journal entry. This record was reconstructed in session 25 fr
 - l10_status.py counts a grrg decision only if out_negctl_grrg_<pat>.txt exists and says NOT decided, and no point of C(Q)
   has integral x >= 5.
 
+### Session 26, later (02:05-02:30 UTC)
+- **Decisions (CLAIMED; each control NOT decided). L = 10 is now 125/256.**
+  - **1001110001** (grrg, rank 3; L10/out_grrg_1001110001.txt):
+    - The sieve closes at p = 23, 31, 37.
+    - At p = 37 the differential is nonzero at all 7 known reductions, and saturation at 3, 5, 11 is witnessed.
+    - At p = 23, saturation at q = 101 (101 || #J(F_23)) had no witness for l <= 400.
+    - Control: out_negctl_grrg_1001110001.txt, x = 2 hidden.
+  - **1000101001** (grrg rank 3 with GRR_PCOF_AUTO; L10/out_grrg_1000101001.txt):
+    - At p = 29: #J = 2^5 3 6271 and |H_p| = 2^4 3 6271.
+    - Saturation at 6271 had no witness, so it re-sieved on 6271 H_p: moduli [24, 2, 1], 8 bad classes separate from the 5
+      known; the filters closed it.
+    - Saturation is then needed only at 3 and 5, both witnessed.
+    - Control: out_negctl_grrg_1000101001.txt.
+  - **1110101101** and **1111101001**: gr2g with GR2_WDISC=1, L10/out_gr2g_<pat>_wdisc.txt (controls out_negctl_gr2g_<pat>_wdisc.txt).
+- Negative results:
+  - 1000000101 (grrg): every sieve, p = 11..31, gets stuck at 1.5-3.4e6 candidates. Only 5 known points, and the useful
+    filters see only small cofactor parts.
+  - 1011010011 class 1 (gr2tg WDISC + IDXSAT):
+    - at p = 11, saturation at q = 179 has no witness;
+    - the run hit its 2500 s timeout in Chabauty at p = 13.
+- **GRR_PCOF / GRR_PCOF_AUTO** (opt-in; the list runs use AUTO):
+  - At the Chabauty prime, sieve on c_p H_p, where c_p is the q-part of e_p for the unwitnessed q.
+  - The start set is w mod D_i / gcd(D_i, c_p); every filter cofactor is raised to kill its q-parts, and q is never used in
+    lifts.
+  - Soundness:
+    - The q-parts of J(F_p) lie in H_p (filter_sound(g, c_p)), and saturation holds at every other odd q | #J(F_p).
+      Hence Im J(Q) = H_p.
+    - m is invertible modulo the exponents of c_p H_p and of every filter group.
+    - So one w in Z^r meets c_p (w . B) = c_p x-bar at p and all the filter conditions. A rational point reducing to a bad
+      point gives a start candidate that survives every filter.
+  - The bad-vs-known separation mod c_p is checked; it only makes failure early.
+- **Torsion mode** (F with exactly two Q-factors, J(Q)[2] = Z/2 = <T>, as gr2tg):
+  - set GRR_EPS = 0 / 1; generators B1..Br and T must be independent in L*/L*^2, L = K0 x K1;
+  - tables use AJ(Q) + eps T-bar; rational Weierstrass points are known targets; WDISC excludes the roots of linear factors.
+  - Validation: on 1110000001 (rank 2), both classes reproduce gr2tg exactly (decision at p = 3, saturation {3, 17} with the
+    same witnesses; L10/out_grrg_regress_t_1110000001_e{0,1}.txt).
+  - The irreducible regression 1001000101 was re-run after the change: identical.
+- **find_gen3t.py** (two-factor version):
+  - 11 of the 12 open [1, 8] / [2, 7] patterns with rank <= 3 get 3 classes independent of T, so rank 3.
+    List in L10/grrg_r3t_list.txt; output out_find_gen3t_B12_D6.txt. Only 1100100111 stays at 2.
+  - So this session determined rank J(Q) = 3 for 70 L = 10 patterns (58 + 11 + 1001110001).
+- Pipeline:
+  - erdos/requeue/feeder_s26.sh runs grrg-L1-0..5 (irreducible list, run_l10_grrg_list.sh), then grrg-T1-0..2 (torsion list,
+    run_l10_grrg_tlist.sh), then grrg-L2-* (resume round), then the rest of the s25 list.
+  - Settings: 1200 s per run, primes 11..37, GRR_LMAX 40, GRR_LMAX2 400, GRR_CMAX 1e6, GRR_PCOF_AUTO=1.
+  - Both list runners are resumable.
+  - l10_status counts grrg / grrg(torsion) only with controls that are NOT decided.
+- Ideas to make the rank-3 sieve stronger next time:
+  - larger GRR_LMAX2 (costly: hyperellcharpoly takes about 1 s per prime at l ~ 800);
+  - GRR_WDISC=1;
+  - more Chabauty primes (needs a memory-lean H_p enumeration for |H_p| > 1e6: hashed keys plus verification);
+  - a candidate cap above 6e6 with chunked filtering.
+
 ## Aside (not actionable: no posting)
 The OEIS A230030 %e line says 972799^2 = 111001100000110101111001100000110101 (base 5), but the correct expansion is
 111001100000110101 (18 digits; verify_sq01.py). The example string is doubled.
