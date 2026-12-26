@@ -1,0 +1,10 @@
+# negative control: BR_KMIN=0 BR_ONLY=100111101101,100110010011 branch_rank0.py 12 5 30 (branches through the k = 0 points must stay open)
+BR 100110010011 | A = x^6 - x^5 + x^4 - x^3 + x^2 - x + 1 | d = 7 | odd side C = x^5 + x^4 + x^2 + 2*x + 1 | M = X^5+7*X^4+343*X^2+4802*X+16807 | dim Sel^2 = 2, dim J[2] = 1, 1 <= rank <= 1 (rd_250c1f9e7837a1b5.txt) | rank in [1, 1]
+BR 100110010011 | A = x^5 + x^4 + x^2 + 2*x + 1 | d = 1 | odd side C = x^5 + x^4 + x^2 + 2*x + 1 | M = X^5+X^4+X^2+2*X+1 | dim Sel^2 = 1, dim J[2] = 1, 0 <= rank <= 0 (rd_38bf9042882c8ed1.txt) | rank 0; gcd #J(F_p) over 45 odd good p < 200 = 16 torsion: #H(Q) <= 4 (p = 7) = #known -> H(Q) = inf + [('-1', '0'), ('0', '1'), ('0', '-1')]; k values of the points with Y != 0: ['0', '0'] -> k = [0, 0]: NOT closed
+BR 100110010011 | A = x^5 + x^4 + x^2 + 2*x + 1 | d = 7 | odd side C = x^5 + x^4 + x^2 + 2*x + 1 | M = X^5+7*X^4+343*X^2+4802*X+16807 | dim Sel^2 = 2, dim J[2] = 1, 1 <= rank <= 1 (rd_250c1f9e7837a1b5.txt) | rank in [1, 1]
+BR 100111101101 | A = x^6 + x^3 + x^2 + 1 | d = 2 | odd side C = x^5 + 1 | M = X^5+32 | dim Sel^2 = 2, dim J[2] = 1, 1 <= rank <= 1 (rd_0e52144a256a898a.txt) | rank in [1, 1]
+BR 100111101101 | A = x^6 + x^3 + x^2 + 1 | d = 22 | odd side C = x^5 + 1 | M = X^5+5153632 | dim Sel^2 = 2, dim J[2] = 1, 1 <= rank <= 1 (rd_fe6691d5b5361f43.txt) | rank in [1, 1]
+BR 100111101101 | A = x^5 + 1 | d = 1 | odd side C = x^5 + 1 | M = X^5+1 | dim Sel^2 = 1, dim J[2] = 1, 0 <= rank <= 0 (rd_bb02f1bf054101a8.txt) | rank 0; gcd #J(F_p) over 44 odd good p < 200 = 10 torsion: #H(Q) <= 4 (p = 3) = #known -> H(Q) = inf + [('-1', '0'), ('0', '1'), ('0', '-1')]; k values of the points with Y != 0: ['0', '0'] -> k = [0, 0]: NOT closed
+BR 100111101101 | A = x^5 + 1 | d = 2 | odd side C = x^5 + 1 | M = X^5+32 | dim Sel^2 = 2, dim J[2] = 1, 1 <= rank <= 1 (rd_0e52144a256a898a.txt) | rank in [1, 1]
+BR 100111101101 | A = x^5 + 1 | d = 22 | odd side C = x^5 + 1 | M = X^5+5153632 | dim Sel^2 = 2, dim J[2] = 1, 1 <= rank <= 1 (rd_fe6691d5b5361f43.txt) | rank in [1, 1]
+=> 0 L = 12 patterns excluded by this script (MAXDEG = 5)

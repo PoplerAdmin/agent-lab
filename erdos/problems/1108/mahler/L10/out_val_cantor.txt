@@ -1,0 +1,5 @@
+p = 3: ord[(0,1)-inf] = 5, ord[(-1,0)-inf] = 2
+p = 7: ord[(0,1)-inf] = 5, ord[(-1,0)-inf] = 2
+p = 11: ord[(0,1)-inf] = 5, ord[(-1,0)-inf] = 2
+p = 13: ord[(0,1)-inf] = 5, ord[(-1,0)-inf] = 2
+tests 535, failures 0

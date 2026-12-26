@@ -96,6 +96,10 @@ if os.path.exists(f"{here}/out_combine_branches_L10.txt"):  # session 25: branch
 if os.path.exists(f"{here}/quot/out_quot_branches.txt"):  # session 28: quotients of the last open branch curve (quot/quot_branches.py)
     for m in re.finditer(r"^=> (\d{10}): EXCLUDED \((unconditional|conditional)", open(f"{here}/quot/out_quot_branches.txt").read(), re.M):
         excl.setdefault(m.group(1), []).append("quotient(rank-0 EC)" if m.group(2) == "unconditional" else "quotient(genus-2 grrg)")
+import glob  # session 29: rank-0 odd-degree branch curves (branch_rank0.py; conditional on their dim Sel^2)
+for bf in sorted(glob.glob(f"{here}/out_branch_rank0_L10_d*.txt")):
+    for m in re.finditer(r"^=> (\d{10}): EXCLUDED \(conditional on dim Sel\^2 of the branch curves", open(bf).read(), re.M):
+        excl.setdefault(m.group(1), []).append("branch-rank0")
 excl.setdefault("1000000001", []).append("Mihailescu")
 allp = ["1" + format(i, "08b") + "1" for i in range(256)]
 n_ex = sum(1 for p in allp if p in excl)

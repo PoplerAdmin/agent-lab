@@ -6,6 +6,7 @@ Sources (all CLAIMED; unconditional unless noted):
   quartic       out_quartic_branches_L12.txt  'EXCLUDED (all branches of one A closed ...): n: [...]'
   combination   out_combine_branches_L12.txt  'pattern P: all branches of A = ... closed'
   quotient / Mihailescu  ../L10/quot/out_quot_branches_L12.txt  '=> P: EXCLUDED (...)'
+  branch-rank0  ../L10/out_branch_rank0_L12_d*.txt  '=> P: EXCLUDED (...)' (session 29; conditional on the branch curves' dim Sel^2)
 Usage: l12_status.py   (prints the count and the open reducible patterns)"""
 import ast
 import os
@@ -31,7 +32,12 @@ qf = f"{here}/../L10/quot/out_quot_branches_L12.txt"
 if os.path.exists(qf):
     for m in re.finditer(r"^=> (\d{12}): EXCLUDED \((.*)\)", open(qf).read(), re.M):
         excl.setdefault(m.group(1), []).append("Mihailescu" if "Mihailescu" in m.group(2) else
-                                               ("quotient(rank-0 EC)" if m.group(2).startswith("unconditional") else "quotient(genus-2 grrg)"))
+                                               ("quotient(rank-0 EC)" if m.group(2).startswith("unconditional") else
+                                                "quotient(genus-2 rank 0)" if "rank 0" in m.group(2) else "quotient(genus-2 grrg)"))
+import glob
+for bf in sorted(glob.glob(f"{here}/../L10/out_branch_rank0_L12_d*.txt")):
+    for m in re.finditer(r"^=> (\d{12}): EXCLUDED \(conditional on dim Sel\^2 of the branch curves", open(bf).read(), re.M):
+        excl.setdefault(m.group(1), []).append("branch-rank0")
 red = []
 for b in range(1024):
     s = "1" + format(b, "010b") + "1"
