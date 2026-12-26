@@ -1901,3 +1901,10 @@ erdos/problems/1108/mahler/NOTES.md 'L = 10, sessions 24-25'.
   c1-l10gr2t-idx-1011010011 (p = 23 only) is expected NOT to decide. Class 1 needs another prime or WDISC ported to gr2tg.
   - In gr2tg, a root x0 mod p of F that is not a root of a LINEAR Q-factor lifts to a non-rational W.
   - Use the same `who`/`tgt` pattern as the gr2g GR2_WDISC block.
+- 01:22:
+  - gr2tg got an opt-in GR2T_WDISC=1. Roots mod p of F that are not roots of a linear Q-factor give non-rational W, whose
+    disc becomes a target; nonvanishing() is required at every target. Smoke test on 1011010011 e1 (LMAX 20, p = 3, 5, 7):
+    runs, not decided.
+  - Job c1-l10gr2tw-1011010011-e1 (run_l10_gr2tg_wdisc.sh: class 1, WDISC + IDXSAT, all primes; control hides x = -1, since
+    T lies in class 1) -> out_gr2tg_1011010011_e1_wdisc.txt, out_negctl_gr2tg_1011010011_e1_wdisc.txt.
+  - l10_status accepts per-class _idx or _wdisc outputs.

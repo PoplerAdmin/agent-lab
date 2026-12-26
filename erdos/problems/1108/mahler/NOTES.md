@@ -758,6 +758,11 @@ Session 24 left no journal entry. This record was reconstructed in session 25 fr
       unchanged. Check the control first.
     - If these decide, the feeder's c1-l10gr2x-1110101101 / -1111101001 lines are redundant (stop the feeder, drop
       them).
+  - **gr2tg opt-in GR2T_WDISC=1:** the same idea for two Q-factors.
+    - A root x0 mod p that is not a root of a linear Q-factor lifts (p does not divide disc F) to a root of an
+      irreducible factor of degree >= 2, so W is non-rational.
+    - Job c1-l10gr2tw-1011010011-e1 (run_l10_gr2tg_wdisc.sh) targets class 1 of 1011010011. Its control hides x = -1,
+      the class-1 rational Weierstrass point.
 
 ## Aside (not actionable: no posting)
 The OEIS A230030 %e line says 972799^2 = 111001100000110101111001100000110101 (base 5), but the correct expansion is

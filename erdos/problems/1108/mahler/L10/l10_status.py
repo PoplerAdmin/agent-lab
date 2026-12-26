@@ -41,8 +41,9 @@ for fn in sorted(os.listdir(here)):
     if m:
         ok = all(os.path.exists(f"{here}/out_gr2tg_{m.group(1)}_e{e}.txt") and
                  re.search(rf"^=> CLASS eps = {e}: every rational point", open(f"{here}/out_gr2tg_{m.group(1)}_e{e}.txt").read(), re.M)
-                 or (os.path.exists(f"{here}/out_gr2tg_{m.group(1)}_e{e}_idx.txt") and  # session 25: GR2T_IDXSAT=1 runs
-                     re.search(rf"^=> CLASS eps = {e}: every rational point", open(f"{here}/out_gr2tg_{m.group(1)}_e{e}_idx.txt").read(), re.M))
+                 or any(os.path.exists(f"{here}/out_gr2tg_{m.group(1)}_e{e}_{sfx}.txt") and  # session 25: GR2T_IDXSAT / GR2T_WDISC runs
+                        re.search(rf"^=> CLASS eps = {e}: every rational point", open(f"{here}/out_gr2tg_{m.group(1)}_e{e}_{sfx}.txt").read(), re.M)
+                        for sfx in ("idx", "wdisc"))
                  for e in (0, 1))
         if ok:
             excl.setdefault(m.group(1), []).append("gr2tg")
