@@ -1892,3 +1892,8 @@ erdos/problems/1108/mahler/NOTES.md 'L = 10, sessions 24-25'.
   - This code path was untested before queueing (py_compile only). Verify the control says NOT decided before counting
     anything.
   - If they decide, drop the feeder's c1-l10gr2x lines for these two patterns.
+- 01:17:
+  - The gr2g WDISC branch was smoke-tested on 1110101101 (GR2_LMAX=20, p = 3, 5, 7): it executes, and the
+    Weierstrass point (1, 0) mod 7 is added as a target. Not decided at that small LMAX: 4 other bad classes at p = 7.
+  - c1-l10neg2-0 so far: 9 controls, all NOT decided (gr1g 1000100001, 1010001101, 1011101011, 1101010011, 1111110101;
+    gr1tg 1100111111; gr2g 1000111011, 1011100111, 1101000001).

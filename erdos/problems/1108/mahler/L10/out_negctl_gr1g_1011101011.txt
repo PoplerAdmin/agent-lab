@@ -1,0 +1,18 @@
+PARI stack size set to 2000000000 bytes, maximum size set to 2000011264
+F = X^9 + X^7 + X^6 + X^5 + X^3 + X + 1; disc = [107, 1; 16799423, 1]
+Phi_i leading terms: ['0', '-2/5*t^5', '-2/3*t^3', '-4/5*t^5 - 2*t']
+known affine rational points (naive height <= 1000): [('0', '1'), ('0', '-1')] + inf
+base class B = [(0,1) - inf] = (X, 1): x - theta image not a square in L, so B is not in 2J(Q)
+odd part of gcd of #J(F_l), l in [3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41]: 1 (J(Q)[2] = 0 since F is irreducible)
+sieve primes (ord B-bar <= 40000): [(3, 26), (5, 453), (7, 1452), (11, 786), (13, 16831), (19, 1528)]
+NEGATIVE CONTROL: hiding known points with x in ['0']
+trying p = 3 (#J = 208, ord B = 26)
+    p = 3: 1K (K = 26B): trace log: x0 = 1 x2 (v_z >= 1) + inf x2 (v_t >= 1), precision 115.0, v_p(log) = [1, 1, 1, 1]
+    p = 3: 2K (K = 26B): trace log: inf x2 (v_t >= 1) + x0 = 1 x2 (v_z >= 1), precision 102.0, v_p(log) = [1, 1, 1, 1]
+    p = 3: 3K (K = 26B): trace log: x0 = 1 x2 (v_z >= 2) + inf x2 (v_t >= 1/2) [working precision 480], precision 93.7, v_p(log) = [2, 2, 2, 2]
+    p = 3: 4K (K = 26B): trace log: x0 = 1 x2 (v_z >= 1) + inf x2 (v_t >= 1), precision 115.0, v_p(log) = [1, 1, 1, 1]
+    p = 3: log K / p^1 mod p = [2, 2, 2, 1] (annihilators: a with a . Lbar = 0); linearity v_p >= 100
+    omega-bar nonvanishing at all 1 known reductions: True
+      sieve step: + l = 19 (ord 1528), modulus 19864, 5 survivors, 2 bad classes
+    sieve for p = 3: not conclusive
+=> NOT decided by this run
