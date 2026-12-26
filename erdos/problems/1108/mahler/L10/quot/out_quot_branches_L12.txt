@@ -12,4 +12,12 @@ C: Y^2 = 7*w^4 + 7*w^3 - 28*w^2 - 21*w + 14; Jacobian [0, -28, 0, -539, 14749]: 
 111010011101: A = Phi14, Res = 56, branches {'1': 'Runge', '2': 'obstruction', '7': 'OPEN', '14': 'obstruction'}; direct check k in [5, 20]: no square
 => 111010011101: EXCLUDED (unconditional: A = Phi14, d = 1 Runge, d = 7 via the rank-0 quotient C)
 => 100000000001: EXCLUDED (unconditional: k^11 + 1 = y^2 contradicts Mihailescu's theorem for k >= 2)
-=> 7 L = 12 patterns excluded by this script
+110000110011: A = g10 = x^10 + x^4 + 1 = G(x^2), Res = 3, branches {'1': 'Runge', '3': 'OPEN'}; direct check [5, 5]: no square; H: V^2 = X^5 + 27*X^2 + 243; dim Sel^2 = 1: True; H(Q) = {inf, (3, +-27)}: True; control NOT decided: True
+=> 110000110011: EXCLUDED (conditional on dim Sel^2(J_H) = 1: d = 1 Runge, d = 3 via the genus-2 curve H, H(Q) gives k = +-1 only)
+111100111111: A = g10 = x^10 + x^8 + x^4 + x^2 + 1 = G(x^2), Res = 5, branches {'1': 'Runge', '5': 'OPEN'}; direct check [5, 15]: no square; H: V^2 = X^5 + 5*X^4 + 125*X^2 + 625*X + 3125; dim Sel^2 = 1: True; H(Q) = {inf, (5, +-125)}: True; control NOT decided: True
+=> 111100111111: EXCLUDED (conditional on dim Sel^2(J_H) = 1: d = 1 Runge, d = 5 via the genus-2 curve H, H(Q) gives k = +-1 only)
+111111001111: A = g10 = x^10 + x^8 + x^6 + x^2 + 1 = G(x^2), Res = 5, branches {'1': 'Runge', '5': 'OPEN'}; direct check [5, 11]: no square; H: V^2 = X^5 + 5*X^4 + 25*X^3 + 625*X + 3125; dim Sel^2 = 1: True; H(Q) = {inf, (5, +-125)}: True; control NOT decided: True
+=> 111111001111: EXCLUDED (conditional on dim Sel^2(J_H) = 1: d = 1 Runge, d = 5 via the genus-2 curve H, H(Q) gives k = +-1 only)
+111111110011: A = g10 = x^10 + x^8 + x^6 + x^4 + 1 = G(x^2), Res = 5, branches {'1': 'Runge', '5': 'OPEN'}; direct check [5, 10]: no square; H: V^2 = X^5 + 5*X^4 + 25*X^3 + 125*X^2 + 3125; dim Sel^2 = 1: True; H(Q) = {inf, (5, +-125)}: True; control NOT decided: True
+=> 111111110011: EXCLUDED (conditional on dim Sel^2(J_H) = 1: d = 1 Runge, d = 5 via the genus-2 curve H, H(Q) gives k = +-1 only)
+=> 11 L = 12 patterns excluded by this script

@@ -1,0 +1,81 @@
+PARI stack size set to 2000000000 bytes, maximum size set to 2000011264
+F = X^5 + 27*X^2 + 243; disc = [3, 20; 53, 1; 61, 1]
+Phi_i leading terms: ['-2/3*t^3', '-2*t']
+B1 = (X - 3, 27)
+=> B1..B1 independent in J(Q)/2J(Q) (all 1 nonzero combinations have non-square x - theta image); with dim Sel^2 = 1 and J(Q)[2] = 0: rank J(Q) = 1 and G = <B1..B1> has odd index m in J(Q)
+known affine rational points (naive height <= 1000): [('3', '27'), ('3', '-27')] + inf; Weierstrass: []
+odd part of gcd of #J(F_l), l in [5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43]: 1 (J(Q)[2] = 0 from the factorisation of F)
+  l = 5: #J = 32, ords [32], tower d = [32], |H| = 32, exponent 32, AJ hits 7, density 0.2188
+  l = 7: #J = 36, ords [18], tower d = [18], |H| = 18, exponent 18, AJ hits 3, density 0.1667
+  l = 11: #J = 216, ords [54], tower d = [54], |H| = 54, exponent 54, AJ hits 8, density 0.1481
+  l = 13: #J = 220, ords [22], tower d = [22], |H| = 22, exponent 22, AJ hits 3, density 0.1364
+  l = 17: #J = 414, ords [414], tower d = [414], |H| = 414, exponent 414, AJ hits 23, density 0.0556
+  l = 19: #J = 322, ords [322], tower d = [322], |H| = 322, exponent 322, AJ hits 16, density 0.0497
+  l = 23: #J = 644, ords [322], tower d = [322], |H| = 322, exponent 322, AJ hits 10, density 0.0311
+  l = 29: #J = 920, ords [460], tower d = [460], |H| = 460, exponent 460, AJ hits 16, density 0.0348
+  l = 31: #J = 693, ords [231], tower d = [231], |H| = 231, exponent 231, AJ hits 11, density 0.0476
+  l = 37: #J = 1352, ords [676], tower d = [676], |H| = 676, exponent 676, AJ hits 24, density 0.0355
+S-primary sieve data (S = [2, 3, 5, 7, 11, 13, 23]): 19 primes l in [40, 400]
+sieve for p = 5 (#J = 32, ords [32], |H_p| = 32, 7 points of C(F_p) with AJ in H_p)
+    sieve at p = 5: 4 bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)
+      Smith invariants of Lambda_p: [32]; start: moduli [32], 4 bad candidates
+      filter l = ('s', 257) (cofactor 345): 2 left
+      lift coordinate 0 by 3: moduli [96], 6 candidates (estimate after filters 0)
+      filter l = 7 (cofactor 3): 2 left
+      filter l = ('s', 257) (cofactor 115): 0 left
+sieve for p = 7 (#J = 36, ords [18], |H_p| = 18, 3 points of C(F_p) with AJ in H_p)
+    sieve at p = 7: 0 bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)
+sieve for p = 11 (#J = 216, ords [54], |H_p| = 54, 8 points of C(F_p) with AJ in H_p)
+    sieve at p = 11: 5 bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)
+      Smith invariants of Lambda_p: [54]; start: moduli [54], 5 bad candidates
+      filter l = 7 (cofactor 1): 0 left
+sieve for p = 13 (#J = 220, ords [22], |H_p| = 22, 3 points of C(F_p) with AJ in H_p)
+    sieve at p = 13: 0 bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)
+sieve for p = 17 (#J = 414, ords [414], |H_p| = 414, 23 points of C(F_p) with AJ in H_p)
+    sieve at p = 17: 20 bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)
+      Smith invariants of Lambda_p: [414]; start: moduli [414], 20 bad candidates
+      filter l = 7 (cofactor 1): 4 left
+      filter l = 19 (cofactor 7): 0 left
+sieve for p = 19 (#J = 322, ords [322], |H_p| = 322, 16 points of C(F_p) with AJ in H_p)
+    sieve at p = 19: 13 bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)
+      Smith invariants of Lambda_p: [322]; start: moduli [322], 13 bad candidates
+      filter l = 17 (cofactor 9): 4 left
+      filter l = 23 (cofactor 1): 0 left
+sieve for p = 23 (#J = 644, ords [322], |H_p| = 322, 10 points of C(F_p) with AJ in H_p)
+    sieve at p = 23: 7 bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)
+      Smith invariants of Lambda_p: [322]; start: moduli [322], 7 bad candidates
+      filter l = 17 (cofactor 9): 2 left
+      filter l = 19 (cofactor 1): 0 left
+sieve for p = 29 (#J = 920, ords [460], |H_p| = 460, 16 points of C(F_p) with AJ in H_p)
+    sieve at p = 29: 13 bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)
+      Smith invariants of Lambda_p: [460]; start: moduli [460], 13 bad candidates
+      filter l = 17 (cofactor 9): 7 left
+      filter l = 19 (cofactor 7): 1 left
+      filter l = ('s', 73) (cofactor 72): 0 left
+sieve for p = 31 (#J = 693, ords [231], |H_p| = 231, 11 points of C(F_p) with AJ in H_p)
+    sieve at p = 31: 8 bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)
+      Smith invariants of Lambda_p: [231]; start: moduli [231], 8 bad candidates
+      filter l = 13 (cofactor 2): 0 left
+sieve for p = 37 (#J = 1352, ords [676], |H_p| = 676, 24 points of C(F_p) with AJ in H_p)
+    sieve at p = 37: 21 bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)
+      Smith invariants of Lambda_p: [676]; start: moduli [676], 21 bad candidates
+      filter l = ('s', 383) (cofactor 2): 10 left
+      lift coordinate 0 by 3: moduli [2028], 30 candidates (estimate after filters 4)
+      filter l = 7 (cofactor 3): 14 left
+      filter l = ('s', 257) (cofactor 460): 12 left
+      filter l = ('s', 311) (cofactor 9): 4 left
+      lift coordinate 0 by 2: moduli [4056], 8 candidates (estimate after filters 2)
+      filter l = 5 (cofactor 4): 4 left
+      filter l = ('s', 383) (cofactor 1): 2 left
+      lift coordinate 0 by 3: moduli [12168], 6 candidates (estimate after filters 0)
+      filter l = 7 (cofactor 1): 2 left
+      filter l = ('s', 311) (cofactor 3): 0 left
+Chabauty at p = 7 (sieve modulus 7, primes [(7, 1)])
+    p = 7: short kernel vectors v with v . B = 0 mod p: [[18]]
+    p = 7: (1,) . E = [18] . B: conjugate pair over F_7^2 above x = 1 (v(z) = 1.0) [trace log agrees to v_p >= 117], precision 119.0, v_p(log) = [1, 1]
+    p = 7: (2,) . E = [36] . B: conjugate pair over F_7^2 above x = 1 (v(z) = 1.0) [trace log agrees to v_p >= 117], precision 119.0, v_p(log) = [1, 1]
+    p = 7: log E_i from combos [(1,)]; linearity on 1 further combos: v_p >= 119
+    p = 7: reduction of the saturated span of log J(Q) mod p: [[5, 5]]
+    some annihilating omega-bar is nonvanishing at each of the 3 known reductions: True
+    odd saturation needed at [3]: {3: (41,)}
+=> C(Q) = {inf} + [('3', '27'), ('3', '-27')] (conditional on rank J(Q) <= 1, i.e. dim Sel^2 = 1)

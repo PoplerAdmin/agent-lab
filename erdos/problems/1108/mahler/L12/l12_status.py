@@ -30,7 +30,8 @@ for m in re.finditer(r"^pattern (\d{12}): all branches of A = .* closed", open(f
 qf = f"{here}/../L10/quot/out_quot_branches_L12.txt"
 if os.path.exists(qf):
     for m in re.finditer(r"^=> (\d{12}): EXCLUDED \((.*)\)", open(qf).read(), re.M):
-        excl.setdefault(m.group(1), []).append("Mihailescu" if "Mihailescu" in m.group(2) else "quotient(rank-0 EC)")
+        excl.setdefault(m.group(1), []).append("Mihailescu" if "Mihailescu" in m.group(2) else
+                                               ("quotient(rank-0 EC)" if m.group(2).startswith("unconditional") else "quotient(genus-2 grrg)"))
 red = []
 for b in range(1024):
     s = "1" + format(b, "010b") + "1"
