@@ -1,0 +1,7 @@
+[2026-12-26T10:15:08+00:00] grrg 101101111001 d=2 e0 rc=0: => CLASS eps = 0: every rational point of class 0 is in {inf} + [('2', '8'), ('2', '-8')] + Weierstrass [('-2', '0')] (conditional on dim Sel^2 = 2, i.e. rank J
+[2026-12-26T10:15:37+00:00] control 101101111001 d=2 e0 (drop x = 2) rc=0: => CLASS eps = 0: NOT decided by this run
+[2026-12-26T10:16:11+00:00] grrg 101101111001 d=2 e1 rc=0: => CLASS eps = 1: every rational point of class 1 is in {inf} + [('2', '8'), ('2', '-8')] + Weierstrass [('-2', '0')] (conditional on dim Sel^2 = 2, i.e. rank J
+[2026-12-26T10:16:37+00:00] control 101101111001 d=2 e1 (drop x = -2) rc=0: => CLASS eps = 1: NOT decided by this run
+[2026-12-26T10:17:35+00:00] grrg 101101111001 d=22 e0 rc=0: 
+[2026-12-26T10:18:33+00:00] grrg 101101111001 d=22 e1 rc=0: 
+[2026-12-26T10:18:33+00:00] run_branch_grrg done

@@ -100,6 +100,11 @@ import glob  # session 29: rank-0 odd-degree branch curves (branch_rank0.py; con
 for bf in sorted(glob.glob(f"{here}/out_branch_rank0_L10_d*.txt")):
     for m in re.finditer(r"^=> (\d{10}): EXCLUDED \(conditional on dim Sel\^2 of the branch curves", open(bf).read(), re.M):
         excl.setdefault(m.group(1), []).append("branch-rank0")
+# session 29: rank-1 branch curves via grrg torsion mode (branch_grrg_harvest.py: every branch of one A-line closed; grrg decisions
+# need NOT-decided controls in both classes; conditional on the branch curves' dim Sel^2)
+for bf in sorted(glob.glob(f"{here}/out_branch_grrg_L10.txt")):
+    for m in re.finditer(r"^=> (\d{10}): EXCLUDED \(conditional on dim Sel\^2 of the branch curves", open(bf).read(), re.M):
+        excl.setdefault(m.group(1), []).append("branch-grrg")
 excl.setdefault("1000000001", []).append("Mihailescu")
 allp = ["1" + format(i, "08b") + "1" for i in range(256)]
 n_ex = sum(1 for p in allp if p in excl)

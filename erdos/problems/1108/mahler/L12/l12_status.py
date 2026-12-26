@@ -38,6 +38,11 @@ import glob
 for bf in sorted(glob.glob(f"{here}/../L10/out_branch_rank0_L12_d*.txt")):
     for m in re.finditer(r"^=> (\d{12}): EXCLUDED \(conditional on dim Sel\^2 of the branch curves", open(bf).read(), re.M):
         excl.setdefault(m.group(1), []).append("branch-rank0")
+# session 29: rank-1 branch curves via grrg torsion mode (branch_grrg_harvest.py: every branch of one A-line closed; grrg decisions
+# need NOT-decided controls in both classes; conditional on the branch curves' dim Sel^2)
+for bf in sorted(glob.glob(f"{here}/../L10/out_branch_grrg_L12.txt")):
+    for m in re.finditer(r"^=> (\d{12}): EXCLUDED \(conditional on dim Sel\^2 of the branch curves", open(bf).read(), re.M):
+        excl.setdefault(m.group(1), []).append("branch-grrg")
 red = []
 for b in range(1024):
     s = "1" + format(b, "010b") + "1"
