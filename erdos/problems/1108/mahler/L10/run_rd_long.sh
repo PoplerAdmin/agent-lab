@@ -6,7 +6,7 @@
 D=$(cd "$(dirname "$0")" && pwd); PY=/root/workspace/projects/agent-lab/.venv/bin/python
 secs=${1:-1500}; shift; Ls=${*:-10 12}
 for L in $Ls; do
-  grep -h 'descent failed / timed out' $D/out_branch_rank0_L${L}_d*.txt 2>/dev/null | awk -F' [|] ' '{print $5 "\t" $6}' | sort -u |
+  grep -h "descent failed / timed out" $D/out_branch_rank0_L${L}_d*.txt* 2>/dev/null | awk -F' [|] ' '{print $5 "\t" $6}' | sort -u |
   while IFS=$'\t' read -r M rest; do
     M=${M#M = }; fn=$(echo "$rest" | grep -o 'rd_[0-9a-f]*\.txt'); [ -n "$fn" ] || continue
     grep -q '^=> F = ' "$D/brc/$fn" 2>/dev/null && continue

@@ -1276,6 +1276,20 @@ The OEIS A230030 %e line says 972799^2 = 111001100000110101111001100000110101 (b
   classes decided with NOT-decided controls, no integral x >= 5, and the scan's dim Sel^2 equal to the one grrg conditions on.
   genus 5 is new for grrg (regressions were genus 2-4); the controls are the soundness check.
 
+
+### Session 29, 10:40-10:50
+- Updated survey (partial d = 9, 189 lines): one more single-branch rank-0 closure, **110000011101** (A = x^2 + x + 1, d = 37). The d = 9
+  stage (476 BR lines expected, 300 s per descent) will not finish before c1-brank0's limit (11:28), so job **c1-brank0-sel** reruns
+  branch_rank0.py 12 9 300 with BR_ONLY=100000010001,101011100001,110000011101 (cached descents) -> L10/out_branch_rank0_L12_d9_sel.txt
+  (matched by the l12_status / branch_grrg_harvest globs). Expected L = 12: 254 once harvested. The full d = 9 (and d = 11) stage still
+  needs a rerun of run_branch_rank0.sh later (resumes from the cache).
+- find_gen3.py: opt-in FG_SCALE=d (degree-2 search over u = X^2 + d a X + d^2 b). Negative: 101110011111 (A = x^2 + x + 1, single
+  branch d = 3, rank in [1, 3]): 2 independent classes ((3, 243), X^2 - 3X + 9) but no third (degree 2 unscaled |a|, |b| <= 500,
+  scaled d = 3 |a|, |b| <= 40, degree 3 |coeffs| <= 7, rational points height <= 2e6). 101110101001 (A = x^2 - x + 1, single branch
+  d = 7, rank in [1, 2]): only (7, 16807) (k = 1); same searches (scale 7) find no second class.
+- run_rd_long.sh (replaced atomically) also reads partial .txt.tmp stage files, so 110000010111's d = 41 branch curve (timed out at
+  300 s in the d = 9 stage) is retried with 900 s in c1-brg-rd.
+
 ## Next ideas
 - (session 22) **Quadratic Chabauty for integral points (rank = genus).** This would cover the 15 rank-3 L = 8 patterns, L = 6
   100111 and the 5 irreducible L = 6 rank-2 patterns (21 curves, all monic odd degree; only integral x = k is needed).

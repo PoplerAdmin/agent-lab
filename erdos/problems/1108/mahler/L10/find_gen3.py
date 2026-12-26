@@ -16,6 +16,7 @@ X = pari("X")
 SQ = pari("(F, u) -> my(K = nfinit(subst(u, X, t)), r = nfroots(K, y^2 - subst(F, X, t))); if(#r, subst(lift(r[1]), t, X), 0)")
 B = int(sys.argv[1])
 NT = int(__import__('os').environ.get('FG_NT', '3'))  # target number of classes (default 3; FG_NT=4 for the rank-bound-4 patterns, added end of session 26)
+SC = int(__import__('os').environ.get('FG_SCALE', '1'))  # session 29: scale for the degree-2 search (see below)
 for pat in sys.argv[2:]:
     if pat.startswith("F:"):  # session 29: an arbitrary monic odd-degree F (e.g. a branch curve M = d^n C(X/d)), given as 'F:<poly in X>'
         F = pari(pat[2:])
@@ -59,8 +60,8 @@ for pat in sys.argv[2:]:
         for b in range(-B, B + 1):
             if len(chosen) >= NT:
                 break
-            u = X ** 2 + a * X + b
-            D = a * a - 4 * b
+            u = X ** 2 + SC * a * X + SC * SC * b  # session 29: opt-in FG_SCALE=d (default 1) searches u = X^2 + d a X + d^2 b (branch curves M = d^n C(X/d))
+            D = (SC * a) ** 2 - 4 * SC * SC * b
             if D == 0 or pari.issquare(D):
                 continue
             if not pari.issquare(pari.polresultant(u, F)):
