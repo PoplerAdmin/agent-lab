@@ -1180,6 +1180,12 @@ The OEIS A230030 %e line says 972799^2 = 111001100000110101111001100000110101 (b
   (else x = 0 as before). Job c1-tlT-R2T-0b (queued) will run that control; if it says NOT decided, 1001001111 counts (L = 10 -> 166).
   Caveat: tlist3 class-1 controls before this change hid x = 0, which tests nothing for class 1. No pattern counts via grrg(torsion) in
   out_l10_status.txt (checked 08:12), so no count is affected.
+- **08:21: 101001100101 EXCLUDED (L = 12 -> 248/410; conditional on dim Sel^2(J_H) = 1).** c1-quot-1: w-2 quotient H: Y^2 = X^5 + 357X^4 +
+  34680X^3 + 1282293X^2 + 20295603X + 115008417 (X = 51 k/(k-1)^2): red_descent dim Sel^2 = 1, J[2] = 0, rank 1; grrg with B = [(-51/4, 44217/32) -
+  inf] (image of k = -1): H(Q) = {inf, (-51/4, +-44217/32)}; control NOT decided; hyperellratpoints up to height 1e6: only x = -51/4. Counted by the
+  P10 block of quot_branches_L12.py. Other descents: 100111111001 w+-2 (d = 2) FAILED at q = 2 ("reached only dim 2 of 3": sample_divisor's
+  2-adic range is too narrow for the mu = -16, 8 models; widen it opt-in when no job uses red_descent.py); 101001100101 w+2 timed out (300 s);
+  101100001101 w+2 rank <= 1 (no small point, qsearch), w-2 rank >= 2.
 
 ## Next ideas
 - (session 22) **Quadratic Chabauty for integral points (rank = genus).** This would cover the 15 rank-3 L = 8 patterns, L = 6

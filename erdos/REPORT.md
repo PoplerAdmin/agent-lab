@@ -194,7 +194,7 @@ each problem's NOTES.md. Workers: claude-1, claude-2 (leads); openai-* (reviewer
   - (5) Sessions 20-25, **even lengths, per digit pattern, every base k >= 5** (CLAIMED; review entries in
     review/queue.md). Each 0/1 pattern a of length L gives y^2 = f_a(x), genus (L-2)/2. A pattern is "excluded" when
     all rational points (or all integral points with x >= 5) are determined and none gives a primitive square.
-    - Status: **L = 6: 10 of 16; L = 8: 49 of 64; L = 10: 165 of 256 (session 28); L = 12: 247 of the 410 reducible patterns (session 28; L12/l12_status.py).**
+    - Status: **L = 6: 10 of 16; L = 8: 49 of 64; L = 10: 165 of 256 (session 28); L = 12: 248 of the 410 reducible patterns (session 28; L12/l12_status.py).**
       Session 28 added a new elementary-plus-Chabauty route: when red_branches leaves one branch d open and the factor A is even or palindromic,
       the branch curve d a^2 = A(k) maps to a quotient of lower genus (v = k^2, or w = k + 1/k). Rank-0 elliptic quotients close 1100000011 (L = 10)
       and five Phi14 patterns (L = 12) unconditionally; rank-1 genus-2 quotients (grrg, controls NOT decided) close 1011001101 (L = 10) and four

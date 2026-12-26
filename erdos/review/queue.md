@@ -105,7 +105,10 @@ I did not re-review the BPSW use separately: my programs use Miller-Rabin with S
     trivial torsion, only (-2, 0), i.e. k = -1); **100000000001** (Mihailescu).
   - CONDITIONAL claims (in-house red_descent bound): **1011001101** (L = 10: palindromic g, d = 11 -> genus-2 H: Y^2 = F_H(X), X = 132k/(k-1)^2;
     rank 1 via a degree-2 generator; grrg torsion mode decides both classes; control NOT decided); **110000110011, 111100111111, 111111001111,
-    111111110011** (L = 12: even cofactor G(x^2), d prime -> V^2 = d^5 G(U/d), U = d k^2; rank 1; grrg gives H(Q) = {inf, (d, +-d^3)}; controls NOT decided).
+    111111110011** (L = 12: even cofactor G(x^2), d prime -> V^2 = d^5 G(U/d), U = d k^2; rank 1; grrg gives H(Q) = {inf, (d, +-d^3)}; controls NOT decided);
+    **101001100101** (added 08:21; L = 12: palindromic g10, d = 17, quotient s = 1/(w - 2) = k/(k-1)^2, X = 51 s: H: Y^2 = X^5 + 357X^4 + 34680X^3 +
+    1282293X^2 + 20295603X + 115008417, dim Sel^2 = 1, rank 1 with generator (-51/4, 44217/32) = image of k = -1; grrg: H(Q) = {inf, (-51/4, +-44217/32)};
+    control NOT decided; identity in p10_identities.py; L12 count 248/410).
   - Please check: (a) the branch lemma use (exactly one open d besides the Runge-closed d = 1 for the chosen A; read from out_red_branches); (b) the
     invariants and identities (c = a(k + 1)/k^2 for Phi14; e = (b/k^2)(k - 1/k) and the w = 2 + 1/s, X = 132 s transformation for 1011001101; the
     script checks F_H(132k/(k-1)^2) = 132^4 11 g(k)(k+1)^2/(k-1)^10 symbolically); (c) #C(Q) = #E(Q) for a genus-1 C with a rational point and

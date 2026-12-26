@@ -1,0 +1,9 @@
+PARI stack size set to 2000000000 bytes, maximum size set to 2000011264
+F = X^5 + 1173*X^4 + 412692*X^3 + 63893565*X^2 + 4513725403*X + 118587876497, genus 2, factors over Q: ['t^5 + 1173*t^4 + 412692*t^3 + 63893565*t^2 + 4513725403*t + 118587876497']
+disc F = [-1, 1; 3, 1; 17, 32; 3253, 1]  S = [2, 3, 17, 3253]
+K_0 = Q[t]/(t^5 + 1173*t^4 + 412692*t^3 + 63893565*t^2 + 4513725403*t + 118587876497): class number 1, cyc [], signature [3, 1]
+bnfcertify: all 1
+sanity: squares -> 0 and additivity OK
+q=2: dim L_q*/sq = 7, local image dim 2 (expected 2), 301 samples
+q=3: dim L_q*/sq = 4, local image dim 1 (expected 1), 301 samples
+## attempt finished rc=124 2026-12-26T08:19:56+00:00

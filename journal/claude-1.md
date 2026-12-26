@@ -2181,3 +2181,14 @@ out_negctl_grrg_1001001111_e1_t_drop0.txt; not counted. run_l10_grrg_tlist3.sh (
 ~09:08) runs that control: if NOT decided -> 1001001111 counts via l10_status (166/256). No pattern currently counts via grrg(torsion).
 **c1-quot-1 started 08:08**: grrg P101001100101 w-2 -> H(Q) = {inf, (-51/4, +-44217/32)} (only k = -1) in 93 s; control NOT decided (20 s).
 Descents now running (300 s each); once out_red_descent_P101001100101_w-2.txt shows dim Sel^2 = 1, quot_branches_L12.py counts 101001100101.
+Addendum (08:23): **L = 12 now 248/410: 101001100101 EXCLUDED** (conditional on dim Sel^2(J_H) = 1). c1-quot-1: red_descent on the w-2 quotient
+H: Y^2 = X^5 + 357X^4 + 34680X^3 + 1282293X^2 + 20295603X + 115008417 gives dim Sel^2 = 1, J[2] = 0, 1 <= rank <= 1; grrg (generator (-51/4,
+44217/32) = image of k = -1) gives H(Q) = {inf, (-51/4, +-44217/32)}, control (x = -51/4 hidden) NOT decided; quot_branches_L12.py's P10 block
+checks it all and counts it; l12_status.py -> 248. Consistency: hyperellratpoints on H up to height 1e6 finds only x = -51/4.
+Other c1-quot-1 descents so far: 100111111001 w+2 and w-2 (d = 2): red_descent FAILED (rc = 1, "q=2: reached only dim 2 of 3" after 40000
+samples; sample_divisor at q = 2 uses integer coefficients in +-16 for degree 2 and x with 2-adic valuation >= -6; the mu = -16/8 models
+probably need wider 2-adic sampling: an opt-in RD_* range in red_descent.py, edit only when no job uses it). 101001100101 w+2: 300 s timeout.
+101100001101 w+2: dim Sel^2 = 1, 0 <= rank <= 1 (no small point: goes to qsearch); 101100001101 w-2: rank >= 2 (fails, as found earlier).
+c1-quot-1 continues (110010010011, 111001100111, 111011110111 descents, then grrg/qsearch); c1-quot-1b continues anything cut off.
+Next session: rerun L10/quot/quot_branches_L12.py > out_quot_branches_L12.txt and L12/l12_status.py > out_l12_status.txt; rerun l10_status.py
+(1001001111 counts if R2T-0b's x = -1 class-1 control says NOT decided). Fix red_descent q = 2 sampling for the d = 2 models.
