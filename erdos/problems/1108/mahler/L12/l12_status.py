@@ -100,6 +100,28 @@ for b in range(1024):
     if len(fa[0]) > 1 or int(fa[1][0]) > 1:
         red.append(s)
 assert len(red) == 410
+# session 30: IRREDUCIBLE L = 12 patterns (614; f irreducible of degree 11, J(Q)[2] = 0): grrg without torsion (run_g5_irr_rounds.sh,
+# outputs ../L10/out_grrg_<12 digits>[_t].txt): '=> C(Q) = {inf} + [...]' or '=> INTEGRAL POINTS: ...', a control
+# out_negctl_grrg_<pat><sfx>.txt that is NOT decided, no integral x >= 5, and the run's dim Sel^2 equal to the certified descent of
+# L12/l12_irr_scan.py (scan_irr/rd_<pat>.txt). Counted separately from the reducible total.
+irr = [s_ for s_ in ("1" + format(b, "010b") + "1" for b in range(1024)) if pari.polisirreducible(pari("Pol([" + ",".join(s_) + "])"))]
+assert len(irr) == 614
+excl_irr = {}
+for fn in sorted(os.listdir(f"{here}/../L10")):
+    m = re.match(r"out_grrg_(\d{12})(_t)?\.txt$", fn)
+    if not m or m.group(1) not in irr:
+        continue
+    pat, sfx = m.group(1), m.group(2) or ""
+    txt_ = open(f"{here}/../L10/{fn}").read()
+    mm = re.search(r"^=> C\(Q\) = \{inf\} \+ (\[.*?\]) \(conditional on rank J\(Q\) <= (\d+), i\.e\. dim Sel\^2 = (\d+)\)", txt_, re.M)
+    integral_only = not mm
+    mm = mm or re.search(r"^=> INTEGRAL POINTS: every point of C with x in Z is in (\[.*?\]) \(conditional on rank J\(Q\) <= (\d+), i\.e\. dim Sel\^2 = (\d+)\)", txt_, re.M)
+    neg = f"{here}/../L10/out_negctl_grrg_{pat}{sfx}.txt"
+    sc = f"{here}/scan_irr/rd_{pat}.txt"
+    S_sc = re.search(r"^=> F = [^:]*: dim Sel\^2 = (\d+), dim J\(Q\)\[2\] = 0;", open(sc).read(), re.M) if os.path.exists(sc) else None
+    if mm and os.path.exists(neg) and re.search(r"^=> NOT decided", open(neg).read(), re.M) and S_sc and int(mm.group(3)) == int(S_sc.group(1)):
+        if not any(_Fr(x).denominator == 1 and _Fr(x) >= 5 for x, y in _ast.literal_eval(mm.group(1))):
+            excl_irr.setdefault(pat, []).append("grrg(irreducible, genus 5" + (", integral)" if integral_only else ")"))
 n = sum(1 for p in red if p in excl)
 assert all(p in red for p in excl), [p for p in excl if p not in red]
 by = {}
@@ -109,3 +131,5 @@ for p in red:
 print(f"L = 12: {n} of {len(red)} REDUCIBLE patterns excluded for all k >= 5 (CLAIMED)")
 print(f"by method (a pattern may count under several): {by}")
 print("open reducible patterns:", [p for p in red if p not in excl])
+print(f"L = 12 IRREDUCIBLE (session 30): {len(excl_irr)} of 614 patterns excluded for all k >= 5 (CLAIMED): {sorted(excl_irr)}")
+print(f"L = 12 ALL: {n + len(excl_irr)} of 1024 patterns excluded")
