@@ -1,0 +1,17 @@
+PARI stack size set to 2000000000 bytes, maximum size set to 2000011264
+F = X^5 + 130*X^4 + 3750*X^3 + 39375*X^2 + 168750*X + 253125, genus 2, factors over Q: ['t^5 + 130*t^4 + 3750*t^3 + 39375*t^2 + 168750*t + 253125']
+disc F = [-1, 1; 3, 12; 5, 20; 15919, 1]  S = [2, 3, 5, 15919]
+K_0 = Q[t]/(t^5 + 130*t^4 + 3750*t^3 + 39375*t^2 + 168750*t + 253125): class number 1, cyc [], signature [3, 1]
+bnfcertify: all 1
+sanity: squares -> 0 and additivity OK
+q=2: dim L_q*/sq = 7, local image dim 2 (expected 2), 301 samples
+q=3: dim L_q*/sq = 4, local image dim 1 (expected 1), 301 samples
+q=5: dim L_q*/sq = 6, local image dim 2 (expected 2), 7368 samples
+q=15919: dim L_q*/sq = 8, local image dim 3 (expected 3), 301 samples
+real roots 3, image at inf dim 1 (expected 1)
+L(S,2) dim 14; dim Sel^2(J/Q) = 3
+2-torsion: 0 classes; images in Sel: True; product of all 1 is a square: True
+known affine non-Weierstrass points (height <= 300): [('15', '5625'), ('15', '-5625'), ('-15/4', '1125/32'), ('-15/4', '-1125/32')]
+independent images in J(Q)/2J(Q) (torsion + known points): 1
+=> F = X^5 + 130*X^4 + 3750*X^3 + 39375*X^2 + 168750*X + 253125: dim Sel^2 = 3, dim J(Q)[2] = 0; 1 <= rank J(Q) <= 3; genus 2; rank bound not below genus
+## attempt finished rc=0 2026-12-26T08:25:19+00:00

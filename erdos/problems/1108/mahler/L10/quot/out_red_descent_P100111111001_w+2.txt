@@ -1,8 +1,16 @@
 PARI stack size set to 2000000000 bytes, maximum size set to 2000011264
 F = X^5 + 102*X^4 + 2432*X^3 + 22528*X^2 + 90112*X + 131072, genus 2, factors over Q: ['t^5 + 102*t^4 + 2432*t^3 + 22528*t^2 + 90112*t + 131072']
+RD_SCALE = 4 (opt-in scaled-root sampling for degree >= 2 local divisors)
 disc F = [-1, 1; 2, 56; 13883, 1]  S = [2, 13883]
 K_0 = Q[t]/(t^5 + 102*t^4 + 2432*t^3 + 22528*t^2 + 90112*t + 131072): class number 1, cyc [], signature [3, 1]
 bnfcertify: all 1
 sanity: squares -> 0 and additivity OK
-q=2: reached only dim 2 of 3
-## attempt finished rc=1 2026-12-26T08:12:44+00:00
+q=2: dim L_q*/sq = 9, local image dim 3 (expected 3), 511 samples
+q=13883: dim L_q*/sq = 4, local image dim 1 (expected 1), 301 samples
+real roots 3, image at inf dim 1 (expected 1)
+L(S,2) dim 8; dim Sel^2(J/Q) = 2
+2-torsion: 0 classes; images in Sel: True; product of all 1 is a square: True
+known affine non-Weierstrass points (height <= 300): [('-2', '152'), ('-2', '-152')]
+independent images in J(Q)/2J(Q) (torsion + known points): 1
+=> F = X^5 + 102*X^4 + 2432*X^3 + 22528*X^2 + 90112*X + 131072: dim Sel^2 = 2, dim J(Q)[2] = 0; 1 <= rank J(Q) <= 2; genus 2; rank bound not below genus
+## attempt finished rc=0 2026-12-26T08:30:15+00:00

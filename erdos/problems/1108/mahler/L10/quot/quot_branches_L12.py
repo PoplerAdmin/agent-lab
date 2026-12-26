@@ -19,7 +19,7 @@ Usage: quot_branches_L12.py   -> '=> <pattern>: EXCLUDED ...' lines (out_quot_br
 """
 import os
 import re
-from math import isqrt
+from math import gcd, isqrt
 import cypari2
 
 pari = cypari2.Pari()
@@ -123,7 +123,7 @@ for pat, gs, d in ns["specs"]:
     small = [kk for kk in range(5, kmax + 1) if isqrt(int(pari.subst(f, "x", kk))) ** 2 == int(pari.subst(f, "x", kk))]
     br_ok = st.get("1") == "Runge" and [dd for dd, s in st.items() if s == "OPEN"] == [str(d)] and not small
     P = ns["P5of"](g)
-    msgs, ok = [], False
+    msgs, ok, rank0 = [], False, False
     for sg, q in ((1, "w+2"), (-1, "w-2")):
         w0 = -2 * sg
         Q5 = pari.simplify(pari.subst(P, "w", w0 + pari("1/s")) * pari("s^5"))
@@ -137,6 +137,23 @@ for pat, gs, d in ns["specs"]:
         rdf, grf = f"{HERE}/out_red_descent_P{pat}_{q}.txt", f"{HERE}/out_grrg_P{pat}_{tag}.txt"
         rd = open(rdf).read() if os.path.exists(rdf) else ""
         gr = open(grf).read() if os.path.exists(grf) else ""
+        # Rank-0 path (session 29): dim Sel^2(J_H) = 0 => J_H(Q)/2J_H(Q) = 0, so J_H(Q) is finite of odd order. For an odd prime p of
+        # good reduction, J_H(Q)_tors injects into J_H(F_p), so #J_H(Q) | gcd_p #J_H(F_p). If that gcd is 1, J_H(Q) = 0 and every
+        # P in H(Q) has [P - inf] = 0, i.e. P = inf (genus 2): H(Q) = {inf}, so the branch has no k (X = mu k/(k+-1)^2 is finite for k >= 5).
+        if re.search(r"^=> F = " + re.escape(FHs) + r": dim Sel\^2 = 0, dim J\(Q\)\[2\] = 0; 0 <= rank J\(Q\) <= 0;", rd, re.M):
+            DH, gg, used = pari.poldisc(FH), 0, []
+            for p in range(3, 200):
+                if pari.isprime(p) and DH % p:
+                    nJ = int(pari.subst(pari.hyperellcharpoly(pari(f"Mod(1,{p})") * FH), "x", 1))
+                    gg, used = gcd(gg, nJ), used + [(p, nJ)]
+            aff = pari.hyperellratpoints(FH, 10**4)
+            assert gg != 1 or len(aff) == 0, f"{pat} {q}: affine point on H although J_H(Q) = 0: bug"
+            good = gg == 1
+            msgs.append(f"{q}: mu = {mu}, H: Y^2 = {FHs}; dim Sel^2 = 0 (rank 0, J(Q)[2] = 0); #J(F_p) for p = 3, 5, 7, ...: "
+                        f"{[nJ for _, nJ in used[:6]]}; gcd over {len(used)} odd good p < 200 = {gg}; affine points of height <= 1e4: "
+                        f"{len(aff)} -> {'H(Q) = {inf}: decided' if good else 'not usable'}")
+            ok, rank0 = ok or good, rank0 or good
+            continue
         ok_rd = re.search(r"^=> F = " + re.escape(FHs) + r": dim Sel\^2 = 1, dim J\(Q\)\[2\] = 0;", rd, re.M)
         dec = re.search(r"^=> C\(Q\) = \{inf\} \+ \[(.*?)\] \(conditional on rank J\(Q\) <= 1", gr, re.M)
         if not (ok_rd and dec and ("F = " + FHs + ";") in gr):
@@ -160,6 +177,7 @@ for pat, gs, d in ns["specs"]:
           + "; ".join(msgs))
     if br_ok and ok:
         n += 1
-        print(f"=> {pat}: EXCLUDED (conditional on dim Sel^2(J_H) = 1: d = 1 Runge, d = {d} via a genus-2 quotient H of the branch curve, "
+        cond = "dim Sel^2(J_H) = 0 (rank 0, J_H(Q) = 0 by #J_H(F_p))" if rank0 else "dim Sel^2(J_H) = 1"
+        print(f"=> {pat}: EXCLUDED (conditional on {cond}: d = 1 Runge, d = {d} via a genus-2 quotient H of the branch curve, "
               f"H(Q) gives no k >= 5)")
 print(f"=> {n} L = 12 patterns excluded by this script")

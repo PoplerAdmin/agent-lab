@@ -1,0 +1,17 @@
+PARI stack size set to 2000000000 bytes, maximum size set to 2000011264
+F = X^5 + 440*X^4 + 75867*X^3 + 5797836*X^2 + 194871710*X + 2357947691, genus 2, factors over Q: ['t^5 + 440*t^4 + 75867*t^3 + 5797836*t^2 + 194871710*t + 2357947691']
+disc F = [-1, 1; 11, 32; 17, 1; 439, 1]  S = [2, 11, 17, 439]
+K_0 = Q[t]/(t^5 + 440*t^4 + 75867*t^3 + 5797836*t^2 + 194871710*t + 2357947691): class number 1, cyc [], signature [3, 1]
+bnfcertify: all 1
+sanity: squares -> 0 and additivity OK
+q=2: dim L_q*/sq = 7, local image dim 2 (expected 2), 301 samples
+q=11: dim L_q*/sq = 4, local image dim 1 (expected 1), 301 samples
+q=17: dim L_q*/sq = 6, local image dim 2 (expected 2), 301 samples
+q=439: dim L_q*/sq = 6, local image dim 2 (expected 2), 301 samples
+real roots 3, image at inf dim 1 (expected 1)
+L(S,2) dim 13; dim Sel^2(J/Q) = 0
+2-torsion: 0 classes; images in Sel: True; product of all 1 is a square: True
+known affine non-Weierstrass points (height <= 300): []
+independent images in J(Q)/2J(Q) (torsion + known points): 0
+=> F = X^5 + 440*X^4 + 75867*X^3 + 5797836*X^2 + 194871710*X + 2357947691: dim Sel^2 = 0, dim J(Q)[2] = 0; 0 <= rank J(Q) <= 0; genus 2; rank < genus (Chabauty applicable)
+## attempt finished rc=0 2026-12-26T08:29:47+00:00

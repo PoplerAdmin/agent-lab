@@ -37,6 +37,8 @@ FAC = [fa[0][i] for i in range(int(pari.matsize(fa)[0]))]
 assert all(int(fa[1][i]) == 1 for i in range(len(FAC)))
 M = len(FAC)
 print(f"F = {FX}, genus {G}, factors over Q: {[str(f) for f in FAC]}")
+if int(__import__("os").environ.get("RD_SCALE", "0")):
+    print(f"RD_SCALE = {__import__('os').environ['RD_SCALE']} (opt-in scaled-root sampling for degree >= 2 local divisors)")
 disc = pari.factor(pari.poldisc(FX))
 S = sorted(set(int(q) for q in disc[0] if int(q) > 1) | {2})
 print("disc F =", disc, " S =", S)
@@ -161,6 +163,9 @@ def is_sq_Qq(n, q):
     return m % 8 == 1 if q == 2 else int(pari.kronecker(m % q, q)) == 1
 
 
+RD_SCALE = int(__import__("os").environ.get("RD_SCALE", "0"))
+
+
 def Fval(x):
     return pari.subst(FX, "X", x)
 
@@ -174,6 +179,12 @@ def sample_divisor(q, d):
             return None
         return red(f"({x})-t")
     co = [random.randint(-q**4, q**4) for _ in range(d)]
+    if RD_SCALE and random.random() < 0.5:
+        # opt-in (env RD_SCALE=S > 0; session 29): roots scaled by q^s, s in [-S, S] (u(X) = q^(sd) v(X/q^s)), so
+        # divisors supported at x of large positive or negative q-adic valuation are also sampled. Any Q_q-rational
+        # divisor is a valid sample (the image lies in the local image W_q), so this only changes which samples are tried.
+        s = random.randint(-RD_SCALE, RD_SCALE)
+        co = [pari(c) * pari(q) ** (s * (d - i)) for i, c in enumerate(co)]
     u = pari("X^%d" % d + "".join(f"+({c})*X^{i}" for i, c in enumerate(co)))
     if int(pari.poldegree(pari.gcd(u, FX))) > 0:
         return None

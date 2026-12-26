@@ -1,0 +1,9 @@
+PARI stack size set to 2000000000 bytes, maximum size set to 2000011264
+F = X^5 + 130*X^4 + 6250*X^3 + 109375*X^2 + 781250*X + 1953125, genus 2, factors over Q: ['t^5 + 130*t^4 + 6250*t^3 + 109375*t^2 + 781250*t + 1953125']
+disc F = [-1, 1; 5, 32; 15919, 1]  S = [2, 5, 15919]
+K_0 = Q[t]/(t^5 + 130*t^4 + 6250*t^3 + 109375*t^2 + 781250*t + 1953125): class number 1, cyc [], signature [3, 1]
+bnfcertify: all 1
+sanity: squares -> 0 and additivity OK
+q=2: dim L_q*/sq = 7, local image dim 2 (expected 2), 301 samples
+q=5: reached only dim 1 of 2
+## attempt finished rc=1 2026-12-26T08:25:06+00:00
