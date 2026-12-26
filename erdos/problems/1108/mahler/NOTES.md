@@ -1464,7 +1464,11 @@ The OEIS A230030 %e line says 972799^2 = 111001100000110101111001100000110101 (b
   Output L12/out_check_pell_s30.txt (44 targets, ~17 s total): **VERIFIED EXCLUDED: L = 10 1010101001; L = 12 100000101111,
   100010000001, 100010111001, 100111010001, 101100101011, 101101010101, 101110101001, 110000010111, 110010101001, 110100011001,
   110101010001, 110111000001, 111001010001, 111010000011, 111010100001, 111101000001 (16)**; NOT VERIFIED: control 1111, 1111110111 and
-  the other 25 L = 12 targets; it agrees with all 8 interactive pell_sieve verdicts.
+  the other 25 L = 12 targets; it agrees with all 8 interactive pell_sieve verdicts. **The 16 contain ALL 14 single-coset [2,9]
+  patterns** (negative result (ii) below: no possible negative control, so grrg could not decide them) plus 110101010001 and
+  111010100001; the L = 10 one, 1010101001, is the single-coset pattern of REPORT next idea (a). So the Pell sieve settles exactly the
+  class the Chabauty route could not reach. The [4,7]/[5,6] single-coset patterns 100011001001 and 101101101001 have no quadratic factor
+  and stay open.
   Counting rule (hooks 'pell-sieve' in L12/l12_status.py and L10/l10_status.py): a pattern counts only if L12/out_pell_sieve*.txt says
   EXCLUDED AND L12/out_check_pell*.txt says VERIFIED EXCLUDED (tested in the scratch tree: +6 at L = 12 and +1 at L = 10 with
   stand-ins; unverified stand-in lines rejected).
