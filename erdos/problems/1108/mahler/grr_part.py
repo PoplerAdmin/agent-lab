@@ -1,0 +1,438 @@
+# ======================= rank-r part (grrg, session 26; generalises the rank-2 part of gr2g_chabauty.py) =======================
+import numpy as np
+import os
+
+CMAX = int(os.environ.get("GRR_CMAX", "400000"))  # cap on Jacobian operations per sieve prime
+
+
+def parse_cls(s):
+    us, vs = s.split(";")
+    u = pari.Pol(pari(us), "X")
+    v = pari.Pol(pari(vs), "X")
+    u = u / pari.pollead(u)
+    assert PX((FQ - v * v) % u) == 0, f"u does not divide F - v^2 for {s}"
+    return JQ.reduce(u, v % u)
+
+
+def is_sq_L(elt):
+    return int(pari.matsize(pari(f"nffactor(nfL, y^2 - ({elt}))"))[0]) > 1
+
+
+def ximg(Dd):
+    u = Dd[0]
+    return pari.lift(pari.Mod(pari.subst(u, "X", pari("t")) * (-1) ** int(pari.poldegree(u)), pari.subst(FQ, "X", "t")))
+
+
+pari(f"nfL = nfinit(subst({FQ}, X, t))")
+JQ = Jac(FQ)
+BS = [parse_cls(s) for s in sys.argv[2].split("|")]
+R = len(BS)
+assert 1 <= R < G, "need 1 <= rank < genus"
+MODT = pari.subst(FQ, "X", "t")
+IM = [ximg(B) for B in BS]
+for i, B in enumerate(BS):
+    print(f"B{i + 1} = {B}")
+# independence in J(Q)/2J(Q): the x - theta map is a homomorphism to L*/L*^2; every nonzero combination must be a non-square
+for mask in range(1, 2 ** R):
+    prod = pari(1)
+    S = JQ.ZERO
+    for i in range(R):
+        if mask >> i & 1:
+            prod = pari.lift(pari.Mod(prod * IM[i], MODT))
+            S = JQ.add(S, BS[i])
+    sq1 = is_sq_L(prod)
+    sq2 = is_sq_L(ximg(S)) if not JQ.iszero(S) else True
+    assert sq1 == sq2, "x - theta image of the sum disagrees with the product of the images"
+    assert not sq1, f"combination {mask:b} of the B_i is in 2J(Q): not independent in J(Q)/2J(Q)"
+print(f"=> B1..B{R} independent in J(Q)/2J(Q) (all {2 ** R - 1} nonzero combinations have non-square x - theta image); "
+      f"with dim Sel^2 = {R} and J(Q)[2] = 0: rank J(Q) = {R} and G = <B1..B{R}> has odd index m in J(Q)")
+rp = pari.hyperellratpoints(FQ, 1000)
+known = [(pari(P[0]), pari(P[1])) for P in rp]
+if os.environ.get("GRR_DROP_X"):  # NEGATIVE CONTROL ONLY: pretend the points with these x are unknown (the run must then fail)
+    drop = [pari(t) for t in os.environ["GRR_DROP_X"].split(",")]
+    known = [(x, y) for x, y in known if x not in drop]
+    print(f"NEGATIVE CONTROL: known points with x in {[str(t) for t in drop]} hidden; a correct run must NOT decide C(Q)")
+print("known affine rational points (naive height <= 1000):", [(str(x), str(y)) for x, y in known], "+ inf")
+assert all(y != 0 for x, y in known)
+
+good_l = [l for l in range(3, 400) if pari.isprime(l) and discF % l != 0]
+tors = 0
+for l in good_l[:12]:
+    tors = math.gcd(tors, nJ(l))
+while tors % 2 == 0:
+    tors //= 2
+print(f"odd part of gcd of #J(F_l), l in {good_l[:12]}: {tors} (J(Q)[2] = 0 since F is irreducible)")
+assert tors == 1, "odd torsion not excluded"
+
+
+class GData:
+    pass
+
+
+def oddpart(n):
+    while n % 2 == 0:
+        n //= 2
+    return n
+
+
+class Budget(Exception):
+    pass
+
+
+def group_data(l, cmax=CMAX, S=None):
+    """H_l = <B1-bar..Br-bar> in J(F_l) as a tower H^(1) = <B1> < H^(2) < ... < H^(r): d_i = least d >= 1 with
+    d B_i in H^(i-1) (d_1 = ord B1), and d_i B_i = sum_{j<i} t_ij B_j with 0 <= t_ij < d_j. Every element of H_l is
+    uniquely sum c_i B_i with 0 <= c_i < d_i (canonical coordinates); the relation lattice has the triangular basis
+    rel_i = d_i e_i - sum_{j<i} t_ij e_j. table[c] = 1 iff sum c_i B_i = AJ(Q) = [Q - inf] for some Q in C(F_l)."""
+    J = jac_mod(l)
+    N = nJ(l)
+    cof, Nn = 1, N
+    if S is not None:
+        # S-primary part only (as gr2g smooth_data): c = N / (S-part of N); generators c B_i, points c AJ(Q); valid under
+        # saturation at the primes of S dividing N (recorded in Nneed = S-part)
+        Ns = 1
+        for q in S:
+            while N % (Ns * q) == 0:
+                Ns *= q
+        if Ns < 40:
+            return None
+        cof, Nn = N // Ns, Ns
+    Bl = [J.mul(cof, J.reduce(*reduce_mod(B, l))) for B in BS]
+    nB = [J.neg(B) for B in Bl]
+    ords = [order(J, B, Nn) for B in Bl]
+    if ords[0] > cmax:
+        return None
+    ops = [0]
+    d1 = {}
+    P = J.ZERO
+    for a in range(ords[0]):
+        d1[J.key(P)] = a
+        P = J.add(P, Bl[0])
+    assert J.iszero(P)
+    ops[0] += ords[0]
+    d = [ords[0]]
+    t = [[]]
+
+    def locate(T, i):
+        """canonical coordinates of T in H^(i) = <B_1..B_i> (tuple of length i), or None"""
+        if i == 1:
+            a = d1.get(J.key(T))
+            return None if a is None else (a,)
+        for c in range(d[i - 1]):
+            res = locate(T, i - 1)
+            if res is not None:
+                return res + (c,)
+            T = J.add(T, nB[i - 1])
+            ops[0] += 1
+            if ops[0] > cmax:
+                raise Budget()
+        return None
+
+    try:
+        for i in range(1, R):
+            T = J.ZERO
+            for dd in range(1, ords[i] + 1):
+                T = J.add(T, Bl[i])
+                ops[0] += 1
+                res = locate(T, i)
+                if res is not None:
+                    d.append(dd)
+                    t.append(list(res))
+                    break
+            else:
+                raise AssertionError("ord B_i * B_i not located (impossible)")
+        pts = curve_points(l)
+        table = np.zeros(tuple(d), dtype=bool)
+        who = {}
+        for Q in ["inf"] + pts:
+            T = J.ZERO if Q == "inf" else J.mul(cof, J.reduce(pari(f"Mod(1,{l})*(X-{Q[0]})"), pari.Pol(pari(f"Mod({Q[1]},{l})"), "X")))
+            c = locate(T, R)
+            if c is not None:
+                table[c] = True
+                who[c] = Q
+    except Budget:
+        return None
+    g = GData()
+    g.l, g.N, g.J, g.Bl, g.ords, g.d, g.t, g.table, g.who = l, N, J, Bl, ords, d, t, table, who
+    g.H = int(np.prod(d))
+    g.e = 1
+    for o in ords:
+        g.e = g.e * o // math.gcd(g.e, o)
+    g.dens = table.sum() / table.size
+    g.Nneed = Nn
+    g.cof = cof
+    if S is not None and g.H < 40:
+        return None
+    g.rel = []
+    for i in range(R):
+        v = [0] * R
+        v[i] = d[i]
+        for j in range(i):
+            v[j] = -t[i][j]
+        g.rel.append(v)
+    return g
+
+
+def canon(g, V):
+    """canonical coordinates of the rows of V (int64 array, shape (n, R)); returns a tuple of R index arrays"""
+    V = V.copy()
+    for i in range(R - 1, -1, -1):
+        q = V[:, i] // g.d[i]
+        V[:, i] -= q * g.d[i]
+        for j in range(i):
+            V[:, j] += q * g.t[i][j]
+    return tuple(V[:, i] for i in range(R))
+
+
+def check_group(g):
+    """self-test: d_i B_i = sum t_ij B_j, sum ords = 0, canonical coordinates of the relation vectors are 0"""
+    J = g.J
+    for i in range(R):
+        S = J.ZERO
+        for j in range(R):
+            S = J.add(S, J.mul(g.rel[i][j], g.Bl[j]))
+        assert J.iszero(S), "relation vector not a relation"
+    Z = canon(g, np.array(g.rel, dtype=np.int64))
+    assert all((z == 0).all() for z in Z)
+
+
+SIEVE_L = [l for l in good_l if l < int(os.environ.get("GRR_LMAX", "80"))]
+data = {}
+for l in SIEVE_L:
+    g = group_data(l)
+    if g is None:
+        print(f"  l = {l}: skipped (group too large for the enumeration cap)")
+        continue
+    check_group(g)
+    data[l] = g
+    print(f"  l = {l}: #J = {g.N}, ords {g.ords}, tower d = {g.d}, |H| = {g.H}, exponent {g.e}, "
+          f"AJ hits {int(g.table.sum())}, density {g.dens:.4f}", flush=True)
+LMAX2 = int(os.environ.get("GRR_LMAX2", "0"))
+if LMAX2:
+    Sset = {2, 3, 5, 7, 11, 13}
+    for p_ in PRIMES:
+        if p_ in data:
+            Sset |= set(int(q) for q in pari.factor(data[p_].e)[0])
+    Sset = sorted(Sset)
+    nsm = 0
+    for l in good_l:
+        if l < int(os.environ.get("GRR_LMAX", "80")) or l > LMAX2:
+            continue
+        g = group_data(l, S=Sset)
+        if g is None:
+            continue
+        check_group(g)
+        data[("s", l)] = g
+        nsm += 1
+    print(f"S-primary sieve data (S = {Sset}): {nsm} primes l in [{os.environ.get('GRR_LMAX', '80')}, {LMAX2}]", flush=True)
+SIEVE = sorted(data, key=lambda k: (0, k) if isinstance(k, int) else (1, k[1]))
+
+
+def known_keys(p):
+    """canonical coordinates (at p) of AJ(P-bar) for the known points P (inf included); None if two collide mod p or a
+    known point reduces to a Weierstrass point or to inf"""
+    g = data[p]
+    J = g.J
+    tgt = {}
+    keys = {}
+    for Q, xy in [("inf", "inf")] + [(None, P) for P in known]:
+        if Q == "inf":
+            D, red = J.ZERO, "inf"
+        else:
+            x, y = xy
+            if x != 0 and int(pari.valuation(x, p)) < 0:
+                return None, "a known affine point reduces to inf"
+            xb, yb = int(pari.lift(pari.Mod(x, p))), int(pari.lift(pari.Mod(y, p)))
+            if yb == 0:
+                return None, "a known point reduces to a Weierstrass point"
+            D, red = J.reduce(pari(f"Mod(1,{p})*(X-{xb})"), pari.Pol(pari(f"Mod({yb},{p})"), "X")), (xb, yb)
+        k = J.key(D)
+        if k in keys:
+            return None, "two known points collide mod p"
+        keys[k] = red
+    reds = [r if r == "inf" else tuple(r) for r in keys.values()]
+    for c, Q in g.who.items():
+        if (Q if Q == "inf" else tuple(Q)) in reds:
+            tgt[c] = Q
+    if len(tgt) != len(keys):
+        return None, "a known point's AJ image not found in H_p (inconsistent)"
+    return tgt, "ok"
+
+
+EFFECTIVE = set()
+
+
+def filter_sound(gl, c):
+    """every odd prime q | Nneed with v_q(Nneed) <= v_q(c) (not saturation-checked for this filter) has v_q(|H_l|) = v_q(Nneed)"""
+    for q in map(int, pari.factor(gl.Nneed)[0]):
+        if q == 2:
+            continue
+        vN = int(pari.valuation(gl.Nneed, q))
+        if vN <= int(pari.valuation(c, q)) and int(pari.valuation(gl.H, q)) < vN:
+            return False
+    return True
+
+
+def cof_table(gl, c):
+    """table of canon(c * AJ(Q)), Q in C(F_l) (inf included), in the canonical coordinates of H_l"""
+    t = np.zeros(tuple(gl.d), dtype=bool)
+    hits = np.array(np.nonzero(gl.table), dtype=np.int64).T
+    t[canon(gl, (c * hits) % gl.e)] = True
+    return t
+
+
+def elem_order(gl, vec):
+    """order in H_l of the element sum vec_j B_j-bar"""
+    n = gl.e
+    for q in map(int, pari.factor(gl.e)[0]):
+        while n % q == 0 and all((z == 0).all() for z in canon(gl, np.array([[((n // q) * x) % gl.e for x in vec]], dtype=np.int64))):
+            n //= q
+    return n
+
+
+def sieve_for(p, tgt, maxcand=int(os.environ.get("GRR_MAXCAND", 6 * 10**6)), maxmod=10**12):
+    """bad candidates as in gr2g, but in Smith coordinates at p (session 26): U Lambda_p-matrix V = diag(D), new coordinates
+    w = U v (v = U^-1 w, i.e. generators B'_i = sum_j (U^-1)_ji B_j), so that Lambda_p = {w : w_i = 0 mod D_i} and the bad
+    classes at p are exactly #bad vectors w mod D. Candidates are w mod Mv (one modulus per coordinate, D_i | M_i).
+    Filter at l: c_l = lcm_i ord_l(B'_i) / gcd(ord_l(B'_i), M_i), so c_l M_i B'_i = 0 in J(F_l) and c_l (w . B') depends
+    only on w mod Mv; require c_l (w . B') in c_l AJ(C(F_l)) (same soundness rule filter_sound as gr2g). Lifts: one
+    coordinate modulus M_i -> q M_i at a time (sampled estimate)."""
+    g = data[p]
+    bad = [tuple(int(x) for x in c) for c in zip(*np.nonzero(g.table)) if tuple(int(x) for x in c) not in tgt]
+    print(f"    sieve at p = {p}: {len(bad)} bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)")
+    if not bad:
+        return p, [(p, 1)]
+    lat = pari.matrix(R, R, [g.rel[j][i] for i in range(R) for j in range(R)])  # columns rel_j
+    U, Vm, Dm = pari.matsnf(lat, 1)[:3]
+    assert U * lat * Vm == Dm and abs(int(pari.matdet(U))) == 1
+    Ui = U ** -1
+    Dg = [abs(int(Dm[i, i])) for i in range(R)]
+    assert math.prod(Dg) == g.H
+    UI = [[int(Ui[i, j]) for j in range(R)] for i in range(R)]  # v = UI w
+    Uz = [[int(U[i, j]) for j in range(R)] for i in range(R)]
+    Mv = list(Dg)
+    W = np.array([[sum(Uz[i][j] * c[j] for j in range(R)) % max(Mv[i], 1) for i in range(R)] for c in bad], dtype=np.int64)
+    # check: v = UI w reduces to the bad class at p
+    UIp = np.array([[x % g.e for x in row] for row in UI], dtype=np.int64)
+    cc = canon(g, (W % g.e) @ UIp.T % g.e)
+    assert [tuple(int(z[k]) for z in cc) for k in range(len(W))] == bad, "Smith coordinates inconsistent"
+    UIl = {l: np.array([[x % data[l].e for x in row] for row in UI], dtype=np.int64) for l in SIEVE}
+    ordB = {l: [elem_order(data[l], [UI[j][i] for j in range(R)]) for i in range(R)] for l in SIEVE}
+    print(f"      Smith invariants of Lambda_p: {Dg}; start: moduli {Mv}, {len(W)} bad candidates", flush=True)
+
+    def cl(l, Mv_):
+        c = 1
+        for i in range(R):
+            o = ordB[l][i]
+            f = o // math.gcd(o, Mv_[i])
+            c = c * f // math.gcd(c, f)
+        return c
+
+    def filt(W, Mv_, used, verbose=True):
+        changed = True
+        while changed and len(W):
+            changed = False
+            for l in SIEVE:
+                gl = data[l]
+                c = cl(l, Mv_)
+                if c % gl.e == 0 or used.get(l) == c:
+                    continue
+                if not filter_sound(gl, c):
+                    continue
+                t = cof_table(gl, c)
+                v = (W % gl.e) @ UIl[l].T % gl.e
+                keep = t[canon(gl, (c * v) % gl.e)]
+                used[l] = c
+                if not keep.all():
+                    W = W[keep]
+                    changed = True
+                    EFFECTIVE.add((l, c))
+                    if verbose:
+                        print(f"      filter l = {l} (cofactor {c}): {len(W)} left", flush=True)
+                    if not len(W):
+                        break
+        return W
+
+    def lift(W, Mv_, i, q):
+        k = np.arange(q, dtype=np.int64)
+        W2 = np.repeat(W, q, axis=0)
+        W2[:, i] += Mv_[i] * np.tile(k, len(W))
+        return W2
+
+    used = {}
+    EFFECTIVE.clear()
+    W = filt(W, Mv, used)
+    rng = np.random.default_rng(1)
+    while len(W) > 0:
+        opts = set()
+        for l in SIEVE:
+            for i in range(R):
+                f = ordB[l][i] // math.gcd(ordB[l][i], Mv[i])
+                for q in map(int, pari.factor(f)[0]) if f > 1 else []:
+                    opts.add((i, q))
+        best = None
+        for (i, q) in sorted(opts):
+            if Mv[i] * q > maxmod or len(W) * q > maxcand:
+                continue
+            Mv2 = list(Mv)
+            Mv2[i] *= q
+            idx = rng.choice(len(W), size=min(len(W), 300), replace=False)
+            sw = lift(W[idx], Mv, i, q)
+            keepeff = set(EFFECTIVE)
+            sw = filt(sw, Mv2, dict(used), verbose=False)
+            EFFECTIVE.clear()
+            EFFECTIVE.update(keepeff)
+            est = len(W) * len(sw) / len(idx)
+            if best is None or est < best[0]:
+                best = (est, i, q)
+        if best is None:
+            print(f"      stuck: {len(W)} candidates mod {Mv}, no admissible lift")
+            return None
+        est, i, q = best
+        W = lift(W, Mv, i, q)
+        Mv[i] *= q
+        print(f"      lift coordinate {i} by {q}: moduli {Mv}, {len(W)} candidates (estimate after filters {est:.0f})", flush=True)
+        W = filt(W, Mv, used)
+    use = sorted(EFFECTIVE | {(p, 1)}, key=str)
+    return Mv, use
+
+
+def functional(l, q):
+    """for v_q(#J(F_l)) = 1: the functional v -> (N/q)(v . B) in J(F_l)[q] = Z/q, as a vector in F_q^R (w.r.t. some
+    generator), "skip" if v_q(N) != 1, None if it is zero"""
+    J = jac_mod(l)
+    N = nJ(l)
+    if N % q or (N // q) % q == 0:
+        return "skip"
+    gs = [J.mul(N // q, J.reduce(*reduce_mod(B, l))) for B in BS]
+    nz = [i for i in range(R) if not J.iszero(gs[i])]
+    if not nz:
+        return None
+    gen = gs[nz[0]]
+    dl = {}
+    T = J.ZERO
+    for c in range(q):
+        dl[J.key(T)] = c
+        T = J.add(T, gen)
+    assert J.iszero(T)
+    return tuple(dl[J.key(x)] for x in gs)
+
+
+def saturated_at(q, lmax=400, qmax=30000):
+    """q does not divide [J(Q) : G] if the functionals from primes l with v_q(#J(F_l)) = 1 span the dual of F_q^R:
+    if q P = v . B with v not in q Z^R, then v mod q lies in the kernel of every such functional."""
+    if q > qmax:
+        return None
+    rows, ls = [], []
+    for l in good_l:
+        if l > lmax:
+            break
+        w = functional(l, q)
+        if w == "skip" or w is None:
+            continue
+        cand = rows + [list(w)]
+        if int(pari.matrank(pari.matrix(len(cand), R, [x for r_ in cand for x in r_]) * pari.Mod(1, q))) > len(rows):
+            rows, ls = cand, ls + [l]
+            if len(rows) == R:
+                return tuple(ls)
+    return None

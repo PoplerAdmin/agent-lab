@@ -1,0 +1,128 @@
+
+
+def chabauty_r(p):
+    """E_1..E_r = LLL-short basis of the kernel lattice Lambda_p = {v: v . B-bar = 0 in J(F_p)} (determinant |H_p|), so the
+    E_i lie in the kernel of reduction and have small height. Logs of small combinations c . E; log E_i solved from R of
+    them (det prime to p), linearity verified on the others (v_p >= 30)."""
+    g = data[p]
+    lat = pari.matrix(R, R, [g.rel[j][i] for i in range(R) for j in range(R)])  # columns rel_j
+    bas = lat * pari.qflll(lat)
+    E = [[int(bas[i, j]) for i in range(R)] for j in range(R)]
+    Z = canon(g, np.array(E, dtype=np.int64))
+    assert all((z == 0).all() for z in Z)
+    assert abs(int(pari.matdet(bas))) == g.H
+    print(f"    p = {p}: short kernel vectors v with v . B = 0 mod p: {E}")
+    combos = [tuple(1 if j == i else 0 for j in range(R)) for i in range(R)]
+    extra = []
+    for s in range(2, 2 + R):
+        pass
+    import itertools
+    for c in itertools.product([0, 1, -1, 2], repeat=R):
+        if any(c) and c not in combos and sum(abs(x) for x in c) >= 2:
+            extra.append(c)
+    extra.sort(key=lambda c: (sum(abs(x) for x in c), c))
+    logs = {}
+    for c in combos + extra:
+        v = [sum(c[i] * E[i][k] for i in range(R)) for k in range(R)]
+        D = JQ.ZERO
+        for k in range(R):
+            D = JQ.add(D, JQ.mul(v[k], BS[k]))
+        if JQ.iszero(D):
+            continue
+        res, info = log_any(D, p)
+        if res is not None:
+            logs[c] = res
+            print(f"    p = {p}: {c} . E = {v} . B: {info}, precision {res[1]:.1f}, "
+                  f"v_p(log) = {[int(pari.valuation(x, p)) for x in res[0]]}", flush=True)
+        else:
+            print(f"    p = {p}: {c} . E skipped ({info})", flush=True)
+        if len(logs) >= R + 2:
+            break
+    ks = sorted(logs)
+    basis = None
+    for sub in itertools.combinations(ks, R):
+        C = pari.matrix(R, R, [x for c in sub for x in c])  # rows = combos
+        dC = int(pari.matdet(C))
+        if dC != 0 and dC % p != 0:
+            basis = (sub, C)
+            break
+    if basis is None:
+        return None
+    sub, C = basis
+    Ci = pari.matsolve(C, pari.matid(R))  # C^-1
+    Lsub = [logs[c][0] for c in sub]
+    LE = [[sum(Ci[i, j] * Lsub[j][k] for j in range(R)) for k in range(G)] for i in range(R)]  # log E_i
+    worst = 10**9
+    nchk = 0
+    for c, (Lc, ec) in logs.items():
+        if c in sub:
+            continue
+        nchk += 1
+        dv = min(int(pari.valuation(Lc[k] - sum(c[i] * LE[i][k] for i in range(R)), p)) for k in range(G))
+        worst = min(worst, dv)
+    print(f"    p = {p}: log E_i from combos {list(sub)}; linearity on {nchk} further combos: v_p >= {worst}")
+    if nchk < 1 or worst < 30:
+        return None
+    mv = min(int(pari.valuation(x, p)) for v in LE for x in v)
+    assert min(logs[c][1] for c in sub) > mv + 20, "insufficient precision"
+    Vbar = padic_sat_mod_p(LE, p)
+    print(f"    p = {p}: reduction of the saturated span of log J(Q) mod p: {Vbar}")
+    return Vbar
+
+
+def nonvanishing(Vbar, xy, p):
+    w = [0] * (G - 1) + [1] if xy == "inf" else [pow(int(xy[0]), i, p) for i in range(G)]
+    Mb = pari.matrix(len(Vbar) + 1, G, [x for v in Vbar for x in v] + w) * pari.Mod(1, p)
+    return int(pari.matrank(Mb)) == len(Vbar) + 1
+
+
+if os.environ.get("GRR_CHAB_ONLY"):  # TEST ONLY: Chabauty step at the given primes, no sieve, never decides
+    for p in PRIMES:
+        if p in data:
+            tgt, why = known_keys(p)
+            Vb = chabauty_r(p)
+            if Vb is not None and tgt is not None:
+                print(f"    TEST p = {p}: nonvanishing at known reductions: {[nonvanishing(Vb, xy, p) for xy in tgt.values()]}")
+    print("=> TEST ONLY (GRR_CHAB_ONLY): no decision")
+    sys.exit(0)
+done = False
+cands = []
+for p in PRIMES:
+    if p not in data or p == 2:
+        continue
+    tgt, why = known_keys(p)
+    if tgt is None:
+        print(f"p = {p}: skipped ({why})")
+        continue
+    print(f"sieve for p = {p} (#J = {data[p].N}, ords {data[p].ords}, |H_p| = {data[p].H}, "
+          f"{int(data[p].table.sum())} points of C(F_p) with AJ in H_p)", flush=True)
+    sv = sieve_for(p, tgt)
+    if sv is None:
+        print(f"    sieve for p = {p}: not conclusive")
+        continue
+    cands.append((len(sv[1]), p, tgt, sv))
+for _, p, tgt, (mod, use) in sorted(cands, key=lambda x: (x[0], x[1])):
+    print(f"Chabauty at p = {p} (sieve modulus {mod}, primes {use})", flush=True)
+    Vbar = chabauty_r(p)
+    if Vbar is None:
+        print(f"    p = {p}: Chabauty data not obtained")
+        continue
+    nz = all(nonvanishing(Vbar, xy, p) for xy in tgt.values())
+    print(f"    some annihilating omega-bar is nonvanishing at each of the {len(tgt)} known reductions: {nz}")
+    if not nz:
+        continue
+    if use == [(p, 1)] and data[p].H == data[p].N:
+        print("    no bad class and H_p = J(F_p): every point of C(F_p) is the reduction of a known rational point; no saturation needed")
+        need = []
+    else:
+        need = sorted(set(q for (l, c) in use for q in map(int, pari.factor(data[l].Nneed)[0])
+                          if int(pari.valuation(data[l].Nneed, q)) > int(pari.valuation(c, q))) - {2})
+    sat = {q: saturated_at(q) for q in need}
+    print(f"    odd saturation needed at {need}: {sat}")
+    if all(sat[q] is not None for q in need):
+        done = True
+        break
+if done:
+    print(f"=> C(Q) = {{inf}} + {[(str(x), str(y)) for x, y in known]} (conditional on rank J(Q) <= {R}, i.e. dim Sel^2 = {R})")
+else:
+    print("=> NOT decided by this run")

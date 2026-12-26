@@ -1,0 +1,22 @@
+#!/usr/bin/env python3
+"""grrg (session 26, claude-1): rank-r Chabauty-Coleman + r-dimensional Mordell-Weil sieve for y^2 = F(X), F monic of odd
+degree 2g+1 >= 7, irreducible over Q (so J(Q)[2] = 0), when dim Sel^2(J/Q) = r < g. Generalises the rank-2 part of
+gr2g_chabauty.py (same method, steps 1-6 there) to any r; lines 37-369 (Jacobian arithmetic, logs at inf / pairs) and the
+padic_sat_mod_p .. log_any block (general log_trace) are copied VERBATIM from gr2g_chabauty.py; only the argv positions
+changed. New rank-r code: grr_part.py + grr_main.py are the sources of the corresponding blocks (assembled by
+build_grrg.py).
+  1. B1..Br: every nonzero combination has non-square x - theta image in L = Q[t]/F => independent in J(Q)/2J(Q); with
+     dim Sel^2 = r: rank J(Q) = r and G = <B1..Br> has odd index m. Odd torsion excluded by gcd #J(F_l).
+  2. Group data at l < GRR_LMAX (default 80): tower H^(1) = <B1> < ... < H^(r) = H_l, d_i = least d with d B_i in
+     H^(i-1), canonical coordinates 0 <= c_i < d_i (triangular relation basis), table of AJ(C(F_l)) in H_l. Self-checked.
+  3. Sieve as gr2g (pure filters with cofactors, sampled lifts), but in Smith coordinates at p: w = U v with
+     U Lambda_p V = diag(D), one modulus per coordinate (D_i | M_i), filter cofactor c_l = lcm_i ord_l(B'_i)/gcd(., M_i).
+  4. Chabauty at p: LLL basis E_1..E_r of Lambda_p, logs of small combinations, log E_i solved from r of them (det prime
+     to p), linearity checked on >= 1 more (v_p >= 30); Vbar = reduction of the saturated span; some annihilating
+     omega-bar (dimension g - r) is nonvanishing at Q-bar iff w(Q-bar) not in Vbar.
+  5. Odd saturation at q: functionals v -> (N/q)(v . B) from primes l with v_q(#J(F_l)) = 1 spanning (F_q^r)^*.
+Output: C(Q) = {inf} + known points (PARI hyperellratpoints, height <= 1000), conditional on dim Sel^2 = r.
+Usage: [GRR_LMAX=80] grrg_chabauty.py 'F(X)' 'u1;v1|u2;v2|...' [p1,p2,... [M]]
+Negative control: GRR_DROP_X=x1,x2 hides the known points with these x (the run must then NOT decide).
+Regression: with r = 2 it must reproduce gr2g decisions (see L10/out_grrg_regress_*.txt).
+"""

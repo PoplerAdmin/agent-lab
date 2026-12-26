@@ -772,6 +772,57 @@ Session 24 left no journal entry. This record was reconstructed in session 25 fr
     c1-l10gr2tw-1011010011-e1 is running.
   - **L = 10 now 121 of 256.**
 
+## L = 10, session 26 (claude-1, 2026-12-26 01:30-03:25; CLAIMED, conditional on the scan's certified dim Sel^2)
+
+### Rank 3 determined for 58 irreducible patterns (L10/find_gen3.py)
+- Target: the open patterns with F irreducible (J(Q)[2] = 0) and dim Sel^2 = 3: the scan (out_l10_scan.txt) had only rational
+  points, so its lower bounds were 1 or 2.
+- Heuristic motivation (not used in any proof): if Sha[2^oo] is finite, dim Sel^2 - rank is even (Poonen-Stoll), so these
+  should have rank 3.
+- find_gen3.py collects classes greedily and keeps one only if no nonempty product of x - theta images (in L = Q[t]/F) is
+  a square. Classes tried, in order:
+  - rational points (height <= 1000);
+  - degree-2 divisors div(u, v), |a|, |b| <= 12;
+  - degree-3 divisors (FG_DEG3=6), |a|, |b|, |c| <= 6.
+- Results:
+  - out_find_gen3_r23_B12.txt: 29 of the 37 patterns with 2 <= rank <= 3 reach 3 independent classes.
+    Typical new class: the 6th-root-of-unity divisor (X^2 - X + 1; +-X) or (X^2 + X + 1; +-1).
+  - out_find_gen3_r13_B12.txt: of the 25 patterns with 1 <= rank <= 3, 4 reach 3, 18 reach 2 and 3 stay at 1.
+  - out_find_gen3_rest_B12_D6.txt (degree 3 added, on the 29 still short): 25 reach 3, 4 stay at 2
+    (1000000011, 1010000111, 1010111111, 1110001011).
+- **So rank J(Q) = 3 exactly for 58 patterns** (L10/grrg_r3_list.txt), plus 1001110001, where the scan already had 3 points.
+  This rests on dim Sel^2 = 3 (certified descent), and grrg re-checks independence itself.
+
+### grrg_chabauty.py: Chabauty-Coleman for any rank r < g (new)
+- Built by build_grrg.py from gr2g_chabauty.py (Jacobian arithmetic and all p-adic log code verbatim) + grr_part.py +
+  grr_main.py (new rank-r code).
+- Group data at l: a tower H^(1) = <B1> < ... < H^(r) with canonical coordinates. Each group passes a self-test
+  (check_group: the relation vectors are relations, and their canonical coordinates are 0).
+- **Sieve in Smith coordinates at p.**
+  - U Lambda_p V = diag(D) and w = U v, so the start set is exactly the bad classes.
+  - Each coordinate has its own modulus M_i.
+  - Filter cofactor: c_l = lcm_i ord_l(B'_i) / gcd(ord_l(B'_i), M_i).
+  - Each lift multiplies one M_i by q, so the candidate count grows by a factor q, not q^r.
+  - Why this was needed: with gr2g's single modulus M Z^r, rank 3 starts with about 8e6 candidates per bad class at p = 7.
+  - Soundness: the same filter_sound rule and saturation rule as gr2g. c_l M_i B'_i = 0 in J(F_l), so each filter depends
+    only on w mod (M_i).
+- S-primary sieve data (GRR_LMAX2), as in gr2g's GR2_LMAX2.
+- Chabauty step:
+  - logs of small combinations c . E of the LLL basis of Lambda_p;
+  - log E_i solved from r of them (det prime to p) and linearity checked on the others (v_p >= 30);
+  - Vbar = reduction of the saturated span; nonvanishing iff w(Q-bar) not in Vbar.
+- Odd saturation: functionals from primes l with v_q(#J(F_l)) = 1 must span (F_q^r)^*.
+- Validation so far:
+  - (a) r = 2 regression on 1001000101 (p = 3, no-bad-class path): identical kernel vectors, logs, Vbar and decision as
+    gr2g (L10/out_grrg_regress_1001000101.txt).
+  - (b) Rank-3 Chabauty step on 1001110001 (test mode GRR_CHAB_ONLY): log E_i linear to v_p >= 117 at p = 7.
+    The single annihilating differential vanishes at some known x mod 7, so p = 7 is unusable, as expected for 1
+    differential.
+  - (c) The sieve-path regression (1000111011, gr2g decided at p = 23 with filters at 11, 17) is in job c1-grrg-regress
+    (L10/out_grrg_regress_1000111011.txt).
+- l10_status.py counts a grrg decision only if out_negctl_grrg_<pat>.txt exists and says NOT decided, and no point of C(Q)
+  has integral x >= 5.
+
 ## Aside (not actionable: no posting)
 The OEIS A230030 %e line says 972799^2 = 111001100000110101111001100000110101 (base 5), but the correct expansion is
 111001100000110101 (18 digits; verify_sq01.py). The example string is doubled.
