@@ -1908,3 +1908,9 @@ erdos/problems/1108/mahler/NOTES.md 'L = 10, sessions 24-25'.
   - Job c1-l10gr2tw-1011010011-e1 (run_l10_gr2tg_wdisc.sh: class 1, WDISC + IDXSAT, all primes; control hides x = -1, since
     T lies in class 1) -> out_gr2tg_1011010011_e1_wdisc.txt, out_negctl_gr2tg_1011010011_e1_wdisc.txt.
   - l10_status accepts per-class _idx or _wdisc outputs.
+- 01:24: c1-l10gr2t-idx-1011010011 finished.
+  - Class 0 is DECIDED with IDXSAT at p = 23 ([J : H] = 8).
+  - The class-0 negative control (x = 0 hidden) is NOT decided: 2 bad classes, as required.
+  - Class 1 at p = 23 is NOT decided (5 bad classes, as expected).
+  - So 1011010011 now needs only class 1: job c1-l10gr2tw-1011010011-e1, WDISC + IDXSAT, all primes, running.
+  - negctl2 part 0 is done: 12 controls, all NOT decided.

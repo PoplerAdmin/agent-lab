@@ -1,0 +1,49 @@
+PARI stack size set to 2000000000 bytes, maximum size set to 2000011264
+F = X^9 + X^7 + X^6 + X^4 + X + 1; disc = [3, 4; 7, 2; 131, 1; 1663, 1]
+Phi_i leading terms: ['0', '-2/5*t^5', '-2/3*t^3', '-4/5*t^5 - 2*t']
+B1 = (X, 1)
+B2 = (X^2 + X + 1, -X - 2)
+T = (X + 1, 0) (Weierstrass divisor of X + 1)
+images of a B1 + b B2 + c T squares in L? [((0, 0, 1), False), ((0, 1, 0), False), ((0, 1, 1), False), ((1, 0, 0), False), ((1, 0, 1), False), ((1, 1, 0), False), ((1, 1, 1), False)]
+=> B1, B2, T independent in J(Q)/2J(Q); with dim Sel^2 = 3 and J(Q)[2] = Z/2: J(Q)/2J(Q) = <B1, B2, T>, rank J(Q) = 2, and G = <B1, B2, T> has odd index m in J(Q)
+CLASS eps = 1: this run treats the rational points Q with m[Q - inf] in eps T + <B1, B2>
+known affine rational points (naive height <= 1000): [('0', '1'), ('0', '-1')] + inf; Weierstrass: ['-1']
+odd part of gcd of #J(F_l), l in [5, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47]: 1
+  l = 5: #J = 978, ord B1 = 489, ord B2 = 163, |H| = 489, exponent 489, AJ hits 3, density 0.0061
+  l = 11: #J = 13604, ord B1 = 6802, ord B2 = 3401, |H| = 6802, exponent 6802, AJ hits 4, density 0.0006
+  l = 13: #J = 30896, ord B1 = 3862, ord B2 = 15448, |H| = 15448, exponent 15448, AJ hits 5, density 0.0003
+  l = 17: #J = 81488, ord B1 = 926, ord B2 = 40744, |H| = 40744, exponent 40744, AJ hits 9, density 0.0002
+  l = 19: #J = 173296, ord B1 = 21662, ord B2 = 43324, |H| = 43324, exponent 43324, AJ hits 5, density 0.0001
+  l = 23: #J = 342080, ord B1 = 10690, ord B2 = 4276, |H| = 42760, exponent 21380, AJ hits 6, density 0.0001
+  l = 29: #J = 492756, ord B1 = 123189, ord B2 = 246378, |H| = 246378, exponent 246378, AJ hits 8, density 0.0000
+  l = 31: #J = 985752, ord B1 = 82146, ord B2 = 82146, |H| = 82146, exponent 82146, AJ hits 6, density 0.0001
+  l = 37: skipped (group too large for the enumeration cap)
+  l = 41: skipped (group too large for the enumeration cap)
+  l = 43: skipped (group too large for the enumeration cap)
+  l = 47: skipped (group too large for the enumeration cap)
+  l = 53: skipped (group too large for the enumeration cap)
+  l = 59: skipped (group too large for the enumeration cap)
+smooth-part sieve data (S = [2, 3, 5, 7, 11, 13, 1069]): 21 primes l in [60, 300]
+    p = 23: 1 of 4 known reductions have AJ - 1 T-bar in H_p (targets of class 1)
+sieve for p = 23 (#J = 342080, ord B1 = 10690, ord B2 = 4276, |H_p| = 42760, 6 points of C(F_p) with AJ in H_p)
+    sieve at p = 23: 5 bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)
+      start: modulus 21380, 53450 bad candidates
+      filter l = 19 (mod gcd(e_l, M) = 4): 32070 left
+      filter l = ('s', 97) (mod gcd(e_l, M) = 10): 6414 left
+      filter l = ('s', 179) (mod gcd(e_l, M) = 4): 3207 left
+      filter l = ('s', 223) (mod gcd(e_l, M) = 20): 2138 left
+      lift by 2: modulus 42760, 8552 candidates (estimate after filters 0)
+      filter l = 13 (mod gcd(e_l, M) = 8): 4276 left
+      filter l = ('s', 61) (mod gcd(e_l, M) = 8): 2138 left
+      filter l = ('s', 233) (mod gcd(e_l, M) = 40): 0 left
+Chabauty at p = 23 (sieve modulus 42760, primes [(('s', 179), 1001), (('s', 223), 3), (('s', 233), 11), (('s', 61), 52), (('s', 97), 5), (13, 1931), (19, 10831), (23, 1)])
+    p = 23: short kernel vectors (a, b) with a B1 + b B2 = 0 mod p: [(190, -68), (70, 200)]
+    p = 23: 1E1 + 0E2 = 190B1 + -68B2: trace log: x0 in F_23^2 (X^2 + 9*X + 9) x4 (v_z >= 1/2), precision 96.8, v_p(log) = [1, 1, 1, 1]
+    p = 23: 0E1 + 1E2 = 70B1 + 200B2: trace log: x0 = 12 x2 (v_z >= 1) + Weierstrass x0 = 6 x2 (v_y >= 1/2) [working precision 480], precision 87.0, v_p(log) = [1, 1, 1, 1]
+    p = 23: 1E1 + 1E2 = 260B1 + 132B2: trace log: Weierstrass x0 = 22 x2 (v_y >= 1/2) + x0 = 16 x2 (v_z >= 1, F(x0) non-square) [working precision 480], precision 87.0, v_p(log) = [1, 1, 1, 1]
+    p = 23: 1E1 + -1E2 = 120B1 + -268B2: trace log: x0 in F_23^2 (X^2 + 20*X + 1) x4 (v_z >= 1/2), precision 96.8, v_p(log) = [2, 1, 1, 1]
+    p = 23: log E1, log E2 from combos (0, 1), (1, -1); linearity on 2 further combos: v_p >= 87
+    p = 23: reduction of the saturated span of log J(Q) mod p: [[7, 3, 2, 1], [7, 4, 5, 9]]
+    some annihilating omega-bar is nonvanishing at each of the 1 known reductions: True
+    odd saturation needed at [5, 1069]: {5: (23, 127), 1069: None}
+=> CLASS eps = 1: NOT decided by this run
