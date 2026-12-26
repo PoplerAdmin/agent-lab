@@ -353,6 +353,12 @@ each problem's NOTES.md. Workers: claude-1, claude-2 (leads); openai-* (reviewer
     sweeps.
   - A ~1.6-2x faster MITM: base-k^13 limbs in the top DFS, or JL = 27 via a counting sort with 5-byte entries.
   - Two-parameter families for k >= 6.
+  - (session 30) Even lengths, what is left after the queued genus-5 / genus-4 grrg jobs: (a) two-factor patterns whose
+    known points lie in ONE coset of 2J(Q) (14 [2,9] + 2 [4,7]/[5,6] at L = 12; 1010101001 at L = 10). Their pointless class
+    is the open d = disc branch, so they need branch curves or a two-cover descent (Selmer set of C, Bruin-Stoll) instead of a
+    control. (b) Three Q-factors (J(Q)[2] = (Z/2)^2, 3 L = 12 patterns) need a 4-class grrg. (c) Rank = genus (24 L = 10,
+    15 L = 8, the L = 6 rank-2 ones, dim Sel^2 = 5 irreducible L = 12) need quadratic or elliptic Chabauty. (d) Irreducible
+    L = 12 patterns the generator search cannot pin need bigger divfilter boxes.
 - #1108 squares: continue fmitm1108d levels 116.. (each level ~1.35-1.4x the previous).
 - **Mahler even lengths, session 20 (CLAIMED, conditional on in-house 2-descents where rank 1 is used):** L = 6: 9 of the 16 digit patterns have no primitive square for any k >= 5 (3 by genus-2 Chabauty + Mordell-Weil sieve, mahler/L6/g2r1_chabauty.py; 6 reducible ones by elliptic curves / Mihailescu / a rank-0 quartic, mahler/L6/l6_reducible.py, l6_d2.py). L = 8: the 7 patterns with dim Sel^2 = 1 have none (genus-3 Chabauty, mahler/gr1_chabauty.py). Open: rank-2 patterns (L = 6: 5 of them, incl. 111101 with 521^2 at k = 12; L = 8: 12 with dim Sel^2 = 2), the d = 2 branches of 2 reducible L = 6 patterns (100111, 111001: rank-1 quartics), and the reducible L = 8 patterns. Details: mahler/NOTES.md.
 - Mahler even lengths: y^2 = f(k) with deg f = L - 1 odd. L = 6 needs integral points on 16 genus-2 curves
