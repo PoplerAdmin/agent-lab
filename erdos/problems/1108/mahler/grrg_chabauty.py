@@ -756,6 +756,9 @@ TL_MAXW = int(os.environ.get("GRR_TL_MAXW", str(12 * 10**6)))  # max candidates 
 TL_CHUNK = int(os.environ.get("GRR_TL_CHUNK", str(2 * 10**6)))  # max lifted rows held at once
 TL_SAMPLE = int(os.environ.get("GRR_TL_SAMPLE", "20000"))  # lifted rows per option estimate
 TL_SECS = float(os.environ.get("GRR_TL_SECS", "600"))  # wall-clock budget per sieve_for call
+TL_QSMALL = int(os.environ.get("GRR_TL_QSMALL", "50"))  # primes allowed in partial-target lifts
+TL_GFREE = int(os.environ.get("GRR_TL_GFREE", "16"))  # lifts with growth <= this may be pure growth (exploration)
+TL_SCMAX = float(os.environ.get("GRR_TL_SCMAX", "0.6"))  # larger lifts need score <= this
 TL_MAXMOD = 10**17  # moduli stay < 2^63 / 16 (lift adds Mv_i * k < TL_MAXMOD; filters use W mod e_l first)
 
 
@@ -816,6 +819,16 @@ def tlift_loop(p, cp, W, Mv, used, cl, filt, lift, ordB, PCOF, rng):
                             f //= q
             if Mt != Mv:
                 opts.setdefault(tuple(Mt), ("target", l))
+            Ms = list(Mv)  # partial target: only the part of ord_l(B'_i) / gcd made of primes <= TL_QSMALL
+            for i in range(R):
+                f = ordB[l][i] // math.gcd(ordB[l][i], Mv[i])
+                for q in map(int, pari.factor(f)[0]) if f > 1 else []:
+                    if q <= TL_QSMALL and q not in PCOF:
+                        while f % q == 0:
+                            Ms[i] *= q
+                            f //= q
+            if Ms != Mv and Ms != Mt:
+                opts.setdefault(tuple(Ms), ("ptarget", l))
         best = None
         for Mt, why in sorted(opts.items(), key=lambda kv: str(kv[1])):
             Mt = list(Mt)
@@ -832,6 +845,8 @@ def tlift_loop(p, cp, W, Mv, used, cl, filt, lift, ordB, PCOF, rng):
             if est > TL_MAXW:
                 continue
             score = math.log(max(est, 0.5) / len(W)) / math.log(G)
+            if G > TL_GFREE and score > TL_SCMAX:
+                continue  # a large lift that is mostly pure growth (e.g. one coordinate times a big prime) is never taken
             if best is None or (score, G) < (best[0], best[1]):
                 best = (score, G, est, Mt, why)
         if best is None:
@@ -861,6 +876,16 @@ def sieve_for(p, tgt, maxcand=int(os.environ.get("GRR_MAXCAND", 6 * 10**6)), max
     g = data[p]
     bad = [tuple(int(x) for x in c) for c in zip(*np.nonzero(g.table)) if tuple(int(x) for x in c) not in tgt]
     print(f"    sieve at p = {p}: {len(bad)} bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)")
+    if os.environ.get("GRR_DUMP_DIR"):
+        # session 27, opt-in: dump the sieve's numeric inputs (no PARI objects) for the offline harness L10/sieve_harness.py
+        import pickle
+        dd = os.environ["GRR_DUMP_DIR"]
+        os.makedirs(dd, exist_ok=True)
+        tag = "".join(str(abs(int(c))) for c in pari.Vec(FQ)) + f"_x{os.environ.get('GRR_DROP_X', '')}_e{EPS}_p{p}_pc{'-'.join(map(str, PCOF_ENV if pcof is None else pcof))}"
+        with open(f"{dd}/{tag}.pkl", "wb") as fh:
+            pickle.dump({"R": R, "p": p, "tgt": sorted(tgt), "bad": bad, "pcof": pcof, "PCOF_ENV": PCOF_ENV, "SIEVE": SIEVE,
+                         "data": {l: {k: getattr(data[l], k) for k in ("l", "N", "ords", "d", "t", "e", "H", "Nneed", "cof", "rel")}
+                                  | {"hits": np.array(np.nonzero(data[l].table), dtype=np.int64).T} for l in SIEVE}}, fh)
     if not bad:
         return p, [(p, 1)]
     lat = pari.matrix(R, R, [g.rel[j][i] for i in range(R) for j in range(R)])  # columns rel_j

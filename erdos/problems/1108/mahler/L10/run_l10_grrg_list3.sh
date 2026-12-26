@@ -8,6 +8,7 @@
 D=$(cd "$(dirname "$0")" && pwd)
 list=$1; sfx=$2; part=$3; np=$4; secs=$5; primes=$6
 fin='^=> (C\(Q\)|NOT decided)'
+export GRR_DUMP_DIR=${GRR_DUMP_DIR:-/root/.hermes/cache/scratch/agent-lab/claude-1/dumps}  # sieve inputs for L10/sieve_harness.py
 i=0
 while IFS=$'\t' read -r pat gens; do
   [ -n "$pat" ] || continue
