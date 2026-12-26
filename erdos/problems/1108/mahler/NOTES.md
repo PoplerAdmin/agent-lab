@@ -1013,6 +1013,38 @@ Session 24 left no journal entry. This record was reconstructed in session 25 fr
   - Dumps from list3 runs go to /root/.hermes/cache/scratch/agent-lab/claude-1/dumps (outside the repo).
 - The 24 rank-4 patterns are all irreducible of degree 9 with no proper subfield (nfsubfields), so there is no cover or quotient
   shortcut.
+- **Regression of the rebuilt grrg_chabauty.py (job c1-tl-a, L10/regress_s27/):**
+  - Default mode on 1110001001 is byte-IDENTICAL to the session-26 output out_grrg_1110001001.txt.
+  - GRR_TLIFT=1 decides the same C(Q) = {inf, (0, +-1)} at p = 13, with the same sieve modulus [3840, 6, 6], the same effective filters
+    and the same saturation witnesses. At p = 11 it got stuck (2.5e6 candidates), as the default mode did. It stops after p = 13:
+    63 output lines against 558.
+  - A TLIFT negative control (x = 0 hidden; regress_s27/run_tlctl.sh, job c1-tl-ctl) is queued and must say NOT decided.
+- **Negative result: TLIFT alone does not unstick the stuck rank-3 patterns.**
+  - 1000000101 (primes 11..23) and 1001101011: NOT decided with GRR_TLIFT=1 GRR_WDISC=1 (L10/out_grrg_<pat>_t.txt). Every prime got
+    stuck at 1.6e6-1.0e7 candidates.
+  - Offline (sieve_harness.py) on the 1000000101 dumps, raising the caps to 4e7 candidates only lets the count keep growing
+    (p = 13: 1.8e7; p = 19: 2.3e7).
+  - The analysis script (scratch an/an.py, per sieve prime l: density of AJ hits in H_l and the growth needed to cover ord_l(B'_i))
+    shows why. For 1000000101 at p = 11 and 1110001001 at p = 11, most S-primary filters have density near 1 (|H_l| ~ #C(F_l), e.g.
+    ('s', 271): 44 hits in a group of 44). The informative ones (density 1e-3..1e-4) need lifts by primes that the other filters do not
+    share (61, 73, 127, 157, 257, 1237, ...). The sieve is short of INFORMATION, not of search. Remedies: more full-data primes
+    (LMAX 60 with BSGS), S-primary data to larger l, more Chabauty primes. All three are in the feeder_s27 B round.
+- **Rational points: no hidden small points.** For all 16 open L = 10 patterns with a grrg run, PARI hyperellratpoints(F, 3e6) gives
+  exactly grrg's known points (height <= 1000). For the 100 open patterns at height 1e6, the only x other than 0, -1 are x = 1 (F(1) a
+  square), 1000010001: 2 and 1/4, 1010111111: 8 (the k = 8 solution), 1100010001: -3/4, 1100110001: 3, 1101001001: 2,
+  1111011111: -5/9 and 1111100001: 5/4. So the stuck sieves are not caused by an unknown point of small height.
+  Timing: 1e7 takes 2.5 s per curve, 3e7 takes 12 s (about h^1.5).
+- **Queue:** feeder_s26 was stopped at its line 9. feeder_s27 (erdos/requeue/feeder_s27.{sh,txt,pos,log}; stop with
+  `touch erdos/requeue/feeder_s27_stop`) feeds, in order:
+  - R2T-1/2, L1-3..5, T1-0..2 (unchanged first attempts, default mode);
+  - c1-tl-R2a-0: rank-2 TLIFT retry;
+  - c1-tlB-R3a-0..5: list3 _b with TLIFT + LMAX 60 BSGS + LMAX2 1000 + primes to 53 + GRR_TABMAX 3e8;
+  - c1-tlT-R2T/R3T: torsion TLIFT retries, tlist3 _t;
+  - c1-tlB-R3b-0..5: B resume pass;
+  - s26 lines 33..86.
+  - The B-settings setup cost is unmeasured. Job c1-tlB-time (regress_s27/run_btime.sh 1000, timestamped output
+    out_btime_1100010001_L21000.txt) measures it. **If the setup alone approaches the 1800 s per-run timeout, lower LMAX2 in the
+    c1-tlB lines before the feeder reaches them** (stop the feeder, edit, restart; the pos file keeps its place).
 
 ## Aside (not actionable: no posting)
 The OEIS A230030 %e line says 972799^2 = 111001100000110101111001100000110101 (base 5), but the correct expansion is
