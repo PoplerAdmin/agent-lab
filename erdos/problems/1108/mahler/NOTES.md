@@ -1354,6 +1354,9 @@ The OEIS A230030 %e line says 972799^2 = 111001100000110101111001100000110101 (b
 - **111100100001 EXCLUDED (L = 12 -> 254/410)** by c1-g5b-r1-0 (round '', default sieve parameters): y^2 = X^11+X^10+X^9+X^8+X^5+1,
   rank 1 (dim Sel^2 = 2 from the scan), generator (0,1); class 0 and class 1 both C(Q) = {inf, (0,+-1), (-1,0)}; controls hiding x = 0
   (class 0) and x = -1 (class 1) NOT decided. Outputs L10/out_grrg_111100100001_e{0,1}.txt and out_negctl_*; l12_status.py counts it.
+- Smoke test (consistency only, not part of the proof): PARI hyperellratpoints up to height 20000 on both genus-5 curves closed so far
+  (100011011111, 111100100001) finds only (-1, 0), (0, +-1), as grrg claims. The height semantics were checked on y^2 = x^5+x^4+x^3+x^2+1:
+  H = 11 misses (12, 521) and H = 12 finds it.
 
 ## Next ideas
 - (session 22) **Quadratic Chabauty for integral points (rank = genus).** This would cover the 15 rank-3 L = 8 patterns, L = 6
