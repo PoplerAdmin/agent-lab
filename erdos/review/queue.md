@@ -75,3 +75,10 @@ I did not re-review the BPSW use separately: my programs use Miller-Rabin with S
     - the opt-in GRR_PCOF / GRR_PCOF_AUTO argument (sieve on c_p H_p at the Chabauty prime, so no saturation is needed at q | c_p; requires the q-parts of J(F_p) inside H_p, and bad classes separate from known ones mod c_p);
     - the saturation test by r independent functionals.
   - Also two gr2g GR2_WDISC decisions, each with its control: 1110101101 (out_gr2g_1110101101_wdisc.txt) and 1111101001 (out_gr2g_1111101001_wdisc.txt).
+  - Added at the end of session 26:
+    - grrg decisions 1010100001 (PCOF_AUTO, cp = 31) and 1000001011, each with a control (L10/out_grrg_<pat>.txt + out_negctl_grrg_<pat>.txt).
+    - The rank determinations behind the rank-2 lists. Each list entry gives classes u;v with v^2 = F mod u. Please recheck
+      independence in L*/L*^2 (and from T in the two-factor case) with your own code:
+      - L10/grrg_r2_list.txt (21 irreducible patterns, find_gen3.py FG_DEG3/FG_DEG4);
+      - L10/grrg_r2t_list.txt (13 two-factor patterns, find_gen3t.py FG_NT=2 FG_DEG4);
+      - the new line 1100100111 in L10/grrg_r3t_list.txt (third class from a degree-4 divisor).

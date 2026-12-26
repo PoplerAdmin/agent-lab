@@ -1990,7 +1990,9 @@ erdos/problems/1108/mahler/NOTES.md 'L = 10, sessions 24-25'.
   - **Rank 2 exactly for all 13 two-factor "1 <= rank <= 2" patterns** too. find_gen3t.py now has FG_DEG4 and FG_NT.
     Output: L10/out_find_gen3t_r12_D6_D3.txt; list: L10/grrg_r2t_list.txt.
     Queued as c1-grrg-R2T-0..2 (new runner run_l10_grrg_tlist2.sh LIST PART NPARTS SECS PRIMES; primes 3..37).
-    Of the 104 open L = 10 patterns with rank upper bound <= 3, only 1100100111 still lacks a rank determination.
+  - **1100100111: rank 3** (a third class from a degree-4 divisor, find_gen3t FG_DEG4=4). Appended to grrg_r3t_list.txt
+    (feeder T1-2). So rank J(Q) is now known for all 104 open L = 10 patterns with upper bound <= 3. The other 24 open
+    patterns have upper bound 4 = g: Chabauty works only if rank is 2 or less, and parity suggests 2 or 4.
   - **Rank 2 exactly for all 21 irreducible "1 <= rank <= 2" L = 10 patterns.** `FG_DEG3=8 FG_DEG4=5 find_gen3.py 20` gives a
     second independent class (degree 2..4 divisor) next to X;1. Output: L10/out_find_gen3_r12_D8_D4.txt; list:
     L10/grrg_r2_list.txt. Queued as feeder_s26 jobs c1-grrg-R2-0..3 (run_l10_grrg_list2.sh, empty suffix; outputs

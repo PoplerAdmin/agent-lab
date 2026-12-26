@@ -919,8 +919,12 @@ Session 24 left no journal entry. This record was reconstructed in session 25 fr
   runner L10/run_l10_grrg_tlist2.sh (a copy of run_l10_grrg_tlist.sh that takes the list as an argument), primes 3..37,
   GRR_PCOF_AUTO=1 GRR_WDISC=1. Smoke test, 1011101001 class 0 with primes 3, 5, 7 and no S-primary data: at p = 7 the
   sieve shows 0 bad classes and Chabauty reaches nonvanishing True. It then timed out in the saturation step after 50 s.
-- So, given the certified dim Sel^2 bounds, rank J(Q) is now known for every L = 10 pattern with upper bound <= 3 except
-  1100100111 (two-factor, rank-3 candidate, 2 classes).
+- **1100100111** (two-factor [1, 8], 1 <= rank <= 3): FG_NT=3 FG_DEG3=6 FG_DEG4=4 find_gen3t.py 20 finds a third class
+  from a degree-4 divisor, so rank J(Q) = 3. Output: L10/out_find_gen3t_1100100111_D4.txt. Appended as line 12 of
+  grrg_r3t_list.txt, which puts it in feeder job c1-grrg-T1-2 (round robin (12 - 1) mod 3 = 2).
+- So, given the certified dim Sel^2 bounds, **rank J(Q) is now known for all 104 open L = 10 patterns with rank upper
+  bound <= 3** (checked against out_l10_status.txt: no open ub <= 3 pattern is missing from the four grrg_r*_list files).
+  The remaining 24 open patterns have upper bound 4 = g.
 
 ## Aside (not actionable: no posting)
 The OEIS A230030 %e line says 972799^2 = 111001100000110101111001100000110101 (base 5), but the correct expansion is

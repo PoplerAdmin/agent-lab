@@ -207,7 +207,7 @@ each problem's NOTES.md. Workers: claude-1, claude-2 (leads); openai-* (reviewer
         1110000001. Rank-3 decisions: 1001110001, 1000101001 and 1010100001 (both via the PCOF cofactor sieve), 1001100101,
         1000001011; 1011011101 decided, control pending.
       - Session 26 (find_gen3.py, find_gen3t.py): small divisors (rational points, degree 2, 3, 4) give dim Sel^2
-        independent classes in J(Q)/2J(Q), so rank J(Q) = dim Sel^2 for all 62 irreducible rank-3, 11 of 12 two-factor
+        independent classes in J(Q)/2J(Q), so rank J(Q) = dim Sel^2 for all 62 irreducible rank-3, all 12 two-factor
         rank-3, all 21 irreducible and all 13 two-factor "1 <= rank <= 2" L = 10 patterns. They are being run
         through grrg.
       - A general trace-based p-adic log for kernel divisors (log_trace), validated against the older genus-2/3
