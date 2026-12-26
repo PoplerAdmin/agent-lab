@@ -1,0 +1,49 @@
+#!/usr/bin/env python3
+"""L = 12 REDUCIBLE patterns: status table from the output files (session 28, claude-1; earlier totals were assembled by hand in NOTES).
+Sources (all CLAIMED; unconditional unless noted):
+  red_branches  out_red_branches_L12.txt  'pattern P: ... EXCLUDED'
+  elliptic      out_l12_reducible_ec.txt  '=> patterns treated: [...]; with a square f(k), k >= 5: []' (all treated patterns excluded)
+  quartic       out_quartic_branches_L12.txt  'EXCLUDED (all branches of one A closed ...): n: [...]'
+  combination   out_combine_branches_L12.txt  'pattern P: all branches of A = ... closed'
+  quotient / Mihailescu  ../L10/quot/out_quot_branches_L12.txt  '=> P: EXCLUDED (...)'
+Usage: l12_status.py   (prints the count and the open reducible patterns)"""
+import ast
+import os
+import re
+import cypari2
+
+pari = cypari2.Pari()
+here = os.path.dirname(os.path.abspath(__file__))
+excl = {}
+for m in re.finditer(r"^pattern (\d{12}): .*EXCLUDED", open(f"{here}/out_red_branches_L12.txt").read(), re.M):
+    excl.setdefault(m.group(1), []).append("red_branches")
+m = re.search(r"=> patterns treated: (\[.*?\]); with a square f\(k\), k >= 5: (\[.*?\])", open(f"{here}/out_l12_reducible_ec.txt").read())
+bad = set(ast.literal_eval(m.group(2)))
+for p in ast.literal_eval(m.group(1)):
+    if p not in bad:
+        excl.setdefault(p, []).append("elliptic")
+mq = re.search(r"EXCLUDED \(all branches.*?\): \d+: (\[.*?\])", open(f"{here}/out_quartic_branches_L12.txt").read())
+for p in ast.literal_eval(mq.group(1)):
+    excl.setdefault(p, []).append("quartic")
+for m in re.finditer(r"^pattern (\d{12}): all branches of A = .* closed", open(f"{here}/out_combine_branches_L12.txt").read(), re.M):
+    excl.setdefault(m.group(1), []).append("combination")
+qf = f"{here}/../L10/quot/out_quot_branches_L12.txt"
+if os.path.exists(qf):
+    for m in re.finditer(r"^=> (\d{12}): EXCLUDED \((.*)\)", open(qf).read(), re.M):
+        excl.setdefault(m.group(1), []).append("Mihailescu" if "Mihailescu" in m.group(2) else "quotient(rank-0 EC)")
+red = []
+for b in range(1024):
+    s = "1" + format(b, "010b") + "1"
+    fa = pari.factor(pari("Pol([" + ",".join(s) + "])"))
+    if len(fa[0]) > 1 or int(fa[1][0]) > 1:
+        red.append(s)
+assert len(red) == 410
+n = sum(1 for p in red if p in excl)
+assert all(p in red for p in excl), [p for p in excl if p not in red]
+by = {}
+for p in red:
+    for t in set(excl.get(p, [])):
+        by[t] = by.get(t, 0) + 1
+print(f"L = 12: {n} of {len(red)} REDUCIBLE patterns excluded for all k >= 5 (CLAIMED)")
+print(f"by method (a pattern may count under several): {by}")
+print("open reducible patterns:", [p for p in red if p not in excl])

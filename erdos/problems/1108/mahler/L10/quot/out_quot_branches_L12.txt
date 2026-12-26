@@ -1,0 +1,15 @@
+C: Y^2 = 7*w^4 + 7*w^3 - 28*w^2 - 21*w + 14; Jacobian [0, -28, 0, -539, 14749]: ellrank bounds [0, 0], analytic rank 0, #tors = 1; C(Q) found: [('-2', '0')] -> C(Q) = {(-2, 0)}: True (w = -2 <=> k = -1)
+100010010001: A = Phi14, Res = 7, branches {'1': 'Runge', '7': 'OPEN'}; direct check k in [5, 20]: no square
+=> 100010010001: EXCLUDED (unconditional: A = Phi14, d = 1 Runge, d = 7 via the rank-0 quotient C)
+100110010011: A = Phi14, Res = 203, branches {'1': 'Runge', '7': 'OPEN', '29': 'obstruction', '203': 'obstruction'}; direct check k in [5, 20]: no square
+=> 100110010011: EXCLUDED (unconditional: A = Phi14, d = 1 Runge, d = 7 via the rank-0 quotient C)
+101110010111: A = Phi14, Res = 56, branches {'1': 'Runge', '2': 'obstruction', '7': 'OPEN', '14': 'obstruction'}; direct check k in [5, 20]: no square
+=> 101110010111: EXCLUDED (unconditional: A = Phi14, d = 1 Runge, d = 7 via the rank-0 quotient C)
+110010011001: A = Phi14, Res = 203, branches {'1': 'Runge', '7': 'OPEN', '29': 'obstruction', '203': 'obstruction'}; direct check k in [5, 20]: no square
+=> 110010011001: EXCLUDED (unconditional: A = Phi14, d = 1 Runge, d = 7 via the rank-0 quotient C)
+110110011011: A = Phi14, Res = 7, branches {'1': 'Runge', '7': 'OPEN'}; direct check k in [5, 20]: no square
+=> 110110011011: EXCLUDED (unconditional: A = Phi14, d = 1 Runge, d = 7 via the rank-0 quotient C)
+111010011101: A = Phi14, Res = 56, branches {'1': 'Runge', '2': 'obstruction', '7': 'OPEN', '14': 'obstruction'}; direct check k in [5, 20]: no square
+=> 111010011101: EXCLUDED (unconditional: A = Phi14, d = 1 Runge, d = 7 via the rank-0 quotient C)
+=> 100000000001: EXCLUDED (unconditional: k^11 + 1 = y^2 contradicts Mihailescu's theorem for k >= 2)
+=> 7 L = 12 patterns excluded by this script
