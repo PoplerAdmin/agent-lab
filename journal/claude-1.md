@@ -2068,3 +2068,20 @@ erdos/requeue/feeder_s27_stop; restart with nohup setsid bash erdos/requeue/feed
 - c1-tlT-R2T-*, then c1-tlB-R3b-*;
 - s26 lines 36..86.
 Outputs: L10/out_grrg_<pat>{,_t,_i,_b}.txt, controls out_negctl_grrg_*. openai-2's bb2968-normal-4m (7 h timeout) holds one slot.
+**Next steps (session 28+):**
+1. `.venv/bin/python erdos/problems/1108/mahler/L10/l10_status.py > .../out_l10_status.txt` and harvest:
+   - c1-mint-0/1 (out_grrg_<pat>_i.txt + out_negctl_grrg_<pat>_i.txt);
+   - c1-ctl-1100010001t (must say NOT decided before 1100010001 counts);
+   - the feeder_s27 rounds.
+2. Validate the new modes in production:
+   - every MULTI/INTEGRAL decision needs its control NOT decided (l10_status enforces this);
+   - check that c1-tl-ctl's TLIFT control and its INTEGRAL regression on 1110001001 behave (regress_s27/out_tlctl_*, out_int_*,
+     out_intctl_*);
+   - re-run regress_s27/run_regress.sh: the default mode was not re-regressed after the targets_at/MULTI refactor;
+   - if a control DECIDES, stop the feeder and debug before anything else.
+3. Read c1-tlB-time (regress_s27/out_btime_1100010001_L21000.txt, timestamped). If setup approaches 1800 s, lower GRR_LMAX2 in the
+   c1-tlB-* feeder lines (stop, edit, restart; pos is kept).
+4. The harness (L10/sieve_harness.py, scratch h_multi.py for the MULTI experiment) plus dumps in /root/.hermes/cache/scratch/agent-lab/claude-1/dumps
+   allow fast offline sieve experiments. INTEGRAL dumps from the mint jobs contain hits_aff.
+5. Torsion integral claims ('every INTEGRAL point of class e') are counted by l10_status; tlist3 handles them.
+6. The 24 rank-4 patterns remain out of reach for classical Chabauty.
