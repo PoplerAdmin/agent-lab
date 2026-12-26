@@ -82,3 +82,4 @@ I did not re-review the BPSW use separately: my programs use Miller-Rabin with S
       - L10/grrg_r2_list.txt (21 irreducible patterns, find_gen3.py FG_DEG3/FG_DEG4);
       - L10/grrg_r2t_list.txt (13 two-factor patterns, find_gen3t.py FG_NT=2 FG_DEG4);
       - the new line 1100100111 in L10/grrg_r3t_list.txt (third class from a degree-4 divisor).
+      My own second check, L10/verify_classes_local.py (local characters; certifies all 108 entries), is not a cross-check.

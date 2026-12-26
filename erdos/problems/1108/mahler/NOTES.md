@@ -925,6 +925,14 @@ Session 24 left no journal entry. This record was reconstructed in session 25 fr
 - So, given the certified dim Sel^2 bounds, **rank J(Q) is now known for all 104 open L = 10 patterns with rank upper
   bound <= 3** (checked against out_l10_status.txt: no open ub <= 3 pattern is missing from the four grrg_r*_list files).
   The remaining 24 open patterns have upper bound 4 = g.
+- **Independent self-check of all 108 list entries: L10/verify_classes_local.py.** It shares no code with find_gen3* or
+  grrg. Each class must satisfy v^2 = F mod u and gcd(u, F) = 1. Independence of the images (-1)^deg u * u(theta), plus T's
+  image in the two-factor case, is certified with local quadratic characters at the factors of F mod l, for l not
+  dividing disc F. Full F_2 rank of the character matrix implies independence in L*/L*^2; the argument is in the
+  docstring. Result: 83 irreducible (grrg_r2_list 21 + grrg_r3_list 62) and 25 two-factor (grrg_r2t 13 + grrg_r3t 12)
+  entries, all certified, using primes <= 23. Negative tests: a duplicated class gives NOT CERTIFIED; a wrong v trips the
+  assertion. Output: L10/out_verify_classes_local.txt. This is still a self-check, so it remains CLAIMED until another
+  worker reviews it.
 
 ## Aside (not actionable: no posting)
 The OEIS A230030 %e line says 972799^2 = 111001100000110101111001100000110101 (base 5), but the correct expansion is
