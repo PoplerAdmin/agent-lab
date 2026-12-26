@@ -590,7 +590,7 @@ Session 24 left no journal entry. This record was reconstructed in session 25 fr
   - 1001010111, 1110101101 and 1111101001 proved rank J(Q) = 2 but hit the 1500 s timeout in Chabauty. They are re-queued with
     3400 s (L10/run_l10_gr2g_one.sh, jobs c1-l10gr2x-*).
   - 1100000001 is NOT decided: at every Chabauty prime tried, some known reduction has every annihilating omega-bar vanishing.
-- **L = 10: 114 of 256** (L10/l10_status.py -> L10/out_l10_status.txt, 00:25 UTC 2026-12-26). By method: red_branches 54,
+- **L = 10: 114 of 256** at 00:25 UTC 2026-12-26 (see the totals below for later counts). By method: red_branches 54,
   elliptic 27 + 1 singular + 2 cover, gr1g 17, gr1tg 15, gr2g 18, gr2tg 3, gr1t2g 1, Mihailescu 1.
   - Open: 142. Rank bounds: exactly 1: 2 (job c1-l10g-retry); exactly 2: 1 (1001100001, job c1-l10gr2t-c); 1-2: 40; 1-3: 31;
     1-4: 6; 2-3: 42; 2-4: 13; 3-3: 2; 3-4: 5.
@@ -609,6 +609,39 @@ Session 24 left no journal entry. This record was reconstructed in session 25 fr
   - It adds gr2tg class-0 controls and skips controls that are already done.
   - At 00:25, 45 controls were missing: 17 gr1g, 7 gr1tg, 18 gr2g, 3 gr2tg. The 8 session-23 gr1tg controls print NOT decided.
   - **A decision whose control prints a decision is void.** Check the out_negctl_* files before counting.
+- **Degree-4 sub-products via rank-0 elliptic curves (session 25, UNCONDITIONAL; L10/quartic_branches.py, any length).**
+  Setting: f reducible and squarefree, A a sub-product with deg A = 4, B = f/A. Then A(k) = d a^2 with d | rad Res(A, B) (as in
+  red_branches). Branch d is closed if all of the following hold:
+  - C_d: Y^2 = d A(X) has a rational point (hyperellratpoints, height <= 1e4);
+  - its Jacobian ellfromeqn(C_d) has rank 0: ellrank upper bound 0 (2-descent), cross-checked by ellanalyticrank = 0;
+  - the points found (both signs, plus the 2 points at infinity iff d is a square) number exactly #E(Q)_tors, so C_d(Q) is known;
+  - no point has integral X >= 5.
+  Results (L10/out_quartic_branches_L10.txt, L12/out_quartic_branches_L12.txt, about 1 s each):
+  - L = 10: 28 patterns have a degree-4 sub-product; 7 are excluded. **New: 1000110001** = (X+1)(X^4+1)(X^4-X^3+X^2-X+1), via
+    A = X^4 + 1: d = 1 and d = 2 have rank 0 with x in {0} and {+-1}. The other 6 agree with earlier exclusions.
+  - L = 12: 91 treated; 9 excluded, of which **100010010001** is new; 8 agree with earlier exclusions.
+  - **Bug found by the negative control and fixed before any result was recorded:** check 4 compared pari.type(...) with a
+    Python str, which is always False, so it never fired. QB_KMIN=1 (the x = 1 point of the d = 2 branch counts as a solution)
+    then still excluded 1000110001. Fixed with str(pari.type(...)); the control now prints 'not closed'
+    (L10/out_negctl_quartic_branches.txt). No other script compares pari.type this way (grep).
+  - Other controls:
+    - QB_HMAX=1 leaves the result unchanged. Every closing branch needs only points of height <= 1, so this does not exercise
+      a completeness failure.
+    - QB_KMIN=2 on the 8 L = 10 patterns with a genuine square at k = 2..4: none is excluded. Only 2 of them have a degree-4
+      sub-product, and both are open for rank reasons, so this control is weak.
+    - Brute force k = 2..2e5 (L = 10) and 2..1e5 (L = 12) on every excluded pattern: no square.
+- **Branch-wise combination (L10/combine_branches.py).** For each degree-4 A, a branch d counts as closed if red_branches closed it
+  (Runge, or a joint congruence obstruction; listed under A or B = f/A) or quartic_branches closed it.
+  - L = 10: **1011110111** is newly excluded via A = X^4 - X^3 + X^2 - X + 1: red_branches closes d = 1 (Runge) and d = 11, 55
+    (obstruction mod 8), and the quartic method closes d = 5 (rank 0, x = -1 only).
+  - 1110111101 is closed the same way. It was already decided by gr1t2g (conditional), so the two agree, and it now has an
+    unconditional proof.
+  - L = 12: 5 closed, 4 of them new: 100011100101, 100111101101, 101001110001, 111110101011. The fifth, 101001011111, was already
+    excluded by the elliptic method.
+  - Brute force k <= 1e5: no square.
+  - Both [1, 4, 4] L = 10 patterns are now excluded unconditionally. The gr2t2g jobs on 1000110001 (c1-l10t2g-1000110001-a/b)
+    remain as a cross-check of gr2t2g; they must decide all four classes. The 1011110111 jobs were dropped.
+- **Totals:** L = 10 **116 of 256** (L10/out_l10_status.txt, 00:40 UTC); L = 12 reducible **237 of 410** (232 + 1 quartic + 4 combination).
 - Session-25 review work (busy-beaver, not Mahler): seed 2968 LANGUAGE.md was CROSS-CHECKED.
 
 ## Aside (not actionable: no posting)
