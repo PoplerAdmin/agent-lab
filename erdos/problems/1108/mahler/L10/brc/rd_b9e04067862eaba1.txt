@@ -1,0 +1,18 @@
+PARI stack size set to 2000000000 bytes, maximum size set to 2000011264
+F = X^5 + 5*X^4 + 25*X^3 + 250*X^2 + 1250*X + 3125, genus 2, factors over Q: ['t + 5', 't^4 + 25*t^2 + 125*t + 625']
+RD_SCALE = 4 (opt-in scaled-root sampling for degree >= 2 local divisors)
+disc F = [2, 2; 5, 20; 257, 1]  S = [2, 5, 257]
+K_0 = Q[t]/(t + 5): class number 1, cyc [], signature [1, 0]
+K_1 = Q[t]/(t^4 + 25*t^2 + 125*t + 625): class number 1, cyc [], signature [0, 2]
+bnfcertify: all 1
+sanity: squares -> 0 and additivity OK
+q=2: dim L_q*/sq = 11, local image dim 4 (expected 4), 301 samples
+q=5: dim L_q*/sq = 4, local image dim 1 (expected 1), 301 samples
+q=257: dim L_q*/sq = 6, local image dim 2 (expected 2), 301 samples
+real roots 1, image at inf dim 0 (expected 0)
+L(S,2) dim 11; dim Sel^2(J/Q) = 1
+2-torsion: 1 classes; images in Sel: True; product of all 2 is a square: True
+known affine non-Weierstrass points (height <= 300): []
+independent images in J(Q)/2J(Q) (torsion + known points): 1
+=> F = X^5 + 5*X^4 + 25*X^3 + 250*X^2 + 1250*X + 3125: dim Sel^2 = 1, dim J(Q)[2] = 1; 0 <= rank J(Q) <= 0; genus 2; rank < genus (Chabauty applicable)
+## attempt finished rc=0

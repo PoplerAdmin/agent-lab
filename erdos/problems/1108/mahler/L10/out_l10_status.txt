@@ -1,5 +1,5 @@
-L = 10: 165 of 256 patterns excluded for all k >= 5 (CLAIMED; Chabauty ones conditional on the descent rank bound)
-by method (a pattern may count under several): {'red_branches': 54, 'elliptic': 27, 'Mihailescu': 1, 'elliptic(cover t = X^3)': 2, 'grrg': 38, 'gr1g': 19, 'gr1tg': 15, 'quartic(rank 0)': 9, 'gr2g': 21, 'gr2tg': 5, 'grrg(integral)': 2, 'quotient(genus-2 grrg)': 1, 'red_branches+quartic': 2, 'quotient(rank-0 EC)': 1, 'elliptic(singular)': 1, 'gr1t2g': 1}
+L = 10: 167 of 256 patterns excluded for all k >= 5 (CLAIMED; Chabauty ones conditional on the descent rank bound)
+by method (a pattern may count under several): {'red_branches': 54, 'elliptic': 27, 'Mihailescu': 1, 'elliptic(cover t = X^3)': 2, 'grrg': 38, 'branch-rank0': 7, 'gr1g': 19, 'gr1tg': 15, 'quartic(rank 0)': 9, 'gr2g': 21, 'gr2tg': 5, 'grrg(integral)': 2, 'grrg(torsion)': 1, 'quotient(genus-2 grrg)': 1, 'red_branches+quartic': 2, 'quotient(rank-0 EC)': 1, 'elliptic(singular)': 1, 'gr1t2g': 1}
 open patterns:
   1000000011: [9]; 1 <= rank J(Q) <= 3; integral x >= 5 (height <= 300): []
   1000000101: [9]; 2 <= rank J(Q) <= 3; integral x >= 5 (height <= 300): []
@@ -15,7 +15,6 @@ open patterns:
   1000110101: [9]; 2 <= rank J(Q) <= 4; integral x >= 5 (height <= 300): []
   1001000011: [1, 8]; 2 <= rank J(Q) <= 3; integral x >= 5 (height <= 300): []
   1001000111: [9]; 2 <= rank J(Q) <= 3; integral x >= 5 (height <= 300): []
-  1001001111: [1, 8]; 1 <= rank J(Q) <= 2; integral x >= 5 (height <= 300): []
   1001010001: [9]; 2 <= rank J(Q) <= 3; integral x >= 5 (height <= 300): []
   1001010011: [9]; 2 <= rank J(Q) <= 4; integral x >= 5 (height <= 300): []
   1001011001: [9]; 2 <= rank J(Q) <= 3; integral x >= 5 (height <= 300): []
@@ -40,7 +39,6 @@ open patterns:
   1011011011: [9]; 1 <= rank J(Q) <= 4; integral x >= 5 (height <= 300): []
   1011100011: [9]; 1 <= rank J(Q) <= 3; integral x >= 5 (height <= 300): []
   1011100101: [1, 8]; 1 <= rank J(Q) <= 2; integral x >= 5 (height <= 300): []
-  1011101001: [2, 7]; 1 <= rank J(Q) <= 2; integral x >= 5 (height <= 300): []
   1011101111: [9]; 1 <= rank J(Q) <= 2; integral x >= 5 (height <= 300): []
   1011110101: [9]; 2 <= rank J(Q) <= 3; integral x >= 5 (height <= 300): []
   1011111001: [9]; 1 <= rank J(Q) <= 3; integral x >= 5 (height <= 300): []

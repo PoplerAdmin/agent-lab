@@ -59,4 +59,14 @@ MULTI: p = 17: nonvanishing at all 3 targets: True; its filter keeps only the 6 
 p = 19: Weierstrass point (5, 0) mod p has AJ in H_p: its disc is a target (nonvanishing checked later)
     p = 19: short kernel vectors v with v . B = 0 mod p: [[82, 6], [-18, 478]]
     p = 19: (1, 0) . E = [82, 6] . B: trace log: x0 in F_19^2 (X^2 + 9*X + 12) x4 (v_z >= 1/2), precision 96.7, v_p(log) = [1, 1, 1, 1]
-    p = 19: (0, 1) . E = [-18, 478] . B: trace log: Weierstrass x0 = 12 x2 (v_y >= 1/2) + x0 = 9 x2 (v_z >= 1, F(x0) non-square) [working precision 480], precision 88.0, v_p(log) = [1, 1, 2, 1]
+    p = 19: Chabauty data not obtained within GRR_MULTI_PSECS = 300 s; prime skipped
+MULTI: p = 19: Chabauty data not obtained
+MULTI: pre-pass budget 480 s used; primes from 23 on keep their normal filters
+sieve for p = 5 (#J = 1080, ords [270, 12], |H_p| = 540, 4 points of C(F_p) with AJ in H_p)
+    sieve at p = 5: 4 bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)
+      Smith invariants of Lambda_p: [540, 1]; start: moduli [540, 1], 4 bad candidates
+      filter l = ('s', 157) (cofactor 29): 0 left
+Chabauty at p = 5 (sieve modulus [540, 1], primes [(('s', 157), 29), (5, 1)])
+    some annihilating omega-bar is nonvanishing at each of the 0 known reductions: True
+    odd saturation needed at [3, 5]: {3: (37, 41), 5: (5, 17)}
+=> CLASS eps = 1: every INTEGRAL point of class 1 is in {inf} + [('0', '1'), ('0', '-1')] + Weierstrass [] (conditional on dim Sel^2 = 3, i.e. rank J(Q) = 2)

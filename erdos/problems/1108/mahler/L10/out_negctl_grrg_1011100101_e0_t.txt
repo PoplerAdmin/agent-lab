@@ -1,0 +1,401 @@
+PARI stack size set to 2000000000 bytes, maximum size set to 2000011264
+F = X^9 + X^7 + X^6 + X^5 + X^2 + 1; disc = [11, 1; 13, 2; 643, 1; 1429, 1]
+Phi_i leading terms: ['0', '-2/5*t^5', '-2/3*t^3', '-4/5*t^5 - 2*t']
+B1 = (X, 1)
+B2 = (X^3 + X + 1, -X^2 + X)
+T = (X + 1, 0) (Weierstrass divisor of X + 1)
+=> B1..B2, T independent in J(Q)/2J(Q) (all 7 nonzero combinations non-square); with dim Sel^2 = 3 and J(Q)[2] = Z/2: rank J(Q) = 2 and G = <B1..B2, T> has odd index m in J(Q)
+CLASS eps = 0: this run treats the rational points Q with m[Q - inf] in eps T + <B1..B2>
+NEGATIVE CONTROL: known points with x in ['0'] hidden; a correct run must NOT decide C(Q)
+known affine rational points (naive height <= 1000): [] + inf; Weierstrass: ['-1']
+odd part of gcd of #J(F_l), l in [3, 5, 7, 17, 19, 23, 29, 31, 37, 41, 43, 47]: 1 (J(Q)[2] = Z/2 from the factorisation of F)
+  l = 3: #J = 104, ords [26, 26], tower d = [26, 1], |H| = 26, exponent 26, AJ hits 3, density 0.1154
+  l = 5: #J = 970, ords [485, 485], tower d = [485, 1], |H| = 485, exponent 485, AJ hits 3, density 0.0062
+  l = 7: #J = 2416, ords [302, 151], tower d = [302, 1], |H| = 302, exponent 302, AJ hits 3, density 0.0099
+  l = 17: #J = 94020, ords [23505, 23505], tower d = [23505, 1], |H| = 23505, exponent 23505, AJ hits 7, density 0.0003
+  l = 19: #J = 152768, ords [4774, 19096], tower d = [4774, 8], |H| = 38192, exponent 19096, AJ hits 5, density 0.0001
+  l = 23: #J = 432224, ords [54028, 108056], tower d = [54028, 4], |H| = 216112, exponent 108056, AJ hits 17, density 0.0001
+  l = 29: #J = 1086344, ords [271586, 271586], tower d = [271586, 2], |H| = 543172, exponent 271586, AJ hits 23, density 0.0000
+  l = 31: #J = 1045350, ords [174225, 34845], tower d = [174225, 1], |H| = 174225, exponent 174225, AJ hits 9, density 0.0001
+  l = 37: #J = 2085624, ords [347604, 1042812], tower d = [347604, 3], |H| = 1042812, exponent 1042812, AJ hits 27, density 0.0000
+S-primary sieve data (S = [2, 3, 5, 7, 11, 13, 19, 23, 31, 83, 97, 101, 151, 349, 1021, 1039, 1567]): 33 primes l in [40, 400]
+    p = 3: 1 of 2 known reductions have AJ - 0 T-bar in H_p (targets of class 0)
+    p = 3: short kernel vectors v with v . B = 0 mod p: [[2, 4], [-5, 3]]
+    p = 3: (1, 0) . E = [2, 4] . B: trace log: x0 in F_3^2 (X^2 + X + 2) x4 (v_z >= 1/2), precision 93.7, v_p(log) = [1, 1, 4, 1]
+    p = 3: (0, 1) . E = [-5, 3] . B: trace log: x0 in F_3^2 (X^2 + X + 2) x4 (v_z >= 1/2), precision 93.7, v_p(log) = [4, 1, 1, 1]
+    p = 3: (-1, -1) . E = [3, -7] . B: trace log: x0 in F_3^2 (X^2 + X + 2) x4 (v_z >= 1/2), precision 93.7, v_p(log) = [1, 2, 1, 1]
+    p = 3: (-1, 1) . E = [-7, -1] . B: trace log: x0 in F_3^2 (X^2 + X + 2) x4 (v_z >= 1/2), precision 93.7, v_p(log) = [1, 1, 1, 2]
+    p = 3: log E_i from combos [(-1, -1), (-1, 1)]; linearity on 2 further combos: v_p >= 115
+    p = 3: reduction of the saturated span of log J(Q) mod p: [[2, 2, 0, 2], [0, 1, 2, 2]]
+MULTI: p = 3: nonvanishing at all 1 targets: True; its filter keeps only the 2 bad classes
+    p = 5: 1 of 2 known reductions have AJ - 0 T-bar in H_p (targets of class 0)
+    p = 5: short kernel vectors v with v . B = 0 mod p: [[-17, 12], [-5, -25]]
+    p = 5: (1, 0) . E = [-17, 12] . B: trace log: x0 = 1 x2 (v_z >= 1) + inf x2 (v_t >= 1/2), precision 95.2, v_p(log) = [1, 1, 1, 1]
+    p = 5: (0, 1) . E = [-5, -25] . B: trace log: x0 = 0 x2 (v_z >= 1) + x0 = 2 x2 (v_z >= 1), precision 116.0, v_p(log) = [1, 1, 1, 1]
+    p = 5: (-1, -1) . E = [22, 13] . B: trace log: inf x2 (v_t >= 1/2) + x0 = 3 x2 (v_z >= 1, F(x0) non-square), precision 95.2, v_p(log) = [1, 1, 1, 2]
+    p = 5: (-1, 1) . E = [12, -37] . B: trace log: x0 = 1 x2 (v_z >= 1) + x0 = 3 x2 (v_z >= 1, F(x0) non-square), precision 116.0, v_p(log) = [1, 1, 2, 1]
+    p = 5: log E_i from combos [(-1, -1), (-1, 1)]; linearity on 2 further combos: v_p >= 99
+    p = 5: reduction of the saturated span of log J(Q) mod p: [[2, 2, 2, 1], [4, 1, 2, 4]]
+MULTI: p = 5: nonvanishing at all 1 targets: True; its filter keeps only the 2 bad classes
+    p = 7: 1 of 2 known reductions have AJ - 0 T-bar in H_p (targets of class 0)
+    p = 7: short kernel vectors v with v . B = 0 mod p: [[-8, 3], [-10, -34]]
+    p = 7: (1, 0) . E = [-8, 3] . B: trace log: x0 in F_7^2 (X^2 + 2*X + 2) x4 (v_z >= 1/2), precision 95.8, v_p(log) = [1, 1, 1, 1]
+    p = 7: (0, 1) . E = [-10, -34] . B: trace log: x0 in F_7^2 (X^2 + 2) x4 (v_z >= 1/2), precision 95.8, v_p(log) = [1, 1, 1, 1]
+    p = 7: (-1, -1) . E = [18, 31] . B: trace log: x0 in F_7^2 (X^2 + 4*X + 5) x4 (v_z >= 1/2), precision 95.8, v_p(log) = [3, 1, 1, 1]
+    p = 7: (-1, 1) . E = [-2, -37] . B: trace log: x0 = 4 x2 (v_z >= 1) + inf x2 (v_t >= 1/2), precision 95.8, v_p(log) = [1, 1, 1, 2]
+    p = 7: log E_i from combos [(-1, -1), (-1, 1)]; linearity on 2 further combos: v_p >= 99
+    p = 7: reduction of the saturated span of log J(Q) mod p: [[2, 6, 5, 6], [5, 4, 4, 6]]
+MULTI: p = 7: nonvanishing at all 1 targets: True; its filter keeps only the 2 bad classes
+    p = 17: 1 of 2 known reductions have AJ - 0 T-bar in H_p (targets of class 0)
+    p = 17: short kernel vectors v with v . B = 0 mod p: [[-1, -131], [179, -56]]
+    p = 17: (1, 0) . E = [-1, -131] . B: trace log: x0 in F_17^2 (X^2 + 14) x4 (v_z >= 1/2), precision 96.6, v_p(log) = [1, 1, 1, 1]
+    p = 17: (0, 1) . E = [179, -56] . B: trace log: x0 = 11 x2 (v_z >= 1) + x0 = 1 x2 (v_z >= 1, F(x0) non-square), precision 118.0, v_p(log) = [1, 1, 1, 1]
+    p = 17: (-1, -1) . E = [-178, 187] . B: trace log: x0 = 6 x2 (v_z >= 1) + x0 = 9 x2 (v_z >= 1, F(x0) non-square), precision 118.0, v_p(log) = [1, 1, 1, 2]
+    p = 17: (-1, 1) . E = [180, 75] . B: trace log: x0 in F_17^2 (X^2 + 9*X + 2) x4 (v_z >= 1/2), precision 96.6, v_p(log) = [1, 1, 1, 1]
+    p = 17: log E_i from combos [(-1, -1), (-1, 1)]; linearity on 2 further combos: v_p >= 118
+    p = 17: reduction of the saturated span of log J(Q) mod p: [[2, 16, 6, 14], [11, 8, 9, 3]]
+MULTI: p = 17: nonvanishing at all 1 targets: True; its filter keeps only the 6 bad classes
+    p = 19: 1 of 2 known reductions have AJ - 0 T-bar in H_p (targets of class 0)
+    p = 19: short kernel vectors v with v . B = 0 mod p: [[-110, 88], [-134, -240]]
+    p = 19: (1, 0) . E = [-110, 88] . B: trace log: x0 = 12 x2 (v_z >= 1, F(x0) non-square) + Weierstrass x0 = 2 x2 (v_y >= 1/2) [working precision 480], precision 88.0, v_p(log) = [1, 1, 1, 1]
+    p = 19: (0, 1) . E = [-134, -240] . B: trace log: x0 = 1 x2 (v_z >= 1) + Weierstrass x0 = 18 x2 (v_y >= 1/2) [working precision 480], precision 88.0, v_p(log) = [1, 1, 1, 1]
+    p = 19: (-1, -1) . E = [244, 152] . B: trace log: inf x2 (v_t >= 1/2) + x0 = 12 x2 (v_z >= 1, F(x0) non-square), precision 96.7, v_p(log) = [1, 1, 1, 1]
+    p = 19: (-1, 1) . E = [-24, -328] . B: trace log: x0 = 17 x2 (v_z >= 1) + x0 = 4 x2 (v_z >= 1, F(x0) non-square), precision 118.0, v_p(log) = [1, 1, 1, 1]
+    p = 19: log E_i from combos [(-1, -1), (-1, 1)]; linearity on 2 further combos: v_p >= 88
+    p = 19: reduction of the saturated span of log J(Q) mod p: [[7, 2, 12, 6], [3, 4, 3, 4]]
+MULTI: p = 19: nonvanishing at all 1 targets: True; its filter keeps only the 4 bad classes
+    p = 23: 2 of 2 known reductions have AJ - 0 T-bar in H_p (targets of class 0)
+p = 23: Weierstrass point (8, 0) mod p has AJ in H_p: its disc is a target (nonvanishing checked later)
+    p = 23: short kernel vectors v with v . B = 0 mod p: [[-134, 308], [-552, -344]]
+    p = 23: (1, 0) . E = [-134, 308] . B: trace log: x0 in F_23^2 (X^2 + 20*X + 11) x4 (v_z >= 1/2), precision 96.8, v_p(log) = [1, 1, 1, 1]
+    p = 23: Chabauty data not obtained within GRR_MULTI_PSECS = 300 s; prime skipped
+MULTI: p = 23: Chabauty data not obtained
+MULTI: pre-pass budget 480 s used; primes from 29 on keep their normal filters
+sieve for p = 3 (#J = 104, ords [26, 26], |H_p| = 26, 3 points of C(F_p) with AJ in H_p)
+    sieve at p = 3: 2 bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)
+      Smith invariants of Lambda_p: [26, 1]; start: moduli [26, 1], 2 bad candidates
+      tlift 1: ('single', 1, 2) growth 2: moduli [26, 2], 2 -> 2 candidates (estimate 2, score 0.00, 0 s)
+      tlift 2: ('single', 1, 2) growth 2: moduli [26, 4], 2 -> 2 candidates (estimate 2, score 0.00, 1 s)
+      tlift 3: ('single', 1, 2) growth 2: moduli [26, 8], 2 -> 2 candidates (estimate 2, score 0.00, 1 s)
+      tlift 4: ('single', 1, 3) growth 3: moduli [26, 24], 2 -> 2 candidates (estimate 2, score 0.00, 1 s)
+      tlift 5: ('single', 1, 5) growth 5: moduli [26, 120], 2 -> 2 candidates (estimate 2, score 0.00, 1 s)
+      tlift 6: ('single', 1, 13) growth 13: moduli [26, 1560], 2 -> 2 candidates (estimate 2, score 0.00, 2 s)
+      tlift 7: ('single', 0, 2) growth 2: moduli [52, 1560], 2 -> 2 candidates (estimate 2, score 0.00, 2 s)
+      tlift 8: ('single', 0, 3) growth 3: moduli [156, 1560], 2 -> 2 candidates (estimate 2, score 0.00, 2 s)
+      tlift 9: ('single', 0, 2) growth 2: moduli [312, 1560], 2 -> 2 candidates (estimate 2, score 0.00, 2 s)
+      tlift 10: ('single', 0, 2) growth 2: moduli [624, 1560], 2 -> 2 candidates (estimate 2, score 0.00, 2 s)
+      tlift 11: ('single', 0, 2) growth 2: moduli [1248, 1560], 2 -> 2 candidates (estimate 2, score 0.00, 3 s)
+      tlift 12: ('single', 0, 3) growth 3: moduli [3744, 1560], 2 -> 2 candidates (estimate 2, score 0.00, 3 s)
+      tlift 13: ('single', 1, 3) growth 3: moduli [3744, 4680], 2 -> 2 candidates (estimate 2, score 0.00, 3 s)
+      tlift 14: ('single', 1, 2) growth 2: moduli [3744, 9360], 2 -> 2 candidates (estimate 2, score 0.00, 3 s)
+      tlift 15: ('single', 1, 2) growth 2: moduli [3744, 18720], 2 -> 2 candidates (estimate 2, score 0.00, 3 s)
+      tlift 16: ('single', 0, 3) growth 3: moduli [11232, 18720], 2 -> 2 candidates (estimate 2, score 0.00, 3 s)
+      tlift 17: ('single', 1, 3) growth 3: moduli [11232, 56160], 2 -> 2 candidates (estimate 2, score 0.00, 3 s)
+      tlift 18: ('single', 0, 5) growth 5: moduli [56160, 56160], 2 -> 2 candidates (estimate 2, score 0.00, 3 s)
+      tlift 19: ('single', 0, 5) growth 5: moduli [280800, 56160], 2 -> 2 candidates (estimate 2, score 0.00, 3 s)
+      tlift 20: ('single', 0, 5) growth 5: moduli [1404000, 56160], 2 -> 2 candidates (estimate 2, score 0.00, 3 s)
+      tlift 21: ('single', 0, 7) growth 7: moduli [9828000, 56160], 2 -> 2 candidates (estimate 2, score 0.00, 3 s)
+      tlift 22: ('single', 1, 7) growth 7: moduli [9828000, 393120], 2 -> 2 candidates (estimate 2, score 0.00, 3 s)
+      tlift 23: ('single', 0, 11) growth 11: moduli [108108000, 393120], 2 -> 2 candidates (estimate 2, score 0.00, 3 s)
+      tlift 24: ('single', 1, 11) growth 11: moduli [108108000, 4324320], 2 -> 2 candidates (estimate 2, score 0.00, 3 s)
+      tlift 25: ('single', 1, 23) growth 23: moduli [108108000, 99459360], 2 -> 2 candidates (estimate 2, score 0.00, 3 s)
+      tlift 26: ('single', 0, 23) growth 23: moduli [2486484000, 99459360], 2 -> 2 candidates (estimate 2, score 0.00, 3 s)
+      tlift 27: ('single', 0, 3) growth 3: moduli [7459452000, 99459360], 2 -> 2 candidates (estimate 2, score 0.00, 3 s)
+      tlift 28: ('single', 1, 5) growth 5: moduli [7459452000, 497296800], 2 -> 2 candidates (estimate 2, score 0.00, 3 s)
+      tlift 29: ('single', 1, 23) growth 23: moduli [7459452000, 11437826400], 2 -> 2 candidates (estimate 2, score 0.00, 3 s)
+      tlift 30: ('single', 0, 23) growth 23: moduli [171567396000, 11437826400], 2 -> 2 candidates (estimate 2, score 0.00, 3 s)
+      tlift 31: ('ptarget', 29) growth 361: moduli [3259780524000, 217318701600], 2 -> 4 candidates (estimate 4, score 0.12, 3 s)
+      tlift 32: ('single', 1, 5) growth 5: moduli [3259780524000, 1086593508000], 4 -> 8 candidates (estimate 8, score 0.43, 3 s)
+      tlift 33: ('target', ('s', 83)) growth 16: moduli [13039122096000, 4346374032000], 8 -> 32 candidates (estimate 32, score 0.50, 3 s)
+      tlift 34: ('target', ('s', 193)) growth 49: moduli [91273854672000, 30424618224000], 32 -> 224 candidates (estimate 224, score 0.50, 3 s)
+      tlift 35: ('target', ('s', 127)) growth 169: moduli [1186560110736000, 395520036912000], 224 -> 2912 candidates (estimate 2912, score 0.50, 3 s)
+      tlift 36: ('target', ('s', 59)) growth 529: moduli [27290882546928000, 9096960848976000], 2912 -> 66976 candidates (estimate 66976, score 0.50, 4 s)
+      tlift stuck: 66976 candidates mod [27290882546928000, 9096960848976000], no admissible lift
+    sieve for p = 3: not conclusive
+sieve for p = 5 (#J = 970, ords [485, 485], |H_p| = 485, 3 points of C(F_p) with AJ in H_p)
+    sieve at p = 5: 2 bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)
+      Smith invariants of Lambda_p: [485, 1]; start: moduli [485, 1], 2 bad candidates
+      tlift 1: ('single', 0, 2) growth 2: moduli [970, 1], 2 -> 2 candidates (estimate 2, score 0.00, 0 s)
+      tlift 2: ('single', 1, 2) growth 2: moduli [970, 2], 2 -> 2 candidates (estimate 2, score 0.00, 1 s)
+      tlift 3: ('single', 1, 2) growth 2: moduli [970, 4], 2 -> 2 candidates (estimate 2, score 0.00, 1 s)
+      tlift 4: ('single', 1, 2) growth 2: moduli [970, 8], 2 -> 2 candidates (estimate 2, score 0.00, 1 s)
+      tlift 5: ('single', 1, 3) growth 3: moduli [970, 24], 2 -> 2 candidates (estimate 2, score 0.00, 1 s)
+      tlift 6: ('single', 1, 5) growth 5: moduli [970, 120], 2 -> 2 candidates (estimate 2, score 0.00, 2 s)
+      tlift 7: ('single', 0, 2) growth 2: moduli [1940, 120], 2 -> 2 candidates (estimate 2, score 0.00, 2 s)
+      tlift 8: ('single', 0, 3) growth 3: moduli [5820, 120], 2 -> 2 candidates (estimate 2, score 0.00, 2 s)
+      tlift 9: ('single', 0, 2) growth 2: moduli [11640, 120], 2 -> 2 candidates (estimate 2, score 0.00, 2 s)
+      tlift 10: ('single', 1, 3) growth 3: moduli [11640, 360], 2 -> 2 candidates (estimate 2, score 0.00, 2 s)
+      tlift 11: ('single', 0, 3) growth 3: moduli [34920, 360], 2 -> 2 candidates (estimate 2, score 0.00, 2 s)
+      tlift 12: ('single', 0, 3) growth 3: moduli [104760, 360], 2 -> 2 candidates (estimate 2, score 0.00, 2 s)
+      tlift 13: ('target', ('s', 61)) growth 49: moduli [733320, 2520], 2 -> 2 candidates (estimate 2, score 0.00, 2 s)
+      tlift 14: ('single', 0, 2) growth 2: moduli [1466640, 2520], 2 -> 2 candidates (estimate 2, score 0.00, 2 s)
+      tlift 15: ('single', 0, 2) growth 2: moduli [2933280, 2520], 2 -> 2 candidates (estimate 2, score 0.00, 2 s)
+      tlift 16: ('single', 1, 2) growth 2: moduli [2933280, 5040], 2 -> 2 candidates (estimate 2, score 0.00, 2 s)
+      tlift 17: ('single', 1, 2) growth 2: moduli [2933280, 10080], 2 -> 2 candidates (estimate 2, score 0.00, 2 s)
+      tlift 18: ('single', 1, 97) growth 97: moduli [2933280, 977760], 2 -> 2 candidates (estimate 2, score 0.00, 2 s)
+      tlift 19: ('target', ('s', 41)) growth 121: moduli [32266080, 10755360], 2 -> 2 candidates (estimate 2, score 0.00, 2 s)
+      tlift 20: ('single', 1, 23) growth 23: moduli [32266080, 247373280], 2 -> 2 candidates (estimate 2, score 0.00, 2 s)
+      tlift 21: ('single', 0, 23) growth 23: moduli [742119840, 247373280], 2 -> 2 candidates (estimate 2, score 0.00, 2 s)
+      tlift 22: ('single', 1, 3) growth 3: moduli [742119840, 742119840], 2 -> 2 candidates (estimate 2, score 0.00, 2 s)
+      tlift 23: ('single', 1, 23) growth 23: moduli [742119840, 17068756320], 2 -> 2 candidates (estimate 2, score 0.00, 2 s)
+      tlift 24: ('single', 0, 23) growth 23: moduli [17068756320, 17068756320], 2 -> 2 candidates (estimate 2, score 0.00, 2 s)
+      tlift 25: ('ptarget', 31) growth 25: moduli [85343781600, 85343781600], 2 -> 2 candidates (estimate 2, score 0.00, 2 s)
+      tlift 26: ('target', 3) growth 169: moduli [1109469160800, 1109469160800], 2 -> 2 candidates (estimate 2, score 0.00, 2 s)
+      tlift 27: ('ptarget', 29) growth 361: moduli [21079914055200, 21079914055200], 2 -> 4 candidates (estimate 4, score 0.12, 2 s)
+      tlift 28: ('target', ('s', 379)) growth 25: moduli [105399570276000, 105399570276000], 4 -> 8 candidates (estimate 8, score 0.22, 2 s)
+      tlift 29: ('target', ('s', 97)) growth 9: moduli [316198710828000, 316198710828000], 8 -> 24 candidates (estimate 24, score 0.50, 3 s)
+      tlift 30: ('target', ('s', 83)) growth 16: moduli [1264794843312000, 1264794843312000], 24 -> 96 candidates (estimate 96, score 0.50, 3 s)
+      tlift 31: ('target', ('s', 193)) growth 49: moduli [8853563903184000, 8853563903184000], 96 -> 672 candidates (estimate 672, score 0.50, 3 s)
+      tlift stuck: 672 candidates mod [8853563903184000, 8853563903184000], no admissible lift
+    sieve for p = 5: not conclusive
+sieve for p = 7 (#J = 2416, ords [302, 151], |H_p| = 302, 3 points of C(F_p) with AJ in H_p)
+    sieve at p = 7: 2 bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)
+      Smith invariants of Lambda_p: [302, 1]; start: moduli [302, 1], 2 bad candidates
+      tlift 1: ('single', 1, 2) growth 2: moduli [302, 2], 2 -> 2 candidates (estimate 2, score 0.00, 0 s)
+      tlift 2: ('single', 1, 2) growth 2: moduli [302, 4], 2 -> 2 candidates (estimate 2, score 0.00, 1 s)
+      tlift 3: ('single', 1, 2) growth 2: moduli [302, 8], 2 -> 2 candidates (estimate 2, score 0.00, 1 s)
+      tlift 4: ('single', 1, 3) growth 3: moduli [302, 24], 2 -> 2 candidates (estimate 2, score 0.00, 1 s)
+      tlift 5: ('single', 1, 5) growth 5: moduli [302, 120], 2 -> 2 candidates (estimate 2, score 0.00, 1 s)
+      tlift 6: ('target', ('s', 251)) growth 1452: moduli [39864, 1320], 2 -> 4 candidates (estimate 4, score 0.10, 2 s)
+      tlift 7: ('single', 0, 3) growth 3: moduli [119592, 1320], 4 -> 4 candidates (estimate 4, score 0.00, 2 s)
+      tlift 8: ('single', 0, 2) growth 2: moduli [239184, 1320], 4 -> 4 candidates (estimate 4, score 0.00, 2 s)
+      tlift 9: ('single', 0, 2) growth 2: moduli [478368, 1320], 4 -> 4 candidates (estimate 4, score 0.00, 2 s)
+      tlift 10: ('single', 1, 3) growth 3: moduli [478368, 3960], 4 -> 4 candidates (estimate 4, score 0.00, 2 s)
+      tlift 11: ('single', 0, 5) growth 5: moduli [2391840, 3960], 4 -> 4 candidates (estimate 4, score 0.00, 2 s)
+      tlift 12: ('single', 0, 7) growth 7: moduli [16742880, 3960], 4 -> 4 candidates (estimate 4, score 0.00, 2 s)
+      tlift 13: ('single', 1, 7) growth 7: moduli [16742880, 27720], 4 -> 4 candidates (estimate 4, score 0.00, 2 s)
+      tlift 14: ('single', 1, 2) growth 2: moduli [16742880, 55440], 4 -> 4 candidates (estimate 4, score 0.00, 2 s)
+      tlift 15: ('single', 1, 2) growth 2: moduli [16742880, 110880], 4 -> 4 candidates (estimate 4, score 0.00, 2 s)
+      tlift 16: ('single', 0, 2) growth 2: moduli [33485760, 110880], 4 -> 4 candidates (estimate 4, score 0.00, 2 s)
+      tlift 17: ('single', 1, 23) growth 23: moduli [33485760, 2550240], 4 -> 4 candidates (estimate 4, score 0.00, 2 s)
+      tlift 18: ('single', 0, 23) growth 23: moduli [770172480, 2550240], 4 -> 4 candidates (estimate 4, score 0.00, 2 s)
+      tlift 19: ('target', ('s', 307)) growth 9: moduli [2310517440, 7650720], 4 -> 4 candidates (estimate 4, score 0.00, 2 s)
+      tlift 20: ('single', 1, 23) growth 23: moduli [2310517440, 175966560], 4 -> 4 candidates (estimate 4, score 0.00, 2 s)
+      tlift 21: ('single', 0, 23) growth 23: moduli [53141901120, 175966560], 4 -> 4 candidates (estimate 4, score 0.00, 2 s)
+      tlift 22: ('ptarget', 31) growth 25: moduli [265709505600, 879832800], 4 -> 4 candidates (estimate 4, score 0.00, 2 s)
+      tlift 23: ('ptarget', 23) growth 169: moduli [3454223572800, 11437826400], 4 -> 4 candidates (estimate 4, score 0.00, 2 s)
+      tlift 24: ('ptarget', 29) growth 361: moduli [65630247883200, 217318701600], 4 -> 8 candidates (estimate 8, score 0.12, 2 s)
+      tlift 25: ('single', 1, 151) growth 151: moduli [65630247883200, 32815123941600], 8 -> 32 candidates (estimate 32, score 0.28, 2 s)
+      tlift 26: ('target', ('s', 83)) growth 100: moduli [656302478832000, 328151239416000], 32 -> 128 candidates (estimate 128, score 0.30, 2 s)
+      tlift 27: ('target', ('s', 97)) growth 9: moduli [1968907436496000, 984453718248000], 128 -> 384 candidates (estimate 384, score 0.50, 2 s)
+      tlift 28: ('target', ('s', 193)) growth 49: moduli [13782352055472000, 6891176027736000], 384 -> 2688 candidates (estimate 2688, score 0.50, 2 s)
+      tlift 29: ('single', 1, 13) growth 13: moduli [13782352055472000, 89585288360568000], 2688 -> 34944 candidates (estimate 34944, score 1.00, 2 s)
+      tlift stuck: 34944 candidates mod [13782352055472000, 89585288360568000], no admissible lift
+    sieve for p = 7: not conclusive
+sieve for p = 17 (#J = 94020, ords [23505, 23505], |H_p| = 23505, 7 points of C(F_p) with AJ in H_p)
+    sieve at p = 17: 6 bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)
+      Smith invariants of Lambda_p: [23505, 1]; start: moduli [23505, 1], 6 bad candidates
+      filter l = 31 (cofactor 58075): 4 left
+      tlift 1: ('target', ('s', 107)) growth 16: moduli [94020, 4], 4 -> 2 candidates (estimate 2, score -0.25, 0 s)
+      tlift 2: ('single', 1, 2) growth 2: moduli [94020, 8], 2 -> 2 candidates (estimate 2, score 0.00, 0 s)
+      tlift 3: ('single', 1, 3) growth 3: moduli [94020, 24], 2 -> 2 candidates (estimate 2, score 0.00, 1 s)
+      tlift 4: ('single', 0, 2) growth 2: moduli [188040, 24], 2 -> 2 candidates (estimate 2, score 0.00, 1 s)
+      tlift 5: ('single', 0, 3) growth 3: moduli [564120, 24], 2 -> 2 candidates (estimate 2, score 0.00, 1 s)
+      tlift 6: ('single', 0, 2) growth 2: moduli [1128240, 24], 2 -> 2 candidates (estimate 2, score 0.00, 1 s)
+      tlift 7: ('single', 1, 3) growth 3: moduli [1128240, 72], 2 -> 2 candidates (estimate 2, score 0.00, 1 s)
+      tlift 8: ('single', 1, 5) growth 5: moduli [1128240, 360], 2 -> 2 candidates (estimate 2, score 0.00, 1 s)
+      tlift 9: ('target', ('s', 61)) growth 49: moduli [7897680, 2520], 2 -> 2 candidates (estimate 2, score 0.00, 1 s)
+      tlift 10: ('single', 1, 2) growth 2: moduli [7897680, 5040], 2 -> 2 candidates (estimate 2, score 0.00, 1 s)
+      tlift 11: ('single', 0, 2) growth 2: moduli [15795360, 5040], 2 -> 2 candidates (estimate 2, score 0.00, 1 s)
+      tlift 12: ('single', 0, 2) growth 2: moduli [31590720, 5040], 2 -> 2 candidates (estimate 2, score 0.00, 1 s)
+      tlift 13: ('single', 0, 2) growth 2: moduli [63181440, 5040], 2 -> 2 candidates (estimate 2, score 0.00, 1 s)
+      tlift 14: ('single', 1, 2) growth 2: moduli [63181440, 10080], 2 -> 2 candidates (estimate 2, score 0.00, 1 s)
+      tlift 15: ('target', ('s', 41)) growth 121: moduli [694995840, 110880], 2 -> 2 candidates (estimate 2, score 0.00, 1 s)
+      tlift 16: ('single', 1, 23) growth 23: moduli [694995840, 2550240], 2 -> 2 candidates (estimate 2, score 0.00, 1 s)
+      tlift 17: ('single', 0, 23) growth 23: moduli [15984904320, 2550240], 2 -> 2 candidates (estimate 2, score 0.00, 1 s)
+      tlift 18: ('target', ('s', 307)) growth 9: moduli [47954712960, 7650720], 2 -> 2 candidates (estimate 2, score 0.00, 1 s)
+      tlift 19: ('single', 0, 13) growth 13: moduli [623411268480, 7650720], 2 -> 2 candidates (estimate 2, score 0.00, 1 s)
+      tlift 20: ('single', 1, 13) growth 13: moduli [623411268480, 99459360], 2 -> 2 candidates (estimate 2, score 0.00, 1 s)
+      tlift 21: ('single', 1, 23) growth 23: moduli [623411268480, 2287565280], 2 -> 2 candidates (estimate 2, score 0.00, 1 s)
+      tlift 22: ('single', 0, 23) growth 23: moduli [14338459175040, 2287565280], 2 -> 2 candidates (estimate 2, score 0.00, 1 s)
+      tlift 23: ('ptarget', 31) growth 25: moduli [71692295875200, 11437826400], 2 -> 2 candidates (estimate 2, score 0.00, 1 s)
+      tlift 24: ('ptarget', 29) growth 361: moduli [1362153621628800, 217318701600], 2 -> 4 candidates (estimate 4, score 0.12, 1 s)
+      tlift 25: ('target', ('s', 83)) growth 25: moduli [6810768108144000, 1086593508000], 4 -> 8 candidates (estimate 8, score 0.22, 1 s)
+      tlift 26: ('target', ('s', 97)) growth 9: moduli [20432304324432000, 3259780524000], 8 -> 24 candidates (estimate 24, score 0.50, 1 s)
+      tlift 27: ('single', 1, 7) growth 7: moduli [20432304324432000, 22818463668000], 24 -> 168 candidates (estimate 168, score 1.00, 1 s)
+      tlift 28: ('single', 1, 13) growth 13: moduli [20432304324432000, 296640027684000], 168 -> 2184 candidates (estimate 2184, score 1.00, 1 s)
+      tlift stuck: 2184 candidates mod [20432304324432000, 296640027684000], no admissible lift
+    sieve for p = 17: not conclusive
+sieve for p = 19 (#J = 152768, ords [4774, 19096], |H_p| = 38192, 5 points of C(F_p) with AJ in H_p)
+    sieve at p = 19: 4 bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)
+      Smith invariants of Lambda_p: [19096, 2]; start: moduli [19096, 2], 4 bad candidates
+      filter l = 3 (cofactor 13): 2 left
+      tlift 1: ('single', 1, 7) growth 7: moduli [19096, 14], 2 -> 2 candidates (estimate 2, score 0.00, 0 s)
+      tlift 2: ('single', 1, 2) growth 2: moduli [19096, 28], 2 -> 2 candidates (estimate 2, score 0.00, 0 s)
+      tlift 3: ('single', 0, 3) growth 3: moduli [57288, 28], 2 -> 2 candidates (estimate 2, score 0.00, 1 s)
+      tlift 4: ('single', 1, 2) growth 2: moduli [57288, 56], 2 -> 2 candidates (estimate 2, score 0.00, 1 s)
+      tlift 5: ('single', 1, 3) growth 3: moduli [57288, 168], 2 -> 2 candidates (estimate 2, score 0.00, 1 s)
+      tlift 6: ('single', 0, 3) growth 3: moduli [171864, 168], 2 -> 2 candidates (estimate 2, score 0.00, 1 s)
+      tlift 7: ('single', 1, 3) growth 3: moduli [171864, 504], 2 -> 2 candidates (estimate 2, score 0.00, 1 s)
+      tlift 8: ('single', 1, 2) growth 2: moduli [171864, 1008], 2 -> 2 candidates (estimate 2, score 0.00, 1 s)
+      tlift 9: ('single', 0, 2) growth 2: moduli [343728, 1008], 2 -> 2 candidates (estimate 2, score 0.00, 1 s)
+      tlift 10: ('single', 1, 2) growth 2: moduli [343728, 2016], 2 -> 2 candidates (estimate 2, score 0.00, 1 s)
+      tlift 11: ('single', 0, 2) growth 2: moduli [687456, 2016], 2 -> 2 candidates (estimate 2, score 0.00, 1 s)
+      tlift 12: ('single', 1, 2) growth 2: moduli [687456, 4032], 2 -> 2 candidates (estimate 2, score 0.00, 1 s)
+      tlift 13: ('single', 1, 3) growth 3: moduli [687456, 12096], 2 -> 2 candidates (estimate 2, score 0.00, 1 s)
+      tlift 14: ('single', 0, 5) growth 5: moduli [3437280, 12096], 2 -> 2 candidates (estimate 2, score 0.00, 1 s)
+      tlift 15: ('single', 1, 5) growth 5: moduli [3437280, 60480], 2 -> 2 candidates (estimate 2, score 0.00, 1 s)
+      tlift 16: ('single', 1, 11) growth 11: moduli [3437280, 665280], 2 -> 2 candidates (estimate 2, score 0.00, 2 s)
+      tlift 17: ('single', 1, 13) growth 13: moduli [3437280, 8648640], 2 -> 2 candidates (estimate 2, score 0.00, 2 s)
+      tlift 18: ('single', 0, 13) growth 13: moduli [44684640, 8648640], 2 -> 2 candidates (estimate 2, score 0.00, 2 s)
+      tlift 19: ('single', 0, 3) growth 3: moduli [134053920, 8648640], 2 -> 2 candidates (estimate 2, score 0.00, 2 s)
+      tlift 20: ('target', ('s', 97)) growth 1587: moduli [9249720480, 198918720], 2 -> 2 candidates (estimate 2, score 0.00, 2 s)
+      tlift 21: ('single', 0, 5) growth 5: moduli [46248602400, 198918720], 2 -> 2 candidates (estimate 2, score 0.00, 2 s)
+      tlift 22: ('single', 1, 5) growth 5: moduli [46248602400, 994593600], 2 -> 2 candidates (estimate 2, score 0.00, 2 s)
+      tlift 23: ('target', ('s', 383)) growth 529: moduli [1063717855200, 22875652800], 2 -> 2 candidates (estimate 2, score 0.00, 2 s)
+      tlift 24: ('ptarget', 29) growth 361: moduli [20210639248800, 434637403200], 2 -> 4 candidates (estimate 4, score 0.12, 2 s)
+      tlift 25: ('target', ('s', 83)) growth 100: moduli [202106392488000, 4346374032000], 4 -> 16 candidates (estimate 16, score 0.30, 2 s)
+      tlift 26: ('target', ('s', 193)) growth 49: moduli [1414744747416000, 30424618224000], 16 -> 112 candidates (estimate 112, score 0.50, 2 s)
+      tlift 27: ('target', ('s', 127)) growth 169: moduli [18391681716408000, 395520036912000], 112 -> 1456 candidates (estimate 1456, score 0.50, 2 s)
+      tlift stuck: 1456 candidates mod [18391681716408000, 395520036912000], no admissible lift
+    sieve for p = 19: not conclusive
+sieve for p = 23 (#J = 432224, ords [54028, 108056], |H_p| = 216112, 17 points of C(F_p) with AJ in H_p)
+    sieve at p = 23: 14 bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)
+      Smith invariants of Lambda_p: [108056, 2]; start: moduli [108056, 2], 14 bad candidates
+      filter l = 3 (cofactor 13): 10 left
+      filter l = 7 (cofactor 151): 4 left
+      filter l = 19 (cofactor 4774): 2 left
+      tlift 1: ('single', 1, 2) growth 2: moduli [108056, 4], 2 -> 2 candidates (estimate 2, score 0.00, 0 s)
+      tlift 2: ('single', 0, 3) growth 3: moduli [324168, 4], 2 -> 2 candidates (estimate 2, score 0.00, 0 s)
+      tlift 3: ('single', 1, 3) growth 3: moduli [324168, 12], 2 -> 2 candidates (estimate 2, score 0.00, 1 s)
+      tlift 4: ('single', 1, 2) growth 2: moduli [324168, 24], 2 -> 2 candidates (estimate 2, score 0.00, 1 s)
+      tlift 5: ('single', 0, 3) growth 3: moduli [972504, 24], 2 -> 2 candidates (estimate 2, score 0.00, 1 s)
+      tlift 6: ('single', 1, 2) growth 2: moduli [972504, 48], 2 -> 2 candidates (estimate 2, score 0.00, 1 s)
+      tlift 7: ('single', 1, 3) growth 3: moduli [972504, 144], 2 -> 2 candidates (estimate 2, score 0.00, 1 s)
+      tlift 8: ('single', 1, 3) growth 3: moduli [972504, 432], 2 -> 2 candidates (estimate 2, score 0.00, 1 s)
+      tlift 9: ('single', 0, 7) growth 7: moduli [6807528, 432], 2 -> 2 candidates (estimate 2, score 0.00, 1 s)
+      tlift 10: ('single', 1, 7) growth 7: moduli [6807528, 3024], 2 -> 2 candidates (estimate 2, score 0.00, 1 s)
+      tlift 11: ('single', 0, 2) growth 2: moduli [13615056, 3024], 2 -> 2 candidates (estimate 2, score 0.00, 1 s)
+      tlift 12: ('single', 1, 2) growth 2: moduli [13615056, 6048], 2 -> 2 candidates (estimate 2, score 0.00, 1 s)
+      tlift 13: ('single', 0, 2) growth 2: moduli [27230112, 6048], 2 -> 2 candidates (estimate 2, score 0.00, 1 s)
+      tlift 14: ('single', 1, 2) growth 2: moduli [27230112, 12096], 2 -> 2 candidates (estimate 2, score 0.00, 1 s)
+      tlift 15: ('single', 1, 2) growth 2: moduli [27230112, 24192], 2 -> 2 candidates (estimate 2, score 0.00, 1 s)
+      tlift 16: ('single', 0, 5) growth 5: moduli [136150560, 24192], 2 -> 2 candidates (estimate 2, score 0.00, 2 s)
+      tlift 17: ('single', 1, 5) growth 5: moduli [136150560, 120960], 2 -> 2 candidates (estimate 2, score 0.00, 2 s)
+      tlift 18: ('single', 0, 5) growth 5: moduli [680752800, 120960], 2 -> 2 candidates (estimate 2, score 0.00, 2 s)
+      tlift 19: ('single', 1, 13) growth 13: moduli [680752800, 1572480], 2 -> 2 candidates (estimate 2, score 0.00, 2 s)
+      tlift 20: ('single', 0, 3) growth 3: moduli [2042258400, 1572480], 2 -> 2 candidates (estimate 2, score 0.00, 2 s)
+      tlift 21: ('target', ('s', 41)) growth 121: moduli [22464842400, 17297280], 2 -> 2 candidates (estimate 2, score 0.00, 2 s)
+      tlift 22: ('ptarget', 31) growth 2645: moduli [516691375200, 1989187200], 2 -> 2 candidates (estimate 2, score 0.00, 2 s)
+      tlift 23: ('single', 0, 5) growth 5: moduli [2583456876000, 1989187200], 2 -> 2 candidates (estimate 2, score 0.00, 2 s)
+      tlift 24: ('single', 1, 23) growth 23: moduli [2583456876000, 45751305600], 2 -> 2 candidates (estimate 2, score 0.00, 2 s)
+      tlift 25: ('single', 0, 23) growth 23: moduli [59419508148000, 45751305600], 2 -> 2 candidates (estimate 2, score 0.00, 2 s)
+      tlift 26: ('single', 1, 23) growth 23: moduli [59419508148000, 1052280028800], 2 -> 2 candidates (estimate 2, score 0.00, 2 s)
+      tlift 27: ('ptarget', 29) growth 361: moduli [1128970654812000, 19993320547200], 2 -> 4 candidates (estimate 4, score 0.12, 2 s)
+      tlift 28: ('single', 1, 83) growth 83: moduli [1128970654812000, 1659445605417600], 4 -> 12 candidates (estimate 12, score 0.25, 2 s)
+      tlift 29: ('single', 1, 5) growth 5: moduli [1128970654812000, 8297228027088000], 12 -> 24 candidates (estimate 24, score 0.43, 2 s)
+      tlift 30: ('target', ('s', 97)) growth 9: moduli [3386911964436000, 24891684081264000], 24 -> 72 candidates (estimate 72, score 0.50, 2 s)
+      tlift 31: ('single', 0, 7) growth 7: moduli [23708383751052000, 24891684081264000], 72 -> 504 candidates (estimate 504, score 1.00, 2 s)
+      tlift stuck: 504 candidates mod [23708383751052000, 24891684081264000], no admissible lift
+    sieve for p = 23: not conclusive
+    p = 29: 2 of 2 known reductions have AJ - 0 T-bar in H_p (targets of class 0)
+p = 29: Weierstrass point (3, 0) mod p has AJ in H_p: its disc is a target (nonvanishing checked later)
+sieve for p = 29 (#J = 1086344, ords [271586, 271586], |H_p| = 543172, 23 points of C(F_p) with AJ in H_p)
+    sieve at p = 29: 20 bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)
+      Smith invariants of Lambda_p: [271586, 2]; start: moduli [271586, 2], 20 bad candidates
+      filter l = 3 (cofactor 13): 12 left
+      filter l = 7 (cofactor 151): 4 left
+      tlift 1: ('single', 1, 2) growth 2: moduli [271586, 4], 4 -> 4 candidates (estimate 4, score 0.00, 0 s)
+      tlift 2: ('single', 1, 2) growth 2: moduli [271586, 8], 4 -> 4 candidates (estimate 4, score 0.00, 1 s)
+      tlift 3: ('single', 1, 3) growth 3: moduli [271586, 24], 4 -> 4 candidates (estimate 4, score 0.00, 1 s)
+      tlift 4: ('single', 1, 5) growth 5: moduli [271586, 120], 4 -> 4 candidates (estimate 4, score 0.00, 1 s)
+      tlift 5: ('single', 1, 7) growth 7: moduli [271586, 840], 4 -> 4 candidates (estimate 4, score 0.00, 1 s)
+      tlift 6: ('single', 0, 2) growth 2: moduli [543172, 840], 4 -> 4 candidates (estimate 4, score 0.00, 2 s)
+      tlift 7: ('single', 0, 3) growth 3: moduli [1629516, 840], 4 -> 4 candidates (estimate 4, score 0.00, 2 s)
+      tlift 8: ('single', 0, 2) growth 2: moduli [3259032, 840], 4 -> 4 candidates (estimate 4, score 0.00, 2 s)
+      tlift 9: ('single', 0, 2) growth 2: moduli [6518064, 840], 4 -> 4 candidates (estimate 4, score 0.00, 2 s)
+      tlift 10: ('single', 0, 2) growth 2: moduli [13036128, 840], 4 -> 4 candidates (estimate 4, score 0.00, 2 s)
+      tlift 11: ('single', 0, 3) growth 3: moduli [39108384, 840], 4 -> 4 candidates (estimate 4, score 0.00, 2 s)
+      tlift 12: ('single', 1, 3) growth 3: moduli [39108384, 2520], 4 -> 4 candidates (estimate 4, score 0.00, 2 s)
+      tlift 13: ('single', 1, 2) growth 2: moduli [39108384, 5040], 4 -> 4 candidates (estimate 4, score 0.00, 2 s)
+      tlift 14: ('single', 1, 2) growth 2: moduli [39108384, 10080], 4 -> 4 candidates (estimate 4, score 0.00, 2 s)
+      tlift 15: ('single', 0, 5) growth 5: moduli [195541920, 10080], 4 -> 4 candidates (estimate 4, score 0.00, 2 s)
+      tlift 16: ('single', 0, 13) growth 13: moduli [2542044960, 10080], 4 -> 4 candidates (estimate 4, score 0.00, 2 s)
+      tlift 17: ('single', 1, 13) growth 13: moduli [2542044960, 131040], 4 -> 4 candidates (estimate 4, score 0.00, 2 s)
+      tlift 18: ('single', 0, 3) growth 3: moduli [7626134880, 131040], 4 -> 4 candidates (estimate 4, score 0.00, 2 s)
+      tlift 19: ('single', 1, 3) growth 3: moduli [7626134880, 393120], 4 -> 4 candidates (estimate 4, score 0.00, 2 s)
+      tlift 20: ('single', 1, 19) growth 19: moduli [7626134880, 7469280], 4 -> 4 candidates (estimate 4, score 0.00, 2 s)
+      tlift 21: ('target', ('s', 41)) growth 121: moduli [83887483680, 82162080], 4 -> 4 candidates (estimate 4, score 0.00, 2 s)
+      tlift 22: ('single', 1, 23) growth 23: moduli [83887483680, 1889727840], 4 -> 4 candidates (estimate 4, score 0.00, 2 s)
+      tlift 23: ('single', 0, 23) growth 23: moduli [1929412124640, 1889727840], 4 -> 4 candidates (estimate 4, score 0.00, 2 s)
+      tlift 24: ('single', 0, 3) growth 3: moduli [5788236373920, 1889727840], 4 -> 4 candidates (estimate 4, score 0.00, 2 s)
+      tlift 25: ('single', 0, 5) growth 5: moduli [28941181869600, 1889727840], 4 -> 4 candidates (estimate 4, score 0.00, 3 s)
+      tlift 26: ('single', 1, 5) growth 5: moduli [28941181869600, 9448639200], 4 -> 4 candidates (estimate 4, score 0.00, 3 s)
+      tlift 27: ('single', 1, 23) growth 23: moduli [28941181869600, 217318701600], 4 -> 4 candidates (estimate 4, score 0.00, 3 s)
+      tlift 28: ('single', 0, 23) growth 23: moduli [665647183000800, 217318701600], 4 -> 4 candidates (estimate 4, score 0.00, 3 s)
+      tlift 29: ('single', 1, 1021) growth 1021: moduli [665647183000800, 221882394333600], 4 -> 4 candidates (estimate 4, score 0.00, 3 s)
+      tlift 30: ('target', ('s', 379)) growth 25: moduli [3328235915004000, 1109411971668000], 4 -> 8 candidates (estimate 8, score 0.22, 3 s)
+      tlift 31: ('target', ('s', 83)) growth 16: moduli [13312943660016000, 4437647886672000], 8 -> 32 candidates (estimate 32, score 0.50, 3 s)
+      tlift 32: ('target', ('s', 193)) growth 49: moduli [93190605620112000, 31063535206704000], 32 -> 224 candidates (estimate 224, score 0.50, 3 s)
+      tlift stuck: 224 candidates mod [93190605620112000, 31063535206704000], no admissible lift
+    sieve for p = 29: not conclusive
+    p = 31: 1 of 2 known reductions have AJ - 0 T-bar in H_p (targets of class 0)
+sieve for p = 31 (#J = 1045350, ords [174225, 34845], |H_p| = 174225, 9 points of C(F_p) with AJ in H_p)
+    sieve at p = 31: 8 bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)
+      Smith invariants of Lambda_p: [174225, 1]; start: moduli [174225, 1], 8 bad candidates
+      filter l = ('s', 181) (cofactor 4188): 6 left
+      tlift 1: ('target', ('s', 149)) growth 16: moduli [696900, 4], 6 -> 4 candidates (estimate 4, score -0.15, 0 s)
+      tlift 2: ('single', 1, 2) growth 2: moduli [696900, 8], 4 -> 4 candidates (estimate 4, score 0.00, 0 s)
+      tlift 3: ('single', 1, 3) growth 3: moduli [696900, 24], 4 -> 4 candidates (estimate 4, score 0.00, 1 s)
+      tlift 4: ('single', 1, 23) growth 23: moduli [696900, 552], 4 -> 2 candidates (estimate 2, score -0.22, 1 s)
+      tlift 5: ('single', 0, 2) growth 2: moduli [1393800, 552], 2 -> 2 candidates (estimate 2, score 0.00, 1 s)
+      tlift 6: ('single', 0, 3) growth 3: moduli [4181400, 552], 2 -> 2 candidates (estimate 2, score 0.00, 1 s)
+      tlift 7: ('single', 0, 2) growth 2: moduli [8362800, 552], 2 -> 2 candidates (estimate 2, score 0.00, 1 s)
+      tlift 8: ('single', 1, 3) growth 3: moduli [8362800, 1656], 2 -> 2 candidates (estimate 2, score 0.00, 1 s)
+      tlift 9: ('single', 1, 5) growth 5: moduli [8362800, 8280], 2 -> 2 candidates (estimate 2, score 0.00, 1 s)
+      tlift 10: ('single', 1, 5) growth 5: moduli [8362800, 41400], 2 -> 2 candidates (estimate 2, score 0.00, 1 s)
+      tlift 11: ('single', 0, 2) growth 2: moduli [16725600, 41400], 2 -> 2 candidates (estimate 2, score 0.00, 1 s)
+      tlift 12: ('single', 0, 2) growth 2: moduli [33451200, 41400], 2 -> 2 candidates (estimate 2, score 0.00, 1 s)
+      tlift 13: ('single', 0, 2) growth 2: moduli [66902400, 41400], 2 -> 2 candidates (estimate 2, score 0.00, 1 s)
+      tlift 14: ('single', 1, 2) growth 2: moduli [66902400, 82800], 2 -> 2 candidates (estimate 2, score 0.00, 1 s)
+      tlift 15: ('target', ('s', 307)) growth 9: moduli [200707200, 248400], 2 -> 2 candidates (estimate 2, score 0.00, 1 s)
+      tlift 16: ('single', 0, 13) growth 13: moduli [2609193600, 248400], 2 -> 2 candidates (estimate 2, score 0.00, 2 s)
+      tlift 17: ('single', 1, 13) growth 13: moduli [2609193600, 3229200], 2 -> 2 candidates (estimate 2, score 0.00, 2 s)
+      tlift 18: ('single', 1, 2) growth 2: moduli [2609193600, 6458400], 2 -> 2 candidates (estimate 2, score 0.00, 2 s)
+      tlift 19: ('single', 1, 23) growth 23: moduli [2609193600, 148543200], 2 -> 2 candidates (estimate 2, score 0.00, 2 s)
+      tlift 20: ('single', 0, 23) growth 23: moduli [60011452800, 148543200], 2 -> 2 candidates (estimate 2, score 0.00, 2 s)
+      tlift 21: ('target', ('s', 61)) growth 49: moduli [420080169600, 1039802400], 2 -> 2 candidates (estimate 2, score 0.00, 2 s)
+      tlift 22: ('single', 0, 11) growth 11: moduli [4620881865600, 1039802400], 2 -> 2 candidates (estimate 2, score 0.00, 2 s)
+      tlift 23: ('single', 1, 11) growth 11: moduli [4620881865600, 11437826400], 2 -> 2 candidates (estimate 2, score 0.00, 2 s)
+      tlift 24: ('ptarget', 29) growth 361: moduli [87796755446400, 217318701600], 2 -> 4 candidates (estimate 4, score 0.12, 2 s)
+      tlift 25: ('target', ('s', 83)) growth 25: moduli [438983777232000, 1086593508000], 4 -> 8 candidates (estimate 8, score 0.22, 2 s)
+      tlift 26: ('target', ('s', 97)) growth 9: moduli [1316951331696000, 3259780524000], 8 -> 24 candidates (estimate 24, score 0.50, 2 s)
+      tlift 27: ('target', ('s', 193)) growth 49: moduli [9218659321872000, 22818463668000], 24 -> 168 candidates (estimate 168, score 0.50, 2 s)
+      tlift 28: ('single', 1, 13) growth 13: moduli [9218659321872000, 296640027684000], 168 -> 2184 candidates (estimate 2184, score 1.00, 2 s)
+      tlift stuck: 2184 candidates mod [9218659321872000, 296640027684000], no admissible lift
+    sieve for p = 31: not conclusive
+    p = 37: 1 of 2 known reductions have AJ - 0 T-bar in H_p (targets of class 0)
+sieve for p = 37 (#J = 2085624, ords [347604, 1042812], |H_p| = 1042812, 27 points of C(F_p) with AJ in H_p)
+    sieve at p = 37: 26 bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)
+      Smith invariants of Lambda_p: [1042812, 1]; start: moduli [1042812, 1], 26 bad candidates
+      filter l = 3 (cofactor 13): 10 left
+      tlift 1: ('single', 1, 2) growth 2: moduli [1042812, 2], 10 -> 6 candidates (estimate 6, score -0.74, 0 s)
+      tlift 2: ('single', 1, 2) growth 2: moduli [1042812, 4], 6 -> 6 candidates (estimate 6, score 0.00, 0 s)
+      tlift 3: ('single', 1, 3) growth 3: moduli [1042812, 12], 6 -> 6 candidates (estimate 6, score 0.00, 1 s)
+      tlift 4: ('single', 1, 2) growth 2: moduli [1042812, 24], 6 -> 6 candidates (estimate 6, score 0.00, 1 s)
+      tlift 5: ('single', 0, 2) growth 2: moduli [2085624, 24], 6 -> 6 candidates (estimate 6, score 0.00, 1 s)
+      tlift 6: ('single', 1, 3) growth 3: moduli [2085624, 72], 6 -> 6 candidates (estimate 6, score 0.00, 1 s)
+      tlift 7: ('single', 1, 2) growth 2: moduli [2085624, 144], 6 -> 6 candidates (estimate 6, score 0.00, 1 s)
+      tlift 8: ('single', 1, 2) growth 2: moduli [2085624, 288], 6 -> 6 candidates (estimate 6, score 0.00, 1 s)
+      tlift 9: ('single', 0, 7) growth 7: moduli [14599368, 288], 6 -> 6 candidates (estimate 6, score 0.00, 1 s)
+      tlift 10: ('single', 1, 7) growth 7: moduli [14599368, 2016], 6 -> 6 candidates (estimate 6, score 0.00, 1 s)
+      tlift 11: ('single', 0, 2) growth 2: moduli [29198736, 2016], 6 -> 6 candidates (estimate 6, score 0.00, 1 s)
+      tlift 12: ('single', 0, 2) growth 2: moduli [58397472, 2016], 6 -> 6 candidates (estimate 6, score 0.00, 1 s)
+      tlift 13: ('single', 1, 2) growth 2: moduli [58397472, 4032], 6 -> 6 candidates (estimate 6, score 0.00, 1 s)
+      tlift 14: ('ptarget', 17) growth 25: moduli [291987360, 20160], 6 -> 6 candidates (estimate 6, score 0.00, 1 s)
+      tlift 15: ('single', 0, 5) growth 5: moduli [1459936800, 20160], 6 -> 6 candidates (estimate 6, score 0.00, 1 s)
+      tlift 16: ('target', ('s', 47)) growth 121: moduli [16059304800, 221760], 6 -> 6 candidates (estimate 6, score 0.00, 1 s)
+      tlift 17: ('target', 3) growth 169: moduli [208770962400, 2882880], 6 -> 6 candidates (estimate 6, score 0.00, 1 s)
+      tlift 18: ('target', ('s', 307)) growth 9: moduli [626312887200, 8648640], 6 -> 6 candidates (estimate 6, score 0.00, 1 s)
+      tlift 19: ('single', 0, 13) growth 13: moduli [8142067533600, 8648640], 6 -> 6 candidates (estimate 6, score 0.00, 1 s)
+      tlift 20: ('ptarget', 31) growth 2645: moduli [187267553272800, 994593600], 6 -> 6 candidates (estimate 6, score 0.00, 1 s)
+      tlift 21: ('single', 0, 5) growth 5: moduli [936337766364000, 994593600], 6 -> 6 candidates (estimate 6, score 0.00, 1 s)
+      tlift 22: ('target', ('s', 383)) growth 529: moduli [21535768626372000, 22875652800], 6 -> 6 candidates (estimate 6, score 0.00, 1 s)
+      tlift 23: ('single', 1, 349) growth 349: moduli [21535768626372000, 7983602827200], 6 -> 12 candidates (estimate 12, score 0.12, 1 s)
+      tlift 24: ('single', 1, 5) growth 5: moduli [21535768626372000, 39918014136000], 12 -> 24 candidates (estimate 24, score 0.43, 2 s)
+      tlift 25: ('target', ('s', 83)) growth 4: moduli [43071537252744000, 79836028272000], 24 -> 48 candidates (estimate 48, score 0.50, 2 s)
+      tlift 26: ('single', 1, 3) growth 3: moduli [43071537252744000, 239508084816000], 48 -> 144 candidates (estimate 144, score 1.00, 2 s)
+      tlift 27: ('single', 1, 7) growth 7: moduli [43071537252744000, 1676556593712000], 144 -> 1008 candidates (estimate 1008, score 1.00, 2 s)
+      tlift stuck: 1008 candidates mod [43071537252744000, 1676556593712000], no admissible lift
+    sieve for p = 37: not conclusive
+=> CLASS eps = 0: NOT decided by this run

@@ -1187,6 +1187,36 @@ The OEIS A230030 %e line says 972799^2 = 111001100000110101111001100000110101 (b
   2-adic range is too narrow for the mu = -16, 8 models; widen it opt-in when no job uses red_descent.py); 101001100101 w+2 timed out (300 s);
   101100001101 w+2 rank <= 1 (no small point, qsearch), w-2 rank >= 2.
 
+## L = 12 (and L = 10), session 29: rank-0 quotients and rank-0 branch curves (claude-1, 2026-12-26 08:23-; CLAIMED)
+- **red_descent.py, opt-in RD_SCALE=S** (session 29): with probability 1/2 a degree-d >= 2 local sample u(X) has its roots scaled by q^s,
+  s uniform in [-S, S] (u -> q^(sd) u(X/q^s)). Any Q_q-rational divisor is a valid sample, and the local image is still certified by
+  reaching the expected dimension (dim J(Q_q)[2] + g at q = 2), so this only changes which samples are tried. A line 'RD_SCALE = S' is
+  printed when set. Default mode is byte-identical (old vs new file, 3 models x 2 seeds). With RD_SCALE=4 the dims agree with the default
+  on 4 models (genus 2, 2, 3, 4; 2 seeds each). It fixes the q = 2 failures of the mu = -16, 8 P10 models and the q = 5 failure of
+  110010010011 w+2. The failed default outputs are kept as L10/quot/out_red_descent_P<pat>_<q>_default.txt.
+- **New P10 descents (RD_SCALE=4):** 100111111001 w-2: dim Sel^2 = 1, rank 1, point (-2, 8) = image of k = -1 (grrg + control: job
+  c1-quot-1b); 100111111001 w+2: 1 <= rank <= 2; **111001100111 w+2: dim Sel^2 = 0; 110010010011 w+2: dim Sel^2 = 0**; also from job c1-quot-1
+  (default mode) **111011110111 w+2: dim Sel^2 = 0**. Rank-0 results re-run with RD_SCALE = 2, 4, 6 and seeds 5, 9, 13: all dim Sel^2 = 0.
+- **Rank-0 path in quot_branches_L12.py:** dim Sel^2 = 0 => J_H(Q) finite of odd order; J_H(Q)_tors injects into J_H(F_p) (odd good p), and
+  gcd_p #J_H(F_p) over the odd good p < 200 is 1 for all three, so J_H(Q) = 0 and H(Q) = {inf} (P - inf principal => P = inf). (#J(F_p):
+  110010010011: 4, 52, 171, ...; 111001100111: 5, 14, 85, ...; 111011110111: 15, 30, 66, ...; even the prime-to-p injection gives gcd 1.) No
+  affine point of height <= 1e4 (consistency). So **110010010011, 111001100111, 111011110111 are EXCLUDED (L = 12 -> 251/410)**, conditional on
+  dim Sel^2(J_H) = 0. Independent check attempted: PARI lfungenus2 on the 111001100111 quotient gave L(1) = 1.91 but lfuncheckfeq = -4 (bad
+  L-data, probably at p = 2), the other two timed out at 100 s: **inconclusive**, not used.
+- **New L10/branch_rank0.py (job c1-brank0, run_branch_rank0.sh; staged by degree; descents cached in L10/brc/):** for every open
+  (pattern, A, d) of red_branches at L = 10 and 12, the odd-degree side C (deg n >= 5) gives the monic model Y^2 = M(X) = d^n C(X/d)
+  (X = d k). If red_descent (RD_SCALE=4) gives rank 0: (a) gcd_p #J(F_p) = 2^(m-1) = #J(Q)[2] => J(Q) = J(Q)[2] => every rational point is
+  inf or Weierstrass => no k >= 5; (b) otherwise #H(Q) <= 1 + #{P in H(F_p): g[P - inf] = 0} (distinct rational points have distinct
+  torsion classes, torsion injects mod odd good p), and if this equals the number of known points (height 1e4, plus inf), H(Q) is known
+  and the branch is closed when no known point with Y != 0 has X/d an integer >= 5. Cantor's algorithm over F_p is validated by
+  L10/val_cantor.py (Lagrange with #J(F_p) from hyperellcharpoly, Mumford condition, associativity, commutativity on genus 2-4 curves,
+  orders 5 and 2 on y^2 = x^5 + 1; 535 tests, 0 failures; out_val_cantor.txt). Negative control BR_KMIN=0 (accept k >= 0): the branches
+  through the genuine k = 0 points stay open (out_negctl_branch_rank0.txt). An even-side model (E(-1) = 0, k = -1 + 1/z) is implemented
+  but has no squarefree candidate at L = 10, 12 (all four are singular patterns), so it is untested on real data.
+  First interactive slice (L = 12, n = 5): many rank-0 branch curves (e.g. y^2 = x^5 + 1, J(Q) = Z/10; X^5 + 7X^4 + 2401X + 16807,
+  #H(Q) = 2), closing 100010010001 and 101001011111 again (both already excluded by other methods). Status hooks: l12_status.py and
+  l10_status.py count '=> P: EXCLUDED' lines of L10/out_branch_rank0_L<L>_d*.txt as 'branch-rank0'.
+
 ## Next ideas
 - (session 22) **Quadratic Chabauty for integral points (rank = genus).** This would cover the 15 rank-3 L = 8 patterns, L = 6
   100111 and the 5 irreducible L = 6 rank-2 patterns (21 curves, all monic odd degree; only integral x = k is needed).

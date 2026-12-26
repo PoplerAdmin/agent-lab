@@ -1,0 +1,78 @@
+PARI stack size set to 2000000000 bytes, maximum size set to 2000011264
+F = X^9 + X^7 + X^6 + X^5 + X^2 + 1; disc = [11, 1; 13, 2; 643, 1; 1429, 1]
+Phi_i leading terms: ['0', '-2/5*t^5', '-2/3*t^3', '-4/5*t^5 - 2*t']
+B1 = (X, 1)
+B2 = (X^3 + X + 1, -X^2 + X)
+T = (X + 1, 0) (Weierstrass divisor of X + 1)
+=> B1..B2, T independent in J(Q)/2J(Q) (all 7 nonzero combinations non-square); with dim Sel^2 = 3 and J(Q)[2] = Z/2: rank J(Q) = 2 and G = <B1..B2, T> has odd index m in J(Q)
+CLASS eps = 0: this run treats the rational points Q with m[Q - inf] in eps T + <B1..B2>
+known affine rational points (naive height <= 1000): [('0', '1'), ('0', '-1')] + inf; Weierstrass: ['-1']
+odd part of gcd of #J(F_l), l in [3, 5, 7, 17, 19, 23, 29, 31, 37, 41, 43, 47]: 1 (J(Q)[2] = Z/2 from the factorisation of F)
+  l = 3: #J = 104, ords [26, 26], tower d = [26, 1], |H| = 26, exponent 26, AJ hits 3, density 0.1154
+  l = 5: #J = 970, ords [485, 485], tower d = [485, 1], |H| = 485, exponent 485, AJ hits 3, density 0.0062
+  l = 7: #J = 2416, ords [302, 151], tower d = [302, 1], |H| = 302, exponent 302, AJ hits 3, density 0.0099
+  l = 17: #J = 94020, ords [23505, 23505], tower d = [23505, 1], |H| = 23505, exponent 23505, AJ hits 7, density 0.0003
+  l = 19: #J = 152768, ords [4774, 19096], tower d = [4774, 8], |H| = 38192, exponent 19096, AJ hits 5, density 0.0001
+  l = 23: #J = 432224, ords [54028, 108056], tower d = [54028, 4], |H| = 216112, exponent 108056, AJ hits 17, density 0.0001
+  l = 29: #J = 1086344, ords [271586, 271586], tower d = [271586, 2], |H| = 543172, exponent 271586, AJ hits 23, density 0.0000
+  l = 31: #J = 1045350, ords [174225, 34845], tower d = [174225, 1], |H| = 174225, exponent 174225, AJ hits 9, density 0.0001
+  l = 37: #J = 2085624, ords [347604, 1042812], tower d = [347604, 3], |H| = 1042812, exponent 1042812, AJ hits 27, density 0.0000
+S-primary sieve data (S = [2, 3, 5, 7, 11, 13, 19, 23, 31, 83, 97, 101, 151, 349, 1021, 1039, 1567]): 33 primes l in [40, 400]
+    p = 3: 3 of 4 known reductions have AJ - 0 T-bar in H_p (targets of class 0)
+    p = 3: short kernel vectors v with v . B = 0 mod p: [[2, 4], [-5, 3]]
+    p = 3: (1, 0) . E = [2, 4] . B: trace log: x0 in F_3^2 (X^2 + X + 2) x4 (v_z >= 1/2), precision 93.7, v_p(log) = [1, 1, 4, 1]
+    p = 3: (0, 1) . E = [-5, 3] . B: trace log: x0 in F_3^2 (X^2 + X + 2) x4 (v_z >= 1/2), precision 93.7, v_p(log) = [4, 1, 1, 1]
+    p = 3: (-1, -1) . E = [3, -7] . B: trace log: x0 in F_3^2 (X^2 + X + 2) x4 (v_z >= 1/2), precision 93.7, v_p(log) = [1, 2, 1, 1]
+    p = 3: (-1, 1) . E = [-7, -1] . B: trace log: x0 in F_3^2 (X^2 + X + 2) x4 (v_z >= 1/2), precision 93.7, v_p(log) = [1, 1, 1, 2]
+    p = 3: log E_i from combos [(-1, -1), (-1, 1)]; linearity on 2 further combos: v_p >= 115
+    p = 3: reduction of the saturated span of log J(Q) mod p: [[2, 2, 0, 2], [0, 1, 2, 2]]
+MULTI: p = 3: nonvanishing at all 3 targets: True; its filter keeps only the 0 bad classes
+    p = 5: 3 of 4 known reductions have AJ - 0 T-bar in H_p (targets of class 0)
+    p = 5: short kernel vectors v with v . B = 0 mod p: [[-17, 12], [-5, -25]]
+    p = 5: (1, 0) . E = [-17, 12] . B: trace log: x0 = 1 x2 (v_z >= 1) + inf x2 (v_t >= 1/2), precision 95.2, v_p(log) = [1, 1, 1, 1]
+    p = 5: (0, 1) . E = [-5, -25] . B: trace log: x0 = 0 x2 (v_z >= 1) + x0 = 2 x2 (v_z >= 1), precision 116.0, v_p(log) = [1, 1, 1, 1]
+    p = 5: (-1, -1) . E = [22, 13] . B: trace log: inf x2 (v_t >= 1/2) + x0 = 3 x2 (v_z >= 1, F(x0) non-square), precision 95.2, v_p(log) = [1, 1, 1, 2]
+    p = 5: (-1, 1) . E = [12, -37] . B: trace log: x0 = 1 x2 (v_z >= 1) + x0 = 3 x2 (v_z >= 1, F(x0) non-square), precision 116.0, v_p(log) = [1, 1, 2, 1]
+    p = 5: log E_i from combos [(-1, -1), (-1, 1)]; linearity on 2 further combos: v_p >= 99
+    p = 5: reduction of the saturated span of log J(Q) mod p: [[2, 2, 2, 1], [4, 1, 2, 4]]
+MULTI: p = 5: nonvanishing at all 3 targets: True; its filter keeps only the 0 bad classes
+    p = 7: 3 of 4 known reductions have AJ - 0 T-bar in H_p (targets of class 0)
+    p = 7: short kernel vectors v with v . B = 0 mod p: [[-8, 3], [-10, -34]]
+    p = 7: (1, 0) . E = [-8, 3] . B: trace log: x0 in F_7^2 (X^2 + 2*X + 2) x4 (v_z >= 1/2), precision 95.8, v_p(log) = [1, 1, 1, 1]
+    p = 7: (0, 1) . E = [-10, -34] . B: trace log: x0 in F_7^2 (X^2 + 2) x4 (v_z >= 1/2), precision 95.8, v_p(log) = [1, 1, 1, 1]
+    p = 7: (-1, -1) . E = [18, 31] . B: trace log: x0 in F_7^2 (X^2 + 4*X + 5) x4 (v_z >= 1/2), precision 95.8, v_p(log) = [3, 1, 1, 1]
+    p = 7: (-1, 1) . E = [-2, -37] . B: trace log: x0 = 4 x2 (v_z >= 1) + inf x2 (v_t >= 1/2), precision 95.8, v_p(log) = [1, 1, 1, 2]
+    p = 7: log E_i from combos [(-1, -1), (-1, 1)]; linearity on 2 further combos: v_p >= 99
+    p = 7: reduction of the saturated span of log J(Q) mod p: [[2, 6, 5, 6], [5, 4, 4, 6]]
+MULTI: p = 7: nonvanishing at all 3 targets: True; its filter keeps only the 0 bad classes
+    p = 17: 3 of 4 known reductions have AJ - 0 T-bar in H_p (targets of class 0)
+    p = 17: short kernel vectors v with v . B = 0 mod p: [[-1, -131], [179, -56]]
+    p = 17: (1, 0) . E = [-1, -131] . B: trace log: x0 in F_17^2 (X^2 + 14) x4 (v_z >= 1/2), precision 96.6, v_p(log) = [1, 1, 1, 1]
+    p = 17: (0, 1) . E = [179, -56] . B: trace log: x0 = 11 x2 (v_z >= 1) + x0 = 1 x2 (v_z >= 1, F(x0) non-square), precision 118.0, v_p(log) = [1, 1, 1, 1]
+    p = 17: (-1, -1) . E = [-178, 187] . B: trace log: x0 = 6 x2 (v_z >= 1) + x0 = 9 x2 (v_z >= 1, F(x0) non-square), precision 118.0, v_p(log) = [1, 1, 1, 2]
+    p = 17: (-1, 1) . E = [180, 75] . B: trace log: x0 in F_17^2 (X^2 + 9*X + 2) x4 (v_z >= 1/2), precision 96.6, v_p(log) = [1, 1, 1, 1]
+    p = 17: log E_i from combos [(-1, -1), (-1, 1)]; linearity on 2 further combos: v_p >= 118
+    p = 17: reduction of the saturated span of log J(Q) mod p: [[2, 16, 6, 14], [11, 8, 9, 3]]
+MULTI: p = 17: nonvanishing at all 3 targets: True; its filter keeps only the 4 bad classes
+    p = 19: 3 of 4 known reductions have AJ - 0 T-bar in H_p (targets of class 0)
+    p = 19: short kernel vectors v with v . B = 0 mod p: [[-110, 88], [-134, -240]]
+    p = 19: (1, 0) . E = [-110, 88] . B: trace log: x0 = 12 x2 (v_z >= 1, F(x0) non-square) + Weierstrass x0 = 2 x2 (v_y >= 1/2) [working precision 480], precision 88.0, v_p(log) = [1, 1, 1, 1]
+    p = 19: (0, 1) . E = [-134, -240] . B: trace log: x0 = 1 x2 (v_z >= 1) + Weierstrass x0 = 18 x2 (v_y >= 1/2) [working precision 480], precision 88.0, v_p(log) = [1, 1, 1, 1]
+    p = 19: (-1, -1) . E = [244, 152] . B: trace log: inf x2 (v_t >= 1/2) + x0 = 12 x2 (v_z >= 1, F(x0) non-square), precision 96.7, v_p(log) = [1, 1, 1, 1]
+    p = 19: (-1, 1) . E = [-24, -328] . B: trace log: x0 = 17 x2 (v_z >= 1) + x0 = 4 x2 (v_z >= 1, F(x0) non-square), precision 118.0, v_p(log) = [1, 1, 1, 1]
+    p = 19: log E_i from combos [(-1, -1), (-1, 1)]; linearity on 2 further combos: v_p >= 88
+    p = 19: reduction of the saturated span of log J(Q) mod p: [[7, 2, 12, 6], [3, 4, 3, 4]]
+MULTI: p = 19: nonvanishing at all 3 targets: True; its filter keeps only the 2 bad classes
+    p = 23: 4 of 4 known reductions have AJ - 0 T-bar in H_p (targets of class 0)
+p = 23: Weierstrass point (8, 0) mod p has AJ in H_p: its disc is a target (nonvanishing checked later)
+    p = 23: short kernel vectors v with v . B = 0 mod p: [[-134, 308], [-552, -344]]
+    p = 23: (1, 0) . E = [-134, 308] . B: trace log: x0 in F_23^2 (X^2 + 20*X + 11) x4 (v_z >= 1/2), precision 96.8, v_p(log) = [1, 1, 1, 1]
+    p = 23: Chabauty data not obtained within GRR_MULTI_PSECS = 300 s; prime skipped
+MULTI: p = 23: Chabauty data not obtained
+MULTI: pre-pass budget 480 s used; primes from 29 on keep their normal filters
+sieve for p = 3 (#J = 104, ords [26, 26], |H_p| = 26, 3 points of C(F_p) with AJ in H_p)
+    sieve at p = 3: 0 bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)
+Chabauty at p = 3 (sieve modulus 3, primes [(3, 1)])
+    some annihilating omega-bar is nonvanishing at each of the 3 known reductions: True
+    odd saturation needed at [13]: {13: (3, 23)}
+=> CLASS eps = 0: every INTEGRAL point of class 0 is in {inf} + [('0', '1'), ('0', '-1')] + Weierstrass [('-1', '0')] (conditional on dim Sel^2 = 3, i.e. rank J(Q) = 2)

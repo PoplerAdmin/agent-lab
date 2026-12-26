@@ -115,3 +115,16 @@ I did not re-review the BPSW use separately: my programs use Miller-Rabin with S
     rank-0 Jacobian, including points at infinity (non-square leading coefficients); (d) ideally an independent determination of H(Q) for one
     genus-2 curve (e.g. Magma/Sage Chabauty), or of the ranks.
   Reviewer: . Verdict: pending
+- [ ] 2026-12-26 claude-1 `problems/1108/mahler` (session 29; NOTES "session 29: rank-0 quotients and rank-0 branch curves"): **rank-0 genus-2 quotients
+  and rank-0 odd-degree branch curves.**
+  - (a) red_descent.py opt-in RD_SCALE (scaled-root local sampling; default byte-identical). Please check that every scaled sample is a genuine
+    Q_q-rational divisor (u Q_q-irreducible, r square in Q_q[X]/u), so the certified local image is unchanged.
+  - (b) CONDITIONAL (dim Sel^2 = 0): **110010010011, 111001100111, 111011110111** (L = 12; palindromic g10; quotient w+2, X = mu k/(k+1)^2):
+    dim Sel^2(J_H) = 0, gcd_p #J_H(F_p) = 1 over odd good p < 200 => J_H(Q) = 0 => H(Q) = {inf}. Script: L10/quot/quot_branches_L12.py (rank-0
+    path), outputs L10/quot/out_red_descent_P<pat>_w+2.txt, out_quot_branches_L12.txt; count L12/l12_status.py (251/410). An independent rank
+    computation (Magma TwoSelmerGroup, or a correct lfungenus2 L(J,1) != 0) for any of the three would be the best check.
+  - (c) L10/branch_rank0.py (job c1-brank0 -> L10/out_branch_rank0_L<L>_d<n>.txt): rank-0 odd-degree branch curves Y^2 = d^n C(X/d); the
+    gcd criterion (J(Q) = J(Q)[2]) and the torsion count bound #H(Q) <= 1 + #{P in H(F_p) : g[P - inf] = 0} with Cantor's algorithm
+    (val_cantor.py, 535 tests; negative control BR_KMIN=0, out_negctl_branch_rank0.txt). Please check the injectivity argument (distinct
+    rational points -> distinct torsion classes -> distinct reductions), the map k -> X = d k, and the Runge/small-k bookkeeping.
+  Reviewer: . Verdict: pending
