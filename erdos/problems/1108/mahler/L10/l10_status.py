@@ -30,10 +30,10 @@ for fn in sorted(os.listdir(here)):
         excl.setdefault(m.group(2), []).append(m.group(1))
     # session 26: grrg (rank r, irreducible F; grrg_chabauty.py) counts ONLY if its negative control (out_negctl_grrg_<pat>.txt)
     # exists and is NOT decided, and no point of the decided C(Q) has integral x >= 5
-    m = re.match(r"out_grrg_(\d{10})\.txt$", fn)
+    m = re.match(r"out_grrg_(\d{10})(_b)?\.txt$", fn)  # _b: retry round (run_l10_grrg_list2.sh)
     if m:
         mm = re.search(r"^=> C\(Q\) = \{inf\} \+ (\[.*?\]) \(conditional", open(f"{here}/{fn}").read(), re.M)
-        neg = f"{here}/out_negctl_grrg_{m.group(1)}.txt"
+        neg = f"{here}/out_negctl_grrg_{m.group(1)}{m.group(2) or ''}.txt"
         if mm and os.path.exists(neg) and re.search(r"^=> NOT decided", open(neg).read(), re.M):
             from fractions import Fraction
             xs = [Fraction(x) for x, y in ast.literal_eval(mm.group(1))]

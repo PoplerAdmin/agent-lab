@@ -1,0 +1,2 @@
+PARI stack size set to 2000000000 bytes, maximum size set to 2000011264
+F = X^9 + X^3 + X + 1; disc = [487, 1; 2700091, 1]

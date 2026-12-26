@@ -1,5 +1,5 @@
-L = 10: 125 of 256 patterns excluded for all k >= 5 (CLAIMED; Chabauty ones conditional on the descent rank bound)
-by method (a pattern may count under several): {'red_branches': 54, 'elliptic': 27, 'Mihailescu': 1, 'elliptic(cover t = X^3)': 2, 'gr1g': 19, 'grrg': 2, 'gr1tg': 15, 'quartic(rank 0)': 9, 'gr2g': 21, 'gr2tg': 5, 'red_branches+quartic': 2, 'elliptic(singular)': 1, 'gr1t2g': 1}
+L = 10: 126 of 256 patterns excluded for all k >= 5 (CLAIMED; Chabauty ones conditional on the descent rank bound)
+by method (a pattern may count under several): {'red_branches': 54, 'elliptic': 27, 'Mihailescu': 1, 'elliptic(cover t = X^3)': 2, 'gr1g': 19, 'grrg': 3, 'gr1tg': 15, 'quartic(rank 0)': 9, 'gr2g': 21, 'gr2tg': 5, 'red_branches+quartic': 2, 'elliptic(singular)': 1, 'gr1t2g': 1}
 open patterns:
   1000000011: [9]; 1 <= rank J(Q) <= 3; integral x >= 5 (height <= 300): []
   1000000101: [9]; 2 <= rank J(Q) <= 3; integral x >= 5 (height <= 300): []
@@ -26,7 +26,6 @@ open patterns:
   1001010011: [9]; 2 <= rank J(Q) <= 4; integral x >= 5 (height <= 300): []
   1001011001: [9]; 2 <= rank J(Q) <= 3; integral x >= 5 (height <= 300): []
   1001011111: [9]; 2 <= rank J(Q) <= 3; integral x >= 5 (height <= 300): []
-  1001100101: [9]; 2 <= rank J(Q) <= 3; integral x >= 5 (height <= 300): []
   1001100111: [1, 8]; 1 <= rank J(Q) <= 2; integral x >= 5 (height <= 300): []
   1001101001: [9]; 1 <= rank J(Q) <= 2; integral x >= 5 (height <= 300): []
   1001101011: [9]; 1 <= rank J(Q) <= 3; integral x >= 5 (height <= 300): []

@@ -128,6 +128,10 @@ class Budget(Exception):
     pass
 
 
+NMAX_BSGS = int(os.environ.get("GRR_NMAX", "0"))  # opt-in: ord B1 up to GRR_NMAX handled by BSGS (default off)
+BSGS_OPS = int(os.environ.get("GRR_BSGS_OPS", "4000000"))  # Jacobian-operation budget per prime in BSGS mode
+
+
 def group_data(l, cmax=CMAX, S=None):
     """H_l = <B1-bar..Br-bar> in J(F_l) as a tower H^(1) = <B1> < H^(2) < ... < H^(r): d_i = least d >= 1 with
     d B_i in H^(i-1) (d_1 = ord B1), and d_i B_i = sum_{j<i} t_ij B_j with 0 <= t_ij < d_j. Every element of H_l is
@@ -149,23 +153,50 @@ def group_data(l, cmax=CMAX, S=None):
     Bl = [J.mul(cof, J.reduce(*reduce_mod(B, l))) for B in BS]
     nB = [J.neg(B) for B in Bl]
     ords = [order(J, B, Nn) for B in Bl]
-    if ords[0] > cmax:
+    n1 = ords[0]
+    bsgs = n1 > cmax
+    if bsgs and not (NMAX_BSGS and n1 <= NMAX_BSGS):
         return None
+    budget = BSGS_OPS if bsgs else cmax
     ops = [0]
     d1 = {}
     P = J.ZERO
-    for a in range(ords[0]):
-        d1[J.key(P)] = a
-        P = J.add(P, Bl[0])
-    assert J.iszero(P)
-    ops[0] += ords[0]
-    d = [ords[0]]
+    if not bsgs:
+        for a in range(n1):
+            d1[J.key(P)] = a
+            P = J.add(P, Bl[0])
+        assert J.iszero(P)
+        ops[0] += n1
+    else:
+        # session 26 (opt-in GRR_NMAX): baby-step giant-step membership in <B1>: baby steps j B1 (0 <= j < mstep),
+        # giant steps T - i mstep B1 (0 <= i <= mstep); a hit gives T = (i mstep + j) B1
+        mstep = math.isqrt(n1) + 1
+        for j in range(mstep):
+            d1[J.key(P)] = j
+            P = J.add(P, Bl[0])
+        giant = J.neg(P)
+        ops[0] += mstep
+    d = [n1]
     t = [[]]
+
+    def loc1(T):
+        if not bsgs:
+            return d1.get(J.key(T))
+        Q = T
+        for i in range(mstep + 1):
+            j = d1.get(J.key(Q))
+            if j is not None:
+                return (i * mstep + j) % n1
+            Q = J.add(Q, giant)
+        ops[0] += mstep + 1
+        if ops[0] > budget:
+            raise Budget()
+        return None
 
     def locate(T, i):
         """canonical coordinates of T in H^(i) = <B_1..B_i> (tuple of length i), or None"""
         if i == 1:
-            a = d1.get(J.key(T))
+            a = loc1(T)
             return None if a is None else (a,)
         for c in range(d[i - 1]):
             res = locate(T, i - 1)
@@ -173,7 +204,7 @@ def group_data(l, cmax=CMAX, S=None):
                 return res + (c,)
             T = J.add(T, nB[i - 1])
             ops[0] += 1
-            if ops[0] > cmax:
+            if ops[0] > budget:
                 raise Budget()
         return None
 

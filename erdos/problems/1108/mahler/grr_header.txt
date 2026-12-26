@@ -23,6 +23,7 @@ Opt-in GRR_PCOF=q1,..: at the Chabauty prime sieve on cp H_p (cp = q-parts of e_
 Opt-in GRR_PCOF_AUTO=1: if saturation fails at p only at some q, re-sieve at p with those q divided out (PCOF).
 Session 26: F with exactly TWO Q-factors (J(Q)[2] = Z/2 = <T>, T = (f0, 0)) is the torsion mode of gr2tg: set
   GRR_EPS = 0 / 1; a run decides one coset class; the pattern needs both classes decided ('=> CLASS eps = e: every ...').
+Opt-in GRR_NMAX=N: groups with ord B1 in (GRR_CMAX, N] via baby-step giant-step membership (budget GRR_BSGS_OPS).
 Negative control: GRR_DROP_X=x1,x2 hides the known points with these x (the run must then NOT decide).
 Regression: with r = 2 it must reproduce gr2g decisions (see L10/out_grrg_regress_*.txt).
 """
