@@ -4,10 +4,27 @@ c1-l10neg2-0 3500 erdos/problems/1108/mahler/L10/run_l10_negctl2.sh 0 4
 c1-l10neg2-1 3500 erdos/problems/1108/mahler/L10/run_l10_negctl2.sh 1 4
 c1-l10neg2-2 3500 erdos/problems/1108/mahler/L10/run_l10_negctl2.sh 2 4
 c1-l10neg2-3 3500 erdos/problems/1108/mahler/L10/run_l10_negctl2.sh 3 4
+c1-l10d3-1000101101 3500 erdos/problems/1108/mahler/L10/run_l10_div3.sh 1000101101 3300
+c1-l10d3-1000111001 3500 erdos/problems/1108/mahler/L10/run_l10_div3.sh 1000111001 3300
+c1-l10d3-1001101001 3500 erdos/problems/1108/mahler/L10/run_l10_div3.sh 1001101001 3300
+c1-l10d3-1001101111 3500 erdos/problems/1108/mahler/L10/run_l10_div3.sh 1001101111 3300
+c1-l10d3-1011101111 3500 erdos/problems/1108/mahler/L10/run_l10_div3.sh 1011101111 3300
+c1-l10d3-1100010101 3500 erdos/problems/1108/mahler/L10/run_l10_div3.sh 1100010101 3300
+c1-l10d3-1101011001 3500 erdos/problems/1108/mahler/L10/run_l10_div3.sh 1101011001 3300
+c1-l10d3-1101111101 3500 erdos/problems/1108/mahler/L10/run_l10_div3.sh 1101111101 3300
+c1-l10d3-1111010001 3500 erdos/problems/1108/mahler/L10/run_l10_div3.sh 1111010001 3300
 c1-l10gr2td-1010101001 3500 erdos/problems/1108/mahler/L10/run_l10_gr2tg_div.sh 1010101001
 c1-l10gr2td-1011101001 3500 erdos/problems/1108/mahler/L10/run_l10_gr2tg_div.sh 1011101001
 c1-l10gr2td-1100101101 3500 erdos/problems/1108/mahler/L10/run_l10_gr2tg_div.sh 1100101101
 c1-l10gr2td-1111100001 3500 erdos/problems/1108/mahler/L10/run_l10_gr2tg_div.sh 1111100001
+c1-l10d3-1000011111 3500 erdos/problems/1108/mahler/L10/run_l10_div3.sh 1000011111 1700
+c1-l10d3-1001001111 3500 erdos/problems/1108/mahler/L10/run_l10_div3.sh 1001001111 1700
+c1-l10d3-1001100111 3500 erdos/problems/1108/mahler/L10/run_l10_div3.sh 1001100111 1700
+c1-l10d3-1011001101 3500 erdos/problems/1108/mahler/L10/run_l10_div3.sh 1011001101 1700
+c1-l10d3-1011100101 3500 erdos/problems/1108/mahler/L10/run_l10_div3.sh 1011100101 1700
+c1-l10d3-1100001111 3500 erdos/problems/1108/mahler/L10/run_l10_div3.sh 1100001111 1700
+c1-l10d3-1111001001 3500 erdos/problems/1108/mahler/L10/run_l10_div3.sh 1111001001 1700
+c1-l10d3-1111011011 3500 erdos/problems/1108/mahler/L10/run_l10_div3.sh 1111011011 1700
 c1-l10gr2x-1001010111 3500 erdos/problems/1108/mahler/L10/run_l10_gr2g_one.sh 1001010111 X\^2\ +\ 1\;-X\ -\ 1 3400
 c1-l10gr2x-1110101101 3500 erdos/problems/1108/mahler/L10/run_l10_gr2g_one.sh 1110101101 X\^2\ +\ 1\;-1 3400
 c1-l10gr2x-1111101001 3500 erdos/problems/1108/mahler/L10/run_l10_gr2g_one.sh 1111101001 X\^2\ -\ 4\*X\ -\ 3\;-214\*X\ -\ 139 3400

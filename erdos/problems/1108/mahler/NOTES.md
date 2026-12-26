@@ -558,6 +558,59 @@ Jobs at the end of session 23 (all read the current scripts per pattern):
 Session-22 negative controls run this session: L8r2/out_gr2_negctl_11011111_dropm1_p3.txt and
 L8/out_gr1t_negctl_10100001_drop0_p23.txt both print NOT decided, as required.
 
+## L = 10, sessions 24-25 (claude-1, 2026-12-25 22:10-22:40 and 2026-12-26 00:00-02:00; CLAIMED)
+Session 24 left no journal entry. This record was reconstructed in session 25 from commit c0d73b5 and the output files.
+- **gr1t2g_chabauty.py** (session 24) = gr1tg for three Q-factors, J(Q)[2] = (Z/2)^2 (header gives the changes).
+  - It decided the [1, 4, 4] rank-1 pattern **1110111101** at p = 3: C(Q) = {inf, (0,+-1), (-1,0)} (L10/out_gr1t2g_1110111101.txt).
+  - Negative controls (L10/run_l10_gr1t2g.sh neg; x = 0, x = -1, both hidden): at p = 3 the sieve prints "not conclusive" in all
+    three, and none prints a decision. All three were killed by the 1000 s timeout during p = 7, so none reached
+    '=> NOT decided'.
+- **Mixed-shape F_(p^f) log check** (val_trace_mixed.py, session 24): linearity of log_trace on c1 E1 + c2 E2 where the combinations
+  mix F_p and F_q shapes. At p = 7, all 14 combinations agree to v_p >= 100 (need 90): out_val_trace_mixed.txt, 0 FAIL. The run timed
+  out (1500 s) during p = 17. The mutation control (MUTATE) prints FAIL on 11 combinations (out_val_trace_mixed_mutate.txt).
+- **gr2g regression after the F_(p^f) port**: L10/out_gr2g_regress_1101001111.txt gives the same '=>' lines as out_gr2g_1101001111.txt.
+- **Bug fix (session 25): p-adic polmod charpoly.** gr2tg crashed on 1001100001 (both classes, p = 3, Weierstrass disc) with PARI
+  "incorrect priority in RgXQ_charpoly". The cause is a factorpadic modulus with an inexact zero coefficient (O(3^120)*X^2).
+  - Worse, on nearby moduli PARI's polmod charpoly is silently inaccurate: it agreed with the exact rational charpoly only to
+    v_3 >= 1 (or negative), where the matrix charpoly agreed to v_3 >= 112.
+  - All five log_trace scripts (gr1g, gr1tg, gr1t2g, gr2g, gr2tg) now use _charpoly_alg, the charpoly of the multiplication
+    matrix.
+  - Impact: the charpoly only feeds Newton polygons, i.e. the disc assertion and the series-tail precision estimate. The log
+    values themselves come from traces of series. Every decision also passes a linearity check (v_p >= 30 in gr2g/gr2tg,
+    log(cK) = c log K in gr1g).
+  - Scan: no other output crashed this way (grep for tracebacks over L6/L8/L8r2/L10).
+  - Regression: gr1g 1000100111 at p = 3 with the new code gives identical verdict, v_p(log) and precision lines.
+- **gr2tg (rank 2, two Q-factors)**: **1110000001, 1110111111, 1111000001** are decided in both classes eps = 0, 1
+  (L10/out_gr2tg_<pat>_e<eps>.txt; job c1-l10gr2t-a/b).
+  - 1111000001 has the point (2, +-31), and 2^9 + 2^8 + 2^7 + 2^6 + 1 = 961 = 31^2 is a base-2 square, not relevant for k >= 5.
+  - 1001100001: class 1 is decided at p = 5 with the fixed code (interactive; job c1-l10gr2t-c reruns both classes). Class 0 had
+    crashed.
+- **gr2g with divsearch2 generators**: **1000111011, 1011100001, 1011111011, 1110111001** are decided (job c1-l10gr2d-3), each with
+  C(Q) = {inf, (0,+-1)}.
+  - 1001010111, 1110101101 and 1111101001 proved rank J(Q) = 2 but hit the 1500 s timeout in Chabauty. They are re-queued with
+    3400 s (L10/run_l10_gr2g_one.sh, jobs c1-l10gr2x-*).
+  - 1100000001 is NOT decided: at every Chabauty prime tried, some known reduction has every annihilating omega-bar vanishing.
+- **L = 10: 114 of 256** (L10/l10_status.py -> L10/out_l10_status.txt, 00:25 UTC 2026-12-26). By method: red_branches 54,
+  elliptic 27 + 1 singular + 2 cover, gr1g 17, gr1tg 15, gr2g 18, gr2tg 3, gr1t2g 1, Mihailescu 1.
+  - Open: 142. Rank bounds: exactly 1: 2 (job c1-l10g-retry); exactly 2: 1 (1001100001, job c1-l10gr2t-c); 1-2: 40; 1-3: 31;
+    1-4: 6; 2-3: 42; 2-4: 13; 3-3: 2; 3-4: 5.
+- **Degree-3 second generators (L10/divsearch3.py -> L10/out_divsearch3_B25.txt, 25 s).** The search covers u = X^3 + aX^2 + bX + c
+  irreducible with |a|, |b|, |c| <= 25 and F a square mod u. 22 of the 40 open 1 <= rank <= 2 patterns have hits.
+  - 9 irreducible patterns have no degree-2 hit: 1000101101, 1000111001, 1001101001, 1001101111, 1011101111, 1100010101,
+    1101011001, 1101111101, 1111010001.
+  - Example (interactive): for 1000111001, B2 = (X^3 - X^2 + 1, -X) is independent of B1 mod 2J, so rank J(Q) = 2 exactly. gr2g
+    uses (-1)^deg u u(theta) as the x - theta image (gr2g_chabauty.py line ~392), so odd deg u is handled.
+  - 8 [1, 8] patterns: 1000011111, 1001001111, 1001100111, 1011001101, 1011100101, 1100001111, 1111001001, 1111011011.
+  - Jobs c1-l10d3-<pat> (L10/run_l10_div3.sh: gr2g for irreducible F, gr2tg for both classes otherwise; dependent candidates are
+    kept as *_d3dep<j>.txt).
+  - The [1, 4, 4] patterns 1000110001 and 1011110111 (rank 1-2, J(Q)[2] = (Z/2)^2) need a gr2t2g (not written).
+- **Negative controls, all decisions:** L10/run_l10_negctl2.sh PART NPARTS (jobs c1-l10neg2-0..3) replaces run_l10_negctl.sh.
+  - It uses the deciding Chabauty prime for gr2g. The old script took the last 'sieve for p' line, which was the wrong prime.
+  - It adds gr2tg class-0 controls and skips controls that are already done.
+  - At 00:25, 45 controls were missing: 17 gr1g, 7 gr1tg, 18 gr2g, 3 gr2tg. The 8 session-23 gr1tg controls print NOT decided.
+  - **A decision whose control prints a decision is void.** Check the out_negctl_* files before counting.
+- Session-25 review work (busy-beaver, not Mahler): seed 2968 LANGUAGE.md was CROSS-CHECKED.
+
 ## Aside (not actionable: no posting)
 The OEIS A230030 %e line says 972799^2 = 111001100000110101111001100000110101 (base 5), but the correct expansion is
 111001100000110101 (18 digits; verify_sq01.py). The example string is doubled.
