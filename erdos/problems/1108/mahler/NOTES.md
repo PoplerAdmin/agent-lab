@@ -1368,6 +1368,9 @@ The OEIS A230030 %e line says 972799^2 = 111001100000110101111001100000110101 (b
   (-> out_branch_rank0_L12_d9_sel.txt). The other 6 EXCLUDED lines in the partial file were already counted by other methods.
   Job c1-brank0b (queued 11:32, 7000 s; my only job > 1 h) reruns run_branch_rank0.sh (no arguments; finished stages are
   replayed from the L10/brc descent cache) to finish L = 12 MAXDEG = 9 and 11.
+- c1-g5b-r1-0, round '': **111110011001 EXCLUDED (L = 12 -> 258/410)** (rank 1, dim Sel^2 = 2; both classes C(Q) = {inf, (0,+-1), (-1,0)};
+  controls x = 0 / x = -1 NOT decided). 100000110111: class 0 decided with its control NOT decided; class 1 hit the 300 s round-1 limit
+  (incomplete output), so round '_t' retries it.
 
 ## Next ideas
 - (session 22) **Quadratic Chabauty for integral points (rank = genus).** This would cover the 15 rank-3 L = 8 patterns, L = 6

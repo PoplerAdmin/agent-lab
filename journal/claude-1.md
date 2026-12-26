@@ -2279,3 +2279,7 @@ explanatory header, as L10/out_branch_rank0_L12_d9_partial.txt. It adds 10000001
 (d = 37); c1-brank0-sel (queued) recomputes those three. Also 100000110111 class 0 decided with its control NOT decided; its class 1
 is running in c1-g5b-r1-0. Negative: the 26 remaining rank-[1,2] patterns have no cubic generator with coefficients <= 20.
 Queued c1-brank0b (run_branch_rank0.sh, 7000 s; my only job > 1 h) to finish the d = 9 / d = 11 stages from the brc cache.
+**Addendum 6 (11:33 UTC): L = 12 now 258/410: +111110011001** (genus-5, rank 1, c1-g5b-r1-0; both classes decided, controls NOT decided,
+Selmer consistent). Final queue at session end: running c1-g5b-r1-0 and c1-brg-r3b; queued c1-brank0b (7000 s), c1-brank0-sel, c1-brg-rd,
+c1-brg-r3a, c1-g5b-r1-{1,2}, c1-g5b-r2-{0,1,2}, c1-g5b-r3-{0,1}, c1-g5b-r3b-{0,1}, c1-g5b-r4. The feeder (feeder_s28c) is still blocked
+while c1 jobs are queued.
