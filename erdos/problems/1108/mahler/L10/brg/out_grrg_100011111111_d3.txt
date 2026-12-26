@@ -1,0 +1,79 @@
+PARI stack size set to 2000000000 bytes, maximum size set to 2000011264
+F = X^9 - 3*X^8 + 27*X^6 + 729*X^3 + 19683; disc = [3, 72; 7, 1; 101, 1; 253987, 1]
+Phi_i leading terms: ['0', '-2/5*t^5', '12/5*t^5 - 2/3*t^3', '-18/5*t^5 + 2*t^3 - 2*t']
+B1 = (X - 3, 243)
+B2 = (X^2 - 3*X + 9, -27*X + 162)
+B3 = (X^2 + 2*X + 3, -4*X - 159)
+=> B1..B3 independent in J(Q)/2J(Q) (all 7 nonzero combinations have non-square x - theta image); with dim Sel^2 = 3 and J(Q)[2] = 0: rank J(Q) = 3 and G = <B1..B3> has odd index m in J(Q)
+known affine rational points (naive height <= 1000): [('3', '243'), ('3', '-243')] + inf; Weierstrass: []
+odd part of gcd of #J(F_l), l in [5, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47]: 1 (J(Q)[2] = 0 from the factorisation of F)
+  l = 5: #J = 503, ords [503, 503, 503], tower d = [503, 1, 1], |H| = 503, exponent 503, AJ hits 3, density 0.0060
+  l = 11: #J = 16690, ords [16690, 8345, 8345], tower d = [16690, 1, 1], |H| = 16690, exponent 16690, AJ hits 12, density 0.0007
+  l = 13: #J = 72696, ords [36348, 18174, 36348], tower d = [36348, 2, 1], |H| = 72696, exponent 36348, AJ hits 25, density 0.0003
+  l = 17: #J = 97192, ords [48596, 48596, 48596], tower d = [48596, 1, 2], |H| = 97192, exponent 48596, AJ hits 21, density 0.0002
+  l = 19: #J = 124036, ords [124036, 11276, 62018], tower d = [124036, 1, 1], |H| = 124036, exponent 124036, AJ hits 19, density 0.0002
+  l = 23: #J = 424960, ords [106240, 106240, 53120], tower d = [106240, 1, 2], |H| = 212480, exponent 106240, AJ hits 19, density 0.0001
+  l = 29: #J = 503088, ords [31443, 167696, 125772], tower d = [31443, 16, 1], |H| = 503088, exponent 503088, AJ hits 19, density 0.0000
+  l = 31: #J = 884471, ords [884471, 884471, 884471], tower d = [884471, 1, 1], |H| = 884471, exponent 884471, AJ hits 31, density 0.0000
+  l = 37: skipped (group too large for the enumeration cap)
+S-primary sieve data (S = [2, 3, 5, 7, 11, 13, 29, 47, 83, 223, 233, 503, 1669, 2819, 4357, 12149]): 24 primes l in [40, 400]
+    p = 5: short kernel vectors v with v . B = 0 mod p: [[4, 6, 1], [-5, -2, 6], [5, -7, 5]]
+    p = 5: (1, 0, 0) . E = [4, 6, 1] . B: trace log: inf x2 (v_t >= 1/2) + x0 = 2 x2 (v_z >= 1, F(x0) non-square), precision 95.2, v_p(log) = [1, 1, 1, 2]
+    p = 5: (0, 1, 0) . E = [-5, -2, 6] . B: trace log: x0 in F_5^2 (X^2 + 2*X + 3) x4 (v_z >= 1/2), precision 95.2, v_p(log) = [1, 1, 1, 1]
+    p = 5: (0, 0, 1) . E = [5, -7, 5] . B: trace log: x0 in F_5^2 (X^2 + 3*X + 3) x4 (v_z >= 1/2), precision 95.2, v_p(log) = [1, 2, 1, 1]
+    p = 5: (-1, -1, 0) . E = [1, -4, -7] . B: trace log: inf x2 (v_t >= 1/2) + x0 = 0 x2 (v_z >= 1, F(x0) non-square), precision 95.2, v_p(log) = [1, 2, 2, 1]
+    p = 5: (-1, 0, -1) . E = [-9, 1, -6] . B: trace log: x0 in F_5^2 (X^2 + 2*X + 4) x4 (v_z >= 1/2), precision 95.2, v_p(log) = [1, 1, 2, 1]
+    p = 5: log E_i from combos [(-1, -1, 0), (-1, 0, -1), (0, 0, 1)]; linearity on 2 further combos: v_p >= 99
+    p = 5: reduction of the saturated span of log J(Q) mod p: [[4, 3, 1, 0], [4, 2, 4, 1], [2, 0, 4, 3]]
+MULTI: p = 5: nonvanishing at all 3 targets: False
+p = 11: Weierstrass point (7, 0) mod p has AJ in H_p: its disc is a target (nonvanishing checked later)
+    p = 11: short kernel vectors v with v . B = 0 mod p: [[-12, -14, 1], [-12, 15, 23], [22, -18, 13]]
+    p = 11: (1, 0, 0) . E = [-12, -14, 1] . B: trace log: inf x2 (v_t >= 1/2) + Weierstrass x0 = 7 x2 (v_y >= 1/2) [working precision 480], precision 87.0, v_p(log) = [1, 1, 1, 1]
+    p = 11: (0, 1, 0) . E = [-12, 15, 23] . B: trace log: inf x2 (v_t >= 1/2) + x0 = 10 x2 (v_z >= 1, F(x0) non-square), precision 96.3, v_p(log) = [1, 1, 1, 1]
+    p = 11: (0, 0, 1) . E = [22, -18, 13] . B: trace log: x0 in F_11^2 (X^2 + 10*X + 7) x4 (v_z >= 1/2), precision 96.3, v_p(log) = [1, 1, 1, 1]
+    p = 11: (-1, -1, 0) . E = [24, -1, -24] . B: trace log: x0 = 5 x4 (v_z >= 1/2), precision 96.3, v_p(log) = [1, 1, 2, 1]
+    p = 11: (-1, 0, -1) . E = [-10, 32, -14] . B: trace log: x0 = 6 x4 (v_z >= 1/2, F(x0) non-square), precision 96.3, v_p(log) = [1, 1, 1, 2]
+    p = 11: log E_i from combos [(-1, -1, 0), (-1, 0, -1), (0, 0, 1)]; linearity on 2 further combos: v_p >= 87
+    p = 11: reduction of the saturated span of log J(Q) mod p: [[9, 8, 1, 4], [10, 1, 10, 2], [5, 4, 2, 7]]
+MULTI: p = 11: nonvanishing at all 4 targets: True; its filter keeps only the 8 bad classes
+    p = 13: short kernel vectors v with v . B = 0 mod p: [[13, -14, 1], [-14, -6, -34], [65, 64, -51]]
+    p = 13: (1, 0, 0) . E = [13, -14, 1] . B: trace log: x0 = 3 x2 (v_z >= 1) + x0 = 1 x2 (v_z >= 1), precision 117.0, v_p(log) = [1, 1, 1, 1]
+    p = 13: (0, 1, 0) . E = [-14, -6, -34] . B: trace log: x0 in F_13^2 (X^2 + 12*X + 8) x4 (v_z >= 1/2), precision 96.4, v_p(log) = [1, 1, 1, 1]
+    p = 13: (0, 0, 1) . E = [65, 64, -51] . B: trace log: x0 = 8 x2 (v_z >= 1) + x0 = 5 x2 (v_z >= 1), precision 117.0, v_p(log) = [1, 1, 1, 1]
+    p = 13: (-1, -1, 0) . E = [1, 20, 33] . B: trace log: x0 = 2 x2 (v_z >= 1) + x0 = 1 x2 (v_z >= 1), precision 117.0, v_p(log) = [1, 1, 1, 1]
+    p = 13: (-1, 0, -1) . E = [-78, -50, 50] . B: trace log: x0 = 0 x2 (v_z >= 1) + inf x2 (v_t >= 1/2), precision 96.4, v_p(log) = [1, 4, 2, 1]
+    p = 13: log E_i from combos [(-1, -1, 0), (-1, 0, -1), (0, 0, 1)]; linearity on 2 further combos: v_p >= 99
+    p = 13: reduction of the saturated span of log J(Q) mod p: [[3, 7, 6, 3], [4, 3, 10, 12], [6, 6, 7, 7]]
+MULTI: p = 13: nonvanishing at all 3 targets: False
+    p = 17: short kernel vectors v with v . B = 0 mod p: [[-7, 23, 6], [31, 15, 20], [47, 29, -86]]
+    p = 17: (1, 0, 0) . E = [-7, 23, 6] . B: trace log: x0 = 0 x4 (v_z >= 1/2, F(x0) non-square), precision 96.6, v_p(log) = [2, 1, 2, 3]
+    p = 17: (0, 1, 0) . E = [31, 15, 20] . B: trace log: x0 = 15 x2 (v_z >= 1) + x0 = 16 x2 (v_z >= 1, F(x0) non-square), precision 118.0, v_p(log) = [1, 1, 1, 1]
+    p = 17: (0, 0, 1) . E = [47, 29, -86] . B: trace log: x0 = 9 x2 (v_z >= 1) + x0 = 13 x2 (v_z >= 1, F(x0) non-square), precision 118.0, v_p(log) = [1, 1, 1, 1]
+    p = 17: (-1, -1, 0) . E = [-24, -38, -26] . B: trace log: x0 in F_17^2 (X^2 + 10*X + 5) x4 (v_z >= 1/2), precision 96.6, v_p(log) = [1, 1, 1, 1]
+    p = 17: (-1, 0, -1) . E = [-40, -52, 80] . B: trace log: x0 in F_17^2 (X^2 + 7*X + 13) x4 (v_z >= 1/2), precision 96.6, v_p(log) = [1, 1, 1, 1]
+    p = 17: log E_i from combos [(-1, -1, 0), (-1, 0, -1), (0, 0, 1)]; linearity on 2 further combos: v_p >= 99
+    p = 17: reduction of the saturated span of log J(Q) mod p: [[0, 5, 0, 0], [14, 16, 9, 9], [2, 13, 1, 14]]
+MULTI: p = 17: nonvanishing at all 3 targets: True; its filter keeps only the 18 bad classes
+    p = 19: short kernel vectors v with v . B = 0 mod p: [[-40, 10, 13], [-28, -34, -25], [-21, -47, 39]]
+    p = 19: (1, 0, 0) . E = [-40, 10, 13] . B: trace log: x0 in F_19^2 (X^2 + 11*X + 1) x4 (v_z >= 1/2), precision 96.7, v_p(log) = [1, 1, 1, 1]
+    p = 19: (0, 1, 0) . E = [-28, -34, -25] . B: trace log: x0 = 3 x2 (v_z >= 1) + x0 = 13 x2 (v_z >= 1, F(x0) non-square), precision 118.0, v_p(log) = [1, 1, 2, 1]
+    p = 19: (0, 0, 1) . E = [-21, -47, 39] . B: trace log: x0 = 6 x4 (v_z >= 1/2, F(x0) non-square), precision 96.7, v_p(log) = [1, 1, 1, 1]
+    p = 19: (-1, -1, 0) . E = [68, 24, 12] . B: trace log: x0 = 7 x2 (v_z >= 1) + x0 = 9 x2 (v_z >= 1, F(x0) non-square), precision 118.0, v_p(log) = [1, 1, 1, 1]
+    p = 19: (-1, 0, -1) . E = [61, 37, -52] . B: trace log: inf x2 (v_t >= 1) + x0 = 2 x2 (v_z >= 1), precision 115.0, v_p(log) = [1, 1, 1, 2]
+    p = 19: log E_i from combos [(-1, -1, 0), (-1, 0, -1), (0, 0, 1)]; linearity on 2 further combos: v_p >= 99
+    p = 19: reduction of the saturated span of log J(Q) mod p: [[10, 18, 1, 9], [15, 14, 0, 5], [5, 12, 2, 10]]
+MULTI: p = 19: nonvanishing at all 3 targets: True; its filter keeps only the 16 bad classes
+    p = 23: short kernel vectors v with v . B = 0 mod p: [[-8, -16, 12], [-37, 21, 18], [112, 76, 170]]
+    p = 23: (1, 0, 0) . E = [-8, -16, 12] . B: trace log: x0 in F_23^2 (X^2 + 2*X + 3) x4 (v_z >= 1/2), precision 96.8, v_p(log) = [1, 1, 1, 1]
+    p = 23: (0, 1, 0) . E = [-37, 21, 18] . B: trace log: x0 = 19 x4 (v_z >= 1/2, F(x0) non-square), precision 96.8, v_p(log) = [1, 1, 1, 1]
+    p = 23: (0, 0, 1) . E = [112, 76, 170] . B: trace log: x0 = 5 x4 (v_z >= 1/2), precision 96.8, v_p(log) = [1, 1, 1, 1]
+    p = 23: (-1, -1, 0) . E = [45, -5, -30] . B: trace log: x0 = 7 x2 (v_z >= 1) + inf x2 (v_t >= 1/2), precision 96.8, v_p(log) = [1, 1, 1, 1]
+    p = 23: (-1, 0, -1) . E = [-104, -60, -182] . B: trace log: x0 in F_23^2 (X^2 + 15*X + 17) x4 (v_z >= 1/2), precision 96.8, v_p(log) = [1, 1, 1, 1]
+    p = 23: log E_i from combos [(-1, -1, 0), (-1, 0, -1), (0, 0, 1)]; linearity on 2 further combos: v_p >= 99
+    p = 23: reduction of the saturated span of log J(Q) mod p: [[20, 6, 20, 11], [14, 2, 13, 2], [18, 8, 21, 10]]
+MULTI: p = 23: nonvanishing at all 3 targets: True; its filter keeps only the 16 bad classes
+    p = 29: short kernel vectors v with v . B = 0 mod p: [[5, -32, -20], [44, 36, -17], [-114, 104, -174]]
+    p = 29: (1, 0, 0) . E = [5, -32, -20] . B: trace log: x0 in F_29^2 (X^2 + X + 14) x4 (v_z >= 1/2), precision 96.9, v_p(log) = [1, 1, 1, 1]
+    p = 29: (0, 1, 0) . E = [44, 36, -17] . B: trace log: x0 = 14 x2 (v_z >= 1, F(x0) non-square) + x0 = 17 x2 (v_z >= 1, F(x0) non-square), precision 118.0, v_p(log) = [1, 1, 1, 1]
+    p = 29: (0, 0, 1) . E = [-114, 104, -174] . B: trace log: x0 in F_29^2 (X^2 + 19*X + 13) x4 (v_z >= 1/2), precision 96.9, v_p(log) = [1, 1, 1, 1]
+    p = 29: (-1, -1, 0) . E = [-49, -4, 37] . B: trace log: x0 = 9 x2 (v_z >= 1) + x0 = 8 x2 (v_z >= 1, F(x0) non-square), precision 118.0, v_p(log) = [1, 1, 1, 1]

@@ -83,5 +83,23 @@ for pat in sys.argv[3:]:
             assert pari.Mod(v * v - F, u) == 0
             tried += 1
             try_add(f"{u};{v}", img_u(u))
+    # session 29 (11:20): opt-in degree-3 divisors u = X^3 + aX^2 + bX + c (irreducible), |a|, |b|, |c| <= FG_B3
+    B3 = int(os.environ.get("FG_B3", "0"))
+    tried3 = 0
+    for a in range(-B3, B3 + 1):
+        for b in range(-B3, B3 + 1):
+            for c in range(-B3, B3 + 1):
+                if len(chosen) >= NT:
+                    break
+                u = X ** 3 + a * X ** 2 + b * X + c
+                if not pari.polisirreducible(u) or not pari.issquare(pari.polresultant(u, F)):
+                    continue
+                v = SQ(F, u)
+                if v == 0:
+                    continue
+                assert pari.Mod(v * v - F, u) == 0
+                tried3 += 1
+                try_add(f"{u};{v}", img_u(u))
     print(f"{pat}: {len(chosen)} independent classes incl. T ({npts} from T + rational points (height <= {H}), {tried} degree-2 divisors "
-          f"with |a|, |b| <= {B} tested): {'|'.join(s for s, _ in chosen if s != 'T')}", flush=True)
+          f"with |a|, |b| <= {B} tested" + (f", {tried3} degree-3 divisors with |a|, |b|, |c| <= {B3}" if B3 else "") +
+          f"): {'|'.join(s for s, _ in chosen if s != 'T')}", flush=True)

@@ -1306,7 +1306,7 @@ The OEIS A230030 %e line says 972799^2 = 111001100000110101111001100000110101 (b
   patterns incl. 5 from scan slices 7-9) and c1-l12-g5-r2 (the 5 rank-2 patterns; 100011011111 is skipped as done).
 - Scan: 10/20 slices done interactively (~80 of 159 patterns); the rest in c1-l12-scan.
 
-### Session 29, 11:00-11:15: L = 12 scan complete; 47 genus-5 grrg attempts queued
+### Session 29, 11:00-11:12: L = 12 scan complete; 47 genus-5 grrg attempts queued
 - The red_descent scan of all 159 open reducible L = 12 curves is complete (the remaining ~79 were run interactively, one descent per
   call, < 40 s each; none timed out). Summary from cache: L12/out_l12_scan.txt (158 lines; 100011011111 is closed). By
   (dim J(Q)[2], rank bounds, (x+1) | f?) over the 158 open patterns:
@@ -1327,6 +1327,24 @@ The OEIS A230030 %e line says 972799^2 = 111001100000110101111001100000110101 (b
   older c1-l12-g5-r1/-r2/-r3 and c1-l12-scan were cancelled before they started (they are superseded by these jobs). l12_status.py's
   'grrg(torsion, genus 5)' hook counts a pattern only when both classes are decided, both controls are NOT decided, there is no
   integral x >= 5, and grrg's assumed dim Sel^2 equals the scan's.
+
+### Session 29, 11:12-11:18: degree-3 generators, two-round runner, rank-3 branch curves
+- find_gen_t.py: opt-in FG_B3=B (irreducible cubic u = X^3 + aX^2 + bX + c, |a|, |b|, |c| <= B, Res(u, f) a square, v from nfroots).
+  With FG_B3=10 it finds a second generator for 8 of the 34 rank-[1,2] patterns: 100100100111, 100110100101, 100110110001, 101000110101,
+  101001011001, 101011010001, 101111110001, 110010000111. These are on grrg_l12_r2t_list.txt now (18 entries, 17 open; #generators =
+  dim Sel^2 - 1 checked again). grrg accepts a cubic generator: on 100100100111 it confirms 'B1..B2, T independent ... rank J(Q) = 2'.
+  26 rank-[1,2] patterns are still without a second generator.
+- Single-round failure: 100100100111 class 0 with grrg's default sieve parameters is 'NOT decided' after 36 s. The MW sieve at p = 13 and
+  p = 17 got 'stuck: ... no admissible lift', with only l = 5 and l = 17 as filters (output L10/out_grrg_100100100111_e0.txt).
+  So new L10/run_g5_rounds.sh LIST PART NP S1 S2 runs round '' with the default parameters and then round '_t' (GRR_TLIFT=1 + the L = 10
+  wide sieve parameters LMAX=40, LMAX2=400, CMAX=1e6) for classes not decided in round ''. Each round runs its own controls.
+  The earlier c1-g5-* jobs were cancelled before they started and requeued through the wrapper: c1-g5b-r1-{0,1,2}, c1-g5b-r2-{0,1,2},
+  c1-g5b-r3-{0,1}, c1-g5b-r4.
+- c1-brg-r3 (rank-3 genus-4 branch curves d = 3 of 100011111111 and 101011110111, irreducible mode, MULTI+TLIFT+INTEGRAL):
+  grrg confirms rank exactly 3 for both ('B1..B3 independent ... dim Sel^2 = 3, J(Q)[2] = 0'). Both runs hit the 800 s per-run limit
+  inside the multi-prime Coleman stage (p = 29 and p = 23 trace logs), so NOT decided (incomplete outputs L10/brg/out_grrg_*_d3.txt).
+  Requeued with 3300 s per run, one pattern per job: c1-brg-r3a, c1-brg-r3b (single-line lists L10/brg/list_r3{a,b}.txt; these are
+  outside the harvester's L10/branch_grrg_list*.txt glob, and the same lines are already in branch_grrg_list_r3.txt).
 
 ## Next ideas
 - (session 22) **Quadratic Chabauty for integral points (rank = genus).** This would cover the 15 rank-3 L = 8 patterns, L = 6

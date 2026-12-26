@@ -2256,3 +2256,11 @@ blocked while any c1 job is queued and then resumes R2T-1, R2T-2, R2a, intL, R3T
   L10/out_grrg_<12 digits>_e{0,1}.txt with controls in out_negctl_*. (2) If grrg runs time out on rank 3/4, retry the undecided ones
   with a larger per-run time (tlist3 SECS argument) and do NOT change the sieve defaults without a control. (3) For the 34 rank-[1,2]
   patterns: search degree-3 divisors (cubic u with Res(u, f) a square) for a second generator.
+**Addendum 2 (11:12-11:18 UTC):** find_gen_t.py FG_B3 (cubic divisors) gives second generators for 8 more rank-[1,2] patterns
+(-> r2t list, 17 open entries; grrg accepts cubic generators and confirms rank 2 on 100100100111). That pattern's class 0 was NOT decided
+with grrg's default sieve in 36 s, so all genus-5 jobs were cancelled before they started and requeued through the new two-round wrapper
+L10/run_g5_rounds.sh (round '' with default sieve parameters, then round '_t' with TLIFT and wide sieve parameters):
+**c1-g5b-r1-{0,1,2}, c1-g5b-r2-{0,1,2}, c1-g5b-r3-{0,1}, c1-g5b-r4**. c1-brg-r3 finished: both d = 3 rank-3 branch curves have rank
+exactly 3 but timed out (800 s per run) in the Coleman stage -> requeued one per job with 3300 s per run: **c1-brg-r3a, c1-brg-r3b**.
+Other queued/running jobs: c1-brank0 (running, limit ~11:28), c1-quot-1b (running), c1-brank0-sel, c1-brg-rd. Harvest commands as in
+the addendum above; l12_status.py reads the genus-5 outputs in both rounds ('' and '_t').
