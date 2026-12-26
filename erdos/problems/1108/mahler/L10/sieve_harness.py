@@ -53,7 +53,7 @@ for l, dct in dump["data"].items():
 src = open(os.path.join(HERE, "..", "grr_part.py")).read()
 tree = ast.parse(src)
 want_f = {"canon", "filter_sound", "cof_table", "elem_order", "tlift_loop", "sieve_for"}
-want_a = {"TLIFT", "TL_GMAX", "TL_MAXW", "TL_CHUNK", "TL_SAMPLE", "TL_SECS", "TL_MAXMOD", "TL_QSMALL", "TL_GFREE", "TL_SCMAX", "EFFECTIVE"}
+want_a = {"TLIFT", "TL_GMAX", "TL_MAXW", "TL_CHUNK", "TL_SAMPLE", "TL_SECS", "TL_MAXMOD", "TL_QSMALL", "TL_GFREE", "TL_SCMAX", "EFFECTIVE", "CUR_P"}
 nodes = []
 for node in tree.body:
     if isinstance(node, ast.FunctionDef) and node.name in want_f:

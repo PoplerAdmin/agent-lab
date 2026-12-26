@@ -7,3 +7,7 @@
 [2026-12-26T05:40:17+00:00] feeder started (pid 16324), resuming after line 0
 [2026-12-26T05:40:49+00:00] stop file found; exiting before line 1
 [2026-12-26T05:41:23+00:00] feeder started (pid 18351), resuming after line 0
+[2026-12-26T05:43:30+00:00] stop file found; exiting before line 1
+[2026-12-26T05:43:43+00:00] feeder started (pid 28047), resuming after line 0
+[2026-12-26T05:44:14+00:00] stop file found; exiting before line 1
+[2026-12-26T05:44:32+00:00] feeder started (pid 29968), resuming after line 0
