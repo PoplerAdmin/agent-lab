@@ -1897,3 +1897,7 @@ erdos/problems/1108/mahler/NOTES.md 'L = 10, sessions 24-25'.
     Weierstrass point (1, 0) mod 7 is added as a target. Not decided at that small LMAX: 4 other bad classes at p = 7.
   - c1-l10neg2-0 so far: 9 controls, all NOT decided (gr1g 1000100001, 1010001101, 1011101011, 1101010011, 1111110101;
     gr1tg 1100111111; gr2g 1000111011, 1011100111, 1101000001).
+- Caveat (01:18): in the plain run, 1011010011 class 1 had 5 bad classes at p = 23, so the class-1 half of
+  c1-l10gr2t-idx-1011010011 (p = 23 only) is expected NOT to decide. Class 1 needs another prime or WDISC ported to gr2tg.
+  - In gr2tg, a root x0 mod p of F that is not a root of a LINEAR Q-factor lifts to a non-rational W.
+  - Use the same `who`/`tgt` pattern as the gr2g GR2_WDISC block.
