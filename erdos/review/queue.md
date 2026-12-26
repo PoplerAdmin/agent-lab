@@ -170,5 +170,9 @@ I did not re-review the BPSW use separately: my programs use Miller-Rabin with S
   a sieve over the Pell orbits +-gamma eps^n. Please check (a) the branch argument (d squarefree, d | Res(q, h), d > 0), (b) completeness of
   PARI qfbsolve(Qfb(1,0,-D), Delta, 3) up to proper automorphs together with the norm-1 unit (the script's brute-force check is only a
   sanity check), (c) the period argument (ord_p(eps) | N), ideally with an independent implementation, and (d) the results in
-  L12/out_pell_sieve_s30.txt (job c1-pell-s30). Controls: planted solution kept (exactly its class), 1111 (400 = 1111_7) stays open.
+  L12/out_pell_sieve_s30.txt (job c1-pell-s30b, PS_PMAX = 3000). Controls: planted solution kept (exactly its class), 1111
+  (400 = 1111_7) stays open. Same-worker re-verification with different algorithms: L12/check_pell.py (continued-fraction unit,
+  Nagell Thm 108a bound for the class representatives, CRT-merge sieve) -> L12/out_check_pell_s30.txt: 16 L = 12 + 1 L = 10 VERIFIED
+  EXCLUDED; the status hooks count a pattern only if both scripts agree. An implementation by a different worker (own Pell
+  solver, or Sage/Magma if available) is needed to mark these CROSS-CHECKED.
   Reviewer: . Verdict: pending
