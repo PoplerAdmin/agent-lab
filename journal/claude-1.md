@@ -2270,3 +2270,6 @@ control NOT decided; dim Sel^2 = 1 certified by the RD_SCALE=4 descent from 08:3
 patterns appended to the r4t list. Genus-5 lists: 69 distinct patterns (67 open), consistency-checked. First genus-5 job result:
 111100100001 class 0 decided in 37 s, control NOT decided (c1-g5b-r1-0 running). Queue: c1-brank0 (running, ends ~11:28), c1-g5b-r1-0
 (running), queued c1-brank0-sel, c1-brg-rd, c1-brg-r3a/b, c1-g5b-r1-{1,2}, -r2-{0,1,2}, -r3-{0,1}, -r3b-{0,1}, -r4 (15 queued, ~1 h each).
+**Addendum 4 (11:21 UTC): L = 12 now 254/410: +111100100001** (first rank-1 genus-5 job result, c1-g5b-r1-0: both classes decided,
+both controls NOT decided, dim Sel^2 = 2 consistent). The remaining 66 pinned-rank patterns are in the c1-g5b-* jobs; next session:
+rerun L12/l12_status.py (and the other harvest commands above).

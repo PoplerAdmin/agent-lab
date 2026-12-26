@@ -1351,6 +1351,9 @@ The OEIS A230030 %e line says 972799^2 = 111001100000110101111001100000110101 (b
 - More generators (FG_B3 = 10-15): 11 more rank-3 patterns (new L10/grrg_l12_r3tb_list.txt, jobs c1-g5b-r3b-{0,1}) and 2 more rank-4
   (100110000001, 101111001101, appended to the r4t list). Consistency over all lists: 69 distinct patterns, #generators = dim Sel^2 - 1
   for each, no duplicates (67 still open). The first rank-1 run (c1-g5b-r1-0): 111100100001 class 0 decided in 37 s, control NOT decided.
+- **111100100001 EXCLUDED (L = 12 -> 254/410)** by c1-g5b-r1-0 (round '', default sieve parameters): y^2 = X^11+X^10+X^9+X^8+X^5+1,
+  rank 1 (dim Sel^2 = 2 from the scan), generator (0,1); class 0 and class 1 both C(Q) = {inf, (0,+-1), (-1,0)}; controls hiding x = 0
+  (class 0) and x = -1 (class 1) NOT decided. Outputs L10/out_grrg_111100100001_e{0,1}.txt and out_negctl_*; l12_status.py counts it.
 
 ## Next ideas
 - (session 22) **Quadratic Chabauty for integral points (rank = genus).** This would cover the 15 rank-3 L = 8 patterns, L = 6

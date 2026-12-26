@@ -1,0 +1,20 @@
+PARI stack size set to 2000000000 bytes, maximum size set to 2000011264
+F = X^9 + 3*X^8 + 9*X^7 - 81*X^5 + 729*X^3 + 2187*X^2 + 6561*X + 19683, genus 4, factors over Q: ['t + 3', 't^8 + 9*t^6 - 27*t^5 + 729*t^2 + 6561']
+RD_SCALE = 4 (opt-in scaled-root sampling for degree >= 2 local divisors)
+disc F = [3, 72; 5, 2; 29, 1; 992561, 1]  S = [2, 3, 5, 29, 992561]
+K_0 = Q[t]/(t + 3): class number 1, cyc [], signature [1, 0]
+K_1 = Q[t]/(t^8 + 9*t^6 - 27*t^5 + 729*t^2 + 6561): class number 1, cyc [], signature [0, 4]
+bnfcertify: all 1
+sanity: squares -> 0 and additivity OK
+q=2: dim L_q*/sq = 13, local image dim 5 (expected 5), 301 samples
+q=3: dim L_q*/sq = 6, local image dim 2 (expected 2), 301 samples
+q=5: dim L_q*/sq = 6, local image dim 2 (expected 2), 301 samples
+q=29: dim L_q*/sq = 6, local image dim 2 (expected 2), 301 samples
+q=992561: dim L_q*/sq = 10, local image dim 4 (expected 4), 301 samples
+real roots 1, image at inf dim 0 (expected 0)
+L(S,2) dim 21; dim Sel^2(J/Q) = 1
+2-torsion: 1 classes; images in Sel: True; product of all 2 is a square: True
+known affine non-Weierstrass points (height <= 300): []
+independent images in J(Q)/2J(Q) (torsion + known points): 1
+=> F = X^9 + 3*X^8 + 9*X^7 - 81*X^5 + 729*X^3 + 2187*X^2 + 6561*X + 19683: dim Sel^2 = 1, dim J(Q)[2] = 1; 0 <= rank J(Q) <= 0; genus 4; rank < genus (Chabauty applicable)
+## attempt finished rc=0

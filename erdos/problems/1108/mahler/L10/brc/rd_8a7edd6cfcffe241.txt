@@ -1,0 +1,11 @@
+PARI stack size set to 2000000000 bytes, maximum size set to 2000011264
+F = X^9 - 4489*X^7 + 601526*X^6 - 20151121*X^5 - 1350125107*X^4 + 180916764338*X^3 - 406067677556641*X + 27206534396294947, genus 4, factors over Q: ['t^9 - 4489*t^7 + 601526*t^6 - 20151121*t^5 - 1350125107*t^4 + 180916764338*t^3 - 406067677556641*t + 27206534396294947']
+RD_SCALE = 4 (opt-in scaled-root sampling for degree >= 2 local divisors)
+disc F = [2, 3; 3, 2; 67, 72; 4038239, 1]  S = [2, 3, 67, 4038239]
+K_0 = Q[t]/(t^9 - 4489*t^7 + 601526*t^6 - 20151121*t^5 - 1350125107*t^4 + 180916764338*t^3 - 406067677556641*t + 27206534396294947): class number 1, cyc [], signature [1, 4]
+bnfcertify: all 1
+sanity: squares -> 0 and additivity OK
+q=2: dim L_q*/sq = 13, local image dim 5 (expected 5), 724 samples
+q=3: dim L_q*/sq = 4, local image dim 1 (expected 1), 301 samples
+q=67: reached only dim 1 of 3
+## attempt finished rc=1
