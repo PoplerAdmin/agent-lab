@@ -2170,3 +2170,7 @@ cut by R2T-0's limit (~07:59); R2T2-0 resumes it. Small points (hyperellratpoint
 image of k = -1 (X = -mu/4; for 100111111001 / 111001100111 that is X = -2) and 101100001101 w-2 also (-27, +-1737), 110010010011 w-2 also
 (15, +-5625); 100111111001 w+2 has (-2, +-152); the other five w+2 models have no point of height <= 300 (they go to qsearch if rank <= 1).
 (Journal clock note: the "07:50" addendum above was written at ~07:47.)
+Addendum (07:52): feeder_s28c restarted again (pid 608728) with **c1-tlT-R2T-0b** first (= R2T part 0, MULTI+PSECS=300, primes 3..37): class 0 of
+both 1001001111 and 1010101001 is decided with a NOT-decided control, so class 1 alone would close each (L = 10 +2 if both succeed). Order now:
+c1-quot-1 (queued) -> R2T-0b -> quot-1b -> R2T-1 -> R2T-2 -> R2a -> intL-0.. . If R2T-0's 1001001111 e1_t run is orphaned at the job limit it
+keeps the slot until <= 08:12 and may still finish its file (R2T-0b then just runs the control).
