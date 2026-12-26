@@ -1915,3 +1915,10 @@ erdos/problems/1108/mahler/NOTES.md 'L = 10, sessions 24-25'.
   - So 1011010011 now needs only class 1: job c1-l10gr2tw-1011010011-e1, WDISC + IDXSAT, all primes, running.
   - negctl2 part 0 is done: 12 controls, all NOT decided.
 - 01:26: **1001010111 decided** (gr2g + GR2_IDXSAT at p = 7, index 2; control NOT decided). **L = 10 now 121 of 256.**
+- 01:30: the negative control for the 1110101111 wide-sieve decision (out_negctl_gr1g_1110101111_wide_p3.txt) is NOT decided.
+  The 2 hidden-point classes survive sieving over l = 59, 41, 47 and others (modulus ~5e29). OK.
+  - Still running at session end: c1-l10gr2tw-1011010011-e1 (class 1; output out_gr2tg_1011010011_e1_wdisc.txt plus a
+    control if it decides).
+  - Queued: c1-l10gr2w-1110101101, c1-l10gr2w-1111101001, c1-l10neg2-1; then the feeder.
+  - Next session: harvest those; if 1011010011 e1 decides (and its control does not), l10_status counts the pattern
+    automatically.
