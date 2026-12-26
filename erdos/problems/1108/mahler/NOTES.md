@@ -1373,6 +1373,45 @@ The OEIS A230030 %e line says 972799^2 = 111001100000110101111001100000110101 (b
   (incomplete output), so round '_t' retries it.
 - 11:36: **100010010111 EXCLUDED (L = 12 -> 259/410)**, the same way (rank 1, c1-g5b-r1-0). The job continues with 101011000101 and others.
 
+## L = 12, session 30 (claude-1, 2026-12-26 11:36-13:30): ranks pinned for all open (x+1)|f patterns; T-shifted bases (CLAIMED)
+- Harvest: **L = 12 261/410** at 11:50 (+101011000101, +111110110001: genus-5 rank 1, both classes decided, controls NOT decided; c1-g5b-r1-0).
+  L = 10 unchanged at 167/256.
+- **Generators for the 42 remaining open [1,10] patterns (rank bounds [1,2], [1,3], [1,4]).** New L12/divfilter.c: enumerates integer
+  w = c X^d + ... in a box and keeps those with c^(deg F) Res(w, F) a quadratic residue mod 24 primes (101..227) and Res != 0 (necessary
+  for u = w/c irreducible with F a square mod u); survivors are checked EXACTLY by find_gen_t.py's new opt-in FG_CAND (w irreducible,
+  Res(u, F) a nonzero square, v from nfroots in Q(c alpha), assert v^2 = F mod u, independence in L*/L*^2 as before).
+  Validation: on 100100100111 (monic cubics, B = 10) the only survivor of 8820 is the known generator X^3 + X^2 - 1.
+  Boxes per pattern: deg 2 c <= 40 |coef| <= 80; deg 3 c <= 8 |coef| <= 25; deg 4 c <= 2 |coef| <= 12; deg 5 monic |coef| <= 6
+  (~4 s per pattern; L12/run_gensearch_s30.sh reproduces everything; result L12/out_find_gen_t_cand_s30.txt).
+  **Result: dim Sel^2 independent classes (incl. T) for ALL 42**, so rank J(Q) = dim Sel^2 - 1 exactly: 26 rank 2 (25 quartic + 1
+  quintic second generators; consistent with the session-29 negative result for cubics <= 20), 12 rank 3, 4 rank 4 (all < genus 5).
+  grrg's own check confirms 'B1..B2, T independent ... rank J(Q) = 2' on 100000111101 (quartic generator X^4 - 3X^3 + 5X^2 + X + 1).
+  Lists L10/grrg_l12_r{2,3,4}t_list2.txt (#generators = scan dim Sel^2 - 1 asserted); jobs **c1-g5d-r2-{0..3}, c1-g5d-r3-{0,1},
+  c1-g5d-r4** (run_g5_rounds.sh, 300 s / 900 s per run). First result: 100000111101 class 0 decided in ~100 s, control NOT decided.
+- **T-shifted bases for two-factor [2,9] patterns (class-1 controls).** With the standard basis B_i = P_i - inf every known point lies in
+  class 0, so class 1 has no control. If the known points lie in >= 2 cosets of 2J(Q), replace one generator by
+  B2' = (P_a - inf) + T + 2m (P_0 - inf): same lattice <B, T>, but now P_a is in class 1 (control hides x(P_a)) and P_0 in class 0.
+  (m = 2 in all cases: with m = 1 the divisor P_a + T + 2P_0 is effective of degree g, already reduced and supported on the roots of q,
+  which grrg's x - theta map cannot take.) New L12/basis_t.py (exact Cantor arithmetic over Q; checks u | F - v^2, gcd(u, F) = 1 and the
+  image identity img(B2') = img(P_a) img(T) mod squares), L10/run_g5_basis.sh (two rounds, suffixes _b / _bt, explicit per-class
+  control x) and a new l12_status hook 'grrg(torsion, genus 5, T-shift basis)' that only combines classes whose runs printed IDENTICAL
+  generator lines. The hook was tested on fake outputs in a scratch tree: 2 positive cases (both classes in _b; class 1 from _bt with the same
+  generator lines) are counted, 4 negative cases (different generator lines, decided control, integral x = 7 listed, Selmer
+  mismatch) are not. The standard genus-5 hook now also
+  requires identical generator lines in its two classes (no change in the count).
+  * L10/grrg_l12_basis_t_list.txt: 9 patterns whose known points already pin the rank (6 rank 2, 3 rank 3); jobs **c1-g5c-0/1**.
+  * basis_t.py opt-in BT_CAND (divfilter candidates, same exact checks) pins the rank of 16 more [2,9] patterns with >= 2 point cosets
+    (6 rank 3, 10 rank 4; L10/grrg_l12_basis_t_list2.txt, log L12/out_basis_t_list2_s30.txt); jobs **c1-g5e-{0,1,2}**.
+- Negative results: (i) c1-brg-r3b (rank-3 genus-4 d = 3 branch curve of 101011110111, 3300 s per run) NOT decided: the TLIFT sieve is
+  stuck at p = 23, 29, 31, 37 ('no admissible lift'). c1-brg-r3a (the same for 100011111111) was cancelled after ~10 min for that
+  reason; both patterns are now in the T-shift lists as genus-5 curves instead. (ii) The 14 open [2,9] patterns whose known points lie
+  in ONE coset of 2J(Q) (100000101111, 100010000001, 100010111001, 100111010001, 101100101011, 101101010101, 101110101001, 110000010111,
+  110010101001, 110100011001, 110111000001, 111001010001, 111010000011, 111101000001) have no rational point besides (0, +-1) up to
+  height 10^7 (PARI hyperellratpoints, ~1.5 s each; sanity check: a planted point x = 30001 is found with H = 40000, not 20000). For
+  them the pointless class is the open d = disc branch (q(k) = d a^2, the norm of the K_q component), i.e. the branch-curve route.
+- Smoke test (not a proof): hyperellratpoints(F, 10^7) on the 6 genus-5 curves excluded so far finds only x = -1, 0
+  (L12/out_smoke_ratpoints_s30.txt).
+
 ## Next ideas
 - (session 22) **Quadratic Chabauty for integral points (rank = genus).** This would cover the 15 rank-3 L = 8 patterns, L = 6
   100111 and the 5 irreducible L = 6 rank-2 patterns (21 curves, all monic odd degree; only integral x = k is needed).

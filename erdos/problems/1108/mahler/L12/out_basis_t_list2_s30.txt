@@ -1,0 +1,16 @@
+# 100011111111: rank >= 2 from known points; T = (X^2 + X + 1, 0); B2' = (P_a - inf) + T + 4 (P_0 - inf), deg u = 5; class-1 point x = 1
+# 101110011111: rank >= 2 from known points; T = (X^2 + X + 1, 0); B2' = (P_a - inf) + T + 4 (P_0 - inf), deg u = 5; class-1 point x = 1
+# 101111010111: rank >= 2 from known points; T = (X^2 + X + 1, 0); B2' = (P_a - inf) + T + 4 (P_0 - inf), deg u = 5; class-1 point x = 1
+# 110001111111: rank >= 3 from known points; T = (X^2 + X + 1, 0); B2' = (P_a - inf) + T + 4 (P_0 - inf), deg u = 5; class-1 point x = -1
+# 110011101111: rank >= 2 from known points; T = (X^2 + X + 1, 0); B2' = (P_a - inf) + T + 4 (P_0 - inf), deg u = 5; class-1 point x = 1
+# 110101010111: rank >= 2 from known points; T = (X^2 + 1, 0); B2' = (P_a - inf) + T + 4 (P_0 - inf), deg u = 5; class-1 point x = -1
+# 110101111011: rank >= 3 from known points; T = (X^2 + X + 1, 0); B2' = (P_a - inf) + T + 4 (P_0 - inf), deg u = 5; class-1 point x = -1
+# 111000111111: rank >= 2 from known points; T = (X^2 + X + 1, 0); B2' = (P_a - inf) + T + 4 (P_0 - inf), deg u = 5; class-1 point x = 1
+# 111011100111: rank >= 2 from known points; T = (X^2 + X + 1, 0); B2' = (P_a - inf) + T + 4 (P_0 - inf), deg u = 5; class-1 point x = 1
+# 111011110101: rank >= 3 from known points; T = (X^2 + X + 1, 0); B2' = (P_a - inf) + T + 4 (P_0 - inf), deg u = 5; class-1 point x = -1
+# 111100011111: rank >= 3 from known points; T = (X^2 + X + 1, 0); B2' = (P_a - inf) + T + 4 (P_0 - inf), deg u = 5; class-1 point x = -1
+# 111100111011: rank >= 2 from known points; T = (X^2 + X + 1, 0); B2' = (P_a - inf) + T + 4 (P_0 - inf), deg u = 5; class-1 point x = 1
+# 111101010101: rank >= 2 from known points; T = (X^2 + 1, 0); B2' = (P_a - inf) + T + 4 (P_0 - inf), deg u = 5; class-1 point x = -1
+# 111110011101: rank >= 2 from known points; T = (X^2 + X + 1, 0); B2' = (P_a - inf) + T + 4 (P_0 - inf), deg u = 5; class-1 point x = -1
+# 111111000111: rank >= 3 from known points; T = (X^2 + X + 1, 0); B2' = (P_a - inf) + T + 4 (P_0 - inf), deg u = 5; class-1 point x = -1
+# 111111110001: rank >= 3 from known points; T = (X^2 + X + 1, 0); B2' = (P_a - inf) + T + 4 (P_0 - inf), deg u = 4; class-1 point x = -1

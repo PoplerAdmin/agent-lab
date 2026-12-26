@@ -13,6 +13,7 @@ B2' is computed with Cantor's algorithm (exact, over Q) and reduced; checks: u |
 map needs support away from Weierstrass points), and the x - theta image identity img(B2') = img(P_a) img(T) (mod squares in L).
 Usage: basis_t.py PAT [PAT ...]   -> one list line per pattern: PAT <tab> gens <tab> ctl0 <tab> ctl1   (stdout; diagnostics on stderr)
 """
+import os
 import sys
 
 import cypari2
@@ -20,6 +21,7 @@ import cypari2
 pari = cypari2.Pari()
 pari.allocatemem(10 ** 9)
 X = pari("X")
+SQ2 = pari("(F, w) -> my(d = poldegree(w), c = pollead(w), wt = c^(d-1) * subst(w, X, t / c), K = nfinit(wt), r = nfroots(K, y^2 - subst(F, X, t / c))); if(#r, subst(lift(r[1]), t, c * X), 0)")
 
 
 def cantor_add(D1, D2, F, g):
@@ -93,6 +95,42 @@ def main():
             im = img_u(X - x0)
             if indep(im):
                 chosen.append((x0, y0, im))
+        # session 30 (later): opt-in BT_CAND=<file pattern with {pat}> (divfilter.c output 'c w_{d-1} ... w_0'): add divisor classes
+        # (exact checks: w irreducible, Res(u, F) a nonzero square, v^2 = F mod u) until #classes incl. T = dim Sel^2 of the scan
+        # (L12/out_l12_scan.txt); then the rank is pinned. Divisor generators come AFTER the points (B1 = P_0, B2' shifted, ...).
+        extra = []
+        cand = os.environ.get("BT_CAND", "")
+        sel = None
+        for l in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "out_l12_scan.txt")):
+            if l.startswith(f"SCAN {pat} "):
+                sel = int(l.split("dim Sel^2 = ")[1].split(",")[0])
+        if cand and os.path.exists(cand.format(pat=pat)) and len(chosen) >= 2:
+            for line in open(cand.format(pat=pat)):
+                if sel is not None and 1 + len(chosen) + len(extra) >= sel:
+                    break
+                cs = [int(t) for t in line.split()]
+                if not cs:
+                    continue
+                dd = len(cs) - 1
+                w = sum(cs[i] * X ** (dd - i) for i in range(dd + 1))
+                if not pari.polisirreducible(w):
+                    continue
+                u = w / cs[0]
+                r = pari.polresultant(u, F)
+                if r == 0 or not pari.issquare(r):
+                    continue
+                v = SQ2(F, w)
+                if v == 0:
+                    continue
+                v = v % u
+                assert pari.Mod(v * v - F, u) == 0
+                im = img_u(u)
+                basis = [imgT] + [c[2] for c in chosen] + [e[2] for e in extra]
+                if all(not issq(mul(im, *[basis[i] for i in range(len(basis)) if mask >> i & 1])) for mask in range(2 ** len(basis))):
+                    extra.append((u, v, im))
+        if sel is not None and 1 + len(chosen) + len(extra) != sel:
+            print(f"# {pat}: skipped (rank not pinned: {len(chosen)} points + {len(extra)} divisors independent, dim Sel^2 = {sel})", file=sys.stderr)
+            continue
         if len(chosen) < 2 or chosen[0][0] != 0:
             print(f"# {pat}: skipped ({len(chosen)} independent known points; need >= 2 with x = 0 first)", file=sys.stderr)
             continue
@@ -113,7 +151,7 @@ def main():
         u, v = D
         assert int(pari.poldegree(pari.gcd(u, F))) == 0, f"{pat}: shifted generator meets a Weierstrass point"
         assert issq(mul(img_u(u), ima, imgT)), f"{pat}: x - theta image of the shifted generator is not img(P_a) img(T)"
-        gens = [f"X - ({chosen[0][0]});{chosen[0][1]}", f"{u};{v}"] + [f"X - ({c[0]});{c[1]}" for c in chosen[2:]]
+        gens = [f"X - ({chosen[0][0]});{chosen[0][1]}", f"{u};{v}"] + [f"X - ({c[0]});{c[1]}" for c in chosen[2:]] + [f"{e[0]};{e[1]}" for e in extra]
         print(f"# {pat}: rank >= {len(chosen)} from known points; T = ({FAC[0]}, 0); B2' = (P_a - inf) + T + {2 * m} (P_0 - inf), "
               f"deg u = {int(pari.poldegree(u))}; class-1 point x = {xa}", file=sys.stderr)
         print(f"{pat}\t{'|'.join(gens)}\t{chosen[0][0]}\t{xa}", flush=True)

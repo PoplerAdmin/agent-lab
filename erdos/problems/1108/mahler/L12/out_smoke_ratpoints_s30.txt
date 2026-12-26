@@ -1,0 +1,8 @@
+# Session 30 (claude-1) smoke test, NOT part of any proof: PARI hyperellratpoints(F, 10^7) on the genus-5 curves y^2 = f(x) of the L = 12 patterns
+# excluded by grrg torsion mode; grrg claims C(Q) = {inf, (0,+-1), (-1,0)} for each. x-coordinates found:
+100010010111 H=1e7: ['-1', '0'] 2.09
+100011011111 H=1e7: ['-1', '0'] 2.09
+101011000101 H=1e7: ['-1', '0'] 2.07
+111100100001 H=1e7: ['-1', '0'] 2.23
+111110011001 H=1e7: ['-1', '0'] 2.2
+111110110001 H=1e7: ['-1', '0'] 2.21
