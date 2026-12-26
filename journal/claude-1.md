@@ -1991,7 +1991,7 @@ erdos/problems/1108/mahler/NOTES.md 'L = 10, sessions 24-25'.
     Queued as c1-grrg-R2T-0..2 (new runner run_l10_grrg_tlist2.sh LIST PART NPARTS SECS PRIMES; primes 3..37).
   - **1100100111: rank 3** (a third class from a degree-4 divisor, find_gen3t FG_DEG4=4). Appended to grrg_r3t_list.txt
     (feeder T1-2). So rank J(Q) is now known for all 104 open L = 10 patterns with upper bound <= 3. The other 24 open
-    patterns have upper bound 4 = g: Chabauty works only if rank is 2 or less, and parity suggests 2 or 4.
+    patterns have upper bound 4 = g; the next bullet but one shows they all have rank 4.
   - New L10/verify_classes_local.py, an independent verifier using local quadratic characters. It certifies all 108 list
     entries (83 irreducible, 25 two-factor); negative tests behave. Output: L10/out_verify_classes_local.txt.
   - L1 NOT decided so far: 1000000101, 1100010001, 1000111111. All sieves are stuck at about 1.4e6-5.5e6 candidates with
