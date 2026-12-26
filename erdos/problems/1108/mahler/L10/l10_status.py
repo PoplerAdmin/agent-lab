@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """L = 10 status table (session 23): classify all 256 ten-digit patterns from the outputs in this directory.
 Methods: Mihailescu (1000000001, x^9 + 1), red_branches (out_red_branches_L10.txt), elliptic curves (out_l10_reducible.txt,
-out_l10_singular_ec.txt, out_cover_ec.txt), gr1g / gr1tg / gr1t2g / gr2g Chabauty (out_gr1g_<pat>.txt / out_gr1tg_<pat>.txt / out_gr1t2g_<pat>.txt /
+out_l10_singular_ec.txt, out_cover_ec.txt, out_quartic_branches_L10.txt), gr1g / gr1tg / gr1t2g / gr2g Chabauty (out_gr1g_<pat>.txt / out_gr1tg_<pat>.txt / out_gr1t2g_<pat>.txt /
 out_gr2g_<pat>.txt with a '=> C(Q)' line; gr2tg: out_gr2tg_<pat>_e0/e1.txt, both classes decided; conditional on the scan's rank bound). Open patterns are listed with factor degrees and the scan's rank bounds. Usage: l10_status.py"""
 import ast
 import os
@@ -36,6 +36,10 @@ for fn in sorted(os.listdir(here)):
                  for e in (0, 1))
         if ok:
             excl.setdefault(m.group(1), []).append("gr2tg")
+if os.path.exists(f"{here}/out_quartic_branches_L10.txt"):  # session 25: degree-4 sub-products, rank-0 branch curves (unconditional)
+    mq = re.search(r"EXCLUDED \(all branches.*?\): \d+: (\[.*?\])", open(f"{here}/out_quartic_branches_L10.txt").read())
+    for p in ast.literal_eval(mq.group(1)):
+        excl.setdefault(p, []).append("quartic(rank 0)")
 excl.setdefault("1000000001", []).append("Mihailescu")
 allp = ["1" + format(i, "08b") + "1" for i in range(256)]
 n_ex = sum(1 for p in allp if p in excl)
