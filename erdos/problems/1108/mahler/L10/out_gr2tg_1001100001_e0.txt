@@ -182,20 +182,20 @@ sieve for p = 23 (#J = 323040, ord B1 = 5384, ord B2 = 161520, |H_p| = 161520, 1
 Chabauty at p = 3 (sieve modulus 3, primes [(3, 1)])
     p = 3: short kernel vectors (a, b) with a B1 + b B2 = 0 mod p: [(6, -10), (11, 8)]
     p = 3: 1E1 + 0E2 = 6B1 + -10B2: trace log: x0 = 0 x4 (v_z >= 1/2), precision 93.7, v_p(log) = [1, 2, 2, 3]
-Traceback (most recent call last):
-  File "/root/workspace/projects/agent-lab/erdos/problems/1108/mahler/L10/../gr2tg_chabauty.py", line 1146, in <module>
-    Vbar = chabauty2(p)
-  File "/root/workspace/projects/agent-lab/erdos/problems/1108/mahler/L10/../gr2tg_chabauty.py", line 1079, in chabauty2
-    res, info = log_any(E, p)
-                ~~~~~~~^^^^^^
-  File "/root/workspace/projects/agent-lab/erdos/problems/1108/mahler/L10/../gr2tg_chabauty.py", line 1049, in log_any
-    rt, it = log_trace(Dd, p)
-             ~~~~~~~~~^^^^^^^
-  File "/root/workspace/projects/agent-lab/erdos/problems/1108/mahler/L10/../gr2tg_chabauty.py", line 865, in log_trace
-    res, info = log_trace0(Dd, p, wp)
-                ~~~~~~~~~~^^^^^^^^^^^
-  File "/root/workspace/projects/agent-lab/erdos/problems/1108/mahler/L10/../gr2tg_chabauty.py", line 1004, in log_trace0
-    cpY = pari.charpoly(Yel)
-  File "cypari2/auto_instance.pxi", line 7276, in cypari2.pari_instance.Pari_auto.charpoly
-  File "cypari2/handle_error.pyx", line 219, in cypari2.handle_error._pari_err_handle
-cypari2.handle_error.PariError: incorrect priority in RgXQ_charpoly: variable x < x
+    p = 3: 0E1 + 1E2 = 11B1 + 8B2: trace log: Weierstrass x0 = 2 x4 (v_y >= 1/4) [working precision 480], precision 85.0, v_p(log) = [1, 1, 3, 1]
+    p = 3: 1E1 + 1E2 = 17B1 + -2B2: trace log: x0 = 1 x4 (v_z >= 1/2), precision 93.7, v_p(log) = [1, 1, 2, 1]
+    p = 3: 1E1 + -1E2 = -5B1 + -18B2: trace log: x0 in F_3^2 (X^2 + 1) x4 (v_z >= 1/2), precision 93.7, v_p(log) = [2, 1, 2, 1]
+    p = 3: log E1, log E2 from combos (0, 1), (1, -1); linearity on 2 further combos: v_p >= 85
+    p = 3: reduction of the saturated span of log J(Q) mod p: [[2, 0, 0, 0], [2, 2, 0, 1]]
+    some annihilating omega-bar is nonvanishing at each of the 6 known reductions: False
+Chabauty at p = 5 (sieve modulus 1430, primes [(17, 127), (19, 2081), (5, 1), (59, 5608)])
+    p = 5: short kernel vectors (a, b) with a B1 + b B2 = 0 mod p: [(5, 8), (-130, 78)]
+    p = 5: 1E1 + 0E2 = 5B1 + 8B2: trace log: x0 = 2 x2 (v_z >= 1) + x0 = 3 x2 (v_z >= 1), precision 116.0, v_p(log) = [1, 1, 1, 1]
+    p = 5: 0E1 + 1E2 = -130B1 + 78B2: trace log: x0 in F_5^2 (X^2 + 2*X + 3) x4 (v_z >= 1/2), precision 95.2, v_p(log) = [1, 2, 1, 1]
+    p = 5: 1E1 + 1E2 = -125B1 + 86B2: trace log: x0 in F_5^2 (X^2 + 3*X + 3) x4 (v_z >= 1/2), precision 95.2, v_p(log) = [1, 1, 2, 1]
+    p = 5: 1E1 + -1E2 = 135B1 + -70B2: trace log: x0 = 1 x2 (v_z >= 1) + Weierstrass x0 = 4 x2 (v_y >= 1) [working precision 480], precision 86.0, v_p(log) = [1, 1, 1, 1]
+    p = 5: log E1, log E2 from combos (0, 1), (1, -1); linearity on 2 further combos: v_p >= 86
+    p = 5: reduction of the saturated span of log J(Q) mod p: [[2, 2, 3, 3], [1, 0, 2, 1]]
+    some annihilating omega-bar is nonvanishing at each of the 6 known reductions: True
+    odd saturation needed at [5, 11, 13]: {5: (5, 17), 11: (5, 71), 13: (5, 17)}
+=> CLASS eps = 0: every rational point of class 0 is in {inf} + [('0', '1'), ('0', '-1'), ('1', '2'), ('1', '-2')] + Weierstrass [('-1', '0')] (conditional on dim Sel^2 = 3, i.e. rank J(Q) = 2)

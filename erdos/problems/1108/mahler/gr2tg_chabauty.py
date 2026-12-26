@@ -1167,6 +1167,17 @@ for _, p, tgt, (mod, use) in sorted(cands):
         print("    no bad class and H_p = J(F_p): every point of C(F_p) is the reduction of a known rational point, so the"
               " Mordell-Weil group is not needed for the disc argument; no saturation needed")
         need = []
+    elif use == [(p, 1)] and os.environ.get("GR2T_IDXSAT") == "1":
+        # session 25 (opt-in): single-prime sieve with no bad class. The image Im of J(Q) in J(F_p) contains H'_p = H_p +
+        # <T-bar>, and Im / H'_p is a quotient of J(Q)/G, so its order divides both m = [J(Q) : G] and [J(F_p) : H'_p],
+        # which divides idx = #J(F_p) / |H_p|. m is odd, so if no odd prime factor of idx divides m, then Im = H'_p, and
+        # m x = a B1 + b B2 + eps T gives x-bar in eps T-bar + H_p (m odd, T-bar of order <= 2). Every point of C(F_p) with
+        # AJ in that coset is the reduction of a known point (no bad class), so saturation is needed only at the odd
+        # primes dividing idx (not at the primes dividing |H_p|, which only matter when several primes are combined).
+        idx = data[p].N // (data[p].n1 * data[p].b0)
+        assert idx * data[p].n1 * data[p].b0 == data[p].N
+        need = sorted(set(map(int, pari.factor(idx)[0])) - {2}) if idx > 1 else []
+        print(f"    single prime, no bad class: saturation needed only at odd q | [J(F_p) : H_p] = {idx}")
     else:
         # a filter at l with cofactor c only sees c J(F_l): m must be invertible modulo its exponent, so saturation is
         # needed at the primes q | Nneed_l with v_q(Nneed_l) > v_q(c) (conservative: c kills the q-part otherwise)

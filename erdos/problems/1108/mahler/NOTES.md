@@ -715,6 +715,30 @@ Session 24 left no journal entry. This record was reconstructed in session 25 fr
   v^2 = F mod u checked). Class 0 decided at p = 3, class 1 at p = 5; independence of B1, B2, T holds. Its negative control
   will be picked up by run_l10_negctl2.sh.
 - **Totals: L = 10 now 118 of 256** (L10/out_l10_status.txt, 01:02 UTC).
+- **Session 25, 01:10 UTC: two more decisions. L = 10 now 120 of 256.**
+  - **1110101111 by the wider sieve** (job c1-l10g-wide-b, L10/out_gr1g_1110101111_wide.txt, 196 s).
+    - Settings: WDISC=1, NMAX 2e8, LIFTCAP 4e6, LMAX 110. F has no root mod 3, so no Weierstrass disc was used.
+    - p = 3 is decided by the sieve over primes [3, 43]: modulus 1574496, 5 survivors, no bad class.
+    - ord B-bar at l = 43 is 157449, so goodk there comes from goodk_bsgs.
+    - Saturation at 3, 7, 11, 71 is witnessed by l = 59, 3, 19, 43.
+    - Negative control (same settings, x = 0 hidden, p = 3) queued: job c1-negctl-wide-1110101111 ->
+      L10/out_negctl_gr1g_1110101111_wide_p3.txt. **It must say NOT decided.**
+  - BSGS validation up to order 60000 (job c1-val-bsgs, L10/out_val_goodk_bsgs_60k.txt): 14 of 14 sets identical,
+    including l = 19 (n = 42390). The negative control differs at 7 primes, as required.
+  - **1001100001 by gr2tg with the fixed charpoly code** (job c1-l10gr2t-c): both classes decided.
+    C(Q) = {inf, (0, +-1), (1, +-2), (-1, 0)}. This was the pattern whose earlier run crashed with the PARI charpoly error.
+  - **gr2tg refinement GR2T_IDXSAT=1** (opt-in; comment in the decision block).
+    - Applies to a single-prime sieve with no bad class at p.
+    - The image of J(Q) in J(F_p) is then H_p + <T-bar> whenever m is prime to idx = #J(F_p)/|H_p|. So saturation is
+      needed only at the odd q | idx, not at the q | |H_p|; those matter only when several primes are combined through
+      (a, b) coordinates.
+    - Motivation: 1011010011 class 0 has 0 bad classes at p = 23 and fails only on the saturation witness for
+      q = 1069 | |H_23|. Here |H_23| = 42760 = 8 * 5 * 1069 and #J(F_23) = 342080, so idx = 8 and nothing is needed.
+    - A brute witness search for q = 1069 would need l up to ~2e4: hyperellcharpoly costs ~1.7 ms * l in genus 4, about
+      10 CPU hours in total, so it is not feasible.
+    - Job c1-l10gr2t-idx-1011010011 (run_l10_gr2tg_idx.sh) runs both classes at p = 23 plus the class-0 negative control
+      -> L10/out_gr2tg_1011010011_e{0,1}_idx.txt and out_negctl_gr2tg_1011010011_e0_idx.txt. l10_status.py accepts
+      *_idx.txt per class.
 
 ## Aside (not actionable: no posting)
 The OEIS A230030 %e line says 972799^2 = 111001100000110101111001100000110101 (base 5), but the correct expansion is

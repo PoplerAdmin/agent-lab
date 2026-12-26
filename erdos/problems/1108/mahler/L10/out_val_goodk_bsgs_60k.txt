@@ -1,0 +1,17 @@
+PARI stack size set to 2000000000 bytes, maximum size set to 2000011264
+F = X^9 + X^7 + X^5 + X + 1; disc = [23, 2; 1318841, 1]
+l =   3 B : #J = 80, ord = 40, |goodk| = 4: OK
+l =   3 2B: #J = 80, ord = 20, |goodk| = 2: OK
+l =   5 B : #J = 556, ord = 278, |goodk| = 4: OK
+l =   5 2B: #J = 556, ord = 139, |goodk| = 1: OK
+l =   7 B : #J = 2050, ord = 2050, |goodk| = 7: OK
+l =   7 2B: #J = 2050, ord = 1025, |goodk| = 5: OK
+l =  11 B : #J = 17338, ord = 17338, |goodk| = 13: OK
+l =  11 2B: #J = 17338, ord = 8669, |goodk| = 5: OK
+l =  13 B : #J = 31072, ord = 7768, |goodk| = 9: OK
+l =  13 2B: #J = 31072, ord = 3884, |goodk| = 3: OK
+l =  17 B : #J = 54196, ord = 27098, |goodk| = 5: OK
+l =  17 2B: #J = 54196, ord = 13549, |goodk| = 3: OK
+l =  19 B : #J = 127170, ord = 42390, |goodk| = 9: OK
+l =  19 2B: #J = 127170, ord = 21195, |goodk| = 3: OK
+=> 14 OK, 0 FAIL; negative control (wrong base point) differs at 7 primes (NEGATIVE CONTROL OK)
