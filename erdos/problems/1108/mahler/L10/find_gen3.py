@@ -15,6 +15,7 @@ pari.allocatemem(10 ** 9)
 X = pari("X")
 SQ = pari("(F, u) -> my(K = nfinit(subst(u, X, t)), r = nfroots(K, y^2 - subst(F, X, t))); if(#r, subst(lift(r[1]), t, X), 0)")
 B = int(sys.argv[1])
+NT = int(__import__('os').environ.get('FG_NT', '3'))  # target number of classes (default 3; FG_NT=4 for the rank-bound-4 patterns, added end of session 26)
 for pat in sys.argv[2:]:
     n = len(pat) - 1
     F = sum(int(c) * X ** (n - i) for i, c in enumerate(pat))
@@ -45,15 +46,15 @@ for pat in sys.argv[2:]:
         x0, y0 = pari(P[0]), pari(P[1])
         if y0 == 0:
             continue
-        if len(chosen) < 3:
+        if len(chosen) < NT:
             try_add(f"X - ({x0});{y0}", img(X - x0))
     npts = len(chosen)
     tried = 0
     for a in range(-B, B + 1):
-        if len(chosen) >= 3:
+        if len(chosen) >= NT:
             break
         for b in range(-B, B + 1):
-            if len(chosen) >= 3:
+            if len(chosen) >= NT:
                 break
             u = X ** 2 + a * X + b
             D = a * a - 4 * b
@@ -69,11 +70,11 @@ for pat in sys.argv[2:]:
             try_add(f"{u};{v}", img(u))
     B3 = int(__import__("os").environ.get("FG_DEG3", "0"))  # optional degree-3 divisors u = X^3 + aX^2 + bX + c, |a|, |b|, |c| <= B3
     tried3 = 0
-    if B3 and len(chosen) < 3:
+    if B3 and len(chosen) < NT:
         for a in range(-B3, B3 + 1):
             for b in range(-B3, B3 + 1):
                 for c in range(-B3, B3 + 1):
-                    if len(chosen) >= 3:
+                    if len(chosen) >= NT:
                         break
                     u = X ** 3 + a * X ** 2 + b * X + c
                     if c == 0 or not pari.issquare(pari.polresultant(u, F)) or not pari.polisirreducible(u):
@@ -87,10 +88,10 @@ for pat in sys.argv[2:]:
         print(f"  ({pat}: {tried3} degree-3 divisors with |a|, |b|, |c| <= {B3} tested)")
     B4 = int(__import__("os").environ.get("FG_DEG4", "0"))  # optional degree-4 divisors u = X^4 + aX^3 + bX^2 + cX + d, coefficients <= B4
     tried4 = 0
-    if B4 and len(chosen) < 3:
+    if B4 and len(chosen) < NT:
         import itertools
         for a, b, c, d in itertools.product(range(-B4, B4 + 1), repeat=4):
-            if len(chosen) >= 3:
+            if len(chosen) >= NT:
                 break
             u = X ** 4 + a * X ** 3 + b * X ** 2 + c * X + d
             if d == 0 or not pari.issquare(pari.polresultant(u, F)) or not pari.polisirreducible(u):

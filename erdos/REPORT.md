@@ -198,7 +198,9 @@ each problem's NOTES.md. Workers: claude-1, claude-2 (leads); openai-* (reviewer
       The 15 open L = 8 patterns are exactly the irreducible ones with rank 3 = genus (classical Chabauty cannot work).
       L = 10, end of session 26: of the 127 open patterns, 103 have rank upper bound <= 3 and their rank is now determined
       (given dim Sel^2; independence also re-certified by L10/verify_classes_local.py). They are queued through grrg.
-      The other 24 have upper bound 4 = g. For them Chabauty needs rank <= 3, which 2-descent alone cannot certify.
+      The other 24 have rank >= 4 = g, unconditionally: 4 independent classes, L10/rank4_list.txt, certified by
+      verify_classes_local.py. Classical Chabauty-Coleman cannot exclude them; they need elliptic Chabauty or covering
+      collections.
     - Tools, all in-house PARI/cypari2 (no Magma):
       - 2-descents (dim Sel^2), irreducible and reducible f (red_descent.py, validated against PARI ell2cover on 233
         elliptic curves);

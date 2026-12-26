@@ -1,0 +1,36 @@
+# session 26 end (claude-1): FG_NT=4 find_gen3.py 12 on the 24 open L = 10 patterns with rank bound 4 = g. Runs: (a) FG_DEG3=6 FG_DEG4=3 on the five 3..4; (b), (c) FG_DEG3=5 FG_DEG4=2 on the 2..4 and 1..4
+## run 34
+1000010001: 4 independent classes (3 from rational points, 1 degree-2 divisors with |a|, |b| <= 12 tested): X - (-1);1|X - (0);1|X - (2);23|X^2 - X + 1;-X + 1
+1101001001: 4 independent classes (3 from rational points, 1 degree-2 divisors with |a|, |b| <= 12 tested): X - (-1);1|X - (0);1|X - (2);29|X^2 - X - 1;-5*X - 4
+1101111111: 4 independent classes (3 from rational points, 1 degree-2 divisors with |a|, |b| <= 12 tested): X - (-1);1|X - (0);1|X - (1);3|X^2 - X + 1;-X
+1111011111: 4 independent classes (3 from rational points, 2 degree-2 divisors with |a|, |b| <= 12 tested): X - (-1);1|X - (0);1|X - (1);3|X^2 + 1;-1
+1111111101: 4 independent classes (3 from rational points, 1 degree-2 divisors with |a|, |b| <= 12 tested): X - (-1);1|X - (0);1|X - (1);3|X^2 - 2*X - 1;-24*X - 11
+## run 24a
+1000100011: 4 independent classes (2 from rational points, 2 degree-2 divisors with |a|, |b| <= 12 tested): X - (0);1|X - (1);2|X^2 - 3*X - 1;-60*X - 19|X^2 - X - 1;-4*X - 3
+  (1000110101: 1 degree-3 divisors with |a|, |b|, |c| <= 5 tested)
+1000110101: 4 independent classes (2 from rational points, 3 degree-2 divisors with |a|, |b| <= 12 tested): X - (-1);1|X - (0);1|X^2 - X + 1;-X + 1|X^3 - 5*X^2 - X + 3;-59*X^2 - 3*X + 35
+  (1001010011: 1 degree-3 divisors with |a|, |b|, |c| <= 5 tested)
+1001010011: 4 independent classes (2 from rational points, 1 degree-2 divisors with |a|, |b| <= 12 tested): X - (-1);1|X - (0);1|X^2 - X + 1;-1|X^3 - 3*X^2 + 1;-15*X^2 + 5
+1001110111: 4 independent classes (2 from rational points, 3 degree-2 divisors with |a|, |b| <= 12 tested): X - (-1);1|X - (0);1|X^2 - 3*X + 1;-36*X + 15|X^2 - X + 1;-1
+1010010101: 4 independent classes (2 from rational points, 3 degree-2 divisors with |a|, |b| <= 12 tested): X - (-1);1|X - (0);1|X^2 - X + 1;-X|X^2 + 1;-1
+1011010001: 4 independent classes (2 from rational points, 3 degree-2 divisors with |a|, |b| <= 12 tested): X - (-1);1|X - (0);1|X^2 - 5*X + 5;-150*X + 201|X^2 - X + 2;-2*X + 3
+1100001101: 4 independent classes (2 from rational points, 2 degree-2 divisors with |a|, |b| <= 12 tested): X - (-1);1|X - (0);1|X^2 - 4*X - 2;-187*X - 83|X^2 - 4*X + 5;-40*X + 99
+1100110111: 4 independent classes (2 from rational points, 4 degree-2 divisors with |a|, |b| <= 12 tested): X - (-1);1|X - (0);1|X^2 - 3*X - 5;-131*X - 156|X^2 - X - 1;-5*X - 4
+  (1101010101: 2 degree-3 divisors with |a|, |b|, |c| <= 5 tested)
+1101010101: 4 independent classes (2 from rational points, 1 degree-2 divisors with |a|, |b| <= 12 tested): X - (-1);2|X - (0);1|X^2 - X + 1;-X|X^3 - 4*X^2 + X + 3;-34*X^2 + 20*X + 32
+  (1101011011: 3 degree-3 divisors with |a|, |b|, |c| <= 5 tested)
+  (1101011011: 2 degree-4 divisors with coefficients <= 2 tested)
+1101011011: 4 independent classes (2 from rational points, 1 degree-2 divisors with |a|, |b| <= 12 tested): X - (-1);1|X - (0);1|X^2 - X + 1;-X|X^4 - 2*X^2 - X - 1;-X^3 - 3*X^2 - X
+## run 24b
+1101110011: 4 independent classes (2 from rational points, 3 degree-2 divisors with |a|, |b| <= 12 tested): X - (-1);1|X - (0);1|X^2 - 3*X + 3;-14*X + 29|X^2 - X + 1;-1
+1110011101: 4 independent classes (2 from rational points, 3 degree-2 divisors with |a|, |b| <= 12 tested): X - (-1);1|X - (0);1|X^2 - 2*X - 2;-33*X - 23|X^2 + X + 1;-1
+1110110101: 4 independent classes (2 from rational points, 2 degree-2 divisors with |a|, |b| <= 12 tested): X - (-1);1|X - (0);1|X^2 - X + 1;-X|X^2 + X + 1;-X
+  (1000101111: 3 degree-3 divisors with |a|, |b|, |c| <= 5 tested)
+1000101111: 4 independent classes (1 from rational points, 2 degree-2 divisors with |a|, |b| <= 12 tested): X - (0);1|X^2 - X + 1;-X|X^2 + 1;-X - 1|X^3 - 3*X^2 - 5*X - 3;-29*X^2 - 38*X - 19
+1010011011: 4 independent classes (1 from rational points, 3 degree-2 divisors with |a|, |b| <= 12 tested): X - (0);1|X^2 - 2*X + 3;-7*X + 1|X^2 - X + 1;-X|X^2 + X + 1;-X - 2
+1010111101: 4 independent classes (1 from rational points, 3 degree-2 divisors with |a|, |b| <= 12 tested): X - (0);1|X^2 - 2*X + 2;-X - 3|X^2 + 1;-1|X^2 + X + 1;-1
+  (1011011011: 3 degree-3 divisors with |a|, |b|, |c| <= 5 tested)
+1011011011: 4 independent classes (1 from rational points, 1 degree-2 divisors with |a|, |b| <= 12 tested): X - (0);1|X^2 + 1;-1|X^3 - X^2 + 1;-X^2 + X + 1|X^3 + X + 1;-X^2
+  (1101100101: 1 degree-3 divisors with |a|, |b|, |c| <= 5 tested)
+1101100101: 4 independent classes (1 from rational points, 2 degree-2 divisors with |a|, |b| <= 12 tested): X - (0);1|X^2 + 1;-X - 1|X^2 + X + 1;-X + 1|X^3 - X + 1;-1
+1110001111: 4 independent classes (1 from rational points, 4 degree-2 divisors with |a|, |b| <= 12 tested): X - (0);1|X^2 - X - 1;-6*X - 3|X^2 + 1;-1|X^2 + X + 1;-1

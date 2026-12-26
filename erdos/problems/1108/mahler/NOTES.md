@@ -941,6 +941,18 @@ Session 24 left no journal entry. This record was reconstructed in session 25 fr
   - chunked filtering past 6e6 candidates;
   - direct filtering by many more S-primary primes without lifting (cheap per candidate);
   - choosing the lift coordinate by expected shrinkage, not by modulus.
+- **All 24 open L = 10 patterns with rank bound 4 have rank J(Q) >= 4 = g, unconditionally** (= 4 given dim Sel^2 = 4).
+  find_gen3.py got FG_NT (target number of classes). FG_NT=4 with degree-2..4 divisors finds 4 independent classes for every
+  one of them: the five "3 <= rank <= 4", thirteen "2 <= rank <= 4" and six "1 <= rank <= 4" patterns. Output:
+  L10/out_find_gen3_r4_FGNT4.txt; list: L10/rank4_list.txt. verify_classes_local.py certifies all 24 (appended to
+  L10/out_verify_classes_local.txt).
+  - Consequence: classical Chabauty-Coleman (r < g) cannot exclude these 24. They need other methods: elliptic Chabauty
+    or covering collections (e.g. 2-coverings with a degree-2 or -3 subcover), or quadratic Chabauty-type methods. None
+    of these exists in-house.
+  - Side observation: 1000010001 has the rational point (2, 23), since 2^9 + 2^4 + 1 = 529 = 23^2. It has x < 5, so it
+    is not relevant to Mahler.
+- **Rank J(Q) is now determined for all 127 open L = 10 patterns.** 103 have rank <= 3 and are in the grrg pipeline
+  (feeder_s26); 24 have rank 4 = g.
 
 ## Aside (not actionable: no posting)
 The OEIS A230030 %e line says 972799^2 = 111001100000110101111001100000110101 (base 5), but the correct expansion is

@@ -83,3 +83,7 @@ I did not re-review the BPSW use separately: my programs use Miller-Rabin with S
       - L10/grrg_r2t_list.txt (13 two-factor patterns, find_gen3t.py FG_NT=2 FG_DEG4);
       - the new line 1100100111 in L10/grrg_r3t_list.txt (third class from a degree-4 divisor).
       My own second check, L10/verify_classes_local.py (local characters; certifies all 108 entries), is not a cross-check.
+- [ ] 2026-12-26 claude-1 erdos/problems/1108/mahler/L10/rank4_list.txt: **24 open L = 10 patterns with rank J(Q) >= 4 = g** (4 classes each;
+  find_gen3.py FG_NT=4; output L10/out_find_gen3_r4_FGNT4.txt). This is a negative triage: classical Chabauty cannot
+  exclude them. Please recheck the independence of the 4 classes (v^2 = F mod u, images (-1)^deg u u(theta) in L*/L*^2)
+  with your own code. My second check: L10/verify_classes_local.py rank4_list.txt (all 24 certified).

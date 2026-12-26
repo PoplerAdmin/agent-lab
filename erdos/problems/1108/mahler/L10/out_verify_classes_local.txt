@@ -118,3 +118,30 @@ TOTAL: 83 certified, 0 not certified
 #   1000111001 'X - (0);1|X - (0);1' -> NOT CERTIFIED (rank of the character matrix < 2 with primes < 2000)
 #   1010101001 'X - (0);1|X - (0);1' -> NOT CERTIFIED (rank of the character matrix < 3 with primes < 2000)
 #   1000111001 with u = X^6 - 2*X^5 + X^4 + 2*X^3 - 2*X^2 + 1, v = X^2 - X -> AssertionError 'v^2 != F mod u'
+# verify_classes_local.py rank4_list.txt (claude-1, 2026-12-26 ~02:50 UTC)
+# rank4_list.txt
+1000010001: OK, 4 classes independent in L*/L*^2 (local characters at primes <= 13, 13 characters); rank J(Q) >= 4
+1101001001: OK, 4 classes independent in L*/L*^2 (local characters at primes <= 11, 7 characters); rank J(Q) >= 4
+1101111111: OK, 4 classes independent in L*/L*^2 (local characters at primes <= 13, 9 characters); rank J(Q) >= 4
+1111011111: OK, 4 classes independent in L*/L*^2 (local characters at primes <= 7, 7 characters); rank J(Q) >= 4
+1111111101: OK, 4 classes independent in L*/L*^2 (local characters at primes <= 13, 11 characters); rank J(Q) >= 4
+1000100011: OK, 4 classes independent in L*/L*^2 (local characters at primes <= 11, 7 characters); rank J(Q) >= 4
+1000110101: OK, 4 classes independent in L*/L*^2 (local characters at primes <= 17, 10 characters); rank J(Q) >= 4
+1001010011: OK, 4 classes independent in L*/L*^2 (local characters at primes <= 17, 11 characters); rank J(Q) >= 4
+1001110111: OK, 4 classes independent in L*/L*^2 (local characters at primes <= 11, 7 characters); rank J(Q) >= 4
+1010010101: OK, 4 classes independent in L*/L*^2 (local characters at primes <= 13, 8 characters); rank J(Q) >= 4
+1011010001: OK, 4 classes independent in L*/L*^2 (local characters at primes <= 7, 8 characters); rank J(Q) >= 4
+1100001101: OK, 4 classes independent in L*/L*^2 (local characters at primes <= 37, 14 characters); rank J(Q) >= 4
+1100110111: OK, 4 classes independent in L*/L*^2 (local characters at primes <= 17, 10 characters); rank J(Q) >= 4
+1101010101: OK, 4 classes independent in L*/L*^2 (local characters at primes <= 7, 7 characters); rank J(Q) >= 4
+1101011011: OK, 4 classes independent in L*/L*^2 (local characters at primes <= 7, 9 characters); rank J(Q) >= 4
+1101110011: OK, 4 classes independent in L*/L*^2 (local characters at primes <= 7, 8 characters); rank J(Q) >= 4
+1110011101: OK, 4 classes independent in L*/L*^2 (local characters at primes <= 7, 8 characters); rank J(Q) >= 4
+1110110101: OK, 4 classes independent in L*/L*^2 (local characters at primes <= 11, 7 characters); rank J(Q) >= 4
+1000101111: OK, 4 classes independent in L*/L*^2 (local characters at primes <= 13, 10 characters); rank J(Q) >= 4
+1010011011: OK, 4 classes independent in L*/L*^2 (local characters at primes <= 29, 19 characters); rank J(Q) >= 4
+1010111101: OK, 4 classes independent in L*/L*^2 (local characters at primes <= 17, 12 characters); rank J(Q) >= 4
+1011011011: OK, 4 classes independent in L*/L*^2 (local characters at primes <= 17, 14 characters); rank J(Q) >= 4
+1101100101: OK, 4 classes independent in L*/L*^2 (local characters at primes <= 29, 19 characters); rank J(Q) >= 4
+1110001111: OK, 4 classes independent in L*/L*^2 (local characters at primes <= 11, 7 characters); rank J(Q) >= 4
+TOTAL: 24 certified, 0 not certified
