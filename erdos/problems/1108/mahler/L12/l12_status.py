@@ -43,6 +43,31 @@ for bf in sorted(glob.glob(f"{here}/../L10/out_branch_rank0_L12_d*.txt")):
 for bf in sorted(glob.glob(f"{here}/../L10/out_branch_grrg_L12.txt")):
     for m in re.finditer(r"^=> (\d{12}): EXCLUDED \(conditional on dim Sel\^2 of the branch curves", open(bf).read(), re.M):
         excl.setdefault(m.group(1), []).append("branch-grrg")
+# session 29: grrg torsion mode on the ORIGINAL genus-5 curve y^2 = f(x) (two Q-factors; run_l10_grrg_tlist3.sh with an L = 12 list,
+# outputs ../L10/out_grrg_<12 digits>_e<eps>[_t].txt): BOTH classes decided, each with a control that is NOT decided, no integral x >= 5
+# (same rule as l10_status.py's 'grrg(torsion)'; conditional on dim Sel^2 of J(y^2 = f))
+import ast as _ast
+from fractions import Fraction as _Fr
+for pat in sorted({m.group(1) for fn in os.listdir(f"{here}/../L10") for m in [re.match(r"out_grrg_(\d{12})_e[01](?:_t)?\.txt$", fn)] if m}):
+    ok, xs = True, []
+    for e in (0, 1):
+        found = None
+        for sfx in ("", "_t"):
+            fo, fn_ = f"{here}/../L10/out_grrg_{pat}_e{e}{sfx}.txt", f"{here}/../L10/out_negctl_grrg_{pat}_e{e}{sfx}.txt"
+            mm = os.path.exists(fo) and re.search(rf"^=> CLASS eps = {e}: every (?:rational|INTEGRAL) point of class {e} is in \{{inf\}} \+ (\[.*?\]) \+ Weierstrass", open(fo).read(), re.M)
+            if mm and os.path.exists(fn_) and re.search(r"^=> CLASS eps = \d: NOT decided", open(fn_).read(), re.M):
+                found = mm
+                break
+        if not found:
+            ok = False
+            break
+        xs += [x for x, y in _ast.literal_eval(found.group(1))]
+    sc = f"{here}/scan/rd_{pat}.txt"  # the certified descent (l12_scan.py) must give the dim Sel^2 that grrg conditions on
+    S_sc = re.search(r"^=> F = [^:]*: dim Sel\^2 = (\d+), dim J\(Q\)\[2\] = 1;", open(sc).read(), re.M) if os.path.exists(sc) else None
+    S_g = {int(v) for fn in os.listdir(f"{here}/../L10") if re.match(rf"out_grrg_{pat}_e[01](?:_t)?\.txt$", fn)
+           for v in re.findall(r"^=> CLASS eps = \d: every .*\(conditional on dim Sel\^2 = (\d+)", open(f"{here}/../L10/{fn}").read(), re.M)}
+    if ok and S_sc and S_g == {int(S_sc.group(1))} and not any(_Fr(x).denominator == 1 and _Fr(x) >= 5 for x in xs):
+        excl.setdefault(pat, []).append("grrg(torsion, genus 5)")
 red = []
 for b in range(1024):
     s = "1" + format(b, "010b") + "1"
