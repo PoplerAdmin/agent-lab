@@ -1414,6 +1414,21 @@ The OEIS A230030 %e line says 972799^2 = 111001100000110101111001100000110101 (b
   erdos/requeue/feeder_s30.sh in priority order (feeder_s30.txt): rank-1 lists, T-shift rank 2/3, rank-2 lists, c1-brank0-sel, rank 3,
   rank 4, c1-brank0b, c1-brg-rd, then the rest of feeder_s28c's L = 10 list. The new rank-3/4 lists got the longer per-run caps of the
   older r3/r4 jobs (600/1200 s and 900/1500 s). Stop: touch erdos/requeue/feeder_s30_stop.
+- **IRREDUCIBLE L = 12 patterns (614 of the 1024; never treated before).** red_descent.py works for irreducible degree-11 f (class groups
+  certified by bnfcertify inside red_descent) in ~1.5-10 s per curve. New: L12/l12_irr_scan.py (cache L12/scan_irr/rd_<pat>.txt),
+  L12/find_gen_irr.py (points + divfilter candidates until #independent classes = dim Sel^2 <= 4; x - theta images in K = Q[t]/F),
+  L10/run_g5_irr_rounds.sh (run_l10_grrg_list3.sh rounds '' (default sieve) and '_t'; control hides x = 0) and the resumable
+  L12/irr_pipeline.sh PART 8 (scan slice -> generators -> grrg; requeue the same command to continue). l12_status.py has a new hook
+  'grrg(irreducible, genus 5)' (C(Q) or INTEGRAL POINTS decision, NOT-decided control, no integral x >= 5, grrg's dim Sel^2 = the scan's;
+  6 fake-file tests: 2 counted, 4 rejected) and prints 'L = 12 IRREDUCIBLE: m of 614' and 'L = 12 ALL: n of 1024'.
+  Sample (11 patterns scanned interactively): dim Sel^2 = 1 for 100000001001 and 111111000101 (rank exactly 1), 2-4 for most others,
+  5 (= genus) for 101111011101. The first 4 scanned had their rank pinned by find_gen_irr in 6 s. Interactive test (not counted, output
+  in /tmp): grrg on 100000001001 (F = X^11 + X^3 + 1, generator (0,1)) gives C(Q) = {inf, (0,+-1)} in 43 s with the default sieve
+  parameters, and its control (x = 0 hidden) is NOT decided (45 s). Pipeline bug caught in the test: cypari's 'PARI stack size' banner
+  on stdout became a fake list line; irr_pipeline.sh now keeps only lines matching ^[01]{12}<TAB> and only replaces the list when
+  find_gen_irr.py succeeds (test artifacts deleted).
+  Jobs: c1-irr-p0..p7 (first round), c1-irr2-*, c1-irr3-* (continuations), interleaved by erdos/requeue/feeder_s30b.sh (12:15; feeder_s30
+  stopped after queueing c1-g5b-r1-1; feeder_s30b.txt = the rest of feeder_s30.txt with the irreducible slices inserted).
 - Negative results: (i) c1-brg-r3b (rank-3 genus-4 d = 3 branch curve of 101011110111, 3300 s per run) NOT decided: the TLIFT sieve is
   stuck at p = 23, 29, 31, 37 ('no admissible lift'). c1-brg-r3a (the same for 100011111111) was cancelled after ~10 min for that
   reason; both patterns are now in the T-shift lists as genus-5 curves instead. (ii) The 14 open [2,9] patterns whose known points lie
