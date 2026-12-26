@@ -1,0 +1,138 @@
+PARI stack size set to 2000000000 bytes, maximum size set to 2000011264
+F = X^9 + X^6 + X^5 + 1; disc = [2, 6; 7, 2; 267797, 1]
+Phi_i leading terms: ['0', '-2/5*t^5', '-2/3*t^3', '-2*t']
+B1 = (X, 1)
+B2 = (X - 1, 2)
+T = (X + 1, 0) (Weierstrass divisor of X + 1)
+images of a B1 + b B2 + c T squares in L? [((0, 0, 1), False), ((0, 1, 0), False), ((0, 1, 1), False), ((1, 0, 0), False), ((1, 0, 1), False), ((1, 1, 0), False), ((1, 1, 1), False)]
+=> B1, B2, T independent in J(Q)/2J(Q); with dim Sel^2 = 3 and J(Q)[2] = Z/2: J(Q)/2J(Q) = <B1, B2, T>, rank J(Q) = 2, and G = <B1, B2, T> has odd index m in J(Q)
+CLASS eps = 1: this run treats the rational points Q with m[Q - inf] in eps T + <B1, B2>
+known affine rational points (naive height <= 1000): [('0', '1'), ('0', '-1'), ('1', '2'), ('1', '-2')] + inf; Weierstrass: ['-1']
+odd part of gcd of #J(F_l), l in [3, 5, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43]: 1
+  l = 3: #J = 158, ord B1 = 79, ord B2 = 158, |H| = 158, exponent 158, AJ hits 6, density 0.0380
+  l = 5: #J = 1430, ord B1 = 715, ord B2 = 286, |H| = 1430, exponent 1430, AJ hits 10, density 0.0070
+  l = 11: #J = 26782, ord B1 = 13391, ord B2 = 3826, |H| = 26782, exponent 26782, AJ hits 18, density 0.0007
+  l = 13: #J = 26504, ord B1 = 13252, ord B2 = 6626, |H| = 26504, exponent 13252, AJ hits 12, density 0.0005
+  l = 17: #J = 66040, ord B1 = 16510, ord B2 = 16510, |H| = 33020, exponent 16510, AJ hits 8, density 0.0002
+  l = 19: #J = 108212, ord B1 = 54106, ord B2 = 54106, |H| = 108212, exponent 54106, AJ hits 16, density 0.0001
+  l = 23: #J = 323040, ord B1 = 5384, ord B2 = 161520, |H| = 161520, exponent 161520, AJ hits 16, density 0.0001
+  l = 29: #J = 816000, ord B1 = 102000, ord B2 = 204000, |H| = 408000, exponent 204000, AJ hits 12, density 0.0000
+  l = 31: #J = 1060352, ord B1 = 66272, ord B2 = 4142, |H| = 132544, exponent 66272, AJ hits 10, density 0.0001
+  l = 37: #J = 2083524, ord B1 = 173627, ord B2 = 1041762, |H| = 1041762, exponent 1041762, AJ hits 22, density 0.0000
+  l = 41: skipped (group too large for the enumeration cap)
+  l = 43: #J = 4516360, ord B1 = 112909, ord B2 = 1129090, |H| = 1129090, exponent 1129090, AJ hits 19, density 0.0000
+  l = 47: skipped (group too large for the enumeration cap)
+  l = 53: skipped (group too large for the enumeration cap)
+  l = 59: #J = 11664640, ord B1 = 36452, ord B2 = 729040, |H| = 1458080, exponent 729040, AJ hits 5, density 0.0000
+smooth-part sieve data (S = [2, 3, 5, 7, 11, 13, 79, 127, 673, 1913, 2081, 3313]): 13 primes l in [60, 300]
+    p = 13: 6 of 6 known reductions have AJ - 1 T-bar in H_p (targets of class 1)
+sieve for p = 13 (#J = 26504, ord B1 = 13252, ord B2 = 6626, |H_p| = 26504, 12 points of C(F_p) with AJ in H_p)
+    sieve at p = 13: 6 bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)
+      start: modulus 13252, 39756 bad candidates
+      filter l = 17 (mod gcd(e_l, M) = 2): 26504 left
+      lift by 5: modulus 66260, 662600 candidates (estimate after filters 0)
+      filter l = 5 (mod gcd(e_l, M) = 10): 397560 left
+      filter l = 17 (mod gcd(e_l, M) = 10): 119268 left
+      filter l = 23 (mod gcd(e_l, M) = 20): 79512 left
+      filter l = 29 (mod gcd(e_l, M) = 20): 53008 left
+      filter l = 43 (mod gcd(e_l, M) = 10): 39756 left
+      filter l = 59 (mod gcd(e_l, M) = 20): 13252 left
+      filter l = ('s', 103) (mod gcd(e_l, M) = 20): 0 left
+    p = 11: 6 of 6 known reductions have AJ - 1 T-bar in H_p (targets of class 1)
+sieve for p = 11 (#J = 26782, ord B1 = 13391, ord B2 = 3826, |H_p| = 26782, 18 points of C(F_p) with AJ in H_p)
+    sieve at p = 11: 12 bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)
+      start: modulus 26782, 321384 bad candidates
+      filter l = 17 (mod gcd(e_l, M) = 2): 241038 left
+      filter l = ('s', 179) (mod gcd(e_l, M) = 14): 218082 left
+      lift by 5: modulus 133910, 5452050 candidates (estimate after filters 339481)
+      filter l = 5 (mod gcd(e_l, M) = 10): 3271230 left
+      filter l = 17 (mod gcd(e_l, M) = 10): 1583964 left
+      filter l = 23 (mod gcd(e_l, M) = 10): 1239624 left
+      filter l = 29 (mod gcd(e_l, M) = 10): 1159278 left
+      filter l = 43 (mod gcd(e_l, M) = 10): 998586 left
+      filter l = 59 (mod gcd(e_l, M) = 10): 493554 left
+      filter l = ('s', 149) (mod gcd(e_l, M) = 10): 332862 left
+      lift by 3: modulus 401730, 2995758 candidates (estimate after filters 64353)
+      filter l = 23 (mod gcd(e_l, M) = 30): 2513682 left
+      filter l = 29 (mod gcd(e_l, M) = 30): 1182234 left
+      filter l = ('s', 103) (mod gcd(e_l, M) = 30): 493554 left
+      filter l = ('s', 163) (mod gcd(e_l, M) = 42): 386426 left
+      filter l = ('s', 179) (mod gcd(e_l, M) = 42): 179822 left
+      filter l = ('s', 293) (mod gcd(e_l, M) = 30): 57390 left
+      lift by 2: modulus 803460, 229560 candidates (estimate after filters 8226)
+      filter l = 23 (mod gcd(e_l, M) = 60): 137736 left
+      filter l = 29 (mod gcd(e_l, M) = 60): 22956 left
+      filter l = 31 (mod gcd(e_l, M) = 4): 11478 left
+      lift by 13: modulus 10444980, 1939782 candidates (estimate after filters 3635)
+      filter l = 5 (mod gcd(e_l, M) = 130): 447642 left
+      filter l = 17 (mod gcd(e_l, M) = 130): 34434 left
+      filter l = 59 (mod gcd(e_l, M) = 260): 11478 left
+      filter l = ('s', 163) (mod gcd(e_l, M) = 546): 3826 left
+      lift by 2: modulus 20889960, 15304 candidates (estimate after filters 3826)
+      filter l = 23 (mod gcd(e_l, M) = 120): 7652 left
+      filter l = 31 (mod gcd(e_l, M) = 8): 3826 left
+      lift by 2: modulus 41779920, 15304 candidates (estimate after filters 3826)
+      filter l = 29 (mod gcd(e_l, M) = 240): 7652 left
+      filter l = 31 (mod gcd(e_l, M) = 16): 3826 left
+      lift by 2: modulus 83559840, 15304 candidates (estimate after filters 3826)
+      filter l = 29 (mod gcd(e_l, M) = 480): 7652 left
+      filter l = 31 (mod gcd(e_l, M) = 32): 3826 left
+      lift by 5: modulus 417799200, 95650 candidates (estimate after filters 3826)
+      filter l = 29 (mod gcd(e_l, M) = 2400): 19130 left
+      filter l = ('s', 103) (mod gcd(e_l, M) = 300): 3826 left
+      lift by 2: modulus 835598400, 15304 candidates (estimate after filters 7652)
+      filter l = ('s', 193) (mod gcd(e_l, M) = 448): 7652 left
+      stuck: 7652 candidates mod 835598400, no admissible lift
+    sieve for p = 11: not conclusive
+    p = 5: 6 of 6 known reductions have AJ - 1 T-bar in H_p (targets of class 1)
+sieve for p = 5 (#J = 1430, ord B1 = 715, ord B2 = 286, |H_p| = 1430, 10 points of C(F_p) with AJ in H_p)
+    sieve at p = 5: 4 bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)
+      start: modulus 1430, 5720 bad candidates
+      filter l = 17 (mod gcd(e_l, M) = 130): 176 left
+      filter l = 19 (mod gcd(e_l, M) = 26): 22 left
+      filter l = 59 (mod gcd(e_l, M) = 130): 0 left
+    p = 3: 6 of 6 known reductions have AJ - 1 T-bar in H_p (targets of class 1)
+sieve for p = 3 (#J = 158, ord B1 = 79, ord B2 = 158, |H_p| = 158, 6 points of C(F_p) with AJ in H_p)
+    sieve at p = 3: 0 bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)
+    p = 17: 6 of 6 known reductions have AJ - 1 T-bar in H_p (targets of class 1)
+sieve for p = 17 (#J = 66040, ord B1 = 16510, ord B2 = 16510, |H_p| = 33020, 8 points of C(F_p) with AJ in H_p)
+    sieve at p = 17: 2 bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)
+      start: modulus 16510, 16510 bad candidates
+      filter l = 5 (mod gcd(e_l, M) = 130): 1270 left
+      filter l = 19 (mod gcd(e_l, M) = 26): 0 left
+    p = 19: 6 of 6 known reductions have AJ - 1 T-bar in H_p (targets of class 1)
+sieve for p = 19 (#J = 108212, ord B1 = 54106, ord B2 = 54106, |H_p| = 108212, 16 points of C(F_p) with AJ in H_p)
+    sieve at p = 19: 10 bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)
+      start: modulus 54106, 270530 bad candidates
+      filter l = 5 (mod gcd(e_l, M) = 26): 70754 left
+      filter l = 17 (mod gcd(e_l, M) = 26): 4162 left
+      filter l = 59 (mod gcd(e_l, M) = 26): 0 left
+    p = 23: 6 of 6 known reductions have AJ - 1 T-bar in H_p (targets of class 1)
+sieve for p = 23 (#J = 323040, ord B1 = 5384, ord B2 = 161520, |H_p| = 161520, 16 points of C(F_p) with AJ in H_p)
+    sieve at p = 23: 10 bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)
+      start: modulus 161520, 1615200 bad candidates
+      filter l = 5 (mod gcd(e_l, M) = 10): 969120 left
+      filter l = 17 (mod gcd(e_l, M) = 10): 387648 left
+      filter l = 29 (mod gcd(e_l, M) = 240): 10768 left
+      filter l = 31 (mod gcd(e_l, M) = 16): 8076 left
+      filter l = 59 (mod gcd(e_l, M) = 80): 0 left
+Chabauty at p = 3 (sieve modulus 3, primes [(3, 1)])
+    p = 3: short kernel vectors (a, b) with a B1 + b B2 = 0 mod p: [(6, -10), (11, 8)]
+    p = 3: 1E1 + 0E2 = 6B1 + -10B2: trace log: x0 = 0 x4 (v_z >= 1/2), precision 93.7, v_p(log) = [1, 2, 2, 3]
+Traceback (most recent call last):
+  File "/root/workspace/projects/agent-lab/erdos/problems/1108/mahler/L10/../gr2tg_chabauty.py", line 1146, in <module>
+    Vbar = chabauty2(p)
+  File "/root/workspace/projects/agent-lab/erdos/problems/1108/mahler/L10/../gr2tg_chabauty.py", line 1079, in chabauty2
+    res, info = log_any(E, p)
+                ~~~~~~~^^^^^^
+  File "/root/workspace/projects/agent-lab/erdos/problems/1108/mahler/L10/../gr2tg_chabauty.py", line 1049, in log_any
+    rt, it = log_trace(Dd, p)
+             ~~~~~~~~~^^^^^^^
+  File "/root/workspace/projects/agent-lab/erdos/problems/1108/mahler/L10/../gr2tg_chabauty.py", line 865, in log_trace
+    res, info = log_trace0(Dd, p, wp)
+                ~~~~~~~~~~^^^^^^^^^^^
+  File "/root/workspace/projects/agent-lab/erdos/problems/1108/mahler/L10/../gr2tg_chabauty.py", line 1004, in log_trace0
+    cpY = pari.charpoly(Yel)
+  File "cypari2/auto_instance.pxi", line 7276, in cypari2.pari_instance.Pari_auto.charpoly
+  File "cypari2/handle_error.pyx", line 219, in cypari2.handle_error._pari_err_handle
+cypari2.handle_error.PariError: incorrect priority in RgXQ_charpoly: variable x < x

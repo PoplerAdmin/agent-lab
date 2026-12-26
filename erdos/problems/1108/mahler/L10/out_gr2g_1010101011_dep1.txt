@@ -1,0 +1,11 @@
+PARI stack size set to 2000000000 bytes, maximum size set to 2000011264
+F = X^9 + X^7 + X^5 + X^3 + X + 1; disc = Mat([1104068353, 1])
+Phi_i leading terms: ['0', '-2/5*t^5', '-2/3*t^3', '-4/5*t^5 - 2*t']
+B1 = (X, 1)
+B2 = (X^2 - X - 1, -5*X - 3)
+x - theta images of B1, B2, B1+B2 (Mumford rep), img(B1)*img(B2) squares in L? [False, False, True, True]
+Traceback (most recent call last):
+  File "/root/workspace/projects/agent-lab/erdos/problems/1108/mahler/L10/../gr2g_chabauty.py", line 403, in <module>
+    assert not any(sq), "B1, B2 not independent in J(Q)/2J(Q)"
+           ^^^^^^^^^^^
+AssertionError: B1, B2 not independent in J(Q)/2J(Q)

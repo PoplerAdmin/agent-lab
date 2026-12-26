@@ -851,6 +851,18 @@ def _trace(a, U):
     return pari.trace(pari.Mod(a, U))
 
 
+def _charpoly_alg(Y):
+    """Session 25: charpoly of a polmod Y = Mod(a, U) over Q_p via the matrix of multiplication by Y in the basis 1, X, ...
+    PARI's charpoly on p-adic polmods can lose precision badly or raise 'incorrect priority in RgXQ_charpoly' when U has an
+    inexact zero coefficient (e.g. O(3^120)*X^2). Tested against the exact rational charpoly: agreement to v_p >= 112, where
+    PARI's polmod charpoly agreed only to v_p >= 1 (or worse). Used only for Newton polygons (disc check + series tails)."""
+    U = Y.mod()
+    d = int(pari.poldegree(U))
+    Xv = pari.variable(U)
+    cols = [pari.lift(Y * pari.Mod(Xv ** j, U)) for j in range(d)]
+    return pari.charpoly(pari.matrix(d, d, [pari.polcoef(cols[j], i, Xv) for i in range(d) for j in range(d)]))
+
+
 def _ev_alg(coefs, Z):
     """sum_m coefs[m] Z^m in the algebra (Horner)"""
     acc = pari(0)
@@ -924,7 +936,7 @@ def log_trace0(Dd, p, PP):
         if key == "inf":
             vinv = pari.lift(pari.Mod(v * (1 + O), U) ** -1)
             T = pari.Mod(X ** G * vinv, U)
-            cp = pari.charpoly(T)
+            cp = _charpoly_alg(T)
             tv = [Fraction(str(x)) for x in pari.newtonpoly(cp, p)]
             assert all(x > 0 for x in tv)
             mu = min(tv)
@@ -1001,7 +1013,7 @@ def log_trace0(Dd, p, PP):
                 _wser[(p, x0, PP)] = [[pari.polcoef(S, m, "yy") for m in range(2 * MM + 1)] for S in Ssers]
             Sc = _wser[(p, x0, PP)]
             Yel = pari.Mod(v * (1 + O), U)
-            cpY = pari.charpoly(Yel)
+            cpY = _charpoly_alg(Yel)
             vy = min(Fraction(str(x)) for x in pari.newtonpoly(cpY, p))
             assert vy > 0, "points not in the Weierstrass disc"
             for i in range(G):

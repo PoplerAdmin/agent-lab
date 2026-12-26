@@ -1,0 +1,24 @@
+PARI stack size set to 2000000000 bytes, maximum size set to 2000011264
+F = X^9 + X^8 + X^7 + X^5 + X^4 + X^3 + X^2 + 1; disc = [2, 2; 5, 5; 11, 2; 257, 1]
+Phi_i leading terms: ['0', '-2/5*t^5', '-4/5*t^5 - 2/3*t^3', '-6/5*t^5 - 2/3*t^3 - 2*t']
+NEGATIVE CONTROL: hiding known points with x in ['-1']
+known affine rational points (naive height <= 1000): [('0', '1'), ('0', '-1')] + inf; rational Weierstrass points: ['-1']
+T1 = (X + 1, 0) (Weierstrass divisor of X + 1), T2 = (X^4 - X^3 + X^2 - X + 1, 0) (Weierstrass divisor of X^4 - X^3 + X^2 - X + 1), T1 + T2 = (X^4 + X^3 + X^2 + 1, 0)
+   rational Weierstrass point (-1, 0): equals T_eps for eps = [(1, 0)]
+base class B = [(0,1) - inf] = (X, 1): images of a B + eps T (all 7 nonzero (a, eps) mod 2) not squares in L, so B, T1, T2 independent in J(Q)/2J(Q) and J(Q)[2^oo] = (Z/2)^2; with dim Sel^2 = 3: J(Q)/2J(Q) = <B, T1, T2>, rank 1, odd index
+odd part of gcd of #J(F_l), l in [3, 7, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47]: 1
+sieve primes (ord B-bar <= 40000): [(3, 21), (7, 672), (13, 6144), (17, 25698), (19, 8888), (31, 12131)]
+trying p = 3 (#J = 84, ord B = 21)
+    p = 3: 1K (K = 21B): trace log: x0 = 0 x2 (v_z >= 1) + x0 = 1 x2 (v_z >= 1, F(x0) non-square), precision 115.0, v_p(log) = [4, 1, 1, 1]
+    p = 3: 2K (K = 21B): trace log: x0 = 0 x2 (v_z >= 1) + x0 = 1 x2 (v_z >= 1, F(x0) non-square), precision 115.0, v_p(log) = [4, 1, 1, 1]
+    p = 3: 3K (K = 21B): trace log: x0 = 0 x2 (v_z >= 1) + x0 = 1 x2 (v_z >= 2, F(x0) non-square), precision 114.0, v_p(log) = [5, 2, 2, 2]
+    p = 3: 4K (K = 21B): trace log: x0 = 0 x2 (v_z >= 1) + x0 = 1 x2 (v_z >= 1, F(x0) non-square), precision 115.0, v_p(log) = [4, 1, 1, 1]
+    p = 3: log K / p^1 mod p = [0, 1, 1, 1] (annihilators: a with a . Lbar = 0); linearity v_p >= 114
+    omega-bar nonvanishing at all 3 known reductions: True
+      sieve step: + l = 17 (ord 25698), modulus 179886, 10 survivors, 1 bad classes
+      sieve step: + l = 7 (ord 672), modulus 2878176, 4 survivors, 1 bad classes
+    sieve for p = 3: not conclusive
+trying p = 7 (#J = 2688, ord B = 672)
+    p = 7: 1K (K = 672B): trace log: x0 = 3 x2 (v_z >= 1) + x0 = 1 x2 (v_z >= 1), precision 117.0, v_p(log) = [1, 1, 1, 2]
+    p = 7: 2K (K = 672B): trace log: x0 = 3 x2 (v_z >= 1) + x0 = 1 x2 (v_z >= 1), precision 117.0, v_p(log) = [1, 1, 1, 2]
+    p = 7: 3K (K = 672B): trace log: x0 = 3 x2 (v_z >= 1) + x0 = 1 x2 (v_z >= 1), precision 117.0, v_p(log) = [1, 1, 1, 2]

@@ -1,0 +1,49 @@
+PARI stack size set to 2000000000 bytes, maximum size set to 2000011264
+F = X^9 + X^6 + X^4 + X^2 + X + 1; disc = [2, 6; 3041, 1; 6661, 1]
+Phi_i leading terms: ['0', '-2/5*t^5', '-2/3*t^3', '-2*t']
+B1 = (X, 1)
+B2 = (X^2 + 1, -X - 1)
+x - theta images of B1, B2, B1+B2 (Mumford rep), img(B1)*img(B2) squares in L? [False, False, False, False]
+=> B1, B2 independent in J(Q)/2J(Q); with dim Sel^2 = 2 and J(Q)[2] = 0: J(Q)/2J(Q) = <B1, B2>, rank J(Q) = 2, and G = <B1, B2> has odd index m in J(Q)
+known affine rational points (naive height <= 1000): [('0', '1'), ('0', '-1')] + inf
+odd part of gcd of #J(F_l), l in [3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41]: 1 (J(Q)[2] = 0 since F is irreducible)
+  l = 3: #J = 72, ord B1 = 72, ord B2 = 72, |H| = 72, exponent 72, AJ hits 4, density 0.0556
+  l = 5: #J = 1107, ord B1 = 1107, ord B2 = 123, |H| = 1107, exponent 1107, AJ hits 9, density 0.0081
+  l = 7: #J = 2056, ord B1 = 1028, ord B2 = 257, |H| = 1028, exponent 1028, AJ hits 3, density 0.0029
+  l = 11: #J = 13136, ord B1 = 13136, ord B2 = 6568, |H| = 13136, exponent 13136, AJ hits 10, density 0.0008
+  l = 13: #J = 34972, ord B1 = 34972, ord B2 = 4996, |H| = 34972, exponent 34972, AJ hits 16, density 0.0005
+  l = 17: #J = 132096, ord B1 = 33024, ord B2 = 33024, |H| = 66048, exponent 33024, AJ hits 13, density 0.0002
+== 1001010111: F = X^9+X^6+X^4+X^2+X+1, B1 = X;1, B2 = X^2 + 1;-X - 1 (setup 18 s)
+  p = 7: 0E1 + 1E2 [F_q]: trace log: x0 in F_7^2 (X^2 + 4*X + 1) x4 (v_z >= 1/2), precision 95.8
+  p = 7: 0E1 + 2E2 [F_q]: trace log: x0 in F_7^2 (X^2 + 4*X + 1) x4 (v_z >= 1/2), precision 95.8
+  p = 7: 1E1 + -2E2 [F_q]: trace log: x0 in F_7^2 (X^2 + 5*X + 2) x4 (v_z >= 1/2), precision 95.8
+  p = 7: 1E1 + -1E2 [F_q]: trace log: x0 in F_7^2 (X^2 + 5*X + 3) x4 (v_z >= 1/2), precision 95.8
+  p = 7: 1E1 + 0E2 [F_p]: trace log: inf x2 (v_t >= 1/2) + x0 = 1 x2 (v_z >= 1, F(x0) non-square), precision 95.8
+  p = 7: 1E1 + 1E2 [F_p]: trace log: x0 = 0 x2 (v_z >= 1) + inf x2 (v_t >= 1/2), precision 95.8
+  p = 7: 1E1 + 2E2 [F_p]: trace log: x0 = 0 x2 (v_z >= 1) + x0 = 1 x2 (v_z >= 1, F(x0) non-square), precision 117.0
+  p = 7: 2E1 + -2E2 [F_q]: trace log: x0 in F_7^2 (X^2 + 5*X + 3) x4 (v_z >= 1/2), precision 95.8
+  p = 7: 2E1 + -1E2 [F_q]: trace log: x0 in F_7^2 (X^2 + 4*X + 5) x4 (v_z >= 1/2), precision 95.8
+  p = 7: 2E1 + 0E2 [F_p]: trace log: inf x2 (v_t >= 1/2) + x0 = 1 x2 (v_z >= 1, F(x0) non-square), precision 95.8
+  p = 7: 2E1 + 1E2 [F_q]: trace log: x0 in F_7^2 (X^2 + 6*X + 4) x4 (v_z >= 1/2), precision 95.8
+  p = 7: 2E1 + 2E2 [F_p]: trace log: x0 = 0 x2 (v_z >= 1) + inf x2 (v_t >= 1/2), precision 95.8
+  p = 7: 3E1 + 1E2 [F_q]: trace log: x0 in F_7^2 (X^2 + 5*X + 2) x4 (v_z >= 1/2), precision 95.8
+  p = 7: 1E1 + 3E2 [F_q]: trace log: x0 in F_7^2 (X^2 + 4*X + 5) x4 (v_z >= 1/2), precision 95.8
+  p = 7: 3E1 + -1E2 [F_p]: trace log: x0 = 0 x2 (v_z >= 1) + x0 = 1 x2 (v_z >= 1, F(x0) non-square), precision 117.0
+  p = 7: 1E1 + -3E2 [F_q]: trace log: x0 in F_7^2 (X^2 + 6*X + 4) x4 (v_z >= 1/2), precision 95.8
+  p = 7: log E1, log E2 solved from the F_p-shaped combos (1, 0), (1, 1)
+  p = 7: 0E1 + 1E2 [F_q]: log - (c1 log E1 + c2 log E2) has v_p >= 100 (need 90) OK
+  p = 7: 0E1 + 2E2 [F_q]: log - (c1 log E1 + c2 log E2) has v_p >= 100 (need 90) OK
+  p = 7: 1E1 + -3E2 [F_q]: log - (c1 log E1 + c2 log E2) has v_p >= 100 (need 90) OK
+  p = 7: 1E1 + -2E2 [F_q]: log - (c1 log E1 + c2 log E2) has v_p >= 100 (need 90) OK
+  p = 7: 1E1 + -1E2 [F_q]: log - (c1 log E1 + c2 log E2) has v_p >= 100 (need 90) OK
+  p = 7: 1E1 + 2E2 [F_p]: log - (c1 log E1 + c2 log E2) has v_p >= 102 (need 90) OK
+  p = 7: 1E1 + 3E2 [F_q]: log - (c1 log E1 + c2 log E2) has v_p >= 100 (need 90) OK
+  p = 7: 2E1 + -2E2 [F_q]: log - (c1 log E1 + c2 log E2) has v_p >= 100 (need 90) OK
+  p = 7: 2E1 + -1E2 [F_q]: log - (c1 log E1 + c2 log E2) has v_p >= 100 (need 90) OK
+  p = 7: 2E1 + 0E2 [F_p]: log - (c1 log E1 + c2 log E2) has v_p >= 102 (need 90) OK
+  p = 7: 2E1 + 1E2 [F_q]: log - (c1 log E1 + c2 log E2) has v_p >= 100 (need 90) OK
+  p = 7: 2E1 + 2E2 [F_p]: log - (c1 log E1 + c2 log E2) has v_p >= 102 (need 90) OK
+  p = 7: 3E1 + -1E2 [F_p]: log - (c1 log E1 + c2 log E2) has v_p >= 101 (need 90) OK
+  p = 7: 3E1 + 1E2 [F_q]: log - (c1 log E1 + c2 log E2) has v_p >= 100 (need 90) OK
+  p = 17: 0E1 + 1E2 [F_q]: trace log: x0 in F_17^2 (X^2 + 12*X + 16) x4 (v_z >= 1/2), precision 96.6
+  p = 17: 0E1 + 2E2 [F_q]: trace log: x0 in F_17^2 (X^2 + 12*X + 16) x4 (v_z >= 1/2), precision 96.6

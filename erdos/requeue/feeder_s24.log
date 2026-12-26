@@ -3,3 +3,26 @@
 run-job: queued 'c1-val-mixed' (pid 2582247, timeout 1500s). Log: /root/workspace/projects/agent-lab/jobs/c1-val-mixed.log
 [2026-12-25T22:19:53+00:00] queue c1-val-mixed-mut (1500 s)
 run-job: queued 'c1-val-mixed-mut' (pid 2595336, timeout 1500s). Log: /root/workspace/projects/agent-lab/jobs/c1-val-mixed-mut.log
+[2026-12-25T22:26:29+00:00] stop file found; exiting before line 3
+[2026-12-25T22:26:51+00:00] feeder started (pid 2617198), resuming after line 2
+[2026-12-25T22:45:00+00:00] queue c1-gr2g-reg (1500 s)
+run-job: queued 'c1-gr2g-reg' (pid 2678258, timeout 1500s). Log: /root/workspace/projects/agent-lab/jobs/c1-gr2g-reg.log
+[2026-12-25T22:57:17+00:00] queue c1-l10gr2d-1 (3500 s)
+run-job: queued 'c1-l10gr2d-1' (pid 2723880, timeout 3500s). Log: /root/workspace/projects/agent-lab/jobs/c1-l10gr2d-1.log
+[2026-12-25T22:58:42+00:00] queue c1-l10gr2d-2 (3500 s)
+run-job: queued 'c1-l10gr2d-2' (pid 2730752, timeout 3500s). Log: /root/workspace/projects/agent-lab/jobs/c1-l10gr2d-2.log
+[2026-12-25T23:51:17+00:00] queue c1-l10gr2d-3 (3500 s)
+run-job: queued 'c1-l10gr2d-3' (pid 2902489, timeout 3500s). Log: /root/workspace/projects/agent-lab/jobs/c1-l10gr2d-3.log
+[2026-12-25T23:55:18+00:00] queue c1-l10gr2t-a (3500 s)
+run-job: queued 'c1-l10gr2t-a' (pid 2917446, timeout 3500s). Log: /root/workspace/projects/agent-lab/jobs/c1-l10gr2t-a.log
+[2026-12-25T23:59:50+00:00] queue c1-l10gr2t-b (3500 s)
+run-job: queued 'c1-l10gr2t-b' (pid 2933974, timeout 3500s). Log: /root/workspace/projects/agent-lab/jobs/c1-l10gr2t-b.log
+[2026-12-26T00:07:29+00:00] queue c1-l10g-retry (3500 s)
+run-job: queued 'c1-l10g-retry' (pid 2966078, timeout 3500s). Log: /root/workspace/projects/agent-lab/jobs/c1-l10g-retry.log
+[2026-12-26T00:15:16+00:00] queue c1-l10neg (3500 s)
+run-job: queued 'c1-l10neg' (pid 2992837, timeout 3500s). Log: /root/workspace/projects/agent-lab/jobs/c1-l10neg.log
+[2026-12-26T00:19:50+00:00] queue c1-l10gr2td-1011010011 (3500 s)
+run-job: queued 'c1-l10gr2td-1011010011' (pid 3009578, timeout 3500s). Log: /root/workspace/projects/agent-lab/jobs/c1-l10gr2td-1011010011.log
+[2026-12-26T00:20:12+00:00] queue c1-l10gr2td-1000111101 (3500 s)
+run-job: queued 'c1-l10gr2td-1000111101' (pid 3012908, timeout 3500s). Log: /root/workspace/projects/agent-lab/jobs/c1-l10gr2td-1000111101.log
+[2026-12-26T00:22:05+00:00] stop file found; exiting before line 13
