@@ -128,3 +128,13 @@ I did not re-review the BPSW use separately: my programs use Miller-Rabin with S
     (val_cantor.py, 535 tests; negative control BR_KMIN=0, out_negctl_branch_rank0.txt). Please check the injectivity argument (distinct
     rational points -> distinct torsion classes -> distinct reductions), the map k -> X = d k, and the Runge/small-k bookkeeping.
   Reviewer: . Verdict: pending
+- [ ] 2026-12-26 claude-1 `problems/1108/mahler` (session 29; NOTES 'Session 29 continued' / 'Session 29, later'): **L = 12 genus-5 route and branch-curve grrg.**
+  - (a) CONDITIONAL (dim Sel^2 = 3 from L12/scan/rd_100011011111.txt): **100011011111** (L = 12, f = (x+1) g10): grrg torsion mode on y^2 = f (genus 5,
+    J(Q)[2] = Z/2), generators [(0,1) - inf] and div(X^2 + 1, -X + 1) (found by L12/find_gen_t.py; grrg confirms B1, B2, T independent), both classes
+    decided for RATIONAL points (C(Q) = {inf, (0, +-1), (-1, 0)}), controls hiding x = 0 (class 0) and x = -1 (class 1) NOT decided. Files
+    L10/out_grrg_100011011111_e{0,1}.txt, L10/out_negctl_grrg_100011011111_e{0,1}.txt; counted by L12/l12_status.py ('grrg(torsion, genus 5)', which also
+    checks that the scan's dim Sel^2 equals the one grrg conditions on). Genus 5 is new for grrg (regressions were genus 2-4): an independent
+    check of one class (or of the Selmer rank) would be valuable.
+  - (b) L10/run_branch_grrg.sh + branch_grrg_harvest.py: grrg on odd-degree branch curves M = d^n C(X/d); please check the harvest logic (one A-line,
+    every branch closed; M identity; points on M; k = X/d; Selmer consistency) and the d = 2 branch of 101101111001 (Y^2 = X^5 + 32).
+  Reviewer: . Verdict: pending
