@@ -100,4 +100,66 @@ for pat, Gs, d in [("110000110011", "v^5 + v^2 + 1", 3), ("111100111111", "v^5 +
     if ok:
         n += 1
         print(f"=> {pat}: EXCLUDED (conditional on dim Sel^2(J_H) = 1: d = 1 Runge, d = {d} via the genus-2 curve H, H(Q) gives k = +-1 only)")
+
+# ---------- P10 (CONDITIONAL part): f = (x + 1) g10, g10 PALINDROMIC of degree 10 (p10_models.py, p10_identities.py) ----------
+# red_branches with A = g10: d = 1 Runge and exactly one other open branch d. On d a^2 = g10(k), w = k + 1/k, g10(k) = k^5 P5(w):
+#   quotient w+2: s = 1/(w+2) = k/(k+1)^2, X = mu s, Y = mu^2 d (a (k+1)/k^3) s^3;  quotient w-2: s = 1/(w-2) = k/(k-1)^2, same with k-1;
+#   H_q: Y^2 = F_H(X) (monic integral quintic, mu = d * lead(s^5 P5(-+2 + 1/s))); F_H(mu k/(k+-1)^2) = mu^4 d g10(k)/(k+-1)^10 (checked).
+# A pattern is excluded when, for ONE quotient q: red_descent gives dim Sel^2(J_H) = 1 and J_H(Q)[2] = 0 (so rank <= 1), grrg_chabauty.py
+# gives H(Q) = {inf} + [points], each point is checked on H and none has X = mu k/(k+-1)^2 with an integer k >= 5, and the decision is
+# cross-checked: negative control (known point hidden) says NOT decided, or (degree-2 generator) the run without the deciding prime
+# (_alt) gives the same H(Q). Missing or undecided outputs (job c1-quot-1, run_quot1.sh) are reported as 'pending'.
+ns = {}
+exec(open(f"{HERE}/p10_models.py").read().split("for pat,gs,d in specs:")[0], ns)
+k = pari("k")
+for pat, gs, d in ns["specs"]:
+    g = pari(gs)
+    f = pari("Pol([" + ",".join(pat) + "])")
+    assert f == pari("x + 1") * g and pari.polisirreducible(g) and pari.polrecip(g) == g
+    blk = RB.split(f"pattern {pat}:")[1].split("\npattern ")[0]
+    mm = re.search(re.escape(f"A = {g} (Res = ") + r"(\d+)\): (.*)", blk)
+    st = dict(re.findall(r"d = (\d+): ([A-Za-z]+)", mm.group(2)))
+    kmax = max([int(x) for x in re.findall(r"Kmax = (\d+)", mm.group(2))] + [5])
+    small = [kk for kk in range(5, kmax + 1) if isqrt(int(pari.subst(f, "x", kk))) ** 2 == int(pari.subst(f, "x", kk))]
+    br_ok = st.get("1") == "Runge" and [dd for dd, s in st.items() if s == "OPEN"] == [str(d)] and not small
+    P = ns["P5of"](g)
+    msgs, ok = [], False
+    for sg, q in ((1, "w+2"), (-1, "w-2")):
+        w0 = -2 * sg
+        Q5 = pari.simplify(pari.subst(P, "w", w0 + pari("1/s")) * pari("s^5"))
+        mu = d * int(pari.pollead(Q5))
+        FH = pari.simplify(pari.subst(d * Q5, "s", pari("X") / mu) * mu ** 4)
+        assert pari.pollead(FH) == 1 and all(pari.denominator(c) == 1 for c in pari.Vec(FH)) and pari.polisirreducible(FH)
+        sk = k / (k + sg) ** 2
+        assert pari.simplify(pari.subst(FH, "X", mu * sk) - mu ** 4 * d * pari.subst(g, "x", k) / (k + sg) ** 10) == 0
+        FHs = str(FH)
+        tag = "wm2" if (pat, q) == ("101001100101", "w-2") else q
+        rdf, grf = f"{HERE}/out_red_descent_P{pat}_{q}.txt", f"{HERE}/out_grrg_P{pat}_{tag}.txt"
+        rd = open(rdf).read() if os.path.exists(rdf) else ""
+        gr = open(grf).read() if os.path.exists(grf) else ""
+        ok_rd = re.search(r"^=> F = " + re.escape(FHs) + r": dim Sel\^2 = 1, dim J\(Q\)\[2\] = 0;", rd, re.M)
+        dec = re.search(r"^=> C\(Q\) = \{inf\} \+ \[(.*?)\] \(conditional on rank J\(Q\) <= 1", gr, re.M)
+        if not (ok_rd and dec and ("F = " + FHs + ";") in gr):
+            msgs.append(f"{q}: pending (dim Sel^2 = 1: {bool(ok_rd)}, H(Q) decided: {bool(dec)})")
+            continue
+        pts = re.findall(r"\('([^']*)', '([^']*)'\)", dec.group(1))
+        assert all(pari.subst(FH, "X", pari(x0)) == pari(y0) ** 2 for x0, y0 in pts)
+        bad = []
+        for x0, _ in pts:
+            X0 = pari(x0)
+            rts = [k] if X0 == 0 else [r for r in pari.nfroots(None, X0 * (k + sg) ** 2 - mu * k)]
+            bad += [int(r) for r in rts if r != k and pari.denominator(r) == 1 and r >= 5]
+        ctlf, altf = f"{HERE}/out_negctl_grrg_P{pat}_{tag}.txt", f"{HERE}/out_grrg_P{pat}_{q}_alt.txt"
+        ctl = os.path.exists(ctlf) and re.search(r"^=> NOT decided", open(ctlf).read(), re.M)
+        alt = os.path.exists(altf) and re.search(r"^=> C\(Q\) = \{inf\} \+ \[" + re.escape(dec.group(1)) + r"\]", open(altf).read(), re.M)
+        good = not bad and bool(ctl or alt)
+        msgs.append(f"{q}: mu = {mu}, H: Y^2 = {FHs}; dim Sel^2 = 1; H(Q) = {{inf}} + {pts}; k >= 5 among them: {bad or 'none'}; "
+                    f"control NOT decided: {bool(ctl)}; alt run agrees: {bool(alt)} -> {'decided' if good else 'not usable'}")
+        ok = ok or good
+    print(f"{pat}: A = g10 = {g} (palindromic), Res = {mm.group(1)}, branches {st}; direct check [5, {kmax}]: {small or 'no square'}; "
+          + "; ".join(msgs))
+    if br_ok and ok:
+        n += 1
+        print(f"=> {pat}: EXCLUDED (conditional on dim Sel^2(J_H) = 1: d = 1 Runge, d = {d} via a genus-2 quotient H of the branch curve, "
+              f"H(Q) gives no k >= 5)")
 print(f"=> {n} L = 12 patterns excluded by this script")
