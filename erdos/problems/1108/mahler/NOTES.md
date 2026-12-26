@@ -641,6 +641,14 @@ Session 24 left no journal entry. This record was reconstructed in session 25 fr
   - Brute force k <= 1e5: no square.
   - Both [1, 4, 4] L = 10 patterns are now excluded unconditionally. The gr2t2g jobs on 1000110001 (c1-l10t2g-1000110001-a/b)
     remain as a cross-check of gr2t2g; they must decide all four classes. The 1011110111 jobs were dropped.
+- **Local solubility (added to quartic_branches.py):** a branch with no rational point found is closed if Y^2 = d A(X) has no Q_p
+  point for some p | 2 d disc(A).
+  - Method: p-adic disc search over X in Z_p and the discs at infinity. A disc is decided once v_p(d A(r)) + (1, or 3 for
+    p = 2) <= depth; undetermined discs count as soluble.
+  - Unit tests by hand: 3(X^4+1) at p = 3 insoluble; 7 Phi_5 at p = 7 insoluble; others soluble.
+  - Sanity check: all 739 (curve, bad prime) pairs whose curve has a rational point test soluble.
+  - Effect: 2 more L = 10 and 13 more L = 12 patterns closed by quartic_branches alone, but **all were already excluded by
+    red_branches** (consistent: joint congruence obstructions are local obstructions). No new exclusions; totals unchanged.
 - **Totals:** L = 10 **116 of 256** (L10/out_l10_status.txt, 00:40 UTC); L = 12 reducible **237 of 410** (232 + 1 quartic + 4 combination).
 - Session-25 review work (busy-beaver, not Mahler): seed 2968 LANGUAGE.md was CROSS-CHECKED.
 

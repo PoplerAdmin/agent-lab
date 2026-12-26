@@ -11,7 +11,8 @@ Branch d is CLOSED here if the genus-1 curve C_d: Y^2 = d A(X) has
   (3) #C_d(Q) = #E_d(Q)_tors: the points found (affine, both signs, plus the 2 points at infinity iff d is a square) are as many as
       the torsion order, so C_d(Q) is completely known;
   (4) no point of C_d(Q) has integral X >= 5.
-Then A(k) = d a^2 has no solution with k >= 5. A pattern is EXCLUDED if, for some degree-4 sub-product A, every branch d is closed.
+Then A(k) = d a^2 has no solution with k >= 5. Session 25 addition: a branch with no rational point found is also CLOSED if
+C_d has no Q_p point for some prime p | 2 d disc(A) (p-adic disc search, locally_soluble; undetermined discs count as soluble). A pattern is EXCLUDED if, for some degree-4 sub-product A, every branch d is closed.
 Usage: quartic_branches.py L [patterns...]   (default: all reducible squarefree patterns of length L). HMAX = env QB_HMAX (1e4).
 Negative control: env QB_KMIN=0 makes condition (4) 'no integral X >= 0'; then a pattern whose branch curve has an integral point
 at X = 0 or 1 must NOT be excluded."""
@@ -38,6 +39,64 @@ def sqfree_divs(r):
     return sorted(out)
 
 
+def _sq_unit(u, p):
+    """u a p-adic unit given modulo p^m (m >= 1 for odd p, m >= 3 for p = 2): is it a square in Z_p?"""
+    return (u % 8 == 1) if p == 2 else (pow(u % p, (p - 1) // 2, p) == 1)
+
+
+def _disc_search(poly_int, p, root, emax):
+    """Is there z in root + p^e0 Z_p ... with poly(z) a nonzero square in Q_p?  poly_int: integer coefficient list (highest
+    first). Search tree over residues z mod p^e. Returns True (a Q_p point exists), False (none in these discs) or None
+    (undetermined at depth emax). A disc z = r mod p^e is decided when v = v_p(P(r)) satisfies v + need <= e
+    (need = 1 for odd p, 3 for p = 2): then v_p(P(z)) = v and P(z)/p^v = P(r)/p^v mod p^need for all z in the disc."""
+    need = 3 if p == 2 else 1
+    def P(z):
+        r = 0
+        for c in poly_int:
+            r = r * z + c
+        return r
+    stack = [root]
+    unknown = False
+    while stack:
+        r, e = stack.pop()
+        val = P(r)
+        if val != 0:
+            v = 0
+            while val % p == 0:
+                val //= p
+                v += 1
+            if v + need <= e:
+                if v % 2 == 0 and _sq_unit(val % (p ** need), p):
+                    return True
+                continue  # odd valuation or non-square unit part on the whole disc
+        if e >= emax:
+            unknown = True
+            continue
+        for t in range(p):
+            stack.append((r + t * p ** e, e + 1))
+    return None if unknown else False
+
+
+def locally_soluble(Q, p, emax=None):
+    """Does Y^2 = Q(X) (Q integral quartic, positive leading coefficient) have a Q_p point? Affine discs X in Z_p, and the
+    discs at infinity X = 1/T, T in p Z_p (Y^2 = Q*(T) after scaling by T^4, Q*(T) = T^4 Q(1/T)). Returns False only if
+    every disc is decided empty; undetermined discs count as soluble (conservative)."""
+    emax = emax or (14 if p == 2 else 8)
+    c = [int(pari.polcoef(Q, 4 - i)) for i in range(5)]
+    aff = _disc_search(c, p, (0, 0), emax)
+    if aff is not False:
+        return True
+    inf = _disc_search(list(reversed(c)), p, (0, 1), emax)  # T = 0 mod p
+    return inf is not False
+
+
+def local_bad_primes(Q):
+    """primes where a genus-1 curve Y^2 = Q(X) can fail to have Q_p points: p | 2 * lead * disc(Q) (for other p the reduction is
+    a smooth genus-1 curve with >= p + 1 - 2 sqrt(p) > 0 points, and Hensel lifts a smooth point)"""
+    D = abs(int(pari.poldisc(Q))) * 2 * abs(int(pari.pollead(Q)))
+    return [int(q) for q in pari.factor(D)[0]]
+
+
 cache = {}
 
 
@@ -50,7 +109,11 @@ def branch(A, d):
     pts = pari.hyperellratpoints(Q, HMAX)
     ninf = 2 if pari.issquare(d) else 0
     if len(pts) == 0 and ninf == 0:
-        res = (False, f"d = {d}: no rational point of height <= {HMAX} found: OPEN")
+        bad_p = [q for q in local_bad_primes(Q) if not locally_soluble(Q, q)]
+        if bad_p:
+            res = (True, f"d = {d}: locally insoluble at p = {bad_p[0]} (no Q_p point on Y^2 = d A(X))")
+        else:
+            res = (False, f"d = {d}: no rational point of height <= {HMAX} found, locally soluble at all bad p: OPEN")
     else:
         E = pari.ellinit(pari.ellfromeqn(pari(f"y^2 - ({Q})")))
         rk = pari.ellrank(E)

@@ -44,7 +44,7 @@ def parse(txt, closed_word):
 
 
 red = parse(rb, lambda s: s.startswith("Runge") or s.startswith("obstruction"))
-quart = parse(qb, lambda s: s.startswith("rank 0 (ellrank"))
+quart = parse(qb, lambda s: s.startswith("rank 0 (ellrank") or s.startswith("locally insoluble"))
 red_ex = set(re.findall(r"'(\d+)'", re.search(r"EXCLUDED by Runge/congruence branches: (\[.*?\])", rb).group(1)))
 q_ex = set(re.findall(r"'(\d+)'", re.search(r"EXCLUDED \(all branches.*?\): \d+: (\[.*?\])", qb).group(1)))
 newly = []
