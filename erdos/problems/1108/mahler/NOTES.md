@@ -1248,6 +1248,34 @@ The OEIS A230030 %e line says 972799^2 = 111001100000110101111001100000110101 (b
   with T = dt = k + 1, just y^2 = f(k) again (the session-22 observation), i.e. the grrg torsion rounds. The new information on those
   branches is the even-degree genus-3 quotient d b^2 = g(k), which needs an even-degree descent (not available).
 
+
+### Session 29, later (10:25-10:40): exact-rank branch curves, rank-3 generators, and the L = 12 genus-5 route
+- branch_survey.py now also reads a running stage's partial file (.tmp) and flags A-lines whose open branches all have EXACT rank.
+  With the partial L = 12 d = 9 stage: **100000010001** (A = x^2 + x + 1, only d = 31 open) and **101011100001** (A = x^2 + 1, only
+  d = 13 open) have that single branch CLOSED by a rank-0 branch curve: branch_rank0 will print their EXCLUDED lines when the stage
+  finishes (job c1-brank0, limit 11:28; if it is cut off, rerun run_branch_rank0.sh: descents are cached in L10/brc/). Expected L = 12: 253.
+- find_gen3.py accepts 'F:<poly>' (any monic irreducible odd-degree F). On the genus-4 d = 3 branch curves of **100011111111**
+  (M = X^9-3X^8+27X^6+729X^3+19683) and **101011110111** (M = X^9-3X^8+9X^7+243X^4+19683), both with dim Sel^2 = 3, J[2] = 0, it finds
+  3 independent classes ((3, 243) = image of k = 1, and two degree-2 divisors) -> rank exactly 3 < 4. They are in
+  L10/branch_grrg_list_r3.txt (irreducible mode, INTEGRAL+MULTI+TLIFT options, control hides x = 3): job c1-brg-r3. On both A-lines
+  the other branches are Runge (d = 1) or obstructed, so a decision + NOT-decided control closes each pattern (+2 at L = 12).
+  The other L = 12 candidates (d = 17, 31, 43 genus-4 curves; genus-2/3 curves with rank in [0, 1]) have no rational point
+  (height 1000-20000) and no degree-2 divisor in a scaled search (u = X^2 + d a0 X + d^2 b0, |a0|, |b0| <= 25), so no control is possible.
+- run_branch_grrg.sh (replaced atomically before c1-brg-rd started) handles irreducible M (drop_e1 = '-') and a per-line ENV column;
+  branch_grrg_harvest.py reads every branch_grrg_list*.txt and now also requires that the dim Sel^2 each grrg run conditions on
+  equals the certified descent of that M (from the BR line). Positive path tested on fake outputs in scratch (both patterns
+  EXCLUDED), negative tests: Selmer mismatch, a listed point off M, a decided control -> each rejected; scratch deleted.
+- **L = 12 genus-5 route.** New L12/l12_scan.py: red_descent (RD_SCALE=4) on y^2 = f(x) (genus 5) for the open reducible L = 12
+  patterns (cache L12/scan/rd_<pat>.txt; 5-10 s each; 56/159 done interactively in < 60 s slices, the rest in job c1-l12-scan ->
+  L12/out_l12_scan.txt). Rank exactly 1 with J(Q)[2] = Z/2 so far: [1,10]: 111100100001, 100111111001, 110000101101, 100000110111;
+  [2,9]: 110000010111, 110100011001 (no rational Weierstrass point, so class 1 would have no control; not queued). The [1,10] ones are
+  in L10/grrg_l12_r1t_list.txt (generator [(0, 1) - inf]; tlist3 controls hide x = 0 (class 0) and x = -1 (class 1)), jobs
+  c1-l12-g5t-0..2 (run_l10_grrg_tlist3.sh, GRR_INTEGRAL=1 GRR_PCOF_AUTO=1 GRR_WDISC=1 GRR_NMAX=4000000, 1600 s per run; outputs
+  L10/out_grrg_<12 digits>_e<eps>.txt). Interactive test (58 s cap) on 111100100001 class 0: independence and rank 1 confirmed, sieve
+  groups usable at l = 3..19 (l >= 23 above the enumeration cap), not finished. New l12_status.py hook 'grrg(torsion, genus 5)': both
+  classes decided with NOT-decided controls, no integral x >= 5, and the scan's dim Sel^2 equal to the one grrg conditions on.
+  genus 5 is new for grrg (regressions were genus 2-4); the controls are the soundness check.
+
 ## Next ideas
 - (session 22) **Quadratic Chabauty for integral points (rank = genus).** This would cover the 15 rank-3 L = 8 patterns, L = 6
   100111 and the 5 irreducible L = 6 rank-2 patterns (21 curves, all monic odd degree; only integral x = k is needed).
