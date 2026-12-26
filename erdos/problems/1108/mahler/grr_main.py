@@ -85,8 +85,49 @@ if os.environ.get("GRR_CHAB_ONLY"):  # TEST ONLY: Chabauty step at the given pri
                 print(f"    TEST p = {p}: nonvanishing at known reductions: {[nonvanishing(Vb, xy, p) for xy in tgt.values()]}")
     print("=> TEST ONLY (GRR_CHAB_ONLY): no decision")
     sys.exit(0)
+def decide_at(p, tgt, mod, use):
+    """Chabauty + saturation (+ PCOF_AUTO re-sieve) at p for a conclusive sieve; True iff decided (session 27: was the body of
+    the candidate loop; same statements, 'continue' -> return False, 'done = True; break' -> return True)"""
+    print(f"Chabauty at p = {p} (sieve modulus {mod}, primes {use})", flush=True)
+    Vbar = chabauty_r(p)
+    if Vbar is None:
+        print(f"    p = {p}: Chabauty data not obtained")
+        return False
+    nz = all(nonvanishing(Vbar, xy, p) for xy in tgt.values())
+    print(f"    some annihilating omega-bar is nonvanishing at each of the {len(tgt)} known reductions: {nz}")
+    if not nz:
+        return False
+    if use == [(p, 1)] and data[p].H == data[p].N:
+        print("    no bad class and H_p = J(F_p): every point of C(F_p) is the reduction of a known rational point; no saturation needed")
+        need = []
+    else:
+        need = sorted(set(q for (l, c) in use for q in map(int, pari.factor(data[l].Nneed)[0])
+                          if int(pari.valuation(data[l].Nneed, q)) > int(pari.valuation(c, q))) - {2})
+    sat = {q: saturated_at(q) for q in need}
+    print(f"    odd saturation needed at {need}: {sat}")
+    if all(sat[q] is not None for q in need):
+        return True
+    failed = [q for q in need if sat[q] is None]
+    if os.environ.get("GRR_PCOF_AUTO") == "1" and failed:
+        # opt-in: redo the sieve at p with the unwitnessed q divided out (see PCOF in sieve_for); Chabauty data unchanged
+        print(f"    PCOF_AUTO: re-sieving at p = {p} with cp = parts of e_p at {failed}", flush=True)
+        sv2 = sieve_for(p, tgt, pcof=failed)
+        if sv2 is None:
+            print(f"    PCOF_AUTO: sieve at p = {p} not conclusive")
+            return False
+        use2 = sv2[1]
+        need2 = sorted(set(q for (l, c) in use2 for q in map(int, pari.factor(data[l].Nneed)[0])
+                           if int(pari.valuation(data[l].Nneed, q)) > int(pari.valuation(c, q))) - {2})
+        sat2 = {q: (sat[q] if q in sat and sat[q] is not None else saturated_at(q)) for q in need2}
+        print(f"    PCOF_AUTO: sieve primes {use2}; odd saturation needed at {need2}: {sat2}")
+        if all(sat2[q] is not None for q in need2):
+            return True
+    return False
+
+
 done = False
 cands = []
+tried = set()
 for p in PRIMES:
     if p not in data or p == 2:
         continue
@@ -113,43 +154,17 @@ for p in PRIMES:
         print(f"    sieve for p = {p}: not conclusive")
         continue
     cands.append((len(sv[1]), p, tgt, sv))
-for _, p, tgt, (mod, use) in sorted(cands, key=lambda x: (x[0], x[1])):
-    print(f"Chabauty at p = {p} (sieve modulus {mod}, primes {use})", flush=True)
-    Vbar = chabauty_r(p)
-    if Vbar is None:
-        print(f"    p = {p}: Chabauty data not obtained")
-        continue
-    nz = all(nonvanishing(Vbar, xy, p) for xy in tgt.values())
-    print(f"    some annihilating omega-bar is nonvanishing at each of the {len(tgt)} known reductions: {nz}")
-    if not nz:
-        continue
-    if use == [(p, 1)] and data[p].H == data[p].N:
-        print("    no bad class and H_p = J(F_p): every point of C(F_p) is the reduction of a known rational point; no saturation needed")
-        need = []
-    else:
-        need = sorted(set(q for (l, c) in use for q in map(int, pari.factor(data[l].Nneed)[0])
-                          if int(pari.valuation(data[l].Nneed, q)) > int(pari.valuation(c, q))) - {2})
-    sat = {q: saturated_at(q) for q in need}
-    print(f"    odd saturation needed at {need}: {sat}")
-    if all(sat[q] is not None for q in need):
-        done = True
-        break
-    failed = [q for q in need if sat[q] is None]
-    if os.environ.get("GRR_PCOF_AUTO") == "1" and failed:
-        # opt-in: redo the sieve at p with the unwitnessed q divided out (see PCOF in sieve_for); Chabauty data unchanged
-        print(f"    PCOF_AUTO: re-sieving at p = {p} with cp = parts of e_p at {failed}", flush=True)
-        sv2 = sieve_for(p, tgt, pcof=failed)
-        if sv2 is None:
-            print(f"    PCOF_AUTO: sieve at p = {p} not conclusive")
-            continue
-        use2 = sv2[1]
-        need2 = sorted(set(q for (l, c) in use2 for q in map(int, pari.factor(data[l].Nneed)[0])
-                           if int(pari.valuation(data[l].Nneed, q)) > int(pari.valuation(c, q))) - {2})
-        sat2 = {q: (sat[q] if q in sat and sat[q] is not None else saturated_at(q)) for q in need2}
-        print(f"    PCOF_AUTO: sieve primes {use2}; odd saturation needed at {need2}: {sat2}")
-        if all(sat2[q] is not None for q in need2):
+    if TLIFT:  # session 27: interleave (stop at the first prime that decides; later primes are not sieved)
+        tried.add(p)
+        if decide_at(p, tgt, *sv):
             done = True
             break
+for _, p, tgt, (mod, use) in sorted(cands, key=lambda x: (x[0], x[1])):
+    if done:
+        break
+    if p in tried:
+        continue
+    done = decide_at(p, tgt, mod, use)
 if TORS:
     if done:
         print(f"=> CLASS eps = {EPS}: every rational point of class {EPS} is in {{inf}} + {[(str(x), str(y)) for x, y in known]} + "

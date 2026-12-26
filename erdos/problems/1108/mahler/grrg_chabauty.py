@@ -363,6 +363,7 @@ def log_mixed(Dd, p):
 # ======================= rank-r part (grrg, session 26; generalises the rank-2 part of gr2g_chabauty.py) =======================
 import numpy as np
 import os
+import time
 
 CMAX = int(os.environ.get("GRR_CMAX", "400000"))  # cap on Jacobian operations per sieve prime
 
@@ -732,7 +733,7 @@ def cof_table(gl, c):
     """table of canon(c * AJ(Q)), Q in C(F_l) (inf included), in the canonical coordinates of H_l"""
     t = np.zeros(tuple(gl.d), dtype=bool)
     hits = np.array(np.nonzero(gl.table), dtype=np.int64).T
-    t[canon(gl, (c * hits) % gl.e)] = True
+    t[canon(gl, ((c % gl.e) * hits) % gl.e)] = True  # session 27: c mod e first (same value; no int64 overflow if c >> e)
     return t
 
 
@@ -747,6 +748,106 @@ def elem_order(gl, vec):
         while n % q == 0 and all((z == 0).all() for z in canon(gl, np.array([[((n // q) * x) % gl.e for x in vec]], dtype=np.int64))):
             n //= q
     return n
+
+
+TLIFT = os.environ.get("GRR_TLIFT") == "1"  # session 27, opt-in: targeted + chunked lifts (tlift_loop); default off
+TL_GMAX = int(os.environ.get("GRR_TL_GMAX", "4096"))  # max modulus growth of one lift step
+TL_MAXW = int(os.environ.get("GRR_TL_MAXW", str(12 * 10**6)))  # max candidates kept (24 bytes each at R = 3)
+TL_CHUNK = int(os.environ.get("GRR_TL_CHUNK", str(2 * 10**6)))  # max lifted rows held at once
+TL_SAMPLE = int(os.environ.get("GRR_TL_SAMPLE", "20000"))  # lifted rows per option estimate
+TL_SECS = float(os.environ.get("GRR_TL_SECS", "600"))  # wall-clock budget per sieve_for call
+TL_MAXMOD = 10**17  # moduli stay < 2^63 / 16 (lift adds Mv_i * k < TL_MAXMOD; filters use W mod e_l first)
+
+
+def tlift_loop(p, cp, W, Mv, used, cl, filt, lift, ordB, PCOF, rng):
+    """GRR_TLIFT=1 replacement for the greedy one-coordinate lift loop of sieve_for (session 27). Same candidates, same
+    filters (filt, so the same filter_sound rule and the same EFFECTIVE bookkeeping); only the CHOICE of lifts and the
+    memory handling differ, so soundness is unchanged: a candidate is removed only by a filt() call, exactly as before.
+    Options per step: (a) one coordinate times a prime q (as before); (b) for each sieve prime l, all coordinates at once to
+    M_i' = lcm(M_i, ord_l(B'_i) with the PCOF primes removed), which makes l's filter as strong as possible. Each option's
+    survivor count is estimated on a random sample; the option with the least log(est / |W|) / log(growth) is taken (shrink
+    per unit of modulus growth; pure growth scores 1). Lifts are applied in chunks, filtering each chunk before the next."""
+    t0 = time.time()
+
+    def apply(X, Mfrom, Mto):
+        Mc = list(Mfrom)
+        for i in range(R):
+            m = Mto[i] // Mc[i]
+            if m > 1:
+                X = lift(X, Mc, i, m)
+                Mc[i] *= m
+        return X
+
+    def lift_filter(W, Mv, Mv2):
+        G = math.prod(Mv2[i] // Mv[i] for i in range(R))
+        step = max(1, TL_CHUNK // G)
+        out, tot = [], 0
+        for s in range(0, len(W), step):
+            X = filt(apply(W[s:s + step], Mv, Mv2), Mv2, dict(used), verbose=False)
+            out.append(X)
+            tot += len(X)
+            if tot > TL_MAXW:
+                return None
+            if time.time() - t0 > TL_SECS:
+                return "time"
+        for l in SIEVE:  # every applicable filter at Mv2 has now been applied to every chunk
+            c = cl(l, Mv2)
+            if c % data[l].e != 0 and filter_sound(data[l], c):
+                used[l] = c
+        return np.concatenate(out) if out else W[:0]
+
+    nstep = 0
+    while len(W) > 0:
+        if time.time() - t0 > TL_SECS:
+            print(f"      tlift: time budget {TL_SECS:.0f} s used up with {len(W)} candidates mod {Mv}")
+            return None
+        opts = {}
+        for l in SIEVE:
+            Mt = list(Mv)
+            for i in range(R):
+                f = ordB[l][i] // math.gcd(ordB[l][i], Mv[i])
+                for q in map(int, pari.factor(f)[0]) if f > 1 else []:
+                    if q not in PCOF:
+                        M1 = list(Mv)
+                        M1[i] *= q
+                        opts.setdefault(tuple(M1), ("single", i, q))
+                        while f % q == 0:
+                            Mt[i] *= q
+                            f //= q
+            if Mt != Mv:
+                opts.setdefault(tuple(Mt), ("target", l))
+        best = None
+        for Mt, why in sorted(opts.items(), key=lambda kv: str(kv[1])):
+            Mt = list(Mt)
+            G = math.prod(Mt[i] // Mv[i] for i in range(R))
+            if G > TL_GMAX or max(Mt) > TL_MAXMOD:
+                continue
+            s = min(len(W), max(8, TL_SAMPLE // G))
+            idx = rng.choice(len(W), size=s, replace=False)
+            keepeff = set(EFFECTIVE)
+            sw = filt(apply(W[idx], Mv, Mt), Mt, dict(used), verbose=False)
+            EFFECTIVE.clear()
+            EFFECTIVE.update(keepeff)
+            est = len(W) * len(sw) / s
+            if est > TL_MAXW:
+                continue
+            score = math.log(max(est, 0.5) / len(W)) / math.log(G)
+            if best is None or (score, G) < (best[0], best[1]):
+                best = (score, G, est, Mt, why)
+        if best is None:
+            print(f"      tlift stuck: {len(W)} candidates mod {Mv}, no admissible lift")
+            return None
+        score, G, est, Mt, why = best
+        W2 = lift_filter(W, Mv, Mt)
+        if W2 is None or isinstance(W2, str):
+            print(f"      tlift: lift {why} to {Mt} exceeded {'the time budget' if W2 else f'{TL_MAXW} candidates'}; not conclusive")
+            return None
+        nstep += 1
+        print(f"      tlift {nstep}: {why} growth {G}: moduli {Mt}, {len(W)} -> {len(W2)} candidates (estimate {est:.0f}, "
+              f"score {score:.2f}, {time.time() - t0:.0f} s)", flush=True)
+        W, Mv = W2, Mt
+    use = sorted(EFFECTIVE | {(p, cp)}, key=str)
+    return Mv, use
 
 
 def sieve_for(p, tgt, maxcand=int(os.environ.get("GRR_MAXCAND", 6 * 10**6)), maxmod=10**12, pcof=None):
@@ -826,7 +927,7 @@ def sieve_for(p, tgt, maxcand=int(os.environ.get("GRR_MAXCAND", 6 * 10**6)), max
                     continue
                 t = cof_table(gl, c)
                 v = (W % gl.e) @ UIl[l].T % gl.e
-                keep = t[canon(gl, (c * v) % gl.e)]
+                keep = t[canon(gl, ((c % gl.e) * v) % gl.e)]  # session 27: c mod e first (same value, no overflow)
                 used[l] = c
                 if not keep.all():
                     W = W[keep]
@@ -848,6 +949,8 @@ def sieve_for(p, tgt, maxcand=int(os.environ.get("GRR_MAXCAND", 6 * 10**6)), max
     EFFECTIVE.clear()
     W = filt(W, Mv, used)
     rng = np.random.default_rng(1)
+    if TLIFT:
+        return tlift_loop(p, cp, W, Mv, used, cl, filt, lift, ordB, PCOF, rng)
     while len(W) > 0:
         opts = set()
         for l in SIEVE:
@@ -1265,8 +1368,49 @@ if os.environ.get("GRR_CHAB_ONLY"):  # TEST ONLY: Chabauty step at the given pri
                 print(f"    TEST p = {p}: nonvanishing at known reductions: {[nonvanishing(Vb, xy, p) for xy in tgt.values()]}")
     print("=> TEST ONLY (GRR_CHAB_ONLY): no decision")
     sys.exit(0)
+def decide_at(p, tgt, mod, use):
+    """Chabauty + saturation (+ PCOF_AUTO re-sieve) at p for a conclusive sieve; True iff decided (session 27: was the body of
+    the candidate loop; same statements, 'continue' -> return False, 'done = True; break' -> return True)"""
+    print(f"Chabauty at p = {p} (sieve modulus {mod}, primes {use})", flush=True)
+    Vbar = chabauty_r(p)
+    if Vbar is None:
+        print(f"    p = {p}: Chabauty data not obtained")
+        return False
+    nz = all(nonvanishing(Vbar, xy, p) for xy in tgt.values())
+    print(f"    some annihilating omega-bar is nonvanishing at each of the {len(tgt)} known reductions: {nz}")
+    if not nz:
+        return False
+    if use == [(p, 1)] and data[p].H == data[p].N:
+        print("    no bad class and H_p = J(F_p): every point of C(F_p) is the reduction of a known rational point; no saturation needed")
+        need = []
+    else:
+        need = sorted(set(q for (l, c) in use for q in map(int, pari.factor(data[l].Nneed)[0])
+                          if int(pari.valuation(data[l].Nneed, q)) > int(pari.valuation(c, q))) - {2})
+    sat = {q: saturated_at(q) for q in need}
+    print(f"    odd saturation needed at {need}: {sat}")
+    if all(sat[q] is not None for q in need):
+        return True
+    failed = [q for q in need if sat[q] is None]
+    if os.environ.get("GRR_PCOF_AUTO") == "1" and failed:
+        # opt-in: redo the sieve at p with the unwitnessed q divided out (see PCOF in sieve_for); Chabauty data unchanged
+        print(f"    PCOF_AUTO: re-sieving at p = {p} with cp = parts of e_p at {failed}", flush=True)
+        sv2 = sieve_for(p, tgt, pcof=failed)
+        if sv2 is None:
+            print(f"    PCOF_AUTO: sieve at p = {p} not conclusive")
+            return False
+        use2 = sv2[1]
+        need2 = sorted(set(q for (l, c) in use2 for q in map(int, pari.factor(data[l].Nneed)[0])
+                           if int(pari.valuation(data[l].Nneed, q)) > int(pari.valuation(c, q))) - {2})
+        sat2 = {q: (sat[q] if q in sat and sat[q] is not None else saturated_at(q)) for q in need2}
+        print(f"    PCOF_AUTO: sieve primes {use2}; odd saturation needed at {need2}: {sat2}")
+        if all(sat2[q] is not None for q in need2):
+            return True
+    return False
+
+
 done = False
 cands = []
+tried = set()
 for p in PRIMES:
     if p not in data or p == 2:
         continue
@@ -1293,43 +1437,17 @@ for p in PRIMES:
         print(f"    sieve for p = {p}: not conclusive")
         continue
     cands.append((len(sv[1]), p, tgt, sv))
-for _, p, tgt, (mod, use) in sorted(cands, key=lambda x: (x[0], x[1])):
-    print(f"Chabauty at p = {p} (sieve modulus {mod}, primes {use})", flush=True)
-    Vbar = chabauty_r(p)
-    if Vbar is None:
-        print(f"    p = {p}: Chabauty data not obtained")
-        continue
-    nz = all(nonvanishing(Vbar, xy, p) for xy in tgt.values())
-    print(f"    some annihilating omega-bar is nonvanishing at each of the {len(tgt)} known reductions: {nz}")
-    if not nz:
-        continue
-    if use == [(p, 1)] and data[p].H == data[p].N:
-        print("    no bad class and H_p = J(F_p): every point of C(F_p) is the reduction of a known rational point; no saturation needed")
-        need = []
-    else:
-        need = sorted(set(q for (l, c) in use for q in map(int, pari.factor(data[l].Nneed)[0])
-                          if int(pari.valuation(data[l].Nneed, q)) > int(pari.valuation(c, q))) - {2})
-    sat = {q: saturated_at(q) for q in need}
-    print(f"    odd saturation needed at {need}: {sat}")
-    if all(sat[q] is not None for q in need):
-        done = True
-        break
-    failed = [q for q in need if sat[q] is None]
-    if os.environ.get("GRR_PCOF_AUTO") == "1" and failed:
-        # opt-in: redo the sieve at p with the unwitnessed q divided out (see PCOF in sieve_for); Chabauty data unchanged
-        print(f"    PCOF_AUTO: re-sieving at p = {p} with cp = parts of e_p at {failed}", flush=True)
-        sv2 = sieve_for(p, tgt, pcof=failed)
-        if sv2 is None:
-            print(f"    PCOF_AUTO: sieve at p = {p} not conclusive")
-            continue
-        use2 = sv2[1]
-        need2 = sorted(set(q for (l, c) in use2 for q in map(int, pari.factor(data[l].Nneed)[0])
-                           if int(pari.valuation(data[l].Nneed, q)) > int(pari.valuation(c, q))) - {2})
-        sat2 = {q: (sat[q] if q in sat and sat[q] is not None else saturated_at(q)) for q in need2}
-        print(f"    PCOF_AUTO: sieve primes {use2}; odd saturation needed at {need2}: {sat2}")
-        if all(sat2[q] is not None for q in need2):
+    if TLIFT:  # session 27: interleave (stop at the first prime that decides; later primes are not sieved)
+        tried.add(p)
+        if decide_at(p, tgt, *sv):
             done = True
             break
+for _, p, tgt, (mod, use) in sorted(cands, key=lambda x: (x[0], x[1])):
+    if done:
+        break
+    if p in tried:
+        continue
+    done = decide_at(p, tgt, mod, use)
 if TORS:
     if done:
         print(f"=> CLASS eps = {EPS}: every rational point of class {EPS} is in {{inf}} + {[(str(x), str(y)) for x, y in known]} + "

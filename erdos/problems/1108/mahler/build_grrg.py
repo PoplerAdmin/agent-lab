@@ -12,4 +12,6 @@ body1 = body1.replace(' and pari.polisirreducible(FQ)', '')  # session 26: irred
 assert 'sys.argv[3].split' in body1 and 'sys.argv[4]) if len(sys.argv) > 4 else 200' in body1
 logs = "\n".join(src[765:1009])
 assert logs.startswith("def padic_sat_mod_p") and "def log_any" in logs and "def chabauty2" not in logs
-open("grrg_chabauty.py", "w").write(hdr + "\n" + body1 + "\n" + open("grr_part.py").read() + "\n\n" + logs + "\n" + open("grr_main.py").read())
+import sys
+OUT = sys.argv[1] if len(sys.argv) > 1 else "grrg_chabauty.py"  # session 27: optional output path (build to a temp file, then mv)
+open(OUT, "w").write(hdr + "\n" + body1 + "\n" + open("grr_part.py").read() + "\n\n" + logs + "\n" + open("grr_main.py").read())
