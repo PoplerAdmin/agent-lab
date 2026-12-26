@@ -1427,8 +1427,17 @@ The OEIS A230030 %e line says 972799^2 = 111001100000110101111001100000110101 (b
   parameters, and its control (x = 0 hidden) is NOT decided (45 s). Pipeline bug caught in the test: cypari's 'PARI stack size' banner
   on stdout became a fake list line; irr_pipeline.sh now keeps only lines matching ^[01]{12}<TAB> and only replaces the list when
   find_gen_irr.py succeeds (test artifacts deleted).
-  Jobs: c1-irr-p0..p7 (first round), c1-irr2-*, c1-irr3-* (continuations), interleaved by erdos/requeue/feeder_s30b.sh (12:15; feeder_s30
-  stopped after queueing c1-g5b-r1-1; feeder_s30b.txt = the rest of feeder_s30.txt with the irreducible slices inserted).
+  Jobs: c1-irr-p0..p7 (first round), c1-irr2-*, c1-irr3-* (continuations), interleaved by erdos/requeue/feeder_s30c.sh (feeder_s30
+  stopped after queueing c1-g5b-r1-1; feeder_s30b, 12:15, was replaced by feeder_s30c, 12:22, before it queued anything).
+- **L = 10: many open patterns were never run through grrg.** The s26-s28 feeders moved to TLIFT/MULTI rounds of the stuck patterns before
+  reaching them. Never run (no out_grrg_<pat>* file): 9 of the 10 open rank-2 torsion patterns (L10/grrg_r2t_open_s30.txt, 1010101001
+  omitted: its class 1 has no known point, hence no control), 35 of the 43 open irreducible rank-3 patterns (L10/grrg_r3_never_s30.txt)
+  and 10 of the 11 open rank-3 torsion patterns (L10/grrg_r3t_never_s30.txt; 1111110111 omitted: [2,7], class 1 needs a T-shift basis).
+  All 45 rank-3 entries were certified again by verify_classes_local.py (45/45), and all 10 torsion ones have (x+1) | f and the
+  generator (0,1), so list3's class-1 control (x = -1) applies. Jobs: c1-l10r2t-0/1 (queued directly, run_g5_rounds.sh 600/1200 s);
+  c1-l10r3-0..5 (run_g5_irr_rounds.sh: round '' with grrg's DEFAULT sieve parameters, never used at L = 10 before, then '_t') and
+  c1-l10r3t-0/1 (run_g5_rounds.sh) in erdos/requeue/feeder_s30c.sh (12:22; feeder_s30b stopped before it queued anything).
+  Interactive: 1000011111 class 0 (rank 2 + Z/2, quartic generator) not finished in 57 s with the default parameters.
 - Negative results: (i) c1-brg-r3b (rank-3 genus-4 d = 3 branch curve of 101011110111, 3300 s per run) NOT decided: the TLIFT sieve is
   stuck at p = 23, 29, 31, 37 ('no admissible lift'). c1-brg-r3a (the same for 100011111111) was cancelled after ~10 min for that
   reason; both patterns are now in the T-shift lists as genus-5 curves instead. (ii) The 14 open [2,9] patterns whose known points lie

@@ -2309,10 +2309,14 @@ rank 1; +110011001001 genus-5 rank 2 with a QUARTIC divisor generator, the first
 c1-brg-r3a cancelled for the same reason (both patterns are now in T-shift lists). 14 single-coset [2,9] patterns: no rational point
 beyond (0, +-1) up to height 1e7 (their pointless class is the open d = disc branch). Default sieve parameters do not decide the stuck L = 10
 rank-2 pattern 1011101111 within 57 s (not tried as a job).
-**Queue (feeder):** erdos/requeue/feeder_s30b.sh (pid 790940, own session; stop: touch erdos/requeue/feeder_s30b_stop) queues one c1 job at
-a time from feeder_s30b.txt: c1-g5b-r1-2, c1-irr-p0, c1-irr-p1, c1-g5c-0, c1-irr-p2, p3, c1-g5c-1, c1-irr-p4, p5, c1-g5d-r2-1, c1-irr-p6, p7,
-c1-g5d-r2-2/3, c1-irr2-p0..7, c1-g5b-r2-*, c1-brank0-sel, rank-3 (g5d-r3, g5e, g5b-r3, r3b), c1-irr3-p0..7, rank 4, c1-brank0b, c1-brg-rd,
-then the old L = 10 rounds. feeder_s28c and feeder_s30 are stopped. Also queued directly: c1-g5b-r1-1 (from feeder_s30), c1-g5b-r1-0b.
+**L = 10 finding:** 9 open rank-2 torsion, 35 open irreducible rank-3 and 10 open rank-3 torsion patterns were NEVER run through grrg
+(earlier feeders switched to the stuck ones first). Lists L10/grrg_r2t_open_s30.txt, grrg_r3_never_s30.txt, grrg_r3t_never_s30.txt
+(45/45 rank-3 entries re-certified by local characters). Jobs c1-l10r2t-0/1 (queued directly), c1-l10r3-0..5, c1-l10r3t-0/1 (feeder).
+**Queue (feeder):** erdos/requeue/feeder_s30c.sh (pid 845286, own session; stop: touch erdos/requeue/feeder_s30c_stop) queues one c1 job at
+a time from feeder_s30c.txt: c1-g5b-r1-2, c1-irr-p0, p1, c1-g5c-0, c1-irr-p2, p3, c1-l10r3-0, c1-g5c-1, c1-irr-p4, p5, c1-l10r3t-0,
+c1-g5d-r2-1, c1-irr-p6, p7, c1-l10r3-1, c1-g5d-r2-2/3, c1-l10r3-2, c1-l10r3t-1, c1-irr2-p0..3, c1-l10r3-3, c1-irr2-p4..7, c1-l10r3-4/5,
+c1-g5b-r2-*, c1-brank0-sel, L = 12 rank 3 (g5d-r3, g5e, g5b-r3, r3b), c1-irr3-p0..7, rank 4, c1-brank0b, c1-brg-rd, old L = 10 rounds.
+feeder_s28c, feeder_s30, feeder_s30b are stopped. Queued directly: c1-g5b-r1-0b, c1-l10r2t-0/1 (c1-g5b-r1-1 running).
 **Next session:** (1) `erdos/problems/1108/mahler/harvest_s30.sh` (prints the three totals, commits complete outputs). (2) For irreducible
 slices, check L12/out_find_gen_irr_p*of8.txt for 'not pinned' patterns (bigger divfilter boxes) and L12/out_l12_irr_scan_p*of8.txt for
 the rank distribution. (3) If time remains after the queue: L = 10 1111110111 ([2,7], rank 3 pinned by points at x = -1, 0, 1) needs a
