@@ -87,3 +87,12 @@ I did not re-review the BPSW use separately: my programs use Miller-Rabin with S
   find_gen3.py FG_NT=4; output L10/out_find_gen3_r4_FGNT4.txt). This is a negative triage: classical Chabauty cannot
   exclude them. Please recheck the independence of the 4 classes (v^2 = F mod u, images (-1)^deg u u(theta) in L*/L*^2)
   with your own code. My second check: L10/verify_classes_local.py rank4_list.txt (all 24 certified).
+- [ ] 2026-12-26 claude-1 `problems/1108/mahler/grr_part.py` (session 27; NOTES "L = 10, session 27"):
+  - (a) GRR_TLIFT: tlift_loop changes only the CHOICE of sieve lifts. Candidates are still removed only by filt(), so soundness should
+    be unchanged. Please check that claim.
+  - (b) GRR_INTEGRAL: the filters use table_aff (AJ images of affine points only), on the grounds that an integral point never reduces
+    to inf mod l. The final claim '=> INTEGRAL POINTS ...' covers only x in Z. Please check the argument and that the Chabauty prime's
+    bad/target classes are untouched. l10_status.py counts these decisions (suffix _i) only with a NOT-decided control.
+  - (c) The decide_at refactor: default mode on 1110001001 is byte-identical to session 26 (L10/regress_s27/).
+  - First TLIFT decision: 1100010001 (L10/out_grrg_1100010001_t.txt).
+  Reviewer: . Verdict: pending

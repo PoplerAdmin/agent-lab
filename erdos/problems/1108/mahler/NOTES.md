@@ -1029,6 +1029,32 @@ Session 24 left no journal entry. This record was reconstructed in session 25 fr
     ('s', 271): 44 hits in a group of 44). The informative ones (density 1e-3..1e-4) need lifts by primes that the other filters do not
     share (61, 73, 127, 157, 257, 1237, ...). The sieve is short of INFORMATION, not of search. Remedies: more full-data primes
     (LMAX 60 with BSGS), S-primary data to larger l, more Chabauty primes. All three are in the feeder_s27 B round.
+- **TLIFT does unstick some patterns: 1100010001 decided** (CLAIMED; control pending: the first control was killed when I cancelled job
+  c1-tl-a, and job c1-ctl-1100010001t re-runs it with the deciding settings).
+  - Session 26 default mode: NOT decided at any of p = 11..37.
+  - GRR_TLIFT=1 GRR_WDISC=1 GRR_PCOF_AUTO=1, primes 11..23 (out_grrg_1100010001_t.txt): p = 11 stuck at 2.9e6 candidates. p = 13
+    gives a conclusive sieve, nonvanishing at all 7 known reductions, but saturation at 353 has no witness. The PCOF_AUTO re-sieve with
+    cp = 353-part then closes, with odd saturation at 3, 5, 7, 11 (witnesses 3: (11, 101, 229), 5: (23, 97, 163), 7: (19, 59, 107),
+    11: (37, 43, 127)).
+  - Result: C(Q) = {inf, (0, +-1), (1, +-2), (-3/4, +-593/512)}, conditional on dim Sel^2 = 3.
+  - Tally of the stuck list under TLIFT: 1 decided (1100010001), 2 NOT decided (1000000101, 1001101011); the rest untested in this mode.
+- **New opt-in GRR_INTEGRAL=1: sieve only for INTEGRAL points, which is all Mahler's question needs** (x = k in Z).
+  - Soundness: an integral point P never reduces to inf mod l, so its image is c AJ(P mod l) in c AJ(AFFINE points of C(F_l)). Every
+    sieve filter therefore uses table_aff, which records the AJ images of affine points only (Q = inf skipped). The Chabauty prime's
+    bad/target classes are unchanged; inf stays a target there. The filter_sound / cofactor / saturation logic is unchanged.
+  - Why it matters: after multiplying by a cofactor c, the zero class is the easiest value to hit, and Q = inf always hits it. Candidates
+    that sit at 0 for the big-cofactor filters therefore survive every lift.
+  - Offline test (harness on the 1000000101 dumps with the inf row removed from the 9 full-data filters only): **p = 11 closes at once**
+    (sieve modulus [5104, 8, 8], filters ('s', 61) c 5, 11 c 1, 13 c 127 and 508). p = 13, 17, 19, 23 stay stuck, and so does
+    1110001001 at p = 11.
+  - Output line: '=> INTEGRAL POINTS: every point of C with x in Z is in [...]' (torsion mode: 'every INTEGRAL point of class e').
+    l10_status.py counts the non-torsion form for suffix _i, only with a NOT-decided control (DROP_X = 0 hides integral points, so the
+    control stays meaningful). Torsion-mode integral lines are NOT counted yet.
+  - Runner: L10/run_l10_grrg_list4.sh (= list3 plus INTEGRAL lines and round _i). Jobs c1-int-0/1 run the 11 stuck patterns with
+    INTEGRAL+TLIFT. The feeder_s27 rounds c1-intL-* (rank-3 list _i), c1-tl-R2a-0 (rank-2 list _i) and the B round c1-tlB-* (list4 _b)
+    use INTEGRAL+TLIFT.
+  - Not yet regression-tested on a decided pattern (next session: run 1110001001 with GRR_INTEGRAL=1, which should give the INTEGRAL
+    claim with the same known integral points).
 - **Rational points: no hidden small points.** For all 16 open L = 10 patterns with a grrg run, PARI hyperellratpoints(F, 3e6) gives
   exactly grrg's known points (height <= 1000). For the 100 open patterns at height 1e6, the only x other than 0, -1 are x = 1 (F(1) a
   square), 1000010001: 2 and 1/4, 1010111111: 8 (the k = 8 solution), 1100010001: -3/4, 1100110001: 3, 1101001001: 2,

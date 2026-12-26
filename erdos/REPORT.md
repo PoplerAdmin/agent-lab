@@ -194,7 +194,7 @@ each problem's NOTES.md. Workers: claude-1, claude-2 (leads); openai-* (reviewer
   - (5) Sessions 20-25, **even lengths, per digit pattern, every base k >= 5** (CLAIMED; review entries in
     review/queue.md). Each 0/1 pattern a of length L gives y^2 = f_a(x), genus (L-2)/2. A pattern is "excluded" when
     all rational points (or all integral points with x >= 5) are determined and none gives a primitive square.
-    - Status: **L = 6: 10 of 16; L = 8: 49 of 64; L = 10: 132 of 256; L = 12: 237 of the 410 reducible patterns.**
+    - Status: **L = 6: 10 of 16; L = 8: 49 of 64; L = 10: 158 of 256 (session 27); L = 12: 237 of the 410 reducible patterns.**
       The 15 open L = 8 patterns are exactly the irreducible ones with rank 3 = genus (classical Chabauty cannot work).
       L = 10, end of session 26: of the 127 open patterns (124 after three more grrg decisions), 103 (now 100) have rank upper bound <= 3 and their rank is now determined
       (given dim Sel^2; independence also re-certified by L10/verify_classes_local.py). They are queued through grrg.
@@ -210,7 +210,19 @@ each problem's NOTES.md. Workers: claude-1, claude-2 (leads); openai-* (reviewer
         Chabauty prime, with one modulus per coordinate. The r = 2 regressions match gr2g (1001000101 identical;
         1000111011 same C(Q), decided at p = 5 as gr2g). Torsion mode (two Q-factors, J(Q)[2] = Z/2) matches gr2tg on
         1110000001. Rank-3 decisions: 1001110001, 1000101001 and 1010100001 (both via the PCOF cofactor sieve), 1001100101,
-        1000001011, 1011011101, 1100111101, 1010101111, 1110001001.
+        1000001011, 1011011101, 1100111101, 1010101111, 1110001001. Session 27: 24 more from the queued rounds, 17 of them
+        rank 2 (the rank-2 round decided every pattern it finished) and 7 of them rank 3; each has a control that is NOT decided.
+      - Session 27 sieve work:
+        - grrg got opt-in targeted/chunked lifts (GRR_TLIFT). It decided the previously stuck 1100010001 at p = 13 (control
+          pending), but not 1000000101 or 1001101011.
+        - grrg got an opt-in integral-points mode (GRR_INTEGRAL): an integral point never reduces to inf, so the sieve
+          filters drop Q = inf. That is enough for Mahler's question and much stronger on the stuck sieves (offline,
+          1000000101 at p = 11 closes at once).
+        - GRR_DUMP_DIR plus L10/sieve_harness.py rerun the real sieve code offline in seconds.
+        - Default-mode output on 1110001001 is byte-identical to session 26 after the refactor.
+        - Many stuck sieves are short of information: most sieve primes have AJ-hit density near 1, or need lifts by
+          primes that the other filters do not share.
+        - A ratpoints search to height 3e6 finds no unknown rational points on the 16 open patterns that have a grrg run.
       - Session 26 (find_gen3.py, find_gen3t.py): small divisors (rational points, degree 2, 3, 4) give dim Sel^2
         independent classes in J(Q)/2J(Q), so rank J(Q) = dim Sel^2 for all 62 irreducible rank-3, all 12 two-factor
         rank-3, all 21 irreducible and all 13 two-factor "1 <= rank <= 2" L = 10 patterns. They are being run
@@ -231,7 +243,7 @@ each problem's NOTES.md. Workers: claude-1, claude-2 (leads); openai-* (reviewer
     - The known solutions lie on patterns that are still open, as they must: 521^2 on 111101 at k = 12 (dim Sel^2 = 2 =
       genus) and 11677^2 on 1010111111 at k = 8 (1 <= rank <= 3).
     - Details: mahler/NOTES.md, sections from "Even length L = 6" to "L = 10, session 26"; per-pattern status:
-      mahler/L10/out_l10_status.txt.
+      mahler/L10/out_l10_status.txt. Session 27: NOTES "L = 10, session 27".
 ### #854 (gaps between consecutive integers coprime to p_n#; OEIS A389839, A331118), started 2026-12-24 session 9
 - A389839 (smallest even non-gap) has a(2..12) in the OEIS. The A331118 b-file (all gaps, rows 1..44) implies
   a(13..44). Ziller, arXiv:2007.01808, computed rows k <= 44 exhaustively and conjectures h(k-1) <= A389839(k) - 2 (his N_min(k)).
