@@ -1415,13 +1415,31 @@ if os.environ.get("GRR_CHAB_ONLY"):  # TEST ONLY: Chabauty step at the given pri
     print("=> TEST ONLY (GRR_CHAB_ONLY): no decision")
     sys.exit(0)
 CHAB = {}
+PSECS = float(os.environ.get("GRR_MULTI_PSECS", "0"))  # session 28, opt-in: time limit (s) for ONE prime's Chabauty data; 0 = no limit
+
+
+def chab_limited(p):
+    """chabauty_r(p), or None if GRR_MULTI_PSECS > 0 and it takes longer (cysignals alarm). Skipping a prime only removes
+    information (no MULTI filter at p; p cannot decide), so it is always sound. Without the env var this is chabauty_r(p)."""
+    if PSECS <= 0:
+        return chabauty_r(p)
+    from cysignals.alarm import alarm, cancel_alarm, AlarmInterrupt
+    try:
+        alarm(PSECS)
+        try:
+            return chabauty_r(p)
+        finally:
+            cancel_alarm()
+    except AlarmInterrupt:
+        print(f"    p = {p}: Chabauty data not obtained within GRR_MULTI_PSECS = {PSECS:.0f} s; prime skipped", flush=True)
+        return None
 
 
 def decide_at(p, tgt, mod, use):
     """Chabauty + saturation (+ PCOF_AUTO re-sieve) at p for a conclusive sieve; True iff decided (session 27: was the body of
     the candidate loop; same statements, 'continue' -> return False, 'done = True; break' -> return True)"""
     print(f"Chabauty at p = {p} (sieve modulus {mod}, primes {use})", flush=True)
-    Vbar = CHAB[p] if p in CHAB else chabauty_r(p)  # session 27: cached by the GRR_MULTI pre-pass
+    Vbar = CHAB[p] if p in CHAB else chab_limited(p)  # session 27: cached by the GRR_MULTI pre-pass (session 28: opt-in time limit)
     if Vbar is None:
         print(f"    p = {p}: Chabauty data not obtained")
         return False
@@ -1498,7 +1516,7 @@ if MULTI:
         if t2 is None:
             continue
         TGT[p2] = t2
-        Vb2 = chabauty_r(p2)
+        Vb2 = chab_limited(p2)  # session 28: = chabauty_r(p2) unless GRR_MULTI_PSECS > 0
         if Vb2 is None:
             print(f"MULTI: p = {p2}: Chabauty data not obtained")
             continue

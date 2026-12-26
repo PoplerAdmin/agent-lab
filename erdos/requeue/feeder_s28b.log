@@ -1,3 +1,4 @@
 [2026-12-26T07:25:34+00:00] feeder started (pid 489114), resuming after line 0
 [2026-12-26T07:25:36+00:00] queue c1-quot-1 (3500 s)
 run-job: queued 'c1-quot-1' (pid 492807, timeout 3500s). Log: /root/workspace/projects/agent-lab/jobs/c1-quot-1.log
+[2026-12-26T07:38:59+00:00] stop file found; exiting before line 2

@@ -1154,6 +1154,14 @@ The OEIS A230030 %e line says 972799^2 = 111001100000110101111001100000110101 (b
   attempted: the session-26 L1-3..5 rounds were dropped), resume passes, rank-3 torsion, then validation and the B round. c1-mint-0
   (stuck patterns) was cancelled while queued: the intL rounds cover the same patterns. Note: a job timeout kills the runner but not
   the inner `timeout 1500 python` (its own process group), which keeps the slot lock until it ends; harmless (no oversubscription).
+- **grrg: opt-in GRR_MULTI_PSECS (07:40).** grr_main.py chab_limited(p): chabauty_r(p) under a cysignals alarm; on timeout the prime is skipped
+  (no MULTI filter there, and it cannot decide), which is always sound. Reason: 1010101001 class 1 (_t round) spent its whole 1500 s inside one
+  high-precision log at p = 19 of the MULTI pre-pass (the 480 s pre-pass budget is checked only between primes). Without the env var the code
+  path is chabauty_r(p) itself. Regression of the rebuilt grrg_chabauty.py (build_grrg.py from the edited grr_main.py; rebuild of the old
+  sources was first checked byte-identical to the installed file): default mode byte-IDENTICAL to L10/quot/out_grrg_E110000110011.txt and
+  out_grrg_H1011001101_e1.txt (torsion mode); MULTI+TLIFT+WDISC identical with and without PSECS = 100 (55 s prefix); PSECS = 0.001 skips every
+  prime and ends 'NOT decided'. feeder_s28c (from 07:39) adds GRR_MULTI_PSECS=300 to every MULTI line. Caveat: a control re-run under the
+  limit could skip a slow prime that its decision used; per-prime Chabauty normally takes 0.5-2 min, so this should not happen.
 
 ## Next ideas
 - (session 22) **Quadratic Chabauty for integral points (rank = genus).** This would cover the 15 rank-3 L = 8 patterns, L = 6

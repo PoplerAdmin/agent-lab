@@ -2146,3 +2146,7 @@ then red_descent on all 12 palindromic-quotient models (p10_models.py), then for
    EllipticCurve.integral_points / S_integral_points but no quartic or Chabauty variant.
 4. Possible grrg improvement (opt-in, only when no job runs grrg): per-prime time limit in the MULTI pre-pass (signal.alarm around chabauty_r;
    skipping a prime is always sound).
+Addendum (07:42): grrg got an opt-in per-prime Chabauty time limit GRR_MULTI_PSECS (grr_main.py chab_limited; skipping a prime is sound).
+Rebuilt grrg_chabauty.py: default mode byte-identical on two genus-2 regressions (E110000110011, H1011001101 e1), MULTI identical with a large
+limit, tiny limit -> all primes skipped, NOT decided. Feeder is now **feeder_s28c** (stop: touch erdos/requeue/feeder_s28c_stop; same list as
+s28b from R2T-1 on, with GRR_MULTI_PSECS=300 on every MULTI line). c1-quot-1 still queued (from s28b); R2T-0 running.
