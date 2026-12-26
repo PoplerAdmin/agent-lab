@@ -1,0 +1,8 @@
+[2026-12-26T08:08:46+00:00] queued: env GRR_MULTI=1 GRR_MULTI_PSECS=300 GRR_INTEGRAL=1 GRR_TLIFT=1 GRR_TL_SECS=300 GRR_PCOF_AUTO=1 GRR_WDISC=1 erdos/problems/1108/mahler/L10/run_l10_grrg_tlist3.sh grrg_r2t_list.txt _t 0 3 1500 3,5,7,11,13,17,19,23,29,31,37
+[2026-12-26T08:30:16+00:00] slot 1 start (timeout 3500s)
+[2026-12-26T08:30:16+00:00] skip 1010101001 e0 (decided in round '')
+[2026-12-26T08:41:39+00:00] grrg 1010101001_e1_t 1010101001 F = X^9 + X^7 + X^5 + X^3 + 1 dropx= rc=0: => CLASS eps = 1: every INTEGRAL point of class 1 is in {inf} + [('0', '1'), ('0', '-1')] + Weierstrass [] (conditional on dim Sel^2 = 3, i.e. rank J(
+[2026-12-26T08:52:41+00:00] grrg 1010101001_e1_t 1010101001 F = X^9 + X^7 + X^5 + X^3 + 1 dropx=0 rc=0: => CLASS eps = 1: every INTEGRAL point of class 1 is in {inf} + [] + Weierstrass [] (conditional on dim Sel^2 = 3, i.e. rank J(Q) = 2)
+[2026-12-26T09:03:17+00:00] grrg 1001001111_e1_t 1001001111 F = X^9 + X^6 + X^3 + X^2 + X + 1 dropx=-1 rc=0: => CLASS eps = 1: NOT decided by this run
+[2026-12-26T09:17:28+00:00] grrg 1011100101_e0_t 1011100101 F = X^9 + X^7 + X^6 + X^5 + X^2 + 1 dropx= rc=0: => CLASS eps = 0: every INTEGRAL point of class 0 is in {inf} + [('0', '1'), ('0', '-1')] + Weierstrass [('-1', '0')] (conditional on dim Sel^2 = 3, i
+[2026-12-26T09:28:36+00:00] finished rc=124 after 3500s

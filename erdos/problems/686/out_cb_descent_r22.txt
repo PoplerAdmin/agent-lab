@@ -1,0 +1,7 @@
+PARI stack size set to 2000000000 bytes, maximum size set to 2000011264
+p = 11, genus 5, F = X^11 + 968*X^10 - 38720*X^9 + 604032*X^8 - 4832256*X^7 + 22550528*X^6 - 65601536*X^5 + 122552320*X^4 - 147062784*X^3 + 109576192*X^2 - 46137344*X + 8388608
+disc F = [-1, 1; 2, 230; 3, 10; 11, 11]  S = [2, 3, 11]
+class number 1 cyc [] signature [1, 5]
+bnfcertify: 1
+sanity: squares -> 0 and additivity OK (10 random pairs)
+q=2: reached only dim 2 of 5 (try higher-degree divisors)

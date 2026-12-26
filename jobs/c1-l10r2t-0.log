@@ -1,0 +1,19 @@
+[2026-12-26T12:58:56+00:00] queued: erdos/problems/1108/mahler/L10/run_g5_rounds.sh grrg_r2t_open_s30.txt 0 2 600 1200
+[2026-12-26T13:00:41+00:00] slot 1 start (timeout 3500s)
+[2026-12-26T13:05:25+00:00] grrg 1011010011_e0 1011010011 F = X^9 + X^7 + X^6 + X^4 + X + 1 dropx= rc=0: => CLASS eps = 0: NOT decided by this run
+[2026-12-26T13:07:22+00:00] grrg 1001100111_e0 1001100111 F = X^9 + X^6 + X^5 + X^2 + X + 1 dropx= rc=0: => CLASS eps = 0: every rational point of class 0 is in {inf} + [('0', '1'), ('0', '-1')] + Weierstrass [('-1', '0')] (conditional on dim Sel^2 = 3, i
+[2026-12-26T13:09:28+00:00] grrg 1001100111_e0 1001100111 F = X^9 + X^6 + X^5 + X^2 + X + 1 dropx=0 rc=0: => CLASS eps = 0: NOT decided by this run
+[2026-12-26T13:11:26+00:00] grrg 1001100111_e1 1001100111 F = X^9 + X^6 + X^5 + X^2 + X + 1 dropx= rc=0: => CLASS eps = 1: every rational point of class 1 is in {inf} + [('0', '1'), ('0', '-1')] + Weierstrass [('-1', '0')] (conditional on dim Sel^2 = 3, i
+[2026-12-26T13:13:18+00:00] grrg 1001100111_e1 1001100111 F = X^9 + X^6 + X^5 + X^2 + X + 1 dropx=-1 rc=0: => CLASS eps = 1: NOT decided by this run
+[2026-12-26T13:14:07+00:00] grrg 1100001111_e0 1100001111 F = X^9 + X^8 + X^3 + X^2 + X + 1 dropx= rc=0: => CLASS eps = 0: every rational point of class 0 is in {inf} + [('0', '1'), ('0', '-1')] + Weierstrass [('-1', '0')] (conditional on dim Sel^2 = 3, i
+[2026-12-26T13:14:28+00:00] grrg 1100001111_e0 1100001111 F = X^9 + X^8 + X^3 + X^2 + X + 1 dropx=0 rc=0: => CLASS eps = 0: NOT decided by this run
+[2026-12-26T13:15:17+00:00] grrg 1100001111_e1 1100001111 F = X^9 + X^8 + X^3 + X^2 + X + 1 dropx= rc=0: => CLASS eps = 1: every rational point of class 1 is in {inf} + [('0', '1'), ('0', '-1')] + Weierstrass [('-1', '0')] (conditional on dim Sel^2 = 3, i
+[2026-12-26T13:15:36+00:00] grrg 1100001111_e1 1100001111 F = X^9 + X^8 + X^3 + X^2 + X + 1 dropx=-1 rc=0: => CLASS eps = 1: NOT decided by this run
+[2026-12-26T13:17:04+00:00] grrg 1111001001_e0 1111001001 F = X^9 + X^8 + X^7 + X^6 + X^3 + 1 dropx= rc=0: => CLASS eps = 0: every rational point of class 0 is in {inf} + [('0', '1'), ('0', '-1')] + Weierstrass [('-1', '0')] (conditional on dim Sel^2 = 3, i
+[2026-12-26T13:18:13+00:00] grrg 1111001001_e0 1111001001 F = X^9 + X^8 + X^7 + X^6 + X^3 + 1 dropx=0 rc=0: => CLASS eps = 0: NOT decided by this run
+[2026-12-26T13:28:13+00:00] grrg 1111001001_e1 1111001001 F = X^9 + X^8 + X^7 + X^6 + X^3 + 1 dropx= rc=0: => B1..B2, T independent in J(Q)/2J(Q) (all 7 nonzero combinations non-square); with dim Sel^2 = 3 and J(Q)[2] = Z/2: rank J(Q) = 2 and G = <B1..B2, T
+[2026-12-26T13:31:49+00:00] grrg 1111100001_e0 1111100001 F = X^9 + X^8 + X^7 + X^6 + X^5 + 1 dropx= rc=0: => CLASS eps = 0: every rational point of class 0 is in {inf} + [('0', '1'), ('0', '-1'), ('5/4', '2613/512'), ('5/4', '-2613/512')] + Weierstrass [('
+[2026-12-26T13:33:30+00:00] grrg 1111100001_e0 1111100001 F = X^9 + X^8 + X^7 + X^6 + X^5 + 1 dropx=0 rc=0: => B1..B2, T independent in J(Q)/2J(Q) (all 7 nonzero combinations non-square); with dim Sel^2 = 3 and J(Q)[2] = Z/2: rank J(Q) = 2 and G = <B1..B2, T
+[2026-12-26T13:43:30+00:00] grrg 1111100001_e1 1111100001 F = X^9 + X^8 + X^7 + X^6 + X^5 + 1 dropx= rc=0: => B1..B2, T independent in J(Q)/2J(Q) (all 7 nonzero combinations non-square); with dim Sel^2 = 3 and J(Q)[2] = Z/2: rank J(Q) = 2 and G = <B1..B2, T
+[2026-12-26T13:43:30+00:00] tlist3 grrg_r2t_open_s30.txt part 0/2 done
+[2026-12-26T13:59:01+00:00] finished rc=124 after 3500s

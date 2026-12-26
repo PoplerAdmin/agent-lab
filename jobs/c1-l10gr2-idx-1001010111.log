@@ -1,0 +1,5 @@
+[2026-12-26T01:12:27+00:00] queued: erdos/problems/1108/mahler/L10/run_l10_gr2g_idx.sh 1001010111 X;1 X^2 + 1;-X - 1 7 1100
+[2026-12-26T01:22:12+00:00] slot 1 start (timeout 2400s)
+[2026-12-26T01:23:21+00:00] 1001010111 rc=0: => C(Q) = {inf} + [('0', '1'), ('0', '-1')] (conditional on rank J(Q) <= 2, i.e. dim Sel^2 = 2)
+[2026-12-26T01:24:25+00:00] negctl 1001010111 rc=0: => NOT decided by this run
+[2026-12-26T01:24:25+00:00] finished rc=0 after 133s

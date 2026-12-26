@@ -1,0 +1,3 @@
+[2026-12-25T11:07:19+00:00] queued: bash -c .venv/bin/python erdos/problems/686/conj_U.py 3000000000 5 7 11 13 17 19 23 29 31 37 41 43 47 53 59 61 67 71 73 79 83 89 97 > erdos/problems/686/out_conj_U_V3e9.txt 2>&1
+[2026-12-25T12:36:06+00:00] slot 1 start (timeout 3300s)
+[2026-12-25T13:10:08+00:00] finished rc=0 after 2042s

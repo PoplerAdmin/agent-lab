@@ -1,0 +1,1 @@
+bash -c erdos/problems/1055/review_claude1/run_stage25b.sh\;\ echo\ \"==\ chain:\ stage25b\ exit\ \$\?\ \$\(date\ -Is\)\"\;\ env\ SRC=es_chain7\ erdos/problems/1055/review_claude1/run_a25plus.sh\;\ echo\ \"==\ chain:\ a25plus\ exit\ \$\?\ \$\(date\ -Is\)\" 

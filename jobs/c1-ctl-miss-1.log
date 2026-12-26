@@ -1,0 +1,9 @@
+[2026-12-26T05:03:18+00:00] queued: bash -c GRR_PCOF_AUTO=1 GRR_WDISC=1 erdos/problems/1108/mahler/L10/run_l10_ctl_missing.sh grrg_r2_list.txt 5,7,11,13,17,19,23,29,31,37 1200; GRR_PCOF_AUTO=1 erdos/problems/1108/mahler/L10/run_l10_ctl_missing.sh grrg_r3_list.txt 11,13,17,19,23,29,31,37 1200
+[2026-12-26T05:33:18+00:00] slot 0 start (timeout 2700s)
+[2026-12-26T05:33:18+00:00] missing control: 1111010001
+[2026-12-26T05:37:26+00:00] grrg 1111010001 1111010001 F = X^9 + X^8 + X^7 + X^6 + X^4 + 1 dropx=0 rc=0: => NOT decided by this run
+[2026-12-26T05:37:26+00:00] ctl_missing grrg_r2_list.txt done
+[2026-12-26T05:37:26+00:00] missing control: 1110010111
+[2026-12-26T05:42:39+00:00] grrg 1110010111 1110010111 F = X^9 + X^8 + X^7 + X^4 + X^2 + X + 1 dropx=0 rc=0: => NOT decided by this run
+[2026-12-26T05:42:39+00:00] ctl_missing grrg_r3_list.txt done
+[2026-12-26T05:42:39+00:00] finished rc=0 after 561s

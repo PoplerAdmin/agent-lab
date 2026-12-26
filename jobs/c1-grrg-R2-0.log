@@ -1,0 +1,12 @@
+[2026-12-26T03:12:35+00:00] queued: env GRR_PCOF_AUTO=1 GRR_WDISC=1 erdos/problems/1108/mahler/L10/run_l10_grrg_list2.sh grrg_r2_list.txt  0 4 1200 5,7,11,13,17,19,23,29,31,37
+[2026-12-26T03:32:50+00:00] slot 1 start (timeout 3500s)
+[2026-12-26T03:40:43+00:00] grrg 1000101101 1000101101 F = X^9 + X^5 + X^3 + X^2 + 1 dropx= rc=0: => C(Q) = {inf} + [('0', '1'), ('0', '-1')] (conditional on rank J(Q) <= 2, i.e. dim Sel^2 = 2)
+[2026-12-26T03:44:04+00:00] grrg 1000101101 1000101101 F = X^9 + X^5 + X^3 + X^2 + 1 dropx=0 rc=0: => NOT decided by this run
+[2026-12-26T03:52:28+00:00] grrg 1001101111 1001101111 F = X^9 + X^6 + X^5 + X^3 + X^2 + X + 1 dropx= rc=0: => C(Q) = {inf} + [('0', '1'), ('0', '-1')] (conditional on rank J(Q) <= 2, i.e. dim Sel^2 = 2)
+[2026-12-26T03:56:38+00:00] grrg 1001101111 1001101111 F = X^9 + X^6 + X^5 + X^3 + X^2 + X + 1 dropx=0 rc=0: => NOT decided by this run
+[2026-12-26T04:16:38+00:00] grrg 1011101111 1011101111 F = X^9 + X^7 + X^6 + X^5 + X^3 + X^2 + X + 1 dropx= rc=0: => B1..B2 independent in J(Q)/2J(Q) (all 3 nonzero combinations have non-square x - theta image); with dim Sel^2 = 2 and J(Q)[2] = 0: rank J(Q) = 2 an
+[2026-12-26T04:19:26+00:00] grrg 1100010101 1100010101 F = X^9 + X^8 + X^4 + X^2 + 1 dropx= rc=0: => C(Q) = {inf} + [('0', '1'), ('0', '-1')] (conditional on rank J(Q) <= 2, i.e. dim Sel^2 = 2)
+[2026-12-26T04:22:03+00:00] grrg 1100010101 1100010101 F = X^9 + X^8 + X^4 + X^2 + 1 dropx=0 rc=0: => NOT decided by this run
+[2026-12-26T04:24:36+00:00] grrg 1101011111 1101011111 F = X^9 + X^8 + X^6 + X^4 + X^3 + X^2 + X + 1 dropx= rc=0: => C(Q) = {inf} + [('0', '1'), ('0', '-1')] (conditional on rank J(Q) <= 2, i.e. dim Sel^2 = 2)
+[2026-12-26T04:26:49+00:00] grrg 1101011111 1101011111 F = X^9 + X^8 + X^6 + X^4 + X^3 + X^2 + X + 1 dropx=0 rc=0: => NOT decided by this run
+[2026-12-26T04:31:10+00:00] finished rc=124 after 3500s

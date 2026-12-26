@@ -1,0 +1,7 @@
+[2026-12-24T04:33:34+00:00] queued: erdos/problems/677/review_claude2/run_k19-22.sh
+[2026-12-24T07:56:39+00:00] slot 1 start (timeout 7200s)
+k=19 windows=232868466 primepower_free=66256147 candidates=4330642583 after_filter=0 solutions=0
+k=20 windows=232870418 primepower_free=62200486 candidates=3929770260 after_filter=0 solutions=0
+k=21 windows=232872331 primepower_free=58144820 candidates=3584501067 after_filter=0 solutions=0
+k=22 windows=232874204 primepower_free=54482529 candidates=3285404298 after_filter=0 solutions=0
+[2026-12-24T08:11:09+00:00] finished rc=0 after 870s

@@ -1,0 +1,33 @@
+[2026-12-26T11:52:47+00:00] queued: erdos/problems/1108/mahler/L10/run_g5_rounds.sh grrg_l12_r2t_list2.txt 0 4 300 900
+[2026-12-26T11:52:47+00:00] slot 1 start (timeout 3500s)
+[2026-12-26T11:54:26+00:00] grrg 100000111101_e0 100000111101 F = X^11 + X^5 + X^4 + X^3 + X^2 + 1 dropx= rc=0: => CLASS eps = 0: every rational point of class 0 is in {inf} + [('0', '1'), ('0', '-1')] + Weierstrass [('-1', '0')] (conditional on dim Sel^2 = 3, i
+[2026-12-26T11:55:46+00:00] grrg 100000111101_e0 100000111101 F = X^11 + X^5 + X^4 + X^3 + X^2 + 1 dropx=0 rc=0: => CLASS eps = 0: NOT decided by this run
+[2026-12-26T12:00:46+00:00] grrg 100000111101_e1 100000111101 F = X^11 + X^5 + X^4 + X^3 + X^2 + 1 dropx= rc=0: => B1..B2, T independent in J(Q)/2J(Q) (all 7 nonzero combinations non-square); with dim Sel^2 = 3 and J(Q)[2] = Z/2: rank J(Q) = 2 and G = <B1..B2, T
+[2026-12-26T12:03:20+00:00] grrg 100101100011_e0 100101100011 F = X^11 + X^8 + X^6 + X^5 + X + 1 dropx= rc=0: => CLASS eps = 0: NOT decided by this run
+[2026-12-26T12:04:29+00:00] grrg 101001010011_e0 101001010011 F = X^11 + X^9 + X^6 + X^4 + X + 1 dropx= rc=0: => CLASS eps = 0: every rational point of class 0 is in {inf} + [('0', '1'), ('0', '-1')] + Weierstrass [('-1', '0')] (conditional on dim Sel^2 = 3, i
+[2026-12-26T12:05:18+00:00] grrg 101001010011_e0 101001010011 F = X^11 + X^9 + X^6 + X^4 + X + 1 dropx=0 rc=0: => CLASS eps = 0: NOT decided by this run
+[2026-12-26T12:06:16+00:00] grrg 101001010011_e1 101001010011 F = X^11 + X^9 + X^6 + X^4 + X + 1 dropx= rc=0: => CLASS eps = 1: every rational point of class 1 is in {inf} + [('0', '1'), ('0', '-1')] + Weierstrass [('-1', '0')] (conditional on dim Sel^2 = 3, i
+[2026-12-26T12:07:06+00:00] grrg 101001010011_e1 101001010011 F = X^11 + X^9 + X^6 + X^4 + X + 1 dropx=-1 rc=0: => CLASS eps = 1: NOT decided by this run
+[2026-12-26T12:12:06+00:00] grrg 101110000101_e0 101110000101 F = X^11 + X^9 + X^8 + X^7 + X^2 + 1 dropx= rc=0: => B1..B2, T independent in J(Q)/2J(Q) (all 7 nonzero combinations non-square); with dim Sel^2 = 3 and J(Q)[2] = Z/2: rank J(Q) = 2 and G = <B1..B2, T
+[2026-12-26T12:13:55+00:00] grrg 110011001001_e0 110011001001 F = X^11 + X^10 + X^7 + X^6 + X^3 + 1 dropx= rc=0: => CLASS eps = 0: every rational point of class 0 is in {inf} + [('0', '1'), ('0', '-1')] + Weierstrass [('-1', '0')] (conditional on dim Sel^2 = 3, i
+[2026-12-26T12:14:31+00:00] grrg 110011001001_e0 110011001001 F = X^11 + X^10 + X^7 + X^6 + X^3 + 1 dropx=0 rc=0: => CLASS eps = 0: NOT decided by this run
+[2026-12-26T12:16:18+00:00] grrg 110011001001_e1 110011001001 F = X^11 + X^10 + X^7 + X^6 + X^3 + 1 dropx= rc=0: => CLASS eps = 1: every rational point of class 1 is in {inf} + [('0', '1'), ('0', '-1')] + Weierstrass [('-1', '0')] (conditional on dim Sel^2 = 3, i
+[2026-12-26T12:16:54+00:00] grrg 110011001001_e1 110011001001 F = X^11 + X^10 + X^7 + X^6 + X^3 + 1 dropx=-1 rc=0: => CLASS eps = 1: NOT decided by this run
+[2026-12-26T12:17:46+00:00] grrg 111000010011_e0 111000010011 F = X^11 + X^10 + X^9 + X^4 + X + 1 dropx= rc=0: => CLASS eps = 0: every rational point of class 0 is in {inf} + [('0', '1'), ('0', '-1')] + Weierstrass [('-1', '0')] (conditional on dim Sel^2 = 3, i
+[2026-12-26T12:18:26+00:00] grrg 111000010011_e0 111000010011 F = X^11 + X^10 + X^9 + X^4 + X + 1 dropx=0 rc=0: => CLASS eps = 0: NOT decided by this run
+[2026-12-26T12:23:26+00:00] grrg 111000010011_e1 111000010011 F = X^11 + X^10 + X^9 + X^4 + X + 1 dropx= rc=0: => B1..B2, T independent in J(Q)/2J(Q) (all 7 nonzero combinations non-square); with dim Sel^2 = 3 and J(Q)[2] = Z/2: rank J(Q) = 2 and G = <B1..B2, T
+[2026-12-26T12:24:08+00:00] grrg 111100011011_e0 111100011011 F = X^11 + X^10 + X^9 + X^8 + X^4 + X^3 + X + 1 dropx= rc=0: => CLASS eps = 0: every rational point of class 0 is in {inf} + [('0', '1'), ('0', '-1')] + Weierstrass [('-1', '0')] (conditional on dim Sel^2 = 3, i
+[2026-12-26T12:24:44+00:00] grrg 111100011011_e0 111100011011 F = X^11 + X^10 + X^9 + X^8 + X^4 + X^3 + X + 1 dropx=0 rc=0: => CLASS eps = 0: NOT decided by this run
+[2026-12-26T12:25:23+00:00] grrg 111100011011_e1 111100011011 F = X^11 + X^10 + X^9 + X^8 + X^4 + X^3 + X + 1 dropx= rc=0: => CLASS eps = 1: every rational point of class 1 is in {inf} + [('0', '1'), ('0', '-1')] + Weierstrass [('-1', '0')] (conditional on dim Sel^2 = 3, i
+[2026-12-26T12:26:03+00:00] grrg 111100011011_e1 111100011011 F = X^11 + X^10 + X^9 + X^8 + X^4 + X^3 + X + 1 dropx=-1 rc=0: => CLASS eps = 1: NOT decided by this run
+[2026-12-26T12:26:03+00:00] tlist3 grrg_l12_r2t_list2.txt part 0/4 done
+[2026-12-26T12:26:03+00:00] skip 100000111101 e0 (decided in round '')
+[2026-12-26T12:29:46+00:00] grrg 100000111101_e1_t 100000111101 F = X^11 + X^5 + X^4 + X^3 + X^2 + 1 dropx= rc=0: => CLASS eps = 1: every rational point of class 1 is in {inf} + [('0', '1'), ('0', '-1')] + Weierstrass [('-1', '0')] (conditional on dim Sel^2 = 3, i
+[2026-12-26T12:32:38+00:00] grrg 100000111101_e1_t 100000111101 F = X^11 + X^5 + X^4 + X^3 + X^2 + 1 dropx=-1 rc=0: => CLASS eps = 1: NOT decided by this run
+[2026-12-26T12:36:06+00:00] grrg 100101100011_e0_t 100101100011 F = X^11 + X^8 + X^6 + X^5 + X + 1 dropx= rc=0: => CLASS eps = 0: every rational point of class 0 is in {inf} + [('0', '1'), ('0', '-1')] + Weierstrass [('-1', '0')] (conditional on dim Sel^2 = 3, i
+[2026-12-26T12:38:56+00:00] grrg 100101100011_e0_t 100101100011 F = X^11 + X^8 + X^6 + X^5 + X + 1 dropx=0 rc=0: => CLASS eps = 0: NOT decided by this run
+[2026-12-26T12:42:38+00:00] grrg 100101100011_e1_t 100101100011 F = X^11 + X^8 + X^6 + X^5 + X + 1 dropx= rc=0: => CLASS eps = 1: every rational point of class 1 is in {inf} + [('0', '1'), ('0', '-1')] + Weierstrass [('-1', '0')] (conditional on dim Sel^2 = 3, i
+[2026-12-26T12:45:34+00:00] grrg 100101100011_e1_t 100101100011 F = X^11 + X^8 + X^6 + X^5 + X + 1 dropx=-1 rc=0: => CLASS eps = 1: NOT decided by this run
+[2026-12-26T12:45:34+00:00] skip 101001010011 e0 (decided in round '')
+[2026-12-26T12:45:34+00:00] skip 101001010011 e1 (decided in round '')
+[2026-12-26T12:51:07+00:00] finished rc=124 after 3500s

@@ -1,0 +1,1 @@
+bash -c GR2_DROP_X=1\ .venv/bin/python\ -u\ erdos/problems/1108/mahler/L8r2/gr2_chabauty.py\ \"X\^7+X\^3+X+1\"\ \"X\;1\"\ \"X-1\;2\"\ 7\,5\,3\,11\,13\ \>\ erdos/problems/1108/mahler/L8r2/out_gr2_negctl_10001011_drop1.txt\ 2\>\&1 

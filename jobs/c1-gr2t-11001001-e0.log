@@ -1,0 +1,5 @@
+[2026-12-25T19:24:01+00:00] queued: erdos/problems/1108/mahler/L8r2/run_gr2t.sh 11001001 0
+[2026-12-25T20:33:32+00:00] slot 1 start (timeout 3500s)
+[2026-12-25T20:33:32+00:00] pattern 11001001 eps 0 drop ''
+[2026-12-25T20:36:49+00:00] rc=0 : => CLASS eps = 0: every rational point of class 0 is in {inf} + [('0', '1'), ('0', '-1'), ('1', '2'), ('1', '-2'), ('-3/4', '101/128'), ('-3/4', '-101/128')] + Weierstrass [('-1', '0')] (conditional on dim Sel^2 = 3, i.e. rank J(Q) = 2)
+[2026-12-25T20:36:49+00:00] finished rc=0 after 197s

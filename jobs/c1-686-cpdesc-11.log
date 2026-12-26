@@ -1,0 +1,3 @@
+[2026-12-25T11:25:41+00:00] queued: bash -c .venv/bin/python erdos/problems/686/cp_descent.py 11 1 > erdos/problems/686/out_cp_descent_p11.txt 2>&1
+[2026-12-25T11:35:56+00:00] slot 1 start (timeout 3300s)
+[2026-12-25T11:37:43+00:00] finished rc=1 after 107s

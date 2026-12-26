@@ -1,0 +1,96 @@
+PARI stack size set to 2000000000 bytes, maximum size set to 2000011264
+F = X^11 + X^9 + X^7 + X^6 + X^5 + X + 1; disc = [-1, 1; 3, 1; 102634821829, 1]
+Phi_i leading terms: ['0', '0', '-2/5*t^5', '-2/3*t^3', '-4/5*t^5 - 2*t']
+B1 = (X, 1)
+B2 = (X^2 + X + 1, -1)
+=> B1..B2 independent in J(Q)/2J(Q) (all 3 nonzero combinations have non-square x - theta image); with dim Sel^2 = 2 and J(Q)[2] = 0: rank J(Q) = 2 and G = <B1..B2> has odd index m in J(Q)
+known affine rational points (naive height <= 1000): [('0', '1'), ('0', '-1')] + inf; Weierstrass: []
+odd part of gcd of #J(F_l), l in [5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43]: 1 (J(Q)[2] = 0 from the factorisation of F)
+  l = 5: #J = 2182, ords [2182, 2182], tower d = [2182, 1], |H| = 2182, exponent 2182, AJ hits 3, density 0.0014
+  l = 7: #J = 21488, ords [632, 10744], tower d = [632, 34], |H| = 21488, exponent 10744, AJ hits 10, density 0.0005
+  l = 11: #J = 123886, ords [123886, 123886], tower d = [123886, 1], |H| = 123886, exponent 123886, AJ hits 10, density 0.0001
+  l = 13: #J = 364750, ords [364750, 182375], tower d = [364750, 1], |H| = 364750, exponent 364750, AJ hits 13, density 0.0000
+  l = 17: skipped (group too large for the enumeration cap)
+  l = 19: skipped (group too large for the enumeration cap)
+  l = 23: skipped (group too large for the enumeration cap)
+  l = 29: skipped (group too large for the enumeration cap)
+  l = 31: skipped (group too large for the enumeration cap)
+  l = 37: skipped (group too large for the enumeration cap)
+  l = 41: skipped (group too large for the enumeration cap)
+  l = 43: skipped (group too large for the enumeration cap)
+  l = 47: skipped (group too large for the enumeration cap)
+  l = 53: skipped (group too large for the enumeration cap)
+  l = 59: skipped (group too large for the enumeration cap)
+  l = 61: skipped (group too large for the enumeration cap)
+  l = 67: skipped (group too large for the enumeration cap)
+  l = 71: skipped (group too large for the enumeration cap)
+  l = 73: skipped (group too large for the enumeration cap)
+  l = 79: skipped (group too large for the enumeration cap)
+sieve for p = 5 (#J = 2182, ords [2182, 2182], |H_p| = 2182, 3 points of C(F_p) with AJ in H_p)
+    sieve at p = 5: 0 bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)
+sieve for p = 7 (#J = 21488, ords [632, 10744], |H_p| = 21488, 10 points of C(F_p) with AJ in H_p)
+    sieve at p = 7: 7 bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)
+      Smith invariants of Lambda_p: [10744, 2]; start: moduli [10744, 2], 7 bad candidates
+      lift coordinate 1 by 5: moduli [10744, 10], 35 candidates (estimate after filters 21)
+      filter l = 13 (cofactor 36475): 21 left
+      lift coordinate 0 by 5: moduli [53720, 10], 105 candidates (estimate after filters 105)
+      lift coordinate 1 by 5: moduli [53720, 50], 525 candidates (estimate after filters 230)
+      filter l = 13 (cofactor 7295): 230 left
+      lift coordinate 0 by 5: moduli [268600, 50], 1150 candidates (estimate after filters 1150)
+      lift coordinate 1 by 5: moduli [268600, 250], 5750 candidates (estimate after filters 1426)
+      filter l = 13 (cofactor 1459): 1450 left
+      lift coordinate 0 by 7: moduli [1880200, 250], 10150 candidates (estimate after filters 7250)
+      filter l = 11 (cofactor 8849): 7250 left
+      stuck: 7250 candidates mod [1880200, 250], no admissible lift
+    sieve for p = 7: not conclusive
+sieve for p = 11 (#J = 123886, ords [123886, 123886], |H_p| = 123886, 10 points of C(F_p) with AJ in H_p)
+    sieve at p = 11: 7 bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)
+      Smith invariants of Lambda_p: [123886, 1]; start: moduli [123886, 1], 7 bad candidates
+      lift coordinate 0 by 2: moduli [247772, 1], 14 candidates (estimate after filters 14)
+      lift coordinate 0 by 2: moduli [495544, 1], 28 candidates (estimate after filters 28)
+      lift coordinate 1 by 2: moduli [495544, 2], 56 candidates (estimate after filters 56)
+      lift coordinate 1 by 2: moduli [495544, 4], 112 candidates (estimate after filters 68)
+      filter l = 7 (cofactor 1343): 68 left
+      lift coordinate 1 by 17: moduli [495544, 68], 1156 candidates (estimate after filters 68)
+      filter l = 7 (cofactor 79): 68 left
+      lift coordinate 0 by 5: moduli [2477720, 68], 340 candidates (estimate after filters 340)
+      lift coordinate 1 by 5: moduli [2477720, 340], 1700 candidates (estimate after filters 1020)
+      filter l = 13 (cofactor 36475): 1020 left
+      lift coordinate 0 by 5: moduli [12388600, 340], 5100 candidates (estimate after filters 5100)
+      lift coordinate 1 by 5: moduli [12388600, 1700], 25500 candidates (estimate after filters 10489)
+      filter l = 13 (cofactor 7295): 10400 left
+      lift coordinate 0 by 5: moduli [61943000, 1700], 52000 candidates (estimate after filters 52000)
+      lift coordinate 1 by 5: moduli [61943000, 8500], 260000 candidates (estimate after filters 62920)
+      filter l = 13 (cofactor 1459): 64000 left
+      lift coordinate 0 by 79: moduli [4893497000, 8500], 5056000 candidates (estimate after filters 5056000)
+      stuck: 5056000 candidates mod [4893497000, 8500], no admissible lift
+    sieve for p = 11: not conclusive
+sieve for p = 13 (#J = 364750, ords [364750, 182375], |H_p| = 364750, 13 points of C(F_p) with AJ in H_p)
+    sieve at p = 13: 10 bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)
+      Smith invariants of Lambda_p: [364750, 1]; start: moduli [364750, 1], 10 bad candidates
+      lift coordinate 0 by 2: moduli [729500, 1], 20 candidates (estimate after filters 20)
+      lift coordinate 0 by 2: moduli [1459000, 1], 40 candidates (estimate after filters 40)
+      lift coordinate 1 by 2: moduli [1459000, 2], 80 candidates (estimate after filters 80)
+      lift coordinate 1 by 2: moduli [1459000, 4], 160 candidates (estimate after filters 160)
+      lift coordinate 1 by 2: moduli [1459000, 8], 320 candidates (estimate after filters 248)
+      filter l = 7 (cofactor 1343): 248 left
+      lift coordinate 1 by 17: moduli [1459000, 136], 4216 candidates (estimate after filters 248)
+      filter l = 7 (cofactor 79): 248 left
+      lift coordinate 0 by 7: moduli [10213000, 136], 1736 candidates (estimate after filters 1736)
+      lift coordinate 1 by 7: moduli [10213000, 952], 12152 candidates (estimate after filters 8680)
+      filter l = 11 (cofactor 8849): 8680 left
+      lift coordinate 0 by 79: moduli [806827000, 952], 685720 candidates (estimate after filters 685720)
+      stuck: 685720 candidates mod [806827000, 952], no admissible lift
+    sieve for p = 13: not conclusive
+Chabauty at p = 5 (sieve modulus 5, primes [(5, 1)])
+    p = 5: short kernel vectors v with v . B = 0 mod p: [[37, -19], [35, 41]]
+    p = 5: (1, 0) . E = [37, -19] . B: trace log: inf x1 (v_t >= 1) + x0 in F_5^2 (X^2 + X + 2) x4 (v_z >= 1/2), precision 95.2, v_p(log) = [1, 1, 1, 2, 2]
+    p = 5: (0, 1) . E = [35, 41] . B: trace log: inf x1 (v_t >= 1) + x0 = 1 x2 (v_z >= 1, F(x0) non-square) + x0 = 4 x2 (v_z >= 1, F(x0) non-square), precision 116.0, v_p(log) = [1, 1, 1, 1, 1]
+    p = 5: (-1, -1) . E = [-72, -22] . B: trace log: inf x1 (v_t >= 1) + x0 in F_5^2 (X^2 + 4*X + 1) x4 (v_z >= 1/2), precision 95.2, v_p(log) = [1, 1, 1, 1, 1]
+    p = 5: (-1, 1) . E = [-2, 60] . B: trace log: inf x1 (v_t >= 1) + x0 = 0 x2 (v_z >= 1) + x0 = 3 x2 (v_z >= 1, F(x0) non-square), precision 116.0, v_p(log) = [1, 1, 1, 1, 1]
+    p = 5: log E_i from combos [(-1, -1), (-1, 1)]; linearity on 2 further combos: v_p >= 116
+    p = 5: reduction of the saturated span of log J(Q) mod p: [[2, 4, 2, 0, 0], [1, 2, 1, 2, 2]]
+    some annihilating omega-bar is nonvanishing at each of the 3 known reductions: True
+    no bad class and H_p = J(F_p): every point of C(F_p) is the reduction of a known rational point; no saturation needed
+    odd saturation needed at []: {}
+=> C(Q) = {inf} + [('0', '1'), ('0', '-1')] (conditional on rank J(Q) <= 2, i.e. dim Sel^2 = 2)

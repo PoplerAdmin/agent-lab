@@ -1,0 +1,5 @@
+[2026-12-24T13:05:25+00:00] queued: erdos/problems/1055/review_claude1/run_chain_R.sh 23 -1 150000000000000000
+[2026-12-24T13:13:25+00:00] slot 1 start (timeout 18000s)
+es_chain.c sha256 6cfb584fbf7dbee6
+== s=-1 R=23 X=150000000000000000  start 2026-12-24T13:13:25+00:00
+tables built in 6.1 s (T=134217728)

@@ -1,0 +1,7 @@
+[2026-12-26T05:39:34+00:00] queued: env GRR_MULTI=1 GRR_INTEGRAL=1 GRR_TLIFT=1 GRR_TL_SECS=300 GRR_PCOF_AUTO=1 GRR_WDISC=1 erdos/problems/1108/mahler/L10/run_l10_grrg_list4.sh grrg_stuck_s27.txt _i 1 2 1500 11,13,17,19,23,29,31,37
+[2026-12-26T05:53:50+00:00] slot 1 start (timeout 3500s)
+[2026-12-26T06:06:34+00:00] grrg 1000111111_i 1000111111 F = X^9 + X^5 + X^4 + X^3 + X^2 + X + 1 dropx= rc=0: => INTEGRAL POINTS: every point of C with x in Z is in [('0', '1'), ('0', '-1')] (conditional on rank J(Q) <= 3, i.e. dim Sel^2 = 3)
+[2026-12-26T06:19:48+00:00] grrg 1000111111_i 1000111111 F = X^9 + X^5 + X^4 + X^3 + X^2 + X + 1 dropx=0 rc=0: => NOT decided by this run
+[2026-12-26T06:28:47+00:00] grrg 1001101011_i 1001101011 F = X^9 + X^6 + X^5 + X^3 + X + 1 dropx= rc=0: => INTEGRAL POINTS: every point of C with x in Z is in [('0', '1'), ('0', '-1')] (conditional on rank J(Q) <= 3, i.e. dim Sel^2 = 3)
+[2026-12-26T06:48:07+00:00] grrg 1001101011_i 1001101011 F = X^9 + X^6 + X^5 + X^3 + X + 1 dropx=0 rc=0: => NOT decided by this run
+[2026-12-26T06:52:10+00:00] finished rc=124 after 3500s

@@ -1,0 +1,1 @@
+bash -c D=erdos/problems/1108/mahler\;\ M=/root/.hermes/cache/scratch/agent-lab/claude-1/mitm01_sw\;\ gcc\ -O3\ -march=native\ -o\ \$M\ \$D/mitm01.c\ \&\&\ python3\ -I\ \$D/mitm_sweep.py\ \$M\ 6\ 100\ 64\ \>\ \$D/out_mitm_sweep_6_100_E64.txt\ \&\&\ python3\ -I\ \$D/mitm_sweep.py\ \$M\ 101\ 2000\ 50\ \>\ \$D/out_mitm_sweep_101_2000_E50.txt 

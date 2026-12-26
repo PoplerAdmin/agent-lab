@@ -1,0 +1,458 @@
+[2026-12-24T04:43:36+00:00] queued: erdos/problems/686/run_cf_N4.sh 3000
+[2026-12-24T04:56:37+00:00] slot 1 start (timeout 10800s)
+a=2 N=4 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=3 N=9 (k>=3 complete to height 10^140) k2:- k3:[(25, 11)] k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=4 N=16 (k>=3 complete to height 10^140) k2:- k3:[(13, 4)] k4:rat k5:- k6:- k7:- k8:- k9:- k10:-
+a=5 N=25 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=6 N=36 (k>=3 complete to height 10^140) k2:[(7, 0)] k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=7 N=49 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=8 N=64 (k>=3 complete to height 10^140) k2:- k3:rat k4:- k5:- k6:rat k7:- k8:- k9:- k10:-
+a=9 N=81 (k>=3 complete to height 10^140) k2:- k3:- k4:rat k5:- k6:- k7:- k8:- k9:- k10:-
+a=10 N=100 (k>=3 complete to height 10^140) k2:[(23, 1)] k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=11 N=121 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=12 N=144 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=13 N=169 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=14 N=196 (k>=3 complete to height 10^140) k2:[(47, 2)] k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=15 N=225 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=16 N=256 (k>=3 complete to height 10^140) k2:- k3:- k4:rat k5:- k6:- k7:- k8:rat k9:- k10:-
+a=17 N=289 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=18 N=324 (k>=3 complete to height 10^140) k2:[(79, 3)] k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=19 N=361 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=20 N=400 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=21 N=441 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=22 N=484 (k>=3 complete to height 10^140) k2:[(119, 4)] k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=23 N=529 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=24 N=576 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=25 N=625 (k>=3 complete to height 10^140) k2:- k3:- k4:rat k5:- k6:- k7:- k8:- k9:- k10:-
+a=26 N=676 (k>=3 complete to height 10^140) k2:[(167, 5)] k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=27 N=729 (k>=3 complete to height 10^140) k2:- k3:rat k4:- k5:- k6:rat k7:- k8:- k9:- k10:-
+a=28 N=784 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=29 N=841 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=30 N=900 (k>=3 complete to height 10^140) k2:[(223, 6)] k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=31 N=961 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=32 N=1024 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:rat k6:- k7:- k8:- k9:- k10:rat
+a=33 N=1089 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=34 N=1156 (k>=3 complete to height 10^140) k2:[(287, 7)] k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=35 N=1225 (k>=3 complete to height 10^140) k2:[(48, 0)] k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=36 N=1296 (k>=3 complete to height 10^140) k2:- k3:- k4:rat k5:- k6:- k7:- k8:- k9:- k10:-
+a=37 N=1369 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=38 N=1444 (k>=3 complete to height 10^140) k2:[(359, 8)] k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=39 N=1521 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=40 N=1600 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=41 N=1681 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=42 N=1764 (k>=3 complete to height 10^140) k2:[(439, 9)] k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=43 N=1849 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=44 N=1936 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=45 N=2025 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=46 N=2116 (k>=3 complete to height 10^140) k2:[(527, 10)] k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=47 N=2209 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=48 N=2304 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=49 N=2401 (k>=3 complete to height 10^140) k2:- k3:- k4:rat k5:- k6:- k7:- k8:- k9:- k10:-
+a=50 N=2500 (k>=3 complete to height 10^140) k2:[(623, 11)] k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=51 N=2601 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=52 N=2704 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=53 N=2809 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=54 N=2916 (k>=3 complete to height 10^140) k2:[(727, 12)] k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=55 N=3025 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=56 N=3136 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=57 N=3249 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=58 N=3364 (k>=3 complete to height 10^140) k2:[(839, 13)] k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=59 N=3481 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=60 N=3600 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=61 N=3721 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=62 N=3844 (k>=3 complete to height 10^140) k2:[(959, 14)] k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=63 N=3969 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=64 N=4096 (k>=3 complete to height 10^140) k2:- k3:rat k4:rat k5:- k6:rat k7:- k8:- k9:- k10:-
+a=65 N=4225 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=66 N=4356 (k>=3 complete to height 10^140) k2:[(1087, 15)] k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=67 N=4489 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=68 N=4624 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=69 N=4761 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=70 N=4900 (k>=3 complete to height 10^140) k2:[(1223, 16)] k3:[(47, 1)] k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=71 N=5041 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=72 N=5184 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=73 N=5329 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=74 N=5476 (k>=3 complete to height 10^140) k2:[(1367, 17)] k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=75 N=5625 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=76 N=5776 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=77 N=5929 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=78 N=6084 (k>=3 complete to height 10^140) k2:[(1519, 18)] k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=79 N=6241 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=80 N=6400 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=81 N=6561 (k>=3 complete to height 10^140) k2:- k3:- k4:rat k5:- k6:- k7:- k8:rat k9:- k10:-
+a=82 N=6724 (k>=3 complete to height 10^140) k2:[(1679, 19)] k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=83 N=6889 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=84 N=7056 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=85 N=7225 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=86 N=7396 (k>=3 complete to height 10^140) k2:[(1847, 20)] k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=87 N=7569 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=88 N=7744 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=89 N=7921 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=90 N=8100 (k>=3 complete to height 10^140) k2:[(2023, 21)] k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=91 N=8281 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=92 N=8464 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=93 N=8649 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=94 N=8836 (k>=3 complete to height 10^140) k2:[(2207, 22)] k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=95 N=9025 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=96 N=9216 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=97 N=9409 (k>=3 complete to height 10^140) k2:- k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=98 N=9604 (k>=3 complete to height 10^140) k2:[(2399, 23)] k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=99 N=9801 (k>=3 complete to height 10^140) k2:[(241, 1)] k3:- k4:- k5:- k6:- k7:- k8:- k9:- k10:-
+a=100 N=10000 (k>=3 complete to height 10^140) k2:- k3:- k4:rat k5:- k6:- k7:- k8:- k9:- k10:-
+DONE k=11 N=4/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=12 N=4/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=13 N=4/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=14 N=4/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=15 N=4/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=16 N=4/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=17 N=4/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=18 N=4/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=19 N=4/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=20 N=4/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=21 N=4/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=22 N=4/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=23 N=4/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=24 N=4/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=25 N=4/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=26 N=4/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=27 N=4/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=28 N=4/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=29 N=4/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=30 N=4/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=11 N=25/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=12 N=25/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=13 N=25/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=14 N=25/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=15 N=25/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=16 N=25/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=17 N=25/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=18 N=25/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=19 N=25/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=20 N=25/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=21 N=25/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=22 N=25/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=23 N=25/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=24 N=25/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=25 N=25/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=26 N=25/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=27 N=25/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=28 N=25/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=29 N=25/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=30 N=25/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=11 N=49/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=12 N=49/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=13 N=49/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=14 N=49/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=15 N=49/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=16 N=49/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=17 N=49/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=18 N=49/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=19 N=49/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=20 N=49/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=21 N=49/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=22 N=49/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=23 N=49/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=24 N=49/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=25 N=49/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=26 N=49/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=27 N=49/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=28 N=49/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=29 N=49/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=30 N=49/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=11 N=64/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=12 N=64/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=13 N=64/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=14 N=64/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=15 N=64/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=16 N=64/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=17 N=64/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=18 N=64/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=19 N=64/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=20 N=64/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=21 N=64/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=22 N=64/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=23 N=64/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=24 N=64/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=25 N=64/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=26 N=64/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=27 N=64/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=28 N=64/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=29 N=64/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=30 N=64/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=11 N=81/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=12 N=81/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=13 N=81/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=14 N=81/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=15 N=81/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=16 N=81/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=17 N=81/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=18 N=81/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=19 N=81/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=20 N=81/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=21 N=81/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=22 N=81/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=23 N=81/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=24 N=81/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=25 N=81/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=26 N=81/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=27 N=81/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=28 N=81/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=29 N=81/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=30 N=81/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=11 N=121/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=12 N=121/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=13 N=121/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=14 N=121/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=15 N=121/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=16 N=121/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=17 N=121/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=18 N=121/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=19 N=121/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=20 N=121/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=21 N=121/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=22 N=121/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=23 N=121/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=24 N=121/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=25 N=121/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=26 N=121/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=27 N=121/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=28 N=121/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=29 N=121/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=30 N=121/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=11 N=144/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=12 N=144/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=13 N=144/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=14 N=144/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=15 N=144/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=16 N=144/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=17 N=144/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=18 N=144/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=19 N=144/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=20 N=144/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=21 N=144/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=22 N=144/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=23 N=144/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=24 N=144/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=25 N=144/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=26 N=144/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=27 N=144/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=28 N=144/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=29 N=144/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=30 N=144/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=11 N=169/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=12 N=169/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=13 N=169/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=14 N=169/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=15 N=169/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=16 N=169/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=17 N=169/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=18 N=169/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=19 N=169/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=20 N=169/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=21 N=169/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=22 N=169/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=23 N=169/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=24 N=169/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=25 N=169/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=26 N=169/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=27 N=169/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=28 N=169/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=29 N=169/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=30 N=169/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=11 N=225/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=12 N=225/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=13 N=225/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=14 N=225/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=15 N=225/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=16 N=225/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=17 N=225/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=18 N=225/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=19 N=225/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=20 N=225/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=21 N=225/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=22 N=225/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=23 N=225/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=24 N=225/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=25 N=225/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=26 N=225/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=27 N=225/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=28 N=225/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=29 N=225/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=30 N=225/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=11 N=256/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=12 N=256/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=13 N=256/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=14 N=256/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=15 N=256/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=16 N=256/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=17 N=256/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=18 N=256/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=19 N=256/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=20 N=256/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=21 N=256/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=22 N=256/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=23 N=256/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=24 N=256/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=25 N=256/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=26 N=256/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=27 N=256/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=28 N=256/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=29 N=256/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=30 N=256/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=11 N=289/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=12 N=289/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=13 N=289/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=14 N=289/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=15 N=289/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=16 N=289/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=17 N=289/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=18 N=289/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=19 N=289/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=20 N=289/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=21 N=289/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=22 N=289/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=23 N=289/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=24 N=289/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=25 N=289/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=26 N=289/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=27 N=289/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=28 N=289/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=29 N=289/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=30 N=289/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=11 N=361/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=12 N=361/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=13 N=361/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=14 N=361/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=15 N=361/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=16 N=361/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=17 N=361/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=18 N=361/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=19 N=361/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=20 N=361/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=21 N=361/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=22 N=361/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=23 N=361/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=24 N=361/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=25 N=361/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=26 N=361/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=27 N=361/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=28 N=361/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=29 N=361/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=30 N=361/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=11 N=400/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=12 N=400/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=13 N=400/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=14 N=400/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=15 N=400/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=16 N=400/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=17 N=400/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=18 N=400/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=19 N=400/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=20 N=400/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=21 N=400/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=22 N=400/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=23 N=400/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=24 N=400/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=25 N=400/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=26 N=400/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=27 N=400/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=28 N=400/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=29 N=400/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=30 N=400/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=11 N=441/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=12 N=441/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=13 N=441/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=14 N=441/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=15 N=441/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=16 N=441/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=17 N=441/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=18 N=441/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=19 N=441/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=20 N=441/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=21 N=441/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=22 N=441/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=23 N=441/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=24 N=441/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=25 N=441/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=26 N=441/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=27 N=441/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=28 N=441/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=29 N=441/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+DONE k=30 N=441/1: solutions with m>=n+k, 2n+k+1 <= ~10^140: []
+k=3 N=4/1 alpha=1.5874010519681994748 S=4 C=1.2765874 c=1.645734 t0=4
+partial quotients of alpha trusted: 2932; max a_j = 14902; QMAX ~ 10^1490
+candidates (p,q) with q <= QMAX: 19090; exact tests: 31677; largest g bound: 165
+DONE k=3 N=4/1: solutions with m>=n+k, 2n+k+1 <= ~10^1490: []
+k=4 N=4/1 alpha=1.4142135623730950488 S=10 C=1.767767 c=2.259709 t0=8
+partial quotients of alpha trusted: 3919; max a_j = 2; QMAX ~ 10^1490
+candidates (p,q) with q <= QMAX: 31140; exact tests: 50576; largest g bound: 3
+DONE k=4 N=4/1: solutions with m>=n+k, 2n+k+1 <= ~10^1490: []
+k=5 N=4/1 alpha=1.3195079107728942594 S=20 C=2.2465985 c=2.858248 t0=16
+partial quotients of alpha trusted: 2954; max a_j = 10453; QMAX ~ 10^1490
+candidates (p,q) with q <= QMAX: 32696; exact tests: 54106; largest g bound: 182
+DONE k=5 N=4/1: solutions with m>=n+k, 2n+k+1 <= ~10^1490: []
+k=6 N=4/1 alpha=1.2599210498948731648 S=35 C=2.7196197 c=3.449525 t0=16
+partial quotients of alpha trusted: 2949; max a_j = 12737; QMAX ~ 10^1490
+candidates (p,q) with q <= QMAX: 44399; exact tests: 70483; largest g bound: 220
+DONE k=6 N=4/1: solutions with m>=n+k, 2n+k+1 <= ~10^1490: []
+k=7 N=4/1 alpha=1.2190136542044754409 S=56 C=3.1894264 c=4.036783 t0=16
+partial quotients of alpha trusted: 2956; max a_j = 1639; QMAX ~ 10^1490
+candidates (p,q) with q <= QMAX: 57504; exact tests: 87648; largest g bound: 86
+DONE k=7 N=4/1: solutions with m>=n+k, 2n+k+1 <= ~10^1490: []
+k=8 N=4/1 alpha=1.1892071150027210667 S=84 C=3.6572623 c=4.621578 t0=32
+partial quotients of alpha trusted: 2964; max a_j = 3327; QMAX ~ 10^1490
+candidates (p,q) with q <= QMAX: 63996; exact tests: 98594; largest g bound: 131
+DONE k=8 N=4/1: solutions with m>=n+k, 2n+k+1 <= ~10^1490: []
+k=9 N=4/1 alpha=1.1665290395761165809 S=120 C=4.1238008 c=5.204751 t0=32
+partial quotients of alpha trusted: 2862; max a_j = 26551; QMAX ~ 10^1490
+candidates (p,q) with q <= QMAX: 75359; exact tests: 114446; largest g bound: 390
+DONE k=9 N=4/1: solutions with m>=n+k, 2n+k+1 <= ~10^1490: []
+k=10 N=4/1 alpha=1.1486983549970350068 S=165 C=4.5894386 c=5.786798 t0=32
+partial quotients of alpha trusted: 2920; max a_j = 1173; QMAX ~ 10^1490
+candidates (p,q) with q <= QMAX: 82760; exact tests: 125980; largest g bound: 87
+DONE k=10 N=4/1: solutions with m>=n+k, 2n+k+1 <= ~10^1490: []
+k=11 N=4/1 alpha=1.134312522195462581 S=220 C=5.0544253 c=6.368032 t0=32
+partial quotients of alpha trusted: 2861; max a_j = 2589; QMAX ~ 10^1490
+candidates (p,q) with q <= QMAX: 93301; exact tests: 140944; largest g bound: 135
+DONE k=11 N=4/1: solutions with m>=n+k, 2n+k+1 <= ~10^1490: []
+k=12 N=4/1 alpha=1.1224620483093729814 S=286 C=5.518926 c=6.948658 t0=32
+partial quotients of alpha trusted: 2864; max a_j = 38363; QMAX ~ 10^1490
+candidates (p,q) with q <= QMAX: 99418; exact tests: 152095; largest g bound: 542
+DONE k=12 N=4/1: solutions with m>=n+k, 2n+k+1 <= ~10^1490: []
+k=13 N=4/1 alpha=1.1125314760964869203 S=364 C=5.9830541 c=7.528818 t0=64
+partial quotients of alpha trusted: 2935; max a_j = 1594; QMAX ~ 10^1490
+candidates (p,q) with q <= QMAX: 125312; exact tests: 181723; largest g bound: 115
+DONE k=13 N=4/1: solutions with m>=n+k, 2n+k+1 <= ~10^1490: []
+k=14 N=4/1 alpha=1.1040895136738123376 S=455 C=6.4468901 c=8.108613 t0=64
+partial quotients of alpha trusted: 2924; max a_j = 4532; QMAX ~ 10^1490
+candidates (p,q) with q <= QMAX: 131176; exact tests: 192360; largest g bound: 202
+DONE k=14 N=4/1: solutions with m>=n+k, 2n+k+1 <= ~10^1490: []
+k=15 N=4/1 alpha=1.0968249796946259607 S=560 C=6.910493 c=8.688116 t0=64
+partial quotients of alpha trusted: 2942; max a_j = 1725; QMAX ~ 10^1490
+candidates (p,q) with q <= QMAX: 138069; exact tests: 203291; largest g bound: 129
+DONE k=15 N=4/1: solutions with m>=n+k, 2n+k+1 <= ~10^1490: []
+k=16 N=4/1 alpha=1.0905077326652576592 S=680 C=7.3739068 c=9.267384 t0=64
+partial quotients of alpha trusted: 2892; max a_j = 2930; QMAX ~ 10^1490
+candidates (p,q) with q <= QMAX: 148940; exact tests: 218345; largest g bound: 173
+DONE k=16 N=4/1: solutions with m>=n+k, 2n+k+1 <= ~10^1490: []
+k=17 N=4/1 alpha=1.0849639136436371297 S=816 C=7.8371651 c=9.846456 t0=64
+partial quotients of alpha trusted: 2941; max a_j = 3715; QMAX ~ 10^1490
+candidates (p,q) with q <= QMAX: 156981; exact tests: 231120; largest g bound: 201
+DONE k=17 N=4/1: solutions with m>=n+k, 2n+k+1 <= ~10^1490: []
+k=18 N=4/1 alpha=1.0800597388923061699 S=969 C=8.3002939 c=10.425367 t0=64
+partial quotients of alpha trusted: 2998; max a_j = 3132; QMAX ~ 10^1490
+candidates (p,q) with q <= QMAX: 170907; exact tests: 249396; largest g bound: 190
+DONE k=18 N=4/1: solutions with m>=n+k, 2n+k+1 <= ~10^1490: []
+k=19 N=4/1 alpha=1.0756905862201824742 S=1140 C=8.7633139 c=11.004142 t0=64
+partial quotients of alpha trusted: 2967; max a_j = 2848; QMAX ~ 10^1490
+candidates (p,q) with q <= QMAX: 195077; exact tests: 277647; largest g bound: 186
+DONE k=19 N=4/1: solutions with m>=n+k, 2n+k+1 <= ~10^1490: []
+k=20 N=4/1 alpha=1.0717734625362931642 S=1330 C=9.2262413 c=11.582802 t0=64
+partial quotients of alpha trusted: 2906; max a_j = 9421; QMAX ~ 10^1490
+candidates (p,q) with q <= QMAX: 198835; exact tests: 285986; largest g bound: 347
+DONE k=20 N=4/1: solutions with m>=n+k, 2n+k+1 <= ~10^1490: []
+k=21 N=4/1 alpha=1.06824169081440222 S=1540 C=9.6890895 c=12.161362 t0=128
+partial quotients of alpha trusted: 3002; max a_j = 12468; QMAX ~ 10^1490
+candidates (p,q) with q <= QMAX: 216737; exact tests: 308159; largest g bound: 409
+DONE k=21 N=4/1: solutions with m>=n+k, 2n+k+1 <= ~10^1490: []
+[2026-12-24T07:56:37+00:00] finished rc=124 after 10800s

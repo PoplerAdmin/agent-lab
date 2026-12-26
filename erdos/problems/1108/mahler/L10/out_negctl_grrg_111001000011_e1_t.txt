@@ -1,0 +1,162 @@
+PARI stack size set to 2000000000 bytes, maximum size set to 2000011264
+F = X^11 + X^10 + X^9 + X^6 + X + 1; disc = [-1, 1; 5, 2; 8287, 1; 3372797, 1]
+Phi_i leading terms: ['0', '0', '-2/5*t^5', '-4/5*t^5 - 2/3*t^3', '-6/5*t^5 - 2/3*t^3 - 2*t']
+B1 = (X, 1)
+T = (X + 1, 0) (Weierstrass divisor of X + 1)
+=> B1..B1, T independent in J(Q)/2J(Q) (all 3 nonzero combinations non-square); with dim Sel^2 = 2 and J(Q)[2] = Z/2: rank J(Q) = 1 and G = <B1..B1, T> has odd index m in J(Q)
+CLASS eps = 1: this run treats the rational points Q with m[Q - inf] in eps T + <B1..B1>
+NEGATIVE CONTROL: known points with x in ['-1'] hidden; a correct run must NOT decide C(Q)
+known affine rational points (naive height <= 1000): [('0', '1'), ('0', '-1')] + inf; Weierstrass: []
+odd part of gcd of #J(F_l), l in [3, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43]: 1 (J(Q)[2] = Z/2 from the factorisation of F)
+  l = 3: #J = 240, ords [120], tower d = [120], |H| = 120, exponent 120, AJ hits 2, density 0.0167
+  l = 7: #J = 16804, ords [8402], tower d = [8402], |H| = 8402, exponent 8402, AJ hits 5, density 0.0006
+  l = 11: #J = 139512, ords [11626], tower d = [11626], |H| = 11626, exponent 11626, AJ hits 3, density 0.0003
+  l = 13: #J = 276112, ords [34514], tower d = [34514], |H| = 34514, exponent 34514, AJ hits 3, density 0.0001
+  l = 17: #J = 1506016, ords [376504], tower d = [376504], |H| = 376504, exponent 376504, AJ hits 3, density 0.0000
+  l = 19: skipped (group too large for the enumeration cap)
+  l = 23: skipped (group too large for the enumeration cap)
+  l = 29: #J = 27190016, ords [60692], tower d = [60692], |H| = 60692, exponent 60692, AJ hits 1, density 0.0000
+  l = 31: skipped (group too large for the enumeration cap)
+  l = 37: skipped (group too large for the enumeration cap)
+S-primary sieve data (S = [2, 3, 5, 7, 11, 13, 19, 2477, 4201, 5813, 15173, 17257]): 16 primes l in [40, 400]
+    p = 3: 0 of 3 known reductions have AJ - 1 T-bar in H_p (targets of class 1)
+sieve for p = 3 (#J = 240, ords [120], |H_p| = 120, 2 points of C(F_p) with AJ in H_p)
+    sieve at p = 3: 2 bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)
+      Smith invariants of Lambda_p: [120]; start: moduli [120], 2 bad candidates
+      filter l = 17 (cofactor 47063): 1 left
+      tlift 1: ('single', 0, 2) growth 2: moduli [240], 1 -> 1 candidates (estimate 1, score 0.00, 0 s)
+      tlift 2: ('single', 0, 2) growth 2: moduli [480], 1 -> 1 candidates (estimate 1, score 0.00, 0 s)
+      tlift 3: ('single', 0, 5) growth 5: moduli [2400], 1 -> 1 candidates (estimate 1, score 0.00, 0 s)
+      tlift 4: ('single', 0, 7) growth 7: moduli [16800], 1 -> 1 candidates (estimate 1, score 0.00, 0 s)
+      tlift 5: ('single', 0, 11) growth 11: moduli [184800], 1 -> 1 candidates (estimate 1, score 0.00, 0 s)
+      tlift 6: ('single', 0, 11) growth 11: moduli [2032800], 1 -> 1 candidates (estimate 1, score 0.00, 0 s)
+      tlift 7: ('single', 0, 3) growth 3: moduli [6098400], 1 -> 1 candidates (estimate 1, score 0.00, 0 s)
+      tlift 8: ('single', 0, 3) growth 3: moduli [18295200], 1 -> 1 candidates (estimate 1, score 0.00, 0 s)
+      tlift 9: ('single', 0, 3) growth 3: moduli [54885600], 1 -> 1 candidates (estimate 1, score 0.00, 0 s)
+      tlift 10: ('single', 0, 3) growth 3: moduli [164656800], 1 -> 1 candidates (estimate 1, score 0.00, 0 s)
+      tlift 11: ('single', 0, 7) growth 7: moduli [1152597600], 1 -> 1 candidates (estimate 1, score 0.00, 0 s)
+      tlift 12: ('single', 0, 13) growth 13: moduli [14983768800], 1 -> 1 candidates (estimate 1, score 0.00, 0 s)
+      tlift 13: ('single', 0, 13) growth 13: moduli [194788994400], 1 -> 1 candidates (estimate 1, score 0.00, 0 s)
+      tlift 14: ('single', 0, 19) growth 19: moduli [3700990893600], 1 -> 1 candidates (estimate 1, score 0.00, 0 s)
+      tlift 15: ('single', 0, 2477) growth 2477: moduli [9167354443447200], 1 -> 1 candidates (estimate 1, score 0.00, 0 s)
+      tlift stuck: 1 candidates mod [9167354443447200], no admissible lift
+    sieve for p = 3: not conclusive
+    p = 7: 0 of 3 known reductions have AJ - 1 T-bar in H_p (targets of class 1)
+sieve for p = 7 (#J = 16804, ords [8402], |H_p| = 8402, 5 points of C(F_p) with AJ in H_p)
+    sieve at p = 7: 5 bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)
+      Smith invariants of Lambda_p: [8402]; start: moduli [8402], 5 bad candidates
+      tlift 1: ('single', 0, 2) growth 2: moduli [16804], 5 -> 5 candidates (estimate 5, score 0.00, 0 s)
+      tlift 2: ('single', 0, 2) growth 2: moduli [33608], 5 -> 5 candidates (estimate 5, score 0.00, 0 s)
+      tlift 3: ('single', 0, 3) growth 3: moduli [100824], 5 -> 5 candidates (estimate 5, score 0.00, 0 s)
+      tlift 4: ('single', 0, 2) growth 2: moduli [201648], 5 -> 5 candidates (estimate 5, score 0.00, 0 s)
+      tlift 5: ('single', 0, 2) growth 2: moduli [403296], 5 -> 5 candidates (estimate 5, score 0.00, 0 s)
+      tlift 6: ('single', 0, 5) growth 5: moduli [2016480], 5 -> 5 candidates (estimate 5, score 0.00, 0 s)
+      tlift 7: ('single', 0, 5) growth 5: moduli [10082400], 5 -> 5 candidates (estimate 5, score 0.00, 0 s)
+      tlift 8: ('single', 0, 7) growth 7: moduli [70576800], 5 -> 5 candidates (estimate 5, score 0.00, 0 s)
+      tlift 9: ('single', 0, 11) growth 11: moduli [776344800], 5 -> 5 candidates (estimate 5, score 0.00, 0 s)
+      tlift 10: ('single', 0, 11) growth 11: moduli [8539792800], 5 -> 5 candidates (estimate 5, score 0.00, 0 s)
+      tlift 11: ('single', 0, 3) growth 3: moduli [25619378400], 5 -> 5 candidates (estimate 5, score 0.00, 0 s)
+      tlift 12: ('single', 0, 3) growth 3: moduli [76858135200], 5 -> 5 candidates (estimate 5, score 0.00, 0 s)
+      tlift 13: ('single', 0, 3) growth 3: moduli [230574405600], 5 -> 5 candidates (estimate 5, score 0.00, 0 s)
+      tlift 14: ('single', 0, 3) growth 3: moduli [691723216800], 5 -> 5 candidates (estimate 5, score 0.00, 0 s)
+      tlift 15: ('single', 0, 7) growth 7: moduli [4842062517600], 5 -> 5 candidates (estimate 5, score 0.00, 0 s)
+      tlift 16: ('single', 0, 13) growth 13: moduli [62946812728800], 5 -> 5 candidates (estimate 5, score 0.00, 0 s)
+      tlift 17: ('single', 0, 13) growth 13: moduli [818308565474400], 5 -> 5 candidates (estimate 5, score 0.00, 0 s)
+      tlift 18: ('single', 0, 19) growth 19: moduli [15547862744013600], 5 -> 5 candidates (estimate 5, score 0.00, 0 s)
+      tlift stuck: 5 candidates mod [15547862744013600], no admissible lift
+    sieve for p = 7: not conclusive
+    p = 11: 0 of 3 known reductions have AJ - 1 T-bar in H_p (targets of class 1)
+sieve for p = 11 (#J = 139512, ords [11626], |H_p| = 11626, 3 points of C(F_p) with AJ in H_p)
+    sieve at p = 11: 3 bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)
+      Smith invariants of Lambda_p: [11626]; start: moduli [11626], 3 bad candidates
+      tlift 1: ('single', 0, 2) growth 2: moduli [23252], 3 -> 3 candidates (estimate 3, score 0.00, 0 s)
+      tlift 2: ('single', 0, 2) growth 2: moduli [46504], 3 -> 3 candidates (estimate 3, score 0.00, 0 s)
+      tlift 3: ('single', 0, 3) growth 3: moduli [139512], 3 -> 3 candidates (estimate 3, score 0.00, 0 s)
+      tlift 4: ('single', 0, 2) growth 2: moduli [279024], 3 -> 3 candidates (estimate 3, score 0.00, 0 s)
+      tlift 5: ('single', 0, 2) growth 2: moduli [558048], 3 -> 3 candidates (estimate 3, score 0.00, 0 s)
+      tlift 6: ('single', 0, 5) growth 5: moduli [2790240], 3 -> 3 candidates (estimate 3, score 0.00, 0 s)
+      tlift 7: ('single', 0, 5) growth 5: moduli [13951200], 3 -> 3 candidates (estimate 3, score 0.00, 0 s)
+      tlift 8: ('single', 0, 7) growth 7: moduli [97658400], 3 -> 3 candidates (estimate 3, score 0.00, 0 s)
+      tlift 9: ('single', 0, 11) growth 11: moduli [1074242400], 3 -> 3 candidates (estimate 3, score 0.00, 0 s)
+      tlift 10: ('single', 0, 11) growth 11: moduli [11816666400], 3 -> 3 candidates (estimate 3, score 0.00, 0 s)
+      tlift 11: ('single', 0, 3) growth 3: moduli [35449999200], 3 -> 3 candidates (estimate 3, score 0.00, 0 s)
+      tlift 12: ('single', 0, 3) growth 3: moduli [106349997600], 3 -> 3 candidates (estimate 3, score 0.00, 0 s)
+      tlift 13: ('single', 0, 3) growth 3: moduli [319049992800], 3 -> 3 candidates (estimate 3, score 0.00, 0 s)
+      tlift 14: ('single', 0, 3) growth 3: moduli [957149978400], 3 -> 3 candidates (estimate 3, score 0.00, 0 s)
+      tlift 15: ('single', 0, 7) growth 7: moduli [6700049848800], 3 -> 3 candidates (estimate 3, score 0.00, 0 s)
+      tlift 16: ('single', 0, 13) growth 13: moduli [87100648034400], 3 -> 3 candidates (estimate 3, score 0.00, 0 s)
+      tlift 17: ('single', 0, 13) growth 13: moduli [1132308424447200], 3 -> 3 candidates (estimate 3, score 0.00, 0 s)
+      tlift 18: ('single', 0, 19) growth 19: moduli [21513860064496800], 3 -> 3 candidates (estimate 3, score 0.00, 0 s)
+      tlift stuck: 3 candidates mod [21513860064496800], no admissible lift
+    sieve for p = 11: not conclusive
+    p = 13: 0 of 3 known reductions have AJ - 1 T-bar in H_p (targets of class 1)
+sieve for p = 13 (#J = 276112, ords [34514], |H_p| = 34514, 3 points of C(F_p) with AJ in H_p)
+    sieve at p = 13: 3 bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)
+      Smith invariants of Lambda_p: [34514]; start: moduli [34514], 3 bad candidates
+      filter l = 3 (cofactor 60): 1 left
+      tlift 1: ('single', 0, 2) growth 2: moduli [69028], 1 -> 1 candidates (estimate 1, score 0.00, 0 s)
+      tlift 2: ('single', 0, 2) growth 2: moduli [138056], 1 -> 1 candidates (estimate 1, score 0.00, 0 s)
+      tlift 3: ('single', 0, 3) growth 3: moduli [414168], 1 -> 1 candidates (estimate 1, score 0.00, 0 s)
+      tlift 4: ('single', 0, 2) growth 2: moduli [828336], 1 -> 1 candidates (estimate 1, score 0.00, 0 s)
+      tlift 5: ('single', 0, 2) growth 2: moduli [1656672], 1 -> 1 candidates (estimate 1, score 0.00, 0 s)
+      tlift 6: ('single', 0, 5) growth 5: moduli [8283360], 1 -> 1 candidates (estimate 1, score 0.00, 0 s)
+      tlift 7: ('single', 0, 5) growth 5: moduli [41416800], 1 -> 1 candidates (estimate 1, score 0.00, 0 s)
+      tlift 8: ('single', 0, 7) growth 7: moduli [289917600], 1 -> 1 candidates (estimate 1, score 0.00, 0 s)
+      tlift 9: ('single', 0, 11) growth 11: moduli [3189093600], 1 -> 1 candidates (estimate 1, score 0.00, 0 s)
+      tlift 10: ('single', 0, 11) growth 11: moduli [35080029600], 1 -> 1 candidates (estimate 1, score 0.00, 0 s)
+      tlift 11: ('single', 0, 3) growth 3: moduli [105240088800], 1 -> 1 candidates (estimate 1, score 0.00, 0 s)
+      tlift 12: ('single', 0, 3) growth 3: moduli [315720266400], 1 -> 1 candidates (estimate 1, score 0.00, 0 s)
+      tlift 13: ('single', 0, 3) growth 3: moduli [947160799200], 1 -> 1 candidates (estimate 1, score 0.00, 0 s)
+      tlift 14: ('single', 0, 3) growth 3: moduli [2841482397600], 1 -> 1 candidates (estimate 1, score 0.00, 0 s)
+      tlift 15: ('single', 0, 7) growth 7: moduli [19890376783200], 1 -> 1 candidates (estimate 1, score 0.00, 0 s)
+      tlift 16: ('single', 0, 13) growth 13: moduli [258574898181600], 1 -> 1 candidates (estimate 1, score 0.00, 0 s)
+      tlift 17: ('single', 0, 13) growth 13: moduli [3361473676360800], 1 -> 1 candidates (estimate 1, score 0.00, 0 s)
+      tlift 18: ('single', 0, 19) growth 19: moduli [63867999850855200], 1 -> 1 candidates (estimate 1, score 0.00, 0 s)
+      tlift stuck: 1 candidates mod [63867999850855200], no admissible lift
+    sieve for p = 13: not conclusive
+    p = 17: 0 of 3 known reductions have AJ - 1 T-bar in H_p (targets of class 1)
+sieve for p = 17 (#J = 1506016, ords [376504], |H_p| = 376504, 3 points of C(F_p) with AJ in H_p)
+    sieve at p = 17: 3 bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)
+      Smith invariants of Lambda_p: [376504]; start: moduli [376504], 3 bad candidates
+      filter l = 3 (cofactor 15): 1 left
+      tlift 1: ('single', 0, 3) growth 3: moduli [1129512], 1 -> 1 candidates (estimate 1, score 0.00, 0 s)
+      tlift 2: ('single', 0, 2) growth 2: moduli [2259024], 1 -> 1 candidates (estimate 1, score 0.00, 0 s)
+      tlift 3: ('single', 0, 2) growth 2: moduli [4518048], 1 -> 1 candidates (estimate 1, score 0.00, 0 s)
+      tlift 4: ('single', 0, 5) growth 5: moduli [22590240], 1 -> 1 candidates (estimate 1, score 0.00, 0 s)
+      tlift 5: ('single', 0, 5) growth 5: moduli [112951200], 1 -> 1 candidates (estimate 1, score 0.00, 0 s)
+      tlift 6: ('single', 0, 7) growth 7: moduli [790658400], 1 -> 1 candidates (estimate 1, score 0.00, 0 s)
+      tlift 7: ('single', 0, 11) growth 11: moduli [8697242400], 1 -> 1 candidates (estimate 1, score 0.00, 0 s)
+      tlift 8: ('single', 0, 11) growth 11: moduli [95669666400], 1 -> 1 candidates (estimate 1, score 0.00, 0 s)
+      tlift 9: ('single', 0, 3) growth 3: moduli [287008999200], 1 -> 1 candidates (estimate 1, score 0.00, 0 s)
+      tlift 10: ('single', 0, 3) growth 3: moduli [861026997600], 1 -> 1 candidates (estimate 1, score 0.00, 0 s)
+      tlift 11: ('single', 0, 3) growth 3: moduli [2583080992800], 1 -> 1 candidates (estimate 1, score 0.00, 0 s)
+      tlift 12: ('single', 0, 3) growth 3: moduli [7749242978400], 1 -> 1 candidates (estimate 1, score 0.00, 0 s)
+      tlift 13: ('single', 0, 7) growth 7: moduli [54244700848800], 1 -> 1 candidates (estimate 1, score 0.00, 0 s)
+      tlift 14: ('single', 0, 13) growth 13: moduli [705181111034400], 1 -> 1 candidates (estimate 1, score 0.00, 0 s)
+      tlift 15: ('single', 0, 13) growth 13: moduli [9167354443447200], 1 -> 1 candidates (estimate 1, score 0.00, 0 s)
+      tlift stuck: 1 candidates mod [9167354443447200], no admissible lift
+    sieve for p = 17: not conclusive
+    p = 29: 0 of 3 known reductions have AJ - 1 T-bar in H_p (targets of class 1)
+sieve for p = 29 (#J = 27190016, ords [60692], |H_p| = 60692, 1 points of C(F_p) with AJ in H_p)
+    sieve at p = 29: 1 bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)
+      Smith invariants of Lambda_p: [60692]; start: moduli [60692], 1 bad candidates
+      tlift 1: ('single', 0, 2) growth 2: moduli [121384], 1 -> 1 candidates (estimate 1, score 0.00, 0 s)
+      tlift 2: ('single', 0, 3) growth 3: moduli [364152], 1 -> 1 candidates (estimate 1, score 0.00, 0 s)
+      tlift 3: ('single', 0, 2) growth 2: moduli [728304], 1 -> 1 candidates (estimate 1, score 0.00, 0 s)
+      tlift 4: ('single', 0, 2) growth 2: moduli [1456608], 1 -> 1 candidates (estimate 1, score 0.00, 0 s)
+      tlift 5: ('single', 0, 5) growth 5: moduli [7283040], 1 -> 1 candidates (estimate 1, score 0.00, 0 s)
+      tlift 6: ('single', 0, 5) growth 5: moduli [36415200], 1 -> 1 candidates (estimate 1, score 0.00, 0 s)
+      tlift 7: ('single', 0, 7) growth 7: moduli [254906400], 1 -> 1 candidates (estimate 1, score 0.00, 0 s)
+      tlift 8: ('single', 0, 11) growth 11: moduli [2803970400], 1 -> 1 candidates (estimate 1, score 0.00, 0 s)
+      tlift 9: ('single', 0, 11) growth 11: moduli [30843674400], 1 -> 1 candidates (estimate 1, score 0.00, 0 s)
+      tlift 10: ('single', 0, 3) growth 3: moduli [92531023200], 1 -> 1 candidates (estimate 1, score 0.00, 0 s)
+      tlift 11: ('single', 0, 3) growth 3: moduli [277593069600], 1 -> 1 candidates (estimate 1, score 0.00, 0 s)
+      tlift 12: ('single', 0, 3) growth 3: moduli [832779208800], 1 -> 1 candidates (estimate 1, score 0.00, 0 s)
+      tlift 13: ('single', 0, 3) growth 3: moduli [2498337626400], 1 -> 1 candidates (estimate 1, score 0.00, 0 s)
+      tlift 14: ('single', 0, 7) growth 7: moduli [17488363384800], 1 -> 1 candidates (estimate 1, score 0.00, 0 s)
+      tlift 15: ('single', 0, 13) growth 13: moduli [227348724002400], 1 -> 1 candidates (estimate 1, score 0.00, 0 s)
+      tlift 16: ('single', 0, 13) growth 13: moduli [2955533412031200], 1 -> 1 candidates (estimate 1, score 0.00, 0 s)
+      tlift 17: ('single', 0, 19) growth 19: moduli [56155134828592800], 1 -> 1 candidates (estimate 1, score 0.00, 0 s)
+      tlift stuck: 1 candidates mod [56155134828592800], no admissible lift
+    sieve for p = 29: not conclusive
+=> CLASS eps = 1: NOT decided by this run

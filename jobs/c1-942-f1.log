@@ -1,0 +1,4 @@
+[2026-12-25T00:23:13+00:00] queued: erdos/problems/942/run_942f.sh 100000000000 1300000000000
+[2026-12-25T00:23:13+00:00] slot 0 start (timeout 3500s)
+resumed at k0=246211602432
+[2026-12-25T00:44:45+00:00] finished rc=0 after 1292s

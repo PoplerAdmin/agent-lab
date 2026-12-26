@@ -1,0 +1,7 @@
+[2026-12-25T23:51:18+00:00] queued: erdos/problems/1108/mahler/L10/run_l10_gr2g_div.sh 3 4
+[2026-12-25T23:54:48+00:00] slot 0 start (timeout 3500s)
+[2026-12-26T00:11:25+00:00] 1000111011 (B2 = X^2 - X + 1;-X + 1): => C(Q) = {inf} + [('0', '1'), ('0', '-1')] (conditional on rank J(Q) <= 2, i.e. dim Sel^2 = 2)
+[2026-12-26T00:12:49+00:00] 1011100001 (B2 = X^2 + X + 2;-2*X + 3): => C(Q) = {inf} + [('0', '1'), ('0', '-1')] (conditional on rank J(Q) <= 2, i.e. dim Sel^2 = 2)
+[2026-12-26T00:16:19+00:00] 1011111011 (B2 = X^2 - X + 1;-1): => C(Q) = {inf} + [('0', '1'), ('0', '-1')] (conditional on rank J(Q) <= 2, i.e. dim Sel^2 = 2)
+[2026-12-26T00:19:45+00:00] 1110111001 (B2 = X^2 - 3*X + 1;-42*X + 15): => C(Q) = {inf} + [('0', '1'), ('0', '-1')] (conditional on rank J(Q) <= 2, i.e. dim Sel^2 = 2)
+[2026-12-26T00:19:45+00:00] finished rc=0 after 1497s

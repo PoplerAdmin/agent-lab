@@ -1,0 +1,3 @@
+[2026-12-25T10:46:51+00:00] queued: bash -c .venv/bin/python erdos/problems/686/k4_classify_huge.py 900 --control > erdos/problems/686/out_k4_classify_huge_E900.txt 2>&1
+[2026-12-25T13:10:09+00:00] slot 1 start (timeout 2400s)
+[2026-12-25T13:16:58+00:00] finished rc=0 after 409s

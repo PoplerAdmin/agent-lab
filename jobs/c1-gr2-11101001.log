@@ -1,0 +1,5 @@
+[2026-12-25T16:21:01+00:00] queued: erdos/problems/1108/mahler/L8r2/run_gr2_all.sh 11101001
+[2026-12-25T19:08:03+00:00] slot 1 start (timeout 3500s)
+[2026-12-25T19:08:03+00:00] pattern 11101001
+[2026-12-25T19:10:41+00:00] pattern 11101001 rc=0 : => NOT decided by this run
+[2026-12-25T19:10:41+00:00] finished rc=0 after 158s

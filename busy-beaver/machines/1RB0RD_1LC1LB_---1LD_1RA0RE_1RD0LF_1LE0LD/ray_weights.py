@@ -18,6 +18,13 @@ def summaries(k):
     Popping an abstract left bit guesses only the newly uncovered far bit.
     """
     n = 1 << k
+    add = [((2*m)%n, (2*m+1)%n) for m in range(n)]
+    left = [[(m//2,m&1), ((m+n)//2,m&1)] for m in range(n)]
+    return solve_graph(add, left)
+
+
+def solve_graph(add, left, cap=None):
+    n = len(add)
     done = [{} for _ in range(12*n)]
     pending = [{} for _ in done]
     callers = [[] for _ in done]
@@ -37,16 +44,20 @@ def summaries(k):
             continue
         w, d, r = op
         if d == 'R':
-            offer(s, r*n+((2*m+w) % n), 1)
+            offer(s, r*n+add[m][w], 1)
         else:
-            for v in (m//2, (m+n)//2):
-                callers[2*(r*n+v)+(m&1)].append((s, w))
+            for v, bit in left[m]:
+                callers[2*(r*n+v)+bit].append((s, w))
+    settled = 0
     while heap:
         c, s, e = heappop(heap)
         if c != pending[s].get(e):
             continue
         del pending[s][e]
         done[s][e] = c
+        settled += 1
+        if cap is not None and settled+len(heap)>cap:
+            raise OverflowError('weighted summary budget')
         for outer, first in waiting[s].items():
             offer(outer, e, first+c)
         for outer, w in callers[s]:

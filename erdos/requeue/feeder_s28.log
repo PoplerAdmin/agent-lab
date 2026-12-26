@@ -3,3 +3,4 @@
 run-job: queued 'c1-tlT-R2T-0' (pid 313501, timeout 3500s). Log: /root/workspace/projects/agent-lab/jobs/c1-tlT-R2T-0.log
 [2026-12-26T07:02:16+00:00] queue c1-tlT-R2T-1 (3500 s)
 run-job: queued 'c1-tlT-R2T-1' (pid 341593, timeout 3500s). Log: /root/workspace/projects/agent-lab/jobs/c1-tlT-R2T-1.log
+[2026-12-26T07:25:17+00:00] stop file found; exiting before line 3

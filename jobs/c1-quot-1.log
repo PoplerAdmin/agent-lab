@@ -1,0 +1,19 @@
+[2026-12-26T07:25:36+00:00] queued: erdos/problems/1108/mahler/L10/quot/run_quot1.sh
+[2026-12-26T08:08:37+00:00] slot 1 start (timeout 3500s)
+[2026-12-26T08:10:10+00:00] grrg P101001100101 w-2: => C(Q) = {inf} + [('-51/4', '44217/32'), ('-51/4', '-44217/32')] (conditional on rank J(Q) <= 1, i.e. dim Sel^2 = 1)
+[2026-12-26T08:10:30+00:00] control: => NOT decided by this run
+[2026-12-26T08:12:44+00:00] descent 100111111001 w+2: 
+[2026-12-26T08:14:56+00:00] descent 100111111001 w-2: 
+[2026-12-26T08:19:56+00:00] descent 101001100101 w+2: 
+[2026-12-26T08:20:09+00:00] descent 101001100101 w-2:  dim Sel^2 = 1, dim J(Q)[2] = 0; 1 <= rank J(Q) <= 1; genus 2; rank < genus (Chabauty applicable)
+[2026-12-26T08:20:10+00:00] descent 101100001101 w+2:  dim Sel^2 = 1, dim J(Q)[2] = 0; 0 <= rank J(Q) <= 1; genus 2; rank < genus (Chabauty applicable)
+[2026-12-26T08:20:13+00:00] descent 101100001101 w-2:  dim Sel^2 = 3, dim J(Q)[2] = 0; 2 <= rank J(Q) <= 3; genus 2; rank bound not below genus
+[2026-12-26T08:25:06+00:00] descent 110010010011 w+2: 
+[2026-12-26T08:25:19+00:00] descent 110010010011 w-2:  dim Sel^2 = 3, dim J(Q)[2] = 0; 1 <= rank J(Q) <= 3; genus 2; rank bound not below genus
+[2026-12-26T08:27:36+00:00] descent 111001100111 w+2: 
+[2026-12-26T08:29:46+00:00] descent 111001100111 w-2: 
+[2026-12-26T08:29:47+00:00] descent 111011110111 w+2:  dim Sel^2 = 0, dim J(Q)[2] = 0; 0 <= rank J(Q) <= 0; genus 2; rank < genus (Chabauty applicable)
+[2026-12-26T08:29:48+00:00] descent 111011110111 w-2:  dim Sel^2 = 2, dim J(Q)[2] = 0; 1 <= rank J(Q) <= 2; genus 2; rank bound not below genus
+[2026-12-26T08:30:06+00:00] qsearch 101100001101 w+2: 0 hits; class ''
+[2026-12-26T08:30:06+00:00] run_quot1 done
+[2026-12-26T08:30:06+00:00] finished rc=0 after 1289s

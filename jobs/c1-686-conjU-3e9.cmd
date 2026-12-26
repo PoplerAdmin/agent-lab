@@ -1,0 +1,1 @@
+bash -c .venv/bin/python\ erdos/problems/686/conj_U.py\ 3000000000\ 5\ 7\ 11\ 13\ 17\ 19\ 23\ 29\ 31\ 37\ 41\ 43\ 47\ 53\ 59\ 61\ 67\ 71\ 73\ 79\ 83\ 89\ 97\ \>\ erdos/problems/686/out_conj_U_V3e9.txt\ 2\>\&1 

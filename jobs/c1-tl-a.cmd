@@ -1,0 +1,1 @@
+bash -c erdos/problems/1108/mahler/L10/regress_s27/run_regress.sh\;\ GRR_TLIFT=1\ GRR_TL_SECS=240\ GRR_PCOF_AUTO=1\ GRR_WDISC=1\ erdos/problems/1108/mahler/L10/run_l10_grrg_list3.sh\ grrg_stuck_s27.txt\ _t\ 0\ 3\ 1500\ 11\,13\,17\,19\,23 

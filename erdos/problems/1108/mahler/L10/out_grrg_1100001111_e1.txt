@@ -1,0 +1,156 @@
+PARI stack size set to 2000000000 bytes, maximum size set to 2000011264
+F = X^9 + X^8 + X^3 + X^2 + X + 1; disc = [2, 8; 3, 2; 229, 2]
+Phi_i leading terms: ['0', '-2/5*t^5', '-4/5*t^5 - 2/3*t^3', '-2/5*t^5 - 2/3*t^3 - 2*t']
+B1 = (X, 1)
+B2 = (X^3 - X^2 - 1, -2*X^2 - X - 2)
+T = (X + 1, 0) (Weierstrass divisor of X + 1)
+=> B1..B2, T independent in J(Q)/2J(Q) (all 7 nonzero combinations non-square); with dim Sel^2 = 3 and J(Q)[2] = Z/2: rank J(Q) = 2 and G = <B1..B2, T> has odd index m in J(Q)
+CLASS eps = 1: this run treats the rational points Q with m[Q - inf] in eps T + <B1..B2>
+known affine rational points (naive height <= 1000): [('0', '1'), ('0', '-1')] + inf; Weierstrass: ['-1']
+odd part of gcd of #J(F_l), l in [5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43]: 1 (J(Q)[2] = Z/2 from the factorisation of F)
+  l = 5: #J = 880, ords [88, 440], tower d = [88, 10], |H| = 880, exponent 440, AJ hits 8, density 0.0091
+  l = 7: #J = 2172, ords [1086, 362], tower d = [1086, 2], |H| = 2172, exponent 1086, AJ hits 6, density 0.0028
+  l = 11: #J = 21152, ords [2644, 5288], tower d = [2644, 4], |H| = 10576, exponent 5288, AJ hits 10, density 0.0009
+  l = 13: #J = 28336, ords [3542, 7084], tower d = [3542, 2], |H| = 7084, exponent 7084, AJ hits 4, density 0.0006
+  l = 17: #J = 74000, ords [37000, 37000], tower d = [37000, 2], |H| = 74000, exponent 37000, AJ hits 16, density 0.0002
+  l = 19: #J = 149936, ords [18742, 74968], tower d = [18742, 4], |H| = 74968, exponent 74968, AJ hits 11, density 0.0001
+  l = 23: #J = 261920, ords [32740, 8185], tower d = [32740, 1], |H| = 32740, exponent 32740, AJ hits 3, density 0.0001
+  l = 29: #J = 646240, ords [40390, 40390], tower d = [40390, 2], |H| = 80780, exponent 40390, AJ hits 6, density 0.0001
+  l = 31: skipped (group too large for the enumeration cap)
+  l = 37: skipped (group too large for the enumeration cap)
+  l = 41: skipped (group too large for the enumeration cap)
+  l = 43: skipped (group too large for the enumeration cap)
+  l = 47: skipped (group too large for the enumeration cap)
+  l = 53: skipped (group too large for the enumeration cap)
+  l = 59: skipped (group too large for the enumeration cap)
+  l = 61: skipped (group too large for the enumeration cap)
+  l = 67: skipped (group too large for the enumeration cap)
+  l = 71: skipped (group too large for the enumeration cap)
+  l = 73: skipped (group too large for the enumeration cap)
+  l = 79: skipped (group too large for the enumeration cap)
+    p = 5: 4 of 4 known reductions have AJ - 1 T-bar in H_p (targets of class 1)
+sieve for p = 5 (#J = 880, ords [88, 440], |H_p| = 880, 8 points of C(F_p) with AJ in H_p)
+    sieve at p = 5: 4 bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)
+      Smith invariants of Lambda_p: [440, 2]; start: moduli [440, 2], 4 bad candidates
+      filter l = 13 (cofactor 322): 0 left
+    p = 7: 4 of 4 known reductions have AJ - 1 T-bar in H_p (targets of class 1)
+sieve for p = 7 (#J = 2172, ords [1086, 362], |H_p| = 2172, 6 points of C(F_p) with AJ in H_p)
+    sieve at p = 7: 2 bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)
+      Smith invariants of Lambda_p: [1086, 2]; start: moduli [1086, 2], 2 bad candidates
+      filter l = 23 (cofactor 16370): 0 left
+    p = 11: 4 of 4 known reductions have AJ - 1 T-bar in H_p (targets of class 1)
+sieve for p = 11 (#J = 21152, ords [2644, 5288], |H_p| = 10576, 10 points of C(F_p) with AJ in H_p)
+    sieve at p = 11: 6 bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)
+      Smith invariants of Lambda_p: [5288, 2]; start: moduli [5288, 2], 6 bad candidates
+      filter l = 13 (cofactor 1771): 2 left
+      filter l = 23 (cofactor 16370): 0 left
+    p = 13: 4 of 4 known reductions have AJ - 1 T-bar in H_p (targets of class 1)
+sieve for p = 13 (#J = 28336, ords [3542, 7084], |H_p| = 7084, 4 points of C(F_p) with AJ in H_p)
+    sieve at p = 13: 0 bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)
+    p = 17: 4 of 4 known reductions have AJ - 1 T-bar in H_p (targets of class 1)
+sieve for p = 17 (#J = 74000, ords [37000, 37000], |H_p| = 74000, 16 points of C(F_p) with AJ in H_p)
+    sieve at p = 17: 12 bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)
+      Smith invariants of Lambda_p: [37000, 2]; start: moduli [37000, 2], 12 bad candidates
+      filter l = 5 (cofactor 55): 4 left
+      filter l = 13 (cofactor 3542): 2 left
+      lift coordinate 1 by 2: moduli [37000, 4], 4 candidates (estimate after filters 2)
+      filter l = 23 (cofactor 8185): 2 left
+      lift coordinate 1 by 5: moduli [37000, 20], 10 candidates (estimate after filters 2)
+      filter l = 5 (cofactor 11): 2 left
+      lift coordinate 1 by 2: moduli [37000, 40], 4 candidates (estimate after filters 4)
+      lift coordinate 0 by 3: moduli [111000, 40], 12 candidates (estimate after filters 12)
+      lift coordinate 1 by 3: moduli [111000, 120], 36 candidates (estimate after filters 12)
+      filter l = 7 (cofactor 181): 12 left
+      lift coordinate 0 by 7: moduli [777000, 120], 84 candidates (estimate after filters 84)
+      lift coordinate 1 by 7: moduli [777000, 840], 588 candidates (estimate after filters 12)
+      filter l = 13 (cofactor 253): 84 left
+      filter l = 29 (cofactor 577): 12 left
+      lift coordinate 0 by 11: moduli [8547000, 840], 132 candidates (estimate after filters 132)
+      lift coordinate 1 by 11: moduli [8547000, 9240], 1452 candidates (estimate after filters 0)
+      filter l = 5 (cofactor 1): 132 left
+      filter l = 13 (cofactor 23): 0 left
+    p = 19: 1 of 4 known reductions have AJ - 1 T-bar in H_p (targets of class 1)
+sieve for p = 19 (#J = 149936, ords [18742, 74968], |H_p| = 74968, 11 points of C(F_p) with AJ in H_p)
+    sieve at p = 19: 10 bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)
+      Smith invariants of Lambda_p: [74968, 1]; start: moduli [74968, 1], 10 bad candidates
+      filter l = 13 (cofactor 3542): 8 left
+      lift coordinate 1 by 2: moduli [74968, 2], 16 candidates (estimate after filters 8)
+      filter l = 23 (cofactor 16370): 8 left
+      lift coordinate 1 by 2: moduli [74968, 4], 16 candidates (estimate after filters 8)
+      filter l = 11 (cofactor 661): 14 left
+      filter l = 23 (cofactor 8185): 8 left
+      lift coordinate 1 by 3: moduli [74968, 12], 24 candidates (estimate after filters 8)
+      filter l = 7 (cofactor 181): 8 left
+      lift coordinate 1 by 2: moduli [74968, 24], 16 candidates (estimate after filters 14)
+      filter l = 5 (cofactor 55): 14 left
+      lift coordinate 0 by 5: moduli [374840, 24], 70 candidates (estimate after filters 70)
+      lift coordinate 1 by 5: moduli [374840, 120], 350 candidates (estimate after filters 14)
+      filter l = 5 (cofactor 11): 70 left
+      filter l = 17 (cofactor 925): 14 left
+      lift coordinate 0 by 5: moduli [1874200, 120], 70 candidates (estimate after filters 70)
+      lift coordinate 1 by 5: moduli [1874200, 600], 350 candidates (estimate after filters 70)
+      filter l = 17 (cofactor 185): 70 left
+      lift coordinate 0 by 5: moduli [9371000, 600], 350 candidates (estimate after filters 350)
+      lift coordinate 1 by 5: moduli [9371000, 3000], 1750 candidates (estimate after filters 350)
+      filter l = 17 (cofactor 37): 350 left
+      lift coordinate 0 by 7: moduli [65597000, 3000], 2450 candidates (estimate after filters 2450)
+      lift coordinate 1 by 7: moduli [65597000, 21000], 17150 candidates (estimate after filters 425)
+      filter l = 13 (cofactor 253): 3150 left
+      filter l = 29 (cofactor 577): 450 left
+      lift coordinate 0 by 11: moduli [721567000, 21000], 4950 candidates (estimate after filters 4950)
+      lift coordinate 1 by 11: moduli [721567000, 231000], 54450 candidates (estimate after filters 462)
+      filter l = 5 (cofactor 1): 4950 left
+      filter l = 13 (cofactor 23): 550 left
+      lift coordinate 0 by 23: moduli [16596041000, 231000], 12650 candidates (estimate after filters 12650)
+      lift coordinate 1 by 23: moduli [16596041000, 5313000], 290950 candidates (estimate after filters 12650)
+      filter l = 13 (cofactor 1): 12650 left
+      lift coordinate 0 by 37: moduli [614053517000, 5313000], 468050 candidates (estimate after filters 468050)
+      stuck: 468050 candidates mod [614053517000, 5313000], no admissible lift
+    sieve for p = 19: not conclusive
+    p = 23: 1 of 4 known reductions have AJ - 1 T-bar in H_p (targets of class 1)
+sieve for p = 23 (#J = 261920, ords [32740, 8185], |H_p| = 32740, 3 points of C(F_p) with AJ in H_p)
+    sieve at p = 23: 2 bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)
+      Smith invariants of Lambda_p: [32740, 1]; start: moduli [32740, 1], 2 bad candidates
+      lift coordinate 1 by 2: moduli [32740, 2], 4 candidates (estimate after filters 2)
+      filter l = 13 (cofactor 3542): 2 left
+      lift coordinate 0 by 3: moduli [98220, 2], 6 candidates (estimate after filters 2)
+      filter l = 7 (cofactor 181): 2 left
+      lift coordinate 1 by 5: moduli [98220, 10], 10 candidates (estimate after filters 2)
+      filter l = 5 (cofactor 44): 6 left
+      filter l = 17 (cofactor 3700): 2 left
+      lift coordinate 1 by 2: moduli [98220, 20], 4 candidates (estimate after filters 2)
+      filter l = 5 (cofactor 22): 2 left
+      lift coordinate 0 by 2: moduli [196440, 20], 4 candidates (estimate after filters 4)
+      lift coordinate 1 by 2: moduli [196440, 40], 8 candidates (estimate after filters 4)
+      filter l = 5 (cofactor 11): 4 left
+      lift coordinate 0 by 5: moduli [982200, 40], 20 candidates (estimate after filters 20)
+      lift coordinate 1 by 5: moduli [982200, 200], 100 candidates (estimate after filters 20)
+      filter l = 17 (cofactor 185): 20 left
+      lift coordinate 0 by 5: moduli [4911000, 200], 100 candidates (estimate after filters 100)
+      lift coordinate 1 by 5: moduli [4911000, 1000], 500 candidates (estimate after filters 100)
+      filter l = 17 (cofactor 37): 100 left
+      lift coordinate 0 by 7: moduli [34377000, 1000], 700 candidates (estimate after filters 700)
+      lift coordinate 1 by 7: moduli [34377000, 7000], 4900 candidates (estimate after filters 117)
+      filter l = 13 (cofactor 253): 700 left
+      filter l = 29 (cofactor 577): 100 left
+      lift coordinate 0 by 11: moduli [378147000, 7000], 1100 candidates (estimate after filters 1100)
+      lift coordinate 1 by 11: moduli [378147000, 77000], 12100 candidates (estimate after filters 0)
+      filter l = 5 (cofactor 1): 1100 left
+      filter l = 13 (cofactor 23): 0 left
+    p = 29: 1 of 4 known reductions have AJ - 1 T-bar in H_p (targets of class 1)
+sieve for p = 29 (#J = 646240, ords [40390, 40390], |H_p| = 80780, 6 points of C(F_p) with AJ in H_p)
+    sieve at p = 29: 5 bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)
+      Smith invariants of Lambda_p: [40390, 2]; start: moduli [40390, 2], 5 bad candidates
+      filter l = 13 (cofactor 3542): 2 left
+      filter l = 23 (cofactor 16370): 0 left
+Chabauty at p = 13 (sieve modulus 13, primes [(13, 1)])
+    p = 13: short kernel vectors v with v . B = 0 mod p: [[50, 48], [-83, 62]]
+    p = 13: (1, 0) . E = [50, 48] . B: trace log: x0 = 8 x2 (v_z >= 1) + x0 = 4 x2 (v_z >= 1), precision 117.0, v_p(log) = [1, 1, 2, 1]
+    p = 13: (0, 1) . E = [-83, 62] . B: trace log: x0 in F_13^2 (X^2 + 5*X + 9) x4 (v_z >= 1/2), precision 96.4, v_p(log) = [1, 1, 1, 1]
+    p = 13: (-1, -1) . E = [33, -110] . B: trace log: x0 in F_13^2 (X^2 + 12*X + 2) x4 (v_z >= 1/2), precision 96.4, v_p(log) = [1, 1, 1, 1]
+    p = 13: (-1, 1) . E = [-133, 14] . B: trace log: inf x2 (v_t >= 1/2) + x0 = 6 x2 (v_z >= 1, F(x0) non-square), precision 96.4, v_p(log) = [1, 1, 1, 1]
+    p = 13: log E_i from combos [(-1, -1), (-1, 1)]; linearity on 2 further combos: v_p >= 99
+    p = 13: reduction of the saturated span of log J(Q) mod p: [[8, 4, 0, 2], [4, 6, 12, 3]]
+    some annihilating omega-bar is nonvanishing at each of the 4 known reductions: True
+    odd saturation needed at [7, 11, 23]: {7: (13, 29), 11: (5, 59), 23: (13, 53)}
+=> CLASS eps = 1: every rational point of class 1 is in {inf} + [('0', '1'), ('0', '-1')] + Weierstrass [('-1', '0')] (conditional on dim Sel^2 = 3, i.e. rank J(Q) = 2)

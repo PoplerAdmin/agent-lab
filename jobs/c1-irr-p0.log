@@ -1,0 +1,41 @@
+[2026-12-26T14:03:46+00:00] queued: erdos/problems/1108/mahler/L12/irr_pipeline.sh 0 8 300 900
+[2026-12-26T14:27:32+00:00] slot 0 start (timeout 3500s)
+[2026-12-26T14:33:36+00:00] irr scan p0of8: 77 patterns
+[2026-12-26T14:35:59+00:00] irr gens p0of8: 72 pinned patterns
+[2026-12-26T14:36:57+00:00] grrg 100001010101 100001010101 F = X^11 + X^6 + X^4 + X^2 + 1 dropx= rc=0: => C(Q) = {inf} + [('0', '1'), ('0', '-1')] (conditional on rank J(Q) <= 1, i.e. dim Sel^2 = 1)
+[2026-12-26T14:37:47+00:00] grrg 100001010101 100001010101 F = X^11 + X^6 + X^4 + X^2 + 1 dropx=0 rc=0: => NOT decided by this run
+[2026-12-26T14:39:23+00:00] grrg 100011111011 100011111011 F = X^11 + X^7 + X^6 + X^5 + X^4 + X^3 + X + 1 dropx= rc=0: => C(Q) = {inf} + [('0', '1'), ('0', '-1')] (conditional on rank J(Q) <= 1, i.e. dim Sel^2 = 1)
+[2026-12-26T14:40:46+00:00] grrg 100011111011 100011111011 F = X^11 + X^7 + X^6 + X^5 + X^4 + X^3 + X + 1 dropx=0 rc=0: => NOT decided by this run
+[2026-12-26T14:41:38+00:00] grrg 100110101101 100110101101 F = X^11 + X^8 + X^7 + X^5 + X^3 + X^2 + 1 dropx= rc=0: => C(Q) = {inf} + [('0', '1'), ('0', '-1')] (conditional on rank J(Q) <= 1, i.e. dim Sel^2 = 1)
+[2026-12-26T14:42:16+00:00] grrg 100110101101 100110101101 F = X^11 + X^8 + X^7 + X^5 + X^3 + X^2 + 1 dropx=0 rc=0: => NOT decided by this run
+[2026-12-26T14:42:59+00:00] grrg 110011110101 110011110101 F = X^11 + X^10 + X^7 + X^6 + X^5 + X^4 + X^2 + 1 dropx= rc=0: => C(Q) = {inf} + [('0', '1'), ('0', '-1')] (conditional on rank J(Q) <= 1, i.e. dim Sel^2 = 1)
+[2026-12-26T14:43:42+00:00] grrg 110011110101 110011110101 F = X^11 + X^10 + X^7 + X^6 + X^5 + X^4 + X^2 + 1 dropx=0 rc=0: => NOT decided by this run
+[2026-12-26T14:48:42+00:00] grrg 110100010011 110100010011 F = X^11 + X^10 + X^8 + X^4 + X + 1 dropx= rc=0: => B1..B1 independent in J(Q)/2J(Q) (all 1 nonzero combinations have non-square x - theta image); with dim Sel^2 = 1 and J(Q)[2] = 0: rank J(Q) = 1 an
+[2026-12-26T14:49:46+00:00] grrg 111100010111 111100010111 F = X^11 + X^10 + X^9 + X^8 + X^4 + X^2 + X + 1 dropx= rc=0: => C(Q) = {inf} + [('0', '1'), ('0', '-1')] (conditional on rank J(Q) <= 1, i.e. dim Sel^2 = 1)
+[2026-12-26T14:50:43+00:00] grrg 111100010111 111100010111 F = X^11 + X^10 + X^9 + X^8 + X^4 + X^2 + X + 1 dropx=0 rc=0: => NOT decided by this run
+[2026-12-26T14:51:19+00:00] grrg 100010010011 100010010011 F = X^11 + X^7 + X^4 + X + 1 dropx= rc=0: => C(Q) = {inf} + [('0', '1'), ('0', '-1')] (conditional on rank J(Q) <= 2, i.e. dim Sel^2 = 2)
+[2026-12-26T14:51:52+00:00] grrg 100010010011 100010010011 F = X^11 + X^7 + X^4 + X + 1 dropx=0 rc=0: => NOT decided by this run
+[2026-12-26T14:53:07+00:00] grrg 100100010111 100100010111 F = X^11 + X^8 + X^4 + X^2 + X + 1 dropx= rc=0: => C(Q) = {inf} + [('0', '1'), ('0', '-1')] (conditional on rank J(Q) <= 2, i.e. dim Sel^2 = 2)
+[2026-12-26T14:54:17+00:00] grrg 100100010111 100100010111 F = X^11 + X^8 + X^4 + X^2 + X + 1 dropx=0 rc=0: => NOT decided by this run
+[2026-12-26T14:55:32+00:00] grrg 101000000001 101000000001 F = X^11 + X^9 + 1 dropx= rc=0: => C(Q) = {inf} + [('0', '1'), ('0', '-1')] (conditional on rank J(Q) <= 2, i.e. dim Sel^2 = 2)
+[2026-12-26T14:56:48+00:00] grrg 101000000001 101000000001 F = X^11 + X^9 + 1 dropx=0 rc=0: => NOT decided by this run
+[2026-12-26T14:58:24+00:00] grrg 101011001011 101011001011 F = X^11 + X^9 + X^7 + X^6 + X^3 + X + 1 dropx= rc=0: => C(Q) = {inf} + [('0', '1'), ('0', '-1')] (conditional on rank J(Q) <= 2, i.e. dim Sel^2 = 2)
+[2026-12-26T14:59:12+00:00] grrg 101011001011 101011001011 F = X^11 + X^9 + X^7 + X^6 + X^3 + X + 1 dropx=0 rc=0: => NOT decided by this run
+[2026-12-26T15:00:29+00:00] grrg 101011100011 101011100011 F = X^11 + X^9 + X^7 + X^6 + X^5 + X + 1 dropx= rc=0: => C(Q) = {inf} + [('0', '1'), ('0', '-1')] (conditional on rank J(Q) <= 2, i.e. dim Sel^2 = 2)
+[2026-12-26T15:01:30+00:00] grrg 101011100011 101011100011 F = X^11 + X^9 + X^7 + X^6 + X^5 + X + 1 dropx=0 rc=0: => NOT decided by this run
+[2026-12-26T15:03:19+00:00] grrg 101110011011 101110011011 F = X^11 + X^9 + X^8 + X^7 + X^4 + X^3 + X + 1 dropx= rc=0: => NOT decided by this run
+[2026-12-26T15:04:10+00:00] grrg 110010001001 110010001001 F = X^11 + X^10 + X^7 + X^3 + 1 dropx= rc=0: => C(Q) = {inf} + [('0', '1'), ('0', '-1')] (conditional on rank J(Q) <= 2, i.e. dim Sel^2 = 2)
+[2026-12-26T15:05:00+00:00] grrg 110010001001 110010001001 F = X^11 + X^10 + X^7 + X^3 + 1 dropx=0 rc=0: => NOT decided by this run
+[2026-12-26T15:05:57+00:00] grrg 110010100001 110010100001 F = X^11 + X^10 + X^7 + X^5 + 1 dropx= rc=0: => C(Q) = {inf} + [('0', '1'), ('0', '-1')] (conditional on rank J(Q) <= 2, i.e. dim Sel^2 = 2)
+[2026-12-26T15:07:01+00:00] grrg 110010100001 110010100001 F = X^11 + X^10 + X^7 + X^5 + 1 dropx=0 rc=0: => NOT decided by this run
+[2026-12-26T15:07:44+00:00] grrg 110010111011 110010111011 F = X^11 + X^10 + X^7 + X^5 + X^4 + X^3 + X + 1 dropx= rc=0: => NOT decided by this run
+[2026-12-26T15:08:40+00:00] grrg 110011010111 110011010111 F = X^11 + X^10 + X^7 + X^6 + X^4 + X^2 + X + 1 dropx= rc=0: => C(Q) = {inf} + [('0', '1'), ('0', '-1')] (conditional on rank J(Q) <= 2, i.e. dim Sel^2 = 2)
+[2026-12-26T15:09:36+00:00] grrg 110011010111 110011010111 F = X^11 + X^10 + X^7 + X^6 + X^4 + X^2 + X + 1 dropx=0 rc=0: => NOT decided by this run
+[2026-12-26T15:11:24+00:00] grrg 110101000001 110101000001 F = X^11 + X^10 + X^8 + X^6 + 1 dropx= rc=0: => C(Q) = {inf} + [('0', '1'), ('0', '-1')] (conditional on rank J(Q) <= 2, i.e. dim Sel^2 = 2)
+[2026-12-26T15:12:12+00:00] grrg 110101000001 110101000001 F = X^11 + X^10 + X^8 + X^6 + 1 dropx=0 rc=0: => NOT decided by this run
+[2026-12-26T15:13:26+00:00] grrg 110111010011 110111010011 F = X^11 + X^10 + X^8 + X^7 + X^6 + X^4 + X + 1 dropx= rc=0: => C(Q) = {inf} + [('0', '1'), ('0', '-1')] (conditional on rank J(Q) <= 2, i.e. dim Sel^2 = 2)
+[2026-12-26T15:14:41+00:00] grrg 110111010011 110111010011 F = X^11 + X^10 + X^8 + X^7 + X^6 + X^4 + X + 1 dropx=0 rc=0: => NOT decided by this run
+[2026-12-26T15:19:41+00:00] grrg 111000100111 111000100111 F = X^11 + X^10 + X^9 + X^5 + X^2 + X + 1 dropx= rc=0: => B1..B2 independent in J(Q)/2J(Q) (all 3 nonzero combinations have non-square x - theta image); with dim Sel^2 = 2 and J(Q)[2] = 0: rank J(Q) = 2 an
+[2026-12-26T15:24:41+00:00] grrg 111001011001 111001011001 F = X^11 + X^10 + X^9 + X^6 + X^4 + X^3 + 1 dropx= rc=0: => B1..B2 independent in J(Q)/2J(Q) (all 3 nonzero combinations have non-square x - theta image); with dim Sel^2 = 2 and J(Q)[2] = 0: rank J(Q) = 2 an
+[2026-12-26T15:24:57+00:00] grrg 111010010011 111010010011 F = X^11 + X^10 + X^9 + X^7 + X^4 + X + 1 dropx= rc=0: => NOT decided by this run
+[2026-12-26T15:25:52+00:00] finished rc=124 after 3500s

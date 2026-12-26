@@ -1,0 +1,3 @@
+[2026-12-25T16:24:36+00:00] queued: bash -c .venv/bin/python erdos/problems/686/cp_descent.py poly "X^7+X^6+X^5+X^4+X^2+X+1" 1 > erdos/problems/1108/mahler/L8/out_desc_11110111.txt 2>&1
+[2026-12-25T17:29:22+00:00] slot 1 start (timeout 3400s)
+[2026-12-25T18:26:02+00:00] finished rc=124 after 3400s

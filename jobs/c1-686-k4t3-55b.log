@@ -1,0 +1,3 @@
+[2026-12-25T20:38:51+00:00] queued: bash -c .venv/bin/python erdos/problems/686/k4t.py --fine --part=128-255/256 55 > erdos/problems/686/out_k4t3_r55_p128-255of256.txt 2>&1
+[2026-12-25T20:38:51+00:00] slot 1 start (timeout 2700s)
+[2026-12-25T21:02:05+00:00] finished rc=0 after 1394s

@@ -1,0 +1,90 @@
+PARI stack size set to 1000000000 bytes, maximum size set to 1000013824
+1111: not excluded
+  q = X^2 + 1 (Res = 2): d = 1: k in [0], f(k) square for [0]; d = 2: eps = 3 + 1w (D = 8), reps [(-2, -1)], 16 conic k in [-BF, BF] (all on orbits): OPEN after 102 primes < 3000: surviving n-classes mod N per (gamma, s): [7, 7]
+1010101001: EXCLUDED (unconditional: every branch of a quadratic factor closed)
+  q = X^2 - X + 1 (Res = 13): d = 1: k in [0, 1], f(k) square for [0]; d = 13: eps = 649 + 90w (D = 52), reps [(7, -1), (7, 1)], 8 conic k in [-BF, BF] (all on orbits): CLOSED closed with 10 primes <= 43 (N = 43243200)
+1111110111: not excluded
+  q = X^2 + X + 1 (Res = 3): d = 1: k in [-1, 0], f(k) square for [-1, 0]; d = 3: eps = 7 + 2w (D = 12), reps [(3, 1)], 12 conic k in [-BF, BF] (all on orbits): OPEN after 94 primes < 3000: surviving n-classes mod N per (gamma, s): [1, 1]
+100000101111: EXCLUDED (unconditional: every branch of a quadratic factor closed)
+  q = X^2 + 1 (Res = 17): d = 1: k in [0], f(k) square for [0]; d = 17: eps = 33 + 4w (D = 68), reps [(8, 1)], 6 conic k in [-BF, BF] (all on orbits): CLOSED closed with 4 primes <= 11 (N = 43243200)
+100010000001: EXCLUDED (unconditional: every branch of a quadratic factor closed)
+  q = X^2 + X + 1 (Res = 31): d = 1: k in [-1, 0], f(k) square for [0]; d = 31: eps = 4620799 + 414960w (D = 124), reps [(11, -1), (11, 1)], 4 conic k in [-BF, BF] (all on orbits): CLOSED closed with 16 primes <= 89 (N = 43243200)
+100010111001: EXCLUDED (unconditional: every branch of a quadratic factor closed)
+  q = X^2 + X + 1 (Res = 43): d = 1: k in [-1, 0], f(k) square for [0]; d = 43: eps = 24248647 + 1848942w (D = 172), reps [(13, -1), (13, 1)], 2 conic k in [-BF, BF] (all on orbits): CLOSED closed with 15 primes <= 79 (N = 43243200)
+100011111111: not excluded
+  q = X^2 + X + 1 (Res = 21): d = 1: k in [-1, 0], f(k) square for [0]; d = 3: eps = 7 + 2w (D = 12), reps [(3, 1)], 12 conic k in [-BF, BF] (all on orbits): OPEN after 94 primes < 3000: surviving n-classes mod N per (gamma, s): [1, 1]; d = 7: eps = 127 + 24w (D = 28), reps [(5, -1), (5, 1)], 10 conic k in [-BF, BF] (all on orbits): CLOSED closed with 6 primes <= 23 (N = 43243200); d = 21: eps = 55 + 6w (D = 84), reps [(9, 1)], 6 conic k in [-BF, BF] (all on orbits): CLOSED closed with 10 primes <= 41 (N = 43243200)
+100111010001: EXCLUDED (unconditional: every branch of a quadratic factor closed)
+  q = X^2 + X + 1 (Res = 43): d = 1: k in [-1, 0], f(k) square for [0]; d = 43: eps = 24248647 + 1848942w (D = 172), reps [(13, -1), (13, 1)], 2 conic k in [-BF, BF] (all on orbits): CLOSED closed with 7 primes <= 23 (N = 43243200)
+101011110111: not excluded
+  q = X^2 + X + 1 (Res = 9): d = 1: k in [-1, 0], f(k) square for [0]; d = 3: eps = 7 + 2w (D = 12), reps [(3, 1)], 12 conic k in [-BF, BF] (all on orbits): OPEN after 94 primes < 3000: surviving n-classes mod N per (gamma, s): [1, 1]
+101100101011: EXCLUDED (unconditional: every branch of a quadratic factor closed)
+  q = X^2 - X + 1 (Res = 31): d = 1: k in [0, 1], f(k) square for [0]; d = 31: eps = 4620799 + 414960w (D = 124), reps [(11, -1), (11, 1)], 4 conic k in [-BF, BF] (all on orbits): CLOSED closed with 14 primes <= 71 (N = 43243200)
+101101010101: EXCLUDED (unconditional: every branch of a quadratic factor closed)
+  q = X^2 - X + 1 (Res = 13): d = 1: k in [0, 1], f(k) square for [0]; d = 13: eps = 649 + 90w (D = 52), reps [(7, -1), (7, 1)], 8 conic k in [-BF, BF] (all on orbits): CLOSED closed with 3 primes <= 11 (N = 43243200)
+101110011111: not excluded
+  q = X^2 + X + 1 (Res = 27): d = 1: k in [-1, 0], f(k) square for [0]; d = 3: eps = 7 + 2w (D = 12), reps [(3, 1)], 12 conic k in [-BF, BF] (all on orbits): OPEN after 94 primes < 3000: surviving n-classes mod N per (gamma, s): [1, 1]
+101110101001: EXCLUDED (unconditional: every branch of a quadratic factor closed)
+  q = X^2 - X + 1 (Res = 7): d = 1: k in [0, 1], f(k) square for [0]; d = 7: eps = 127 + 24w (D = 28), reps [(5, -1), (5, 1)], 10 conic k in [-BF, BF] (all on orbits): CLOSED closed with 10 primes <= 41 (N = 43243200)
+101111010111: not excluded
+  q = X^2 + X + 1 (Res = 21): d = 1: k in [-1, 0], f(k) square for [-1, 0]; d = 3: eps = 7 + 2w (D = 12), reps [(3, 1)], 12 conic k in [-BF, BF] (all on orbits): OPEN after 94 primes < 3000: surviving n-classes mod N per (gamma, s): [2, 2]; d = 7: eps = 127 + 24w (D = 28), reps [(5, -1), (5, 1)], 10 conic k in [-BF, BF] (all on orbits): CLOSED closed with 6 primes <= 23 (N = 43243200); d = 21: eps = 55 + 6w (D = 84), reps [(9, 1)], 6 conic k in [-BF, BF] (all on orbits): CLOSED closed with 14 primes <= 71 (N = 43243200)
+110000010111: EXCLUDED (unconditional: every branch of a quadratic factor closed)
+  q = X^2 + 1 (Res = 41): d = 1: k in [0], f(k) square for [0]; d = 41: eps = 2049 + 160w (D = 164), reps [(-64, -5)], 4 conic k in [-BF, BF] (all on orbits): CLOSED closed with 4 primes <= 11 (N = 43243200)
+110001111111: not excluded
+  q = X^2 + X + 1 (Res = 21): d = 1: k in [-1, 0], f(k) square for [-1, 0]; d = 3: eps = 7 + 2w (D = 12), reps [(3, 1)], 12 conic k in [-BF, BF] (all on orbits): OPEN after 94 primes < 3000: surviving n-classes mod N per (gamma, s): [1, 1]; d = 7: eps = 127 + 24w (D = 28), reps [(5, -1), (5, 1)], 10 conic k in [-BF, BF] (all on orbits): CLOSED closed with 13 primes <= 71 (N = 43243200); d = 21: eps = 55 + 6w (D = 84), reps [(9, 1)], 6 conic k in [-BF, BF] (all on orbits): CLOSED closed with 27 primes <= 179 (N = 43243200)
+110010101001: EXCLUDED (unconditional: every branch of a quadratic factor closed)
+  q = X^2 + X + 1 (Res = 61): d = 1: k in [-1, 0], f(k) square for [0]; d = 61: eps = 1766319049 + 113076990w (D = 244), reps [(-5639, -361), (-5639, 361)], 4 conic k in [-BF, BF] (all on orbits): CLOSED closed with 3 primes <= 11 (N = 43243200)
+110011101111: not excluded
+  q = X^2 + X + 1 (Res = 27): d = 1: k in [-1, 0], f(k) square for [0]; d = 3: eps = 7 + 2w (D = 12), reps [(3, 1)], 12 conic k in [-BF, BF] (all on orbits): OPEN after 94 primes < 3000: surviving n-classes mod N per (gamma, s): [2, 2]
+110100011001: EXCLUDED (unconditional: every branch of a quadratic factor closed)
+  q = X^2 + X + 1 (Res = 67): d = 1: k in [-1, 0], f(k) square for [0]; d = 67: eps = 4771081927 + 291440214w (D = 268), reps [(9053, -553), (9053, 553)], 4 conic k in [-BF, BF] (all on orbits): CLOSED closed with 5 primes <= 17 (N = 43243200)
+110101010001: EXCLUDED (unconditional: every branch of a quadratic factor closed)
+  q = X^2 + X + 1 (Res = 43): d = 1: k in [-1, 0], f(k) square for [-1, 0]; d = 43: eps = 24248647 + 1848942w (D = 172), reps [(13, -1), (13, 1)], 2 conic k in [-BF, BF] (all on orbits): CLOSED closed with 7 primes <= 23 (N = 43243200)
+110101010111: not excluded
+  q = X^2 + 1 (Res = 34): d = 1: k in [0], f(k) square for [0]; d = 2: eps = 3 + 1w (D = 8), reps [(-2, -1)], 16 conic k in [-BF, BF] (all on orbits): OPEN after 102 primes < 3000: surviving n-classes mod N per (gamma, s): [3, 3]; d = 17: eps = 33 + 4w (D = 68), reps [(8, 1)], 6 conic k in [-BF, BF] (all on orbits): CLOSED closed with 14 primes <= 71 (N = 43243200); d = 34: eps = 35 + 3w (D = 136), reps [], 0 conic k in [-BF, BF] (all on orbits): CLOSED closed with 1 primes <= 3 (N = 43243200)
+110101111011: not excluded
+  q = X^2 + X + 1 (Res = 57): d = 1: k in [-1, 0], f(k) square for [-1, 0]; d = 3: eps = 7 + 2w (D = 12), reps [(3, 1)], 12 conic k in [-BF, BF] (all on orbits): OPEN after 94 primes < 3000: surviving n-classes mod N per (gamma, s): [1, 1]; d = 19: eps = 57799 + 6630w (D = 76), reps [(61, -7), (61, 7)], 4 conic k in [-BF, BF] (all on orbits): CLOSED closed with 5 primes <= 17 (N = 43243200); d = 57: eps = 151 + 10w (D = 228), reps [(15, 1)], 6 conic k in [-BF, BF] (all on orbits): CLOSED closed with 10 primes <= 43 (N = 43243200)
+110111000001: EXCLUDED (unconditional: every branch of a quadratic factor closed)
+  q = X^2 + X + 1 (Res = 49): d = 1: k in [-1, 0], f(k) square for [0]; d = 7: eps = 127 + 24w (D = 28), reps [(5, -1), (5, 1)], 10 conic k in [-BF, BF] (all on orbits): CLOSED closed with 5 primes <= 19 (N = 43243200)
+110111001111: not excluded
+  q = X^2 + X + 1 (Res = 39): d = 1: k in [-1, 0], f(k) square for [-1, 0]; d = 3: eps = 7 + 2w (D = 12), reps [(3, 1)], 12 conic k in [-BF, BF] (all on orbits): OPEN after 94 primes < 3000: surviving n-classes mod N per (gamma, s): [1, 1]; d = 13: eps = 649 + 90w (D = 52), reps [(7, -1), (7, 1)], 8 conic k in [-BF, BF] (all on orbits): CLOSED closed with 10 primes <= 43 (N = 43243200); d = 39: eps = 25 + 2w (D = 156), reps [], 0 conic k in [-BF, BF] (all on orbits): CLOSED closed with 1 primes <= 5 (N = 43243200)
+110111101011: not excluded
+  q = X^2 + X + 1 (Res = 57): d = 1: k in [-1, 0], f(k) square for [0]; d = 3: eps = 7 + 2w (D = 12), reps [(3, 1)], 12 conic k in [-BF, BF] (all on orbits): OPEN after 94 primes < 3000: surviving n-classes mod N per (gamma, s): [2, 2]; d = 19: eps = 57799 + 6630w (D = 76), reps [(61, -7), (61, 7)], 4 conic k in [-BF, BF] (all on orbits): CLOSED closed with 4 primes <= 13 (N = 43243200); d = 57: eps = 151 + 10w (D = 228), reps [(15, 1)], 6 conic k in [-BF, BF] (all on orbits): CLOSED closed with 1 primes <= 5 (N = 43243200)
+111000111111: not excluded
+  q = X^2 + X + 1 (Res = 9): d = 1: k in [-1, 0], f(k) square for [0]; d = 3: eps = 7 + 2w (D = 12), reps [(3, 1)], 12 conic k in [-BF, BF] (all on orbits): OPEN after 94 primes < 3000: surviving n-classes mod N per (gamma, s): [1, 1]
+111001010001: EXCLUDED (unconditional: every branch of a quadratic factor closed)
+  q = X^2 + 1 (Res = 37): d = 1: k in [0], f(k) square for [0]; d = 37: eps = 73 + 6w (D = 148), reps [(12, 1)], 6 conic k in [-BF, BF] (all on orbits): CLOSED closed with 14 primes <= 59 (N = 43243200)
+111001110111: not excluded
+  q = X^2 + X + 1 (Res = 3): d = 1: k in [-1, 0], f(k) square for [-1, 0]; d = 3: eps = 7 + 2w (D = 12), reps [(3, 1)], 12 conic k in [-BF, BF] (all on orbits): OPEN after 94 primes < 3000: surviving n-classes mod N per (gamma, s): [1, 1]
+111010000011: EXCLUDED (unconditional: every branch of a quadratic factor closed)
+  q = X^2 + 1 (Res = 41): d = 1: k in [0], f(k) square for [0]; d = 41: eps = 2049 + 160w (D = 164), reps [(-64, -5)], 4 conic k in [-BF, BF] (all on orbits): CLOSED closed with 2 primes <= 5 (N = 43243200)
+111010100001: EXCLUDED (unconditional: every branch of a quadratic factor closed)
+  q = X^2 + 1 (Res = 29): d = 1: k in [0], f(k) square for [0]; d = 29: eps = 9801 + 910w (D = 116), reps [(140, 13)], 2 conic k in [-BF, BF] (all on orbits): CLOSED closed with 5 primes <= 13 (N = 43243200)
+  q = X^2 + X + 1 (Res = 19): d = 1: k in [-1, 0], f(k) square for [0]; d = 19: eps = 57799 + 6630w (D = 76), reps [(61, -7), (61, 7)], 4 conic k in [-BF, BF] (all on orbits): CLOSED closed with 4 primes <= 13 (N = 43243200)
+111010111101: not excluded
+  q = X^2 + X + 1 (Res = 21): d = 1: k in [-1, 0], f(k) square for [0]; d = 3: eps = 7 + 2w (D = 12), reps [(3, 1)], 12 conic k in [-BF, BF] (all on orbits): OPEN after 94 primes < 3000: surviving n-classes mod N per (gamma, s): [1, 1]; d = 7: eps = 127 + 24w (D = 28), reps [(5, -1), (5, 1)], 10 conic k in [-BF, BF] (all on orbits): CLOSED closed with 13 primes <= 71 (N = 43243200); d = 21: eps = 55 + 6w (D = 84), reps [(9, 1)], 6 conic k in [-BF, BF] (all on orbits): CLOSED closed with 6 primes <= 23 (N = 43243200)
+111011100111: not excluded
+  q = X^2 + X + 1 (Res = 3): d = 1: k in [-1, 0], f(k) square for [0]; d = 3: eps = 7 + 2w (D = 12), reps [(3, 1)], 12 conic k in [-BF, BF] (all on orbits): OPEN after 94 primes < 3000: surviving n-classes mod N per (gamma, s): [1, 1]
+111011110101: not excluded
+  q = X^2 + X + 1 (Res = 9): d = 1: k in [-1, 0], f(k) square for [-1, 0]; d = 3: eps = 7 + 2w (D = 12), reps [(3, 1)], 12 conic k in [-BF, BF] (all on orbits): OPEN after 94 primes < 3000: surviving n-classes mod N per (gamma, s): [1, 1]
+111100011111: not excluded
+  q = X^2 + X + 1 (Res = 21): d = 1: k in [-1, 0], f(k) square for [-1, 0]; d = 3: eps = 7 + 2w (D = 12), reps [(3, 1)], 12 conic k in [-BF, BF] (all on orbits): OPEN after 94 primes < 3000: surviving n-classes mod N per (gamma, s): [2, 2]; d = 7: eps = 127 + 24w (D = 28), reps [(5, -1), (5, 1)], 10 conic k in [-BF, BF] (all on orbits): CLOSED closed with 6 primes <= 23 (N = 43243200); d = 21: eps = 55 + 6w (D = 84), reps [(9, 1)], 6 conic k in [-BF, BF] (all on orbits): CLOSED closed with 2 primes <= 11 (N = 43243200)
+111100111011: not excluded
+  q = X^2 + X + 1 (Res = 39): d = 1: k in [-1, 0], f(k) square for [0]; d = 3: eps = 7 + 2w (D = 12), reps [(3, 1)], 12 conic k in [-BF, BF] (all on orbits): OPEN after 94 primes < 3000: surviving n-classes mod N per (gamma, s): [1, 1]; d = 13: eps = 649 + 90w (D = 52), reps [(7, -1), (7, 1)], 8 conic k in [-BF, BF] (all on orbits): CLOSED closed with 21 primes <= 113 (N = 43243200); d = 39: eps = 25 + 2w (D = 156), reps [], 0 conic k in [-BF, BF] (all on orbits): CLOSED closed with 1 primes <= 5 (N = 43243200)
+111101000001: EXCLUDED (unconditional: every branch of a quadratic factor closed)
+  q = X^2 + 1 (Res = 17): d = 1: k in [0], f(k) square for [0]; d = 17: eps = 33 + 4w (D = 68), reps [(8, 1)], 6 conic k in [-BF, BF] (all on orbits): CLOSED closed with 3 primes <= 7 (N = 43243200)
+111101010101: not excluded
+  q = X^2 + 1 (Res = 10): d = 1: k in [0], f(k) square for [0]; d = 2: eps = 3 + 1w (D = 8), reps [(-2, -1)], 16 conic k in [-BF, BF] (all on orbits): OPEN after 102 primes < 3000: surviving n-classes mod N per (gamma, s): [2, 2]; d = 5: eps = 9 + 2w (D = 20), reps [(4, 1)], 10 conic k in [-BF, BF] (all on orbits): CLOSED closed with 21 primes <= 107 (N = 43243200); d = 10: eps = 19 + 3w (D = 40), reps [(6, 1)], 8 conic k in [-BF, BF] (all on orbits): CLOSED closed with 11 primes <= 41 (N = 43243200)
+111101110011: not excluded
+  q = X^2 + X + 1 (Res = 27): d = 1: k in [-1, 0], f(k) square for [-1, 0]; d = 3: eps = 7 + 2w (D = 12), reps [(3, 1)], 12 conic k in [-BF, BF] (all on orbits): OPEN after 94 primes < 3000: surviving n-classes mod N per (gamma, s): [1, 1]
+111110001111: not excluded
+  q = X^2 + X + 1 (Res = 21): d = 1: k in [-1, 0], f(k) square for [0]; d = 3: eps = 7 + 2w (D = 12), reps [(3, 1)], 12 conic k in [-BF, BF] (all on orbits): OPEN after 94 primes < 3000: surviving n-classes mod N per (gamma, s): [1, 1]; d = 7: eps = 127 + 24w (D = 28), reps [(5, -1), (5, 1)], 10 conic k in [-BF, BF] (all on orbits): CLOSED closed with 4 primes <= 17 (N = 43243200); d = 21: eps = 55 + 6w (D = 84), reps [(9, 1)], 6 conic k in [-BF, BF] (all on orbits): CLOSED closed with 8 primes <= 31 (N = 43243200)
+111110011101: not excluded
+  q = X^2 + X + 1 (Res = 27): d = 1: k in [-1, 0], f(k) square for [-1, 0]; d = 3: eps = 7 + 2w (D = 12), reps [(3, 1)], 12 conic k in [-BF, BF] (all on orbits): OPEN after 94 primes < 3000: surviving n-classes mod N per (gamma, s): [2, 2]
+111110111001: not excluded
+  q = X^2 + X + 1 (Res = 39): d = 1: k in [-1, 0], f(k) square for [0]; d = 3: eps = 7 + 2w (D = 12), reps [(3, 1)], 12 conic k in [-BF, BF] (all on orbits): OPEN after 94 primes < 3000: surviving n-classes mod N per (gamma, s): [1, 1]; d = 13: eps = 649 + 90w (D = 52), reps [(7, -1), (7, 1)], 8 conic k in [-BF, BF] (all on orbits): CLOSED closed with 17 primes <= 83 (N = 43243200); d = 39: eps = 25 + 2w (D = 156), reps [], 0 conic k in [-BF, BF] (all on orbits): CLOSED closed with 1 primes <= 5 (N = 43243200)
+111111000111: not excluded
+  q = X^2 + X + 1 (Res = 9): d = 1: k in [-1, 0], f(k) square for [-1, 0]; d = 3: eps = 7 + 2w (D = 12), reps [(3, 1)], 12 conic k in [-BF, BF] (all on orbits): OPEN after 94 primes < 3000: surviving n-classes mod N per (gamma, s): [1, 1]
+111111100011: not excluded
+  q = X^2 + X + 1 (Res = 21): d = 1: k in [-1, 0], f(k) square for [0]; d = 3: eps = 7 + 2w (D = 12), reps [(3, 1)], 12 conic k in [-BF, BF] (all on orbits): OPEN after 94 primes < 3000: surviving n-classes mod N per (gamma, s): [1, 1]; d = 7: eps = 127 + 24w (D = 28), reps [(5, -1), (5, 1)], 10 conic k in [-BF, BF] (all on orbits): CLOSED closed with 6 primes <= 23 (N = 43243200); d = 21: eps = 55 + 6w (D = 84), reps [(9, 1)], 6 conic k in [-BF, BF] (all on orbits): CLOSED closed with 2 primes <= 11 (N = 43243200)
+111111110001: not excluded
+  q = X^2 + X + 1 (Res = 21): d = 1: k in [-1, 0], f(k) square for [-1, 0]; d = 3: eps = 7 + 2w (D = 12), reps [(3, 1)], 12 conic k in [-BF, BF] (all on orbits): OPEN after 94 primes < 3000: surviving n-classes mod N per (gamma, s): [2, 2]; d = 7: eps = 127 + 24w (D = 28), reps [(5, -1), (5, 1)], 10 conic k in [-BF, BF] (all on orbits): CLOSED closed with 16 primes <= 107 (N = 43243200); d = 21: eps = 55 + 6w (D = 84), reps [(9, 1)], 6 conic k in [-BF, BF] (all on orbits): CLOSED closed with 25 primes <= 151 (N = 43243200)

@@ -1,0 +1,6 @@
+[2026-12-25T16:17:23+00:00] queued: env NEGCTL=1 erdos/problems/1108/mahler/L8r2/run_gr2_all.sh 10010001
+[2026-12-25T16:17:53+00:00] slot 1 start (timeout 5400s)
+[2026-12-25T16:17:53+00:00] pattern 10010001
+[2026-12-25T16:21:29+00:00] pattern 10010001 rc=0 : => C(Q) = {inf} + [('-1', '1'), ('-1', '-1'), ('0', '1'), ('0', '-1'), ('4', '129'), ('4', '-129')] (conditional on rank J(Q) <= 2, i.e. dim Sel^2 = 2)
+[2026-12-25T16:24:07+00:00] negative controls: => B1, B2 independent in J(Q)/2J(Q); with dim Sel^2 = 2 and J(Q)[2] = 0: J(Q)/2J(Q) = <B1, B2>, rank J(Q) = 2, and G = <B1, B2> has odd index m in J(Q) => NOT decided by this run => B1, B2 independent in J(Q)/2J(Q); with dim Sel^2 = 2 and J(Q)[2] = 0: J(Q)/2J(Q) = <B1, B2>, rank J(Q) = 2, and G = <B1, B2> has odd index m in J(Q) => NOT decided by this run 
+[2026-12-25T16:24:07+00:00] finished rc=0 after 374s

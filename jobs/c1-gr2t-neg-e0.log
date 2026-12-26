@@ -1,0 +1,5 @@
+[2026-12-25T19:24:01+00:00] queued: erdos/problems/1108/mahler/L8r2/run_gr2t.sh 10001101 0 1
+[2026-12-25T20:30:32+00:00] slot 0 start (timeout 3500s)
+[2026-12-25T20:30:32+00:00] pattern 10001101 eps 0 drop '1'
+[2026-12-25T20:31:17+00:00] rc=0 : => CLASS eps = 0: NOT decided by this run
+[2026-12-25T20:31:17+00:00] finished rc=0 after 45s

@@ -1,0 +1,1 @@
+bash -c GR2_LMAX=60\ GR2_LMAX2=700\ timeout\ 3400\ .venv/bin/python\ -u\ erdos/problems/1108/mahler/L8r2/gr2_chabauty.py\ \"X\^7+X\^3+1\"\ \"X\;1\"\ \"X\^2-X-1\;-3\*X-1\"\ 13\,23\,17\,11\,19\ \>\ erdos/problems/1108/mahler/L8r2/out_gr2_10001001_L700.txt\ 2\>\&1 

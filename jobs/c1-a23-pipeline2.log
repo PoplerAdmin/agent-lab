@@ -1,0 +1,100 @@
+[2026-12-24T13:55:44+00:00] queued: erdos/problems/1055/review_claude1/run_a23_pipeline.sh -1 150000000000000000 1 633545151456315893
+[2026-12-24T13:55:44+00:00] slot 1 start (timeout 28800s)
+es_chain.c sha256 6cfb584fbf7dbee6  es_chain2.c sha256 d9ff4940f64447e1
+validation already passed earlier:
+OVERALL: ALL IDENTICAL 2026-12-24T13:54:36+00:00
+== stage 2 with p_es_chain2
+== s=-1 R=23 X=150000000000000000  start 2026-12-24T13:55:45+00:00
+tables built in 6.0 s (T=134217728)
+[ckpt] l2_done=1 tested=1061142633 hits=4
+[ckpt] l2_done=2 tested=1113343887 hits=4
+[ckpt] l2_done=3 tested=1232557776 hits=4
+[ckpt] l2_done=5 tested=1284966190 hits=4
+[ckpt] l2_done=7 tested=1328266442 hits=4
+[ckpt] l2_done=10 tested=1364204565 hits=4
+[ckpt] l2_done=18 tested=1402514172 hits=4
+[ckpt] l2_done=82 tested=1439076359 hits=4
+[ckpt] l2_done=21742 tested=1635281262 hits=4
+[ckpt] l2_done=21743 tested=1719482591 hits=4
+[ckpt] l2_done=21745 tested=1763211857 hits=4
+[ckpt] l2_done=21774 tested=1799289379 hits=4
+[ckpt] l2_done=29921 tested=1884594830 hits=4
+[ckpt] l2_done=29927 tested=1920904737 hits=4
+[ckpt] l2_done=33466 tested=1956249010 hits=4
+[ckpt] l2_done=35458 tested=1994493706 hits=4
+[ckpt] l2_done=37517 tested=2032277113 hits=4
+es_chain s=-1 R=23 X=150000000000000000 T=134217728
+resume: skipping 0 finished level-2 subtrees
+nodes per level: 61 39023 3692766 35542732 99478941 140295393 130235273 90662515 52453725 27401720 13947047 7047274 3346636 1432400 536942 173623 48898 12441 2962 661 143 27 4
+primality tests: 2045849093
+MIN 94649825706124769 (class-23 primes <= X found: 4)
+time 3586.2 s
+class-23 primes <= X (sorted, unique): 94649825706124769 115504631269039577 136935928080359027 141974738559187153 
+== s=-1 done 2026-12-24T14:55:33+00:00 rc=0
+== s=1 R=23 X=633545151456315893  start 2026-12-24T14:55:33+00:00
+tables built in 5.9 s (T=134217728)
+[ckpt] l2_done=1 tested=1989622779 hits=0
+[ckpt] l2_done=2 tested=2432961156 hits=0
+[ckpt] l2_done=3 tested=2563962110 hits=0
+[ckpt] l2_done=4 tested=2842537527 hits=0
+[ckpt] l2_done=5 tested=2894819834 hits=0
+[ckpt] l2_done=6 tested=2973982440 hits=0
+[ckpt] l2_done=7 tested=3052964390 hits=0
+[ckpt] l2_done=9 tested=3114646010 hits=0
+[ckpt] l2_done=10 tested=3183496110 hits=0
+[ckpt] l2_done=11 tested=3239033583 hits=0
+[ckpt] l2_done=13 tested=3288212945 hits=0
+[ckpt] l2_done=16 tested=3328068734 hits=0
+[ckpt] l2_done=17 tested=3366333112 hits=0
+[ckpt] l2_done=20 tested=3408906769 hits=0
+[ckpt] l2_done=24 tested=3449130066 hits=0
+[ckpt] l2_done=32 tested=3490043288 hits=0
+[ckpt] l2_done=39 tested=3527196308 hits=0
+[ckpt] l2_done=56 tested=3563760736 hits=0
+[ckpt] l2_done=93 tested=3600441220 hits=0
+[ckpt] l2_done=251 tested=3637271073 hits=0
+[ckpt] l2_done=29415 tested=3678367408 hits=0
+[ckpt] l2_done=43305 tested=3718858401 hits=0
+[ckpt] l2_done=46159 tested=3742794803 hits=0
+[ckpt] l2_done=46221 tested=4857304395 hits=1
+[ckpt] l2_done=46222 tested=5185419843 hits=1
+[ckpt] l2_done=46223 tested=5394115252 hits=1
+[ckpt] l2_done=46224 tested=5517119645 hits=1
+[ckpt] l2_done=46225 tested=5554946895 hits=1
+[ckpt] l2_done=46227 tested=5597588616 hits=1
+[ckpt] l2_done=46229 tested=5657375582 hits=1
+[ckpt] l2_done=46233 tested=5698422121 hits=1
+[ckpt] l2_done=46250 tested=5736265835 hits=1
+[ckpt] l2_done=46337 tested=5772521394 hits=1
+[ckpt] l2_done=60942 tested=5814599438 hits=1
+[ckpt] l2_done=63583 tested=5838595732 hits=1
+[ckpt] l2_done=63614 tested=6063522562 hits=1
+[ckpt] l2_done=63615 tested=6126899405 hits=1
+[ckpt] l2_done=63616 tested=6164702995 hits=1
+[ckpt] l2_done=63618 tested=6204747139 hits=1
+[ckpt] l2_done=63622 tested=6242579176 hits=1
+[ckpt] l2_done=68814 tested=6281211845 hits=1
+[ckpt] l2_done=70895 tested=6301082422 hits=1
+[ckpt] l2_done=71546 tested=6336272004 hits=1
+[ckpt] l2_done=71708 tested=6448264397 hits=1
+[ckpt] l2_done=71719 tested=6514144532 hits=1
+[ckpt] l2_done=71760 tested=6556646743 hits=1
+[ckpt] l2_done=74807 tested=6593206742 hits=1
+[ckpt] l2_done=75321 tested=6683294931 hits=1
+[ckpt] l2_done=75556 tested=6719185529 hits=1
+[ckpt] l2_done=77428 tested=6755899713 hits=1
+[ckpt] l2_done=77461 tested=6875033351 hits=1
+[ckpt] l2_done=78829 tested=6930578733 hits=1
+[ckpt] l2_done=79579 tested=7008728473 hits=1
+[ckpt] l2_done=79875 tested=7043542683 hits=1
+[ckpt] l2_done=80829 tested=7084849359 hits=1
+[ckpt] l2_done=81710 tested=7122968066 hits=1
+es_chain s=1 R=23 X=633545151456315893 T=134217728
+resume: skipping 0 finished level-2 subtrees
+nodes per level: 55 82370 14287835 160605871 423692135 515999314 405338145 240856992 117443960 49705595 19481010 7417520 2698122 917427 285297 79073 18982 3984 786 129 26 4 1
+primality tests: 7129674946
+MIN 633545151456315893 (class-23 primes <= X found: 1)
+time 12547.6 s
+class-23 primes <= X (sorted, unique): 633545151456315893 
+== s=1 done 2026-12-24T18:24:42+00:00 rc=0
+[2026-12-24T18:24:42+00:00] finished rc=0 after 16138s

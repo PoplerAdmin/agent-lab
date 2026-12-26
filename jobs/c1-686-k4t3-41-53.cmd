@@ -1,0 +1,1 @@
+bash -c .venv/bin/python\ erdos/problems/686/k4t.py\ --fine\ 41\ 43\ 47\ 49\ \>\ erdos/problems/686/out_k4t3_r41_43_47_49.txt\ 2\>\&1\;\ .venv/bin/python\ erdos/problems/686/k4t.py\ --fine\ --part=0-63/64\ 53\ \>\ erdos/problems/686/out_k4t3_r53_64parts.txt\ 2\>\&1 

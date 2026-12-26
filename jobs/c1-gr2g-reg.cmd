@@ -1,0 +1,1 @@
+bash -c cd\ erdos/problems/1108/mahler\ \&\&\ GR2_LMAX=60\ GR2_LMAX2=300\ timeout\ 1400\ /root/workspace/projects/agent-lab/.venv/bin/python\ -u\ gr2g_chabauty.py\ \'X\^9+X\^8+X\^6+X\^3+X\^2+X+1\'\ \'X\;1\'\ \'X\ +\ 1\;1\'\ 3\,5\,7\,11\,13\,17\,19\,23\ \>\ L10/out_gr2g_regress_1101001111.txt\ 2\>\&1\;\ grep\ \'\^=\>\'\ L10/out_gr2g_regress_1101001111.txt\ \|\ tail\ -1 

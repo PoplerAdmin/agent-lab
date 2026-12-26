@@ -1,0 +1,3 @@
+[2026-12-26T15:04:42+00:00] queued: erdos/problems/1108/mahler/L10/run_g5_basis.sh grrg_l12_basis_t_list.txt 0 2 400 900
+[2026-12-26T15:26:13+00:00] slot 0 start (timeout 3500s)
+[2026-12-26T15:32:53+00:00] grrg 101011110111_e0_b 101011110111 F = X^11 + X^9 + X^7 + X^6 + X^5 + X^4 + X^2 + X + 1 dropx= rc=0: => B1..B2, T independent in J(Q)/2J(Q) (all 7 nonzero combinations non-square); with dim Sel^2 = 3 and J(Q)[2] = Z/2: rank J(Q) = 2 and G = <B1..B2, T

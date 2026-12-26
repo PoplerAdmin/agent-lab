@@ -1,0 +1,6 @@
+[2026-12-26T01:08:54+00:00] queued: erdos/problems/1108/mahler/L10/run_l10_gr2tg_idx.sh 1011010011 X^2 + X + 1;-X - 2 23 1100
+[2026-12-26T01:10:54+00:00] slot 1 start (timeout 3500s)
+[2026-12-26T01:15:53+00:00] 1011010011 eps 0 rc=0: => CLASS eps = 0: every rational point of class 0 is in {inf} + [('0', '1'), ('0', '-1')] + Weierstrass [('-1', '0')] (c
+[2026-12-26T01:21:07+00:00] 1011010011 eps 1 rc=0: => CLASS eps = 1: NOT decided by this run
+[2026-12-26T01:22:04+00:00] negctl 1011010011 eps 0 rc=0: => CLASS eps = 0: NOT decided by this run
+[2026-12-26T01:22:04+00:00] finished rc=0 after 670s

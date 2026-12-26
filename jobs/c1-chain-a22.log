@@ -1,0 +1,71 @@
+[2026-12-24T09:51:19+00:00] queued: erdos/problems/1055/review_claude1/run_chain_a22.sh -1 16576218439065353 1 105590858576052649
+[2026-12-24T09:59:34+00:00] slot 1 start (timeout 36000s)
+es_chain.c sha256 6cfb584fbf7dbee6
+== s=-1 R=22 X=16576218439065353  start 2026-12-24T09:59:34+00:00
+tables built in 5.8 s (T=134217728)
+[ckpt] l2_done=1 tested=217393514 hits=5
+[ckpt] l2_done=3 tested=251862194 hits=5
+[ckpt] l2_done=7 tested=271107653 hits=5
+[ckpt] l2_done=25 tested=288261248 hits=5
+[ckpt] l2_done=11721 tested=333336059 hits=5
+[ckpt] l2_done=11723 tested=354106197 hits=5
+[ckpt] l2_done=16214 tested=383849090 hits=5
+[ckpt] l2_done=18019 tested=401921738 hits=5
+es_chain s=-1 R=22 X=16576218439065353 T=134217728
+resume: skipping 0 finished level-2 subtrees
+nodes per level: 54 21502 1287271 9674061 23606800 30644208 26995830 18174119 10534940 5821172 3224417 1716251 827313 344747 120732 36390 9712 2445 599 127 34 5
+primality tests: 416982059
+MIN 2957807053316399 (class-22 primes <= X found: 5)
+time 1413.1 s
+class-22 primes <= X (sorted, unique): 2957807053316399 10967003727606959 14438078908629947 15025248180996479 16576218439065353 
+== s=-1 done 2026-12-24T10:23:07+00:00 rc=0
+== s=1 R=22 X=105590858576052649  start 2026-12-24T10:23:07+00:00
+tables built in 5.9 s (T=134217728)
+[ckpt] l2_done=1 tested=627841514 hits=1
+[ckpt] l2_done=2 tested=767493778 hits=1
+[ckpt] l2_done=3 tested=808636586 hits=1
+[ckpt] l2_done=4 tested=896880313 hits=1
+[ckpt] l2_done=6 tested=938211183 hits=1
+[ckpt] l2_done=7 tested=963009317 hits=1
+[ckpt] l2_done=9 tested=982417506 hits=1
+[ckpt] l2_done=10 tested=1004037565 hits=1
+[ckpt] l2_done=11 tested=1021415979 hits=1
+[ckpt] l2_done=13 tested=1036856529 hits=1
+[ckpt] l2_done=17 tested=1061420206 hits=1
+[ckpt] l2_done=21 tested=1076738349 hits=1
+[ckpt] l2_done=27 tested=1092894818 hits=1
+[ckpt] l2_done=37 tested=1110017167 hits=1
+[ckpt] l2_done=59 tested=1124844388 hits=1
+[ckpt] l2_done=125 tested=1139877762 hits=1
+[ckpt] l2_done=20615 tested=1162398799 hits=1
+[ckpt] l2_done=29702 tested=1532316697 hits=2
+[ckpt] l2_done=29703 tested=1635331768 hits=2
+[ckpt] l2_done=29704 tested=1701227042 hits=2
+[ckpt] l2_done=29705 tested=1739854822 hits=2
+[ckpt] l2_done=29707 tested=1759213598 hits=2
+[ckpt] l2_done=29710 tested=1783912394 hits=2
+[ckpt] l2_done=29718 tested=1800844630 hits=2
+[ckpt] l2_done=29766 tested=1817640415 hits=2
+[ckpt] l2_done=41087 tested=1912689130 hits=2
+[ckpt] l2_done=41088 tested=1932583417 hits=2
+[ckpt] l2_done=41090 tested=1949764605 hits=2
+[ckpt] l2_done=41094 tested=1967316407 hits=2
+[ckpt] l2_done=45938 tested=2022820074 hits=2
+[ckpt] l2_done=45939 tested=2043504711 hits=2
+[ckpt] l2_done=45941 tested=2061745387 hits=2
+[ckpt] l2_done=48585 tested=2105539672 hits=2
+[ckpt] l2_done=50082 tested=2124898929 hits=2
+[ckpt] l2_done=50178 tested=2163940696 hits=2
+[ckpt] l2_done=51194 tested=2185483549 hits=2
+[ckpt] l2_done=51798 tested=2210048587 hits=2
+[ckpt] l2_done=52299 tested=2229228444 hits=2
+[ckpt] l2_done=53214 tested=2246501409 hits=2
+es_chain s=1 R=22 X=105590858576052649 T=134217728
+resume: skipping 0 finished level-2 subtrees
+nodes per level: 54 53823 6576648 61703047 147354951 168936481 127665988 74213199 36433816 16264164 6899049 2769784 1034555 349167 103794 27378 6181 1277 257 54 11 2
+primality tests: 2250022516
+MIN 96798790790208113 (class-22 primes <= X found: 2)
+time 7890.6 s
+class-22 primes <= X (sorted, unique): 96798790790208113 105590858576052649 
+== s=1 done 2026-12-24T12:34:39+00:00 rc=0
+[2026-12-24T12:34:39+00:00] finished rc=0 after 9305s

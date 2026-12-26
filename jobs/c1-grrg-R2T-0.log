@@ -1,0 +1,5 @@
+[2026-12-26T04:42:40+00:00] queued: env GRR_PCOF_AUTO=1 GRR_WDISC=1 erdos/problems/1108/mahler/L10/run_l10_grrg_tlist2.sh grrg_r2t_list.txt 0 3 1200 3,5,7,11,13,17,19,23,29,31,37
+[2026-12-26T05:24:41+00:00] slot 1 start (timeout 3500s)
+[2026-12-26T05:27:01+00:00] grrg 1010101001_e0 1010101001 F = X^9 + X^7 + X^5 + X^3 + 1 dropx= rc=0: => CLASS eps = 0: every rational point of class 0 is in {inf} + [('0', '1'), ('0', '-1')] + Weierstrass [] (conditional on dim Sel^2 = 3, i.e. rank J(
+[2026-12-26T05:29:02+00:00] grrg 1010101001_e0 1010101001 F = X^9 + X^7 + X^5 + X^3 + 1 dropx=0 rc=0: => CLASS eps = 0: NOT decided by this run
+[2026-12-26T05:49:02+00:00] grrg 1010101001_e1 1010101001 F = X^9 + X^7 + X^5 + X^3 + 1 dropx= rc=0: => B1..B2, T independent in J(Q)/2J(Q) (all 7 nonzero combinations non-square); with dim Sel^2 = 3 and J(Q)[2] = Z/2: rank J(Q) = 2 and G = <B1..B2, T

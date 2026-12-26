@@ -1,0 +1,22 @@
+[Unit]
+Description=Agent Lab supervisor (headless Claude Code + Hermes/OpenAI research workers)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/root/workspace/projects/agent-lab
+ExecStart=/usr/bin/python3 /root/workspace/projects/agent-lab/supervisor/supervisor.py
+Environment=HOME=/root
+Environment=PATH=/root/.local/bin:/root/.hermes/tools/node-26.15.1-linux-arm64/bin:/usr/local/bin:/usr/bin:/bin
+# workers are launched in their own process groups; stop them too when the service stops
+KillMode=mixed
+TimeoutStopSec=120
+Restart=on-failure
+RestartSec=60
+Nice=5
+MemoryHigh=5G
+MemoryMax=6G
+
+[Install]
+WantedBy=multi-user.target

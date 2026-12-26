@@ -1,0 +1,33 @@
+PARI stack size set to 2000000000 bytes, maximum size set to 2000011264
+F = X^11 + X^10 + X^8 + X^7 + X^5 + 1; disc = [-1, 1; 2, 6; 5, 2; 31, 1; 41, 1; 229771, 1]
+Phi_i leading terms: ['0', '0', '-2/5*t^5', '-4/5*t^5 - 2/3*t^3', '-2/5*t^5 - 2/3*t^3 - 2*t']
+B1 = (X, 1)
+T = (X + 1, 0) (Weierstrass divisor of X + 1)
+=> B1..B1, T independent in J(Q)/2J(Q) (all 3 nonzero combinations non-square); with dim Sel^2 = 2 and J(Q)[2] = Z/2: rank J(Q) = 1 and G = <B1..B1, T> has odd index m in J(Q)
+CLASS eps = 0: this run treats the rational points Q with m[Q - inf] in eps T + <B1..B1>
+known affine rational points (naive height <= 1000): [('0', '1'), ('0', '-1')] + inf; Weierstrass: ['-1']
+odd part of gcd of #J(F_l), l in [3, 7, 11, 13, 17, 19, 23, 29, 37, 43, 47, 53]: 1 (J(Q)[2] = Z/2 from the factorisation of F)
+  l = 3: #J = 304, ords [38], tower d = [38], |H| = 38, exponent 38, AJ hits 3, density 0.0789
+  l = 7: #J = 18064, ords [2258], tower d = [2258], |H| = 2258, exponent 2258, AJ hits 3, density 0.0013
+  l = 11: #J = 171936, ords [28656], tower d = [28656], |H| = 28656, exponent 28656, AJ hits 4, density 0.0001
+  l = 13: #J = 289880, ords [72470], tower d = [72470], |H| = 72470, exponent 72470, AJ hits 3, density 0.0000
+  l = 17: #J = 1066836, ords [88903], tower d = [88903], |H| = 88903, exponent 88903, AJ hits 3, density 0.0000
+  l = 19: #J = 2882960, ords [360370], tower d = [360370], |H| = 360370, exponent 360370, AJ hits 3, density 0.0000
+  l = 23: skipped (group too large for the enumeration cap)
+  l = 29: skipped (group too large for the enumeration cap)
+  l = 37: skipped (group too large for the enumeration cap)
+S-primary sieve data (S = [2, 3, 5, 7, 11, 13, 19, 199, 1129, 7247, 36037, 88903]): 22 primes l in [40, 400]
+    p = 3: 3 of 4 known reductions have AJ - 0 T-bar in H_p (targets of class 0)
+sieve for p = 3 (#J = 304, ords [38], |H_p| = 38, 3 points of C(F_p) with AJ in H_p)
+    sieve at p = 3: 0 bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)
+Chabauty at p = 3 (sieve modulus 3, primes [(3, 1)])
+    p = 3: short kernel vectors v with v . B = 0 mod p: [[38]]
+    p = 3: (1,) . E skipped (x-valuations ['0', '0', '0', '0', '-2']; deg u != 2 (split-pair log implemented for two points only); trace: roots in a Weierstrass disc over F_(p^f))
+    p = 3: (2,) . E skipped (x-valuations ['0', '0', '0', '0', '-2']; deg u != 2 (split-pair log implemented for two points only); trace: roots in a Weierstrass disc over F_(p^f))
+    p = 3: Chabauty data not obtained
+    p = 7: 3 of 4 known reductions have AJ - 0 T-bar in H_p (targets of class 0)
+sieve for p = 7 (#J = 18064, ords [2258], |H_p| = 2258, 3 points of C(F_p) with AJ in H_p)
+    sieve at p = 7: 0 bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)
+Chabauty at p = 7 (sieve modulus 7, primes [(7, 1)])
+    p = 7: short kernel vectors v with v . B = 0 mod p: [[2258]]
+    p = 7: (1,) . E = [2258] . B: trace log: inf x1 (v_t >= 1) + x0 in F_7^2 (X^2 + 6*X + 3) x4 (v_z >= 1/2), precision 95.8, v_p(log) = [1, 1, 2, 1, 1]

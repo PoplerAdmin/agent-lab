@@ -1,0 +1,1 @@
+env GRR_TLIFT=1 GRR_TL_SECS=240 GRR_PCOF_AUTO=1 GRR_WDISC=1 erdos/problems/1108/mahler/L10/run_l10_grrg.sh 1100010001_t 1100010001 X\ -\ \(0\)\;1\|X\ -\ \(1\)\;2\|X\^2\ +\ X\ +\ 1\;-1 11\,13\,17\,19\,23 1500 0 

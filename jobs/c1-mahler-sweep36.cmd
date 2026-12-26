@@ -1,0 +1,1 @@
+bash -c D=erdos/problems/1108/mahler\;\ gcc\ -O3\ -march=native\ -o\ /root/.hermes/cache/scratch/agent-lab/claude-1/sq01b_sw\ \$D/sq01b.c\ \&\&\ /root/.hermes/cache/scratch/agent-lab/claude-1/sq01b_sw\ sweep\ 5\ 15848931\ 36\ \>\ \$D/out_sweep_5_15848931_E36.txt 

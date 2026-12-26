@@ -1,0 +1,1 @@
+bash -c /root/workspace/projects/agent-lab/.venv/bin/python\ -I\ erdos/problems/1108/mahler/L12/pell_sieve.py\ \$\(grep\ -v\ \'\^#\'\ erdos/problems/1108/mahler/L12/pell_targets_s30.txt\)\ \>\ erdos/problems/1108/mahler/L12/out_pell_sieve_s30.txt\ 2\>\&1 

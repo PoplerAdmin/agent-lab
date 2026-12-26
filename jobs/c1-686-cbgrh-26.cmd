@@ -1,0 +1,1 @@
+bash -c .venv/bin/python\ -u\ erdos/problems/686/cp_descent_grh.py\ poly\ \'X\^13+8\*\(13\*X\^6-364\*X\^5+2912\*X\^4-9984\*X\^3+16640\*X\^2-13312\*X+4096\)\^2\'\ 1\ \>\ erdos/problems/686/out_cb_descent_grh_r26.txt\ 2\>\&1 

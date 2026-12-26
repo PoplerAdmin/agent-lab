@@ -1,0 +1,18 @@
+[2026-12-26T02:12:32+00:00] queued: env GRR_PCOF_AUTO=1 erdos/problems/1108/mahler/L10/run_l10_grrg_list.sh 0 6 1200
+[2026-12-26T02:13:32+00:00] slot 0 start (timeout 3500s)
+[2026-12-26T02:16:30+00:00] grrg 1000000101 1000000101 F = X^9 + X^2 + 1 dropx= rc=0: => NOT decided by this run
+[2026-12-26T02:19:23+00:00] grrg 1000101001 1000101001 F = X^9 + X^5 + X^3 + 1 dropx= rc=0: => C(Q) = {inf} + [('0', '1'), ('0', '-1'), ('1', '2'), ('1', '-2')] (conditional on rank J(Q) <= 3, i.e. dim Sel^2 = 3)
+[2026-12-26T02:21:36+00:00] grrg 1000101001 1000101001 F = X^9 + X^5 + X^3 + 1 dropx=0 rc=0: => NOT decided by this run
+[2026-12-26T02:24:59+00:00] grrg 1001100101 1001100101 F = X^9 + X^6 + X^5 + X^2 + 1 dropx= rc=0: => C(Q) = {inf} + [('-1', '1'), ('-1', '-1'), ('0', '1'), ('0', '-1')] (conditional on rank J(Q) <= 3, i.e. dim Sel^2 = 3)
+[2026-12-26T02:26:58+00:00] grrg 1001100101 1001100101 F = X^9 + X^6 + X^5 + X^2 + 1 dropx=0 rc=0: => NOT decided by this run
+[2026-12-26T02:34:01+00:00] grrg 1010100001 1010100001 F = X^9 + X^7 + X^5 + 1 dropx= rc=0: => C(Q) = {inf} + [('0', '1'), ('0', '-1'), ('1', '2'), ('1', '-2')] (conditional on rank J(Q) <= 3, i.e. dim Sel^2 = 3)
+[2026-12-26T02:38:20+00:00] grrg 1010100001 1010100001 F = X^9 + X^7 + X^5 + 1 dropx=0 rc=0: => NOT decided by this run
+[2026-12-26T02:41:35+00:00] grrg 1011011101 1011011101 F = X^9 + X^7 + X^6 + X^4 + X^3 + X^2 + 1 dropx= rc=0: => C(Q) = {inf} + [('-1', '1'), ('-1', '-1'), ('0', '1'), ('0', '-1')] (conditional on rank J(Q) <= 3, i.e. dim Sel^2 = 3)
+[2026-12-26T02:44:51+00:00] grrg 1011011101 1011011101 F = X^9 + X^7 + X^6 + X^4 + X^3 + X^2 + 1 dropx=0 rc=0: => NOT decided by this run
+[2026-12-26T02:48:24+00:00] grrg 1100010001 1100010001 F = X^9 + X^8 + X^4 + 1 dropx= rc=0: => NOT decided by this run
+[2026-12-26T02:52:44+00:00] grrg 1100111101 1100111101 F = X^9 + X^8 + X^5 + X^4 + X^3 + X^2 + 1 dropx= rc=0: => C(Q) = {inf} + [('-1', '1'), ('-1', '-1'), ('0', '1'), ('0', '-1')] (conditional on rank J(Q) <= 3, i.e. dim Sel^2 = 3)
+[2026-12-26T02:56:28+00:00] grrg 1100111101 1100111101 F = X^9 + X^8 + X^5 + X^4 + X^3 + X^2 + 1 dropx=0 rc=0: => NOT decided by this run
+[2026-12-26T03:00:02+00:00] grrg 1110001001 1110001001 F = X^9 + X^8 + X^7 + X^3 + 1 dropx= rc=0: => C(Q) = {inf} + [('0', '1'), ('0', '-1')] (conditional on rank J(Q) <= 3, i.e. dim Sel^2 = 3)
+[2026-12-26T03:03:12+00:00] grrg 1110001001 1110001001 F = X^9 + X^8 + X^7 + X^3 + 1 dropx=0 rc=0: => NOT decided by this run
+[2026-12-26T03:08:08+00:00] grrg 1110111011 1110111011 F = X^9 + X^8 + X^7 + X^5 + X^4 + X^3 + X + 1 dropx= rc=0: => C(Q) = {inf} + [('0', '1'), ('0', '-1')] (conditional on rank J(Q) <= 3, i.e. dim Sel^2 = 3)
+[2026-12-26T03:11:52+00:00] finished rc=124 after 3500s

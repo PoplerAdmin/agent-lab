@@ -1,0 +1,12 @@
+N=4 k=3 c=1.645734: reduced p/q with |alpha-p/q| < c/q^2, q <= 1000000: 33 (borderline 0); missing from Worley set: 0 []; |W restricted to q<=QB| = 87
+N=4 k=4 c=2.259709: reduced p/q with |alpha-p/q| < c/q^2, q <= 1000000: 33 (borderline 0); missing from Worley set: 0 []; |W restricted to q<=QB| = 124
+N=4 k=5 c=2.858248: reduced p/q with |alpha-p/q| < c/q^2, q <= 1000000: 45 (borderline 0); missing from Worley set: 0 []; |W restricted to q<=QB| = 125
+N=4 k=6 c=3.449525: reduced p/q with |alpha-p/q| < c/q^2, q <= 1000000: 69 (borderline 0); missing from Worley set: 0 []; |W restricted to q<=QB| = 198
+N=4 k=7 c=4.036783: reduced p/q with |alpha-p/q| < c/q^2, q <= 1000000: 75 (borderline 0); missing from Worley set: 0 []; |W restricted to q<=QB| = 267
+N=4 k=8 c=4.621578: reduced p/q with |alpha-p/q| < c/q^2, q <= 1000000: 77 (borderline 0); missing from Worley set: 0 []; |W restricted to q<=QB| = 227
+N=4 k=9 c=5.204751: reduced p/q with |alpha-p/q| < c/q^2, q <= 1000000: 51 (borderline 0); missing from Worley set: 0 []; |W restricted to q<=QB| = 158
+N=4 k=10 c=5.786798: reduced p/q with |alpha-p/q| < c/q^2, q <= 1000000: 102 (borderline 0); missing from Worley set: 0 []; |W restricted to q<=QB| = 342
+N=4 k=11 c=6.368032: reduced p/q with |alpha-p/q| < c/q^2, q <= 1000000: 118 (borderline 0); missing from Worley set: 0 []; |W restricted to q<=QB| = 379
+N=4 k=12 c=6.948658: reduced p/q with |alpha-p/q| < c/q^2, q <= 1000000: 128 (borderline 0); missing from Worley set: 0 []; |W restricted to q<=QB| = 340
+N=4 k=13 c=7.528818: reduced p/q with |alpha-p/q| < c/q^2, q <= 1000000: 134 (borderline 0); missing from Worley set: 0 []; |W restricted to q<=QB| = 413
+TOTAL MISSING 0

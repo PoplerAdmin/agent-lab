@@ -1,0 +1,5 @@
+[2026-12-26T11:17:43+00:00] queued: erdos/problems/1108/mahler/L10/run_branch_grrg.sh 3300 brg/list_r3b.txt
+[2026-12-26T11:28:43+00:00] slot 1 start (timeout 3500s)
+[2026-12-26T11:43:40+00:00] grrg 101011110111 d=3 irr rc=0: => NOT decided by this run
+[2026-12-26T11:43:40+00:00] run_branch_grrg brg/list_r3b.txt done
+[2026-12-26T11:43:40+00:00] finished rc=0 after 897s

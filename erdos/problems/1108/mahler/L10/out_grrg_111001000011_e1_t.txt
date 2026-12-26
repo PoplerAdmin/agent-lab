@@ -1,0 +1,34 @@
+PARI stack size set to 2000000000 bytes, maximum size set to 2000011264
+F = X^11 + X^10 + X^9 + X^6 + X + 1; disc = [-1, 1; 5, 2; 8287, 1; 3372797, 1]
+Phi_i leading terms: ['0', '0', '-2/5*t^5', '-4/5*t^5 - 2/3*t^3', '-6/5*t^5 - 2/3*t^3 - 2*t']
+B1 = (X, 1)
+T = (X + 1, 0) (Weierstrass divisor of X + 1)
+=> B1..B1, T independent in J(Q)/2J(Q) (all 3 nonzero combinations non-square); with dim Sel^2 = 2 and J(Q)[2] = Z/2: rank J(Q) = 1 and G = <B1..B1, T> has odd index m in J(Q)
+CLASS eps = 1: this run treats the rational points Q with m[Q - inf] in eps T + <B1..B1>
+known affine rational points (naive height <= 1000): [('0', '1'), ('0', '-1')] + inf; Weierstrass: ['-1']
+odd part of gcd of #J(F_l), l in [3, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43]: 1 (J(Q)[2] = Z/2 from the factorisation of F)
+  l = 3: #J = 240, ords [120], tower d = [120], |H| = 120, exponent 120, AJ hits 2, density 0.0167
+  l = 7: #J = 16804, ords [8402], tower d = [8402], |H| = 8402, exponent 8402, AJ hits 5, density 0.0006
+  l = 11: #J = 139512, ords [11626], tower d = [11626], |H| = 11626, exponent 11626, AJ hits 3, density 0.0003
+  l = 13: #J = 276112, ords [34514], tower d = [34514], |H| = 34514, exponent 34514, AJ hits 3, density 0.0001
+  l = 17: #J = 1506016, ords [376504], tower d = [376504], |H| = 376504, exponent 376504, AJ hits 3, density 0.0000
+  l = 19: skipped (group too large for the enumeration cap)
+  l = 23: skipped (group too large for the enumeration cap)
+  l = 29: #J = 27190016, ords [60692], tower d = [60692], |H| = 60692, exponent 60692, AJ hits 1, density 0.0000
+  l = 31: skipped (group too large for the enumeration cap)
+  l = 37: skipped (group too large for the enumeration cap)
+S-primary sieve data (S = [2, 3, 5, 7, 11, 13, 19, 2477, 4201, 5813, 15173, 17257]): 16 primes l in [40, 400]
+    p = 3: 1 of 4 known reductions have AJ - 1 T-bar in H_p (targets of class 1)
+sieve for p = 3 (#J = 240, ords [120], |H_p| = 120, 2 points of C(F_p) with AJ in H_p)
+    sieve at p = 3: 1 bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)
+      Smith invariants of Lambda_p: [120]; start: moduli [120], 1 bad candidates
+      filter l = 17 (cofactor 47063): 0 left
+Chabauty at p = 3 (sieve modulus [120], primes [(17, 47063), (3, 1)])
+    p = 3: short kernel vectors v with v . B = 0 mod p: [[120]]
+    p = 3: (1,) . E = [120] . B: trace log: inf x1 (v_t >= 2) + x0 in F_3^2 (X^2 + X + 2) x4 (v_z >= 1/2), precision 93.7, v_p(log) = [2, 1, 1, 1, 2]
+    p = 3: (2,) . E = [240] . B: trace log: inf x1 (v_t >= 2) + x0 in F_3^2 (X^2 + X + 2) x4 (v_z >= 1/2), precision 93.7, v_p(log) = [2, 1, 1, 1, 2]
+    p = 3: log E_i from combos [(1,)]; linearity on 1 further combos: v_p >= 114
+    p = 3: reduction of the saturated span of log J(Q) mod p: [[0, 2, 1, 1, 0]]
+    some annihilating omega-bar is nonvanishing at each of the 1 known reductions: True
+    odd saturation needed at [3, 5]: {3: (3,), 5: (3,)}
+=> CLASS eps = 1: every rational point of class 1 is in {inf} + [('0', '1'), ('0', '-1')] + Weierstrass [('-1', '0')] (conditional on dim Sel^2 = 2, i.e. rank J(Q) = 1)

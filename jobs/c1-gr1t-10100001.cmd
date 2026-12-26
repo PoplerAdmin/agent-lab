@@ -1,0 +1,1 @@
+bash -c /root/workspace/projects/agent-lab/.venv/bin/python\ erdos/problems/1108/mahler/gr1t_chabauty.py\ \'X\^7+X\^5+1\'\ 3\,5\,7\,11\,13\,19\,23\,29\,31\,37\,41\,43\,47\ \>\ erdos/problems/1108/mahler/L8/out_gr1t_10100001.txt\ 2\>\&1 

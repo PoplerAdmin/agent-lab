@@ -1,0 +1,17 @@
+[2026-12-26T01:07:31+00:00] queued: erdos/problems/1108/mahler/L10/run_l10_negctl2.sh 1 4
+[2026-12-26T01:28:01+00:00] slot 1 start (timeout 3500s)
+[2026-12-26T01:28:20+00:00] negctl gr1g 1000100111 (p = 3) rc=0: => NOT decided by this run
+[2026-12-26T01:28:36+00:00] negctl gr1g 1010010011 (p = 3) rc=0: => NOT decided by this run
+[2026-12-26T01:28:45+00:00] negctl gr1g 1100101001 (p = 3) rc=0: => NOT decided by this run
+[2026-12-26T01:28:59+00:00] negctl gr1g 1101110001 (p = 3) rc=0: => NOT decided by this run
+[2026-12-26T01:29:28+00:00] negctl gr1tg 1000101011 (p = 5) rc=0: => NOT decided by this run
+[2026-12-26T01:29:46+00:00] negctl gr1tg 1010111001 (p = 5) rc=0: => NOT decided by this run
+[2026-12-26T01:30:07+00:00] negctl gr1tg 1110011011 (p = 5) rc=0: => NOT decided by this run
+[2026-12-26T01:32:17+00:00] negctl gr2g 1001000101 (p = 3) rc=0: => NOT decided by this run
+[2026-12-26T01:33:37+00:00] negctl gr2g 1011111011 (p = 17) rc=0: => NOT decided by this run
+[2026-12-26T01:34:42+00:00] negctl gr2g 1101001111 (p = 5) rc=0: => NOT decided by this run
+[2026-12-26T01:37:21+00:00] negctl gr2g 1110110011 (p = 11) rc=0: => NOT decided by this run
+[2026-12-26T01:38:10+00:00] negctl gr2g 1111111011 (p = 11) rc=0: => NOT decided by this run
+[2026-12-26T01:40:11+00:00] negctl gr2tg 1110111111 (p = 11) rc=0: => CLASS eps = 0: NOT decided by this run
+[2026-12-26T01:40:11+00:00] part 1/4 done
+[2026-12-26T01:40:11+00:00] finished rc=0 after 730s

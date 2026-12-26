@@ -1,0 +1,1 @@
+[2026-12-25T09:14:44+00:00] queued: bash -c D=erdos/problems/1108/mahler; F=/root/.hermes/cache/scratch/agent-lab/claude-1/fam_job; gcc -O3 -march=native -o $F $D/fam.c -lm && { echo "# fam.c sha256 $(sha256sum $D/fam.c | cut -c1-16) $(date -u +%FT%TZ)"; $F 6 30 1 6 6; $F 6 8 1 6 7; echo "# finished $(date -u +%FT%TZ)"; } > $D/out_fam_k6-30_d6_w6__k6-8_d6_w7.txt

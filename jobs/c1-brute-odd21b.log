@@ -1,0 +1,3 @@
+[2026-12-25T09:32:51+00:00] queued: bash -c KMIN=524288 .venv/bin/python erdos/problems/1108/mahler/brute_odd.py 21 1048576 > erdos/problems/1108/mahler/out_brute_odd_L21_k524288-1048576.txt 2>&1
+[2026-12-25T10:53:08+00:00] slot 1 start (timeout 3500s)
+[2026-12-25T11:27:14+00:00] finished rc=0 after 2046s

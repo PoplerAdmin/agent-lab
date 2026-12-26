@@ -1,0 +1,3 @@
+[2026-12-25T07:06:20+00:00] queued: bash -c D=erdos/problems/1108/mahler; F=/root/.hermes/cache/scratch/agent-lab/claude-1/fam2_job; gcc -O3 -march=native -o $F $D/fam2.c -lm && { echo "# fam2.c sha256 $(sha256sum $D/fam2.c | cut -c1-16) A0=-1 $(date -u +%FT%TZ)"; echo "# fam2 6 30 1 6 6 -1"; $F 6 30 1 6 6 -1; echo "# fam2 5 5 6 6 6 -1"; $F 5 5 6 6 6 -1; echo "# fam2 6 8 1 6 7 -1"; $F 6 8 1 6 7 -1; echo "# finished $(date -u +%FT%TZ)"; } > $D/out_fam2m_k6-30_d6_w6__k5_d6__k6-8_w7.txt
+[2026-12-25T07:46:50+00:00] slot 1 start (timeout 3500s)
+[2026-12-25T08:30:49+00:00] finished rc=0 after 2639s

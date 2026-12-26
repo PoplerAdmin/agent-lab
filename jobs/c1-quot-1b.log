@@ -1,0 +1,7 @@
+[2026-12-26T08:30:29+00:00] queued: env QUOT_SKIP_DONE=1 erdos/problems/1108/mahler/L10/quot/run_quot1.sh
+[2026-12-26T11:15:47+00:00] slot 0 start (timeout 3500s)
+[2026-12-26T11:17:17+00:00] grrg 100111111001 w-2 (B = [(-2, 8) - inf]): => C(Q) = {inf} + [('-2', '8'), ('-2', '-8')] (conditional on rank J(Q) <= 1, i.e. dim Sel^2 = 1)
+[2026-12-26T11:18:00+00:00] control 100111111001 w-2: => NOT decided by this run
+[2026-12-26T11:18:00+00:00] qsearch 101100001101 w+2: 0 hits; class ''
+[2026-12-26T11:18:00+00:00] run_quot1 done
+[2026-12-26T11:18:00+00:00] finished rc=0 after 133s

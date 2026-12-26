@@ -1,0 +1,4 @@
+[2026-12-24T20:22:23+00:00] queued: env HMIN=10 NS=6 erdos/problems/942/run_942e.sh 0 100000000000
+[2026-12-24T22:59:03+00:00] slot 0 start (timeout 1200s)
+env: ‘erdos/problems/942/run_942e.sh’: Permission denied
+[2026-12-24T22:59:03+00:00] finished rc=126 after 0s

@@ -1,0 +1,1 @@
+bash -c .venv/bin/python\ erdos/problems/1108/mahler/brute_odd.py\ 17\ 131072\ \>\ erdos/problems/1108/mahler/out_brute_odd_L17_KB131072.txt\ 2\>\&1\;\ .venv/bin/python\ erdos/problems/1108/mahler/brute_odd.py\ 19\ 524288\ \>\ erdos/problems/1108/mahler/out_brute_odd_L19_KB524288.txt\ 2\>\&1 

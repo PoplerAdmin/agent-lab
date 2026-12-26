@@ -1,0 +1,15 @@
+[2026-12-25T15:55:40+00:00] queued: erdos/problems/1108/mahler/L8r2/run_gr2_all.sh 10001011 10001001 10010001 10101011 10110011 11001011
+[2026-12-25T15:56:25+00:00] slot 1 start (timeout 21000s)
+[2026-12-25T15:56:25+00:00] pattern 10001011
+[2026-12-25T15:59:35+00:00] pattern 10001011 rc=0 : => C(Q) = {inf} + [('0', '1'), ('0', '-1'), ('1', '2'), ('1', '-2')] (conditional on rank J(Q) <= 2, i.e. dim Sel^2 = 2)
+[2026-12-25T15:59:35+00:00] pattern 10001001
+[2026-12-25T16:02:28+00:00] pattern 10001001 rc=0 : => NOT decided by this run
+[2026-12-25T16:02:28+00:00] pattern 10010001
+[2026-12-25T16:03:42+00:00] pattern 10010001 rc=0 : => NOT decided by this run
+[2026-12-25T16:03:42+00:00] pattern 10101011
+[2026-12-25T16:06:26+00:00] pattern 10101011 rc=0 : => NOT decided by this run
+[2026-12-25T16:06:26+00:00] pattern 10110011
+[2026-12-25T16:09:20+00:00] pattern 10110011 rc=0 : => NOT decided by this run
+[2026-12-25T16:09:20+00:00] pattern 11001011
+[2026-12-25T16:11:16+00:00] pattern 11001011 rc=0 : => C(Q) = {inf} + [('0', '1'), ('0', '-1')] (conditional on rank J(Q) <= 2, i.e. dim Sel^2 = 2)
+[2026-12-25T16:11:16+00:00] finished rc=0 after 891s

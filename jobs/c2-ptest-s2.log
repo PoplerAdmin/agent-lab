@@ -1,0 +1,5 @@
+[2026-12-24T08:19:24+00:00] queued: /root/.hermes/cache/scratch/agent-lab/claude-2/ptest_s2
+[2026-12-24T12:45:28+00:00] slot 1 start (timeout 900s)
+all n < 3e8 checked; base-2 strong pseudoprimes seen (>97^2): 761
+primes counted=17336709 disagreements=0
+[2026-12-24T12:48:22+00:00] finished rc=0 after 174s

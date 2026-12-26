@@ -1,0 +1,38 @@
+[2026-12-25T04:07:45+00:00] queued: erdos/problems/1055/review_claude1/run_stage25.sh
+[2026-12-25T05:29:31+00:00] slot 0 start (timeout 72000s)
+== stage25 start 2026-12-25T05:29:31+00:00  B=4974949475369660063 Y=1243737368842415015 X25=2487474737684830031
+erdos/problems/1055/review_claude1/es_chain4.c sha256 67c4457769393bcb
+erdos/problems/695/es_gpf4.c sha256 a613457a0ce025be
+erdos/problems/695/es_height4.c sha256 202e239832fd46cb
+== A: es_chain4 p-1 R=23 at Y  2026-12-25T05:29:31+00:00
+tables built in 6.1 s (T=134217728)
+[ckpt] l2_done=1 tested=10360484106 hits=114
+[ckpt] l2_done=2 tested=10856022482 hits=114
+[ckpt] l2_done=3 tested=12008325583 hits=114
+[ckpt] l2_done=4 tested=12267359768 hits=114
+[ckpt] l2_done=5 tested=12506217685 hits=114
+[ckpt] l2_done=6 tested=12685737928 hits=114
+[ckpt] l2_done=7 tested=12920251660 hits=114
+[ckpt] l2_done=8 tested=13039403008 hits=114
+[ckpt] l2_done=9 tested=13155012230 hits=114
+[ckpt] l2_done=10 tested=13263400289 hits=114
+[ckpt] l2_done=13 tested=13433465752 hits=114
+[ckpt] l2_done=15 tested=13547462833 hits=114
+[ckpt] l2_done=20 tested=13645542396 hits=114
+[ckpt] l2_done=27 tested=13759097278 hits=114
+[ckpt] l2_done=39 tested=13858470531 hits=114
+[ckpt] l2_done=74 tested=13957506955 hits=114
+[ckpt] l2_done=11873 tested=14063470200 hits=114
+[ckpt] l2_done=46017 tested=14182812406 hits=114
+[ckpt] l2_done=49936 tested=14229601895 hits=114
+[ckpt] l2_done=50079 tested=14242241543 hits=114
+[ckpt] l2_done=50104 tested=15825131903 hits=114
+[ckpt] l2_done=50105 tested=16637398941 hits=115
+[ckpt] l2_done=50106 tested=16820119555 hits=115
+[ckpt] l2_done=50107 tested=17057359340 hits=115
+[ckpt] l2_done=50109 tested=17180531262 hits=115
+[ckpt] l2_done=50114 tested=17279508735 hits=115
+[ckpt] l2_done=50126 tested=17367227751 hits=115
+[ckpt] l2_done=60644 tested=17466217455 hits=115
+[ckpt] l2_done=68331 tested=17551387629 hits=115
+[ckpt] l2_done=68392 tested=17558046592 hits=115

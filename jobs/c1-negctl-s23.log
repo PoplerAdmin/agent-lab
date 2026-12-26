@@ -1,0 +1,3 @@
+[2026-12-25T20:45:09+00:00] queued: bash -c GR2_DROP_X=-1 GR2_LMAX=60 GR2_LMAX2=300 /root/workspace/projects/agent-lab/.venv/bin/python -u erdos/problems/1108/mahler/L8r2/gr2_chabauty.py 'X^7+X^6+X^4+X^3+X^2+X+1' 'X+1;1' 'X;1' 3 > erdos/problems/1108/mahler/L8r2/out_gr2_negctl_11011111_dropm1_p3.txt 2>&1; GR1T_DROP_X=0 /root/workspace/projects/agent-lab/.venv/bin/python -u erdos/problems/1108/mahler/gr1t_chabauty.py 'X^7+X^5+1' 23 > erdos/problems/1108/mahler/L8/out_gr1t_negctl_10100001_drop0_p23.txt 2>&1
+[2026-12-25T21:34:39+00:00] slot 1 start (timeout 1200s)
+[2026-12-25T21:36:39+00:00] finished rc=0 after 120s

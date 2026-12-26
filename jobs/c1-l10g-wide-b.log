@@ -1,0 +1,4 @@
+[2026-12-26T00:54:14+00:00] queued: erdos/problems/1108/mahler/L10/run_l10_gr1g_wide.sh 3400 1110101111
+[2026-12-26T01:03:44+00:00] slot 0 start (timeout 3500s)
+[2026-12-26T01:07:00+00:00] 1110101111 rc=0: => C(Q) = {inf} + [('0', '1'), ('0', '-1')] (conditional on rank J(Q) <= 1)
+[2026-12-26T01:07:00+00:00] finished rc=0 after 196s

@@ -1,0 +1,8 @@
+[2026-12-24T04:47:46+00:00] queued: /root/.hermes/cache/scratch/agent-lab/claude-2/es_dfs_job_m22 -1 22 16576218439065353 /root/.hermes/cache/scratch/agent-lab/claude-2/ck_m_a22.bin
+[2026-12-24T07:59:24+00:00] slot 0 start (timeout 172800s)
+# es_dfs sign=-1 R=22 X=16576218439065353 T=3211064739 setup=477.6s
+[ckpt 778s] root=1 depth=8 tests=915744193
+[ckpt 1078s] root=1 depth=8 tests=1810636785
+[ckpt 1378s] root=1 depth=7 tests=2727476885
+[ckpt 1678s] root=1 depth=7 tests=3654285824
+[ckpt 1979s] root=1 depth=6 tests=4585987927

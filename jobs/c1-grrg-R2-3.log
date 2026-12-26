@@ -1,0 +1,14 @@
+[2026-12-26T04:31:47+00:00] queued: env GRR_PCOF_AUTO=1 GRR_WDISC=1 erdos/problems/1108/mahler/L10/run_l10_grrg_list2.sh grrg_r2_list.txt  3 4 1200 5,7,11,13,17,19,23,29,31,37
+[2026-12-26T04:42:17+00:00] slot 0 start (timeout 3500s)
+[2026-12-26T04:45:51+00:00] grrg 1001101001 1001101001 F = X^9 + X^6 + X^5 + X^3 + 1 dropx= rc=0: => C(Q) = {inf} + [('0', '1'), ('0', '-1')] (conditional on rank J(Q) <= 2, i.e. dim Sel^2 = 2)
+[2026-12-26T04:49:24+00:00] grrg 1001101001 1001101001 F = X^9 + X^6 + X^5 + X^3 + 1 dropx=0 rc=0: => NOT decided by this run
+[2026-12-26T04:51:24+00:00] grrg 1010101011 1010101011 F = X^9 + X^7 + X^5 + X^3 + X + 1 dropx= rc=0: => C(Q) = {inf} + [('0', '1'), ('0', '-1')] (conditional on rank J(Q) <= 2, i.e. dim Sel^2 = 2)
+[2026-12-26T04:53:19+00:00] grrg 1010101011 1010101011 F = X^9 + X^7 + X^5 + X^3 + X + 1 dropx=0 rc=0: => NOT decided by this run
+[2026-12-26T04:58:38+00:00] grrg 1100001011 1100001011 F = X^9 + X^8 + X^3 + X + 1 dropx= rc=0: => C(Q) = {inf} + [('0', '1'), ('0', '-1')] (conditional on rank J(Q) <= 2, i.e. dim Sel^2 = 2)
+[2026-12-26T05:01:27+00:00] grrg 1100001011 1100001011 F = X^9 + X^8 + X^3 + X + 1 dropx=0 rc=0: => NOT decided by this run
+[2026-12-26T05:03:47+00:00] grrg 1101011001 1101011001 F = X^9 + X^8 + X^6 + X^4 + X^3 + 1 dropx= rc=0: => C(Q) = {inf} + [('0', '1'), ('0', '-1')] (conditional on rank J(Q) <= 2, i.e. dim Sel^2 = 2)
+[2026-12-26T05:06:06+00:00] grrg 1101011001 1101011001 F = X^9 + X^8 + X^6 + X^4 + X^3 + 1 dropx=0 rc=0: => NOT decided by this run
+[2026-12-26T05:10:17+00:00] grrg 1101111101 1101111101 F = X^9 + X^8 + X^6 + X^5 + X^4 + X^3 + X^2 + 1 dropx= rc=0: => C(Q) = {inf} + [('0', '1'), ('0', '-1')] (conditional on rank J(Q) <= 2, i.e. dim Sel^2 = 2)
+[2026-12-26T05:13:06+00:00] grrg 1101111101 1101111101 F = X^9 + X^8 + X^6 + X^5 + X^4 + X^3 + X^2 + 1 dropx=0 rc=0: => NOT decided by this run
+[2026-12-26T05:13:06+00:00] list2 grrg_r2_list.txt part 3/4 done
+[2026-12-26T05:13:06+00:00] finished rc=0 after 1849s

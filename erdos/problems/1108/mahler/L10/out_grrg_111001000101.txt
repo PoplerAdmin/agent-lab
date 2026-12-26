@@ -1,0 +1,48 @@
+PARI stack size set to 2000000000 bytes, maximum size set to 2000011264
+F = X^11 + X^10 + X^9 + X^6 + X^2 + 1; disc = [-1, 1; 2, 2; 31, 1; 13033, 1; 1813673, 1]
+Phi_i leading terms: ['0', '0', '-2/5*t^5', '-4/5*t^5 - 2/3*t^3', '-6/5*t^5 - 2/3*t^3 - 2*t']
+B1 = (X, 1)
+=> B1..B1 independent in J(Q)/2J(Q) (all 1 nonzero combinations have non-square x - theta image); with dim Sel^2 = 1 and J(Q)[2] = 0: rank J(Q) = 1 and G = <B1..B1> has odd index m in J(Q)
+known affine rational points (naive height <= 1000): [('0', '1'), ('0', '-1')] + inf; Weierstrass: []
+odd part of gcd of #J(F_l), l in [3, 5, 7, 11, 13, 17, 19, 23, 29, 37, 41, 43]: 1 (J(Q)[2] = 0 from the factorisation of F)
+  l = 3: #J = 336, ords [168], tower d = [168], |H| = 168, exponent 168, AJ hits 3, density 0.0179
+  l = 5: #J = 3508, ords [1754], tower d = [1754], |H| = 1754, exponent 1754, AJ hits 3, density 0.0017
+  l = 7: #J = 14606, ords [134], tower d = [134], |H| = 134, exponent 134, AJ hits 3, density 0.0224
+  l = 11: #J = 116214, ords [58107], tower d = [58107], |H| = 58107, exponent 58107, AJ hits 5, density 0.0001
+  l = 13: #J = 284124, ords [47354], tower d = [47354], |H| = 47354, exponent 47354, AJ hits 3, density 0.0001
+  l = 17: skipped (group too large for the enumeration cap)
+  l = 19: skipped (group too large for the enumeration cap)
+  l = 23: skipped (group too large for the enumeration cap)
+  l = 29: skipped (group too large for the enumeration cap)
+  l = 37: skipped (group too large for the enumeration cap)
+  l = 41: skipped (group too large for the enumeration cap)
+  l = 43: skipped (group too large for the enumeration cap)
+  l = 47: skipped (group too large for the enumeration cap)
+  l = 53: skipped (group too large for the enumeration cap)
+  l = 59: skipped (group too large for the enumeration cap)
+  l = 61: skipped (group too large for the enumeration cap)
+  l = 67: skipped (group too large for the enumeration cap)
+  l = 71: skipped (group too large for the enumeration cap)
+  l = 73: skipped (group too large for the enumeration cap)
+  l = 79: skipped (group too large for the enumeration cap)
+sieve for p = 3 (#J = 336, ords [168], |H_p| = 168, 3 points of C(F_p) with AJ in H_p)
+    sieve at p = 3: 0 bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)
+sieve for p = 5 (#J = 3508, ords [1754], |H_p| = 1754, 3 points of C(F_p) with AJ in H_p)
+    sieve at p = 5: 0 bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)
+sieve for p = 7 (#J = 14606, ords [134], |H_p| = 134, 3 points of C(F_p) with AJ in H_p)
+    sieve at p = 7: 0 bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)
+sieve for p = 11 (#J = 116214, ords [58107], |H_p| = 58107, 5 points of C(F_p) with AJ in H_p)
+    sieve at p = 11: 2 bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)
+      Smith invariants of Lambda_p: [58107]; start: moduli [58107], 2 bad candidates
+      filter l = 3 (cofactor 8): 0 left
+sieve for p = 13 (#J = 284124, ords [47354], |H_p| = 47354, 3 points of C(F_p) with AJ in H_p)
+    sieve at p = 13: 0 bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)
+Chabauty at p = 3 (sieve modulus 3, primes [(3, 1)])
+    p = 3: short kernel vectors v with v . B = 0 mod p: [[168]]
+    p = 3: (1,) . E = [168] . B: trace log: inf x1 (v_t >= 1) + x0 = 0 x2 (v_z >= 1) + Weierstrass x0 = 1 x2 (v_y >= 1/2) [working precision 480], precision 85.0, v_p(log) = [1, 1, 1, 1, 2]
+    p = 3: (2,) . E = [336] . B: trace log: inf x1 (v_t >= 1) + x0 = 0 x2 (v_z >= 1) + Weierstrass x0 = 1 x2 (v_y >= 1/2) [working precision 480], precision 85.0, v_p(log) = [1, 1, 1, 1, 2]
+    p = 3: log E_i from combos [(1,)]; linearity on 1 further combos: v_p >= 85
+    p = 3: reduction of the saturated span of log J(Q) mod p: [[1, 2, 2, 2, 0]]
+    some annihilating omega-bar is nonvanishing at each of the 3 known reductions: True
+    odd saturation needed at [3, 7]: {3: (3,), 7: (3,)}
+=> C(Q) = {inf} + [('0', '1'), ('0', '-1')] (conditional on rank J(Q) <= 1, i.e. dim Sel^2 = 1)

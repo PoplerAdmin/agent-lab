@@ -1,0 +1,5 @@
+# k4t.py sha256 fecf1cc7416e684d k4t3.c sha256 e03c2982a32ac483 args --fine 41 43 47 49
+r=41: D=2^59, h=21, B=8185277472398695531138 (n < 90472523299); TSUM part=0/2^0 e=59 h=21 N=90472523299 nodes=265418091 evals=174354638 candidates=268; rem roots n: []; solutions (n, m): []; 5.3s
+r=43: D=2^62, h=22, B=122818688443929437176579 (n < 350454973488); TSUM part=0/2^0 e=62 h=22 N=350454973488 nodes=658766887 evals=433622251 candidates=332; rem roots n: []; solutions (n, m): []; 12.8s
+r=47: D=2^69, h=24, B=55725805970625449842389439 (n < 7464971933678); TSUM part=0/2^0 e=69 h=24 N=7464971933678 nodes=5074175561 evals=3344396924 candidates=627; rem roots n: []; solutions (n, m): []; 95.5s
+r=49: D=2^71, h=25, B=421108472618421094408247617 (n < 20520927674409); TSUM part=0/2^0 e=71 h=25 N=20520927674409 nodes=9974242529 evals=6577942014 candidates=866; rem roots n: []; solutions (n, m): []; 187.1s

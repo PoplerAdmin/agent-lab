@@ -1,0 +1,1 @@
+bash -c /root/workspace/projects/agent-lab/.venv/bin/python\ erdos/problems/1108/mahler/L10/val_goodk_bsgs.py\ \"X\^9\ +\ X\^7\ +\ X\^5\ +\ X\ +\ 1\"\ 60000\ \>\ erdos/problems/1108/mahler/L10/out_val_goodk_bsgs_60k.txt\ 2\>\&1 

@@ -128,7 +128,7 @@ class Worker:
         return ["timeout", "--kill-after=60", str(budget_s + 600), p["bin"], "chat", "-Q",
                 "--provider", p["hermes_provider"], "-m", p["model"], "--reasoning", p["effort"],
                 "-t", "web,terminal,file,code_execution,todo", "--max-turns", str(40 if pilot else p["max_turns"]),
-                "--run-budget", str(budget_s), "--yolo", "--source", "agent-lab",
+                "--run-budget", str(budget_s), "--yolo", "--source", "tool",
                 "--in", str(LAB), "--query-file", str(prompt_file)]
 
     def launch(self, usage: dict, pilot: bool = False) -> None:
@@ -167,11 +167,20 @@ class Worker:
                 rec.update(subtype=j.get("subtype"), turns=j.get("num_turns"), cost_usd=j.get("total_cost_usd"))
             except Exception:
                 pass
-        limit_hit = any(s in tail.lower() for s in ("rate limit", "usage limit", "limit reached", "429", "quota"))
+        end = tail[-800:].lower()
+        limit_hit = any(s in end for s in ("usage limit has been reached", "rate-limited", "http 429",
+                                           "usage limit reached", "hit your limit", "rate_limit_error"))
         rec["limit_hint"] = limit_hit
         if dur < 300 and (rc != 0 or limit_hit):
             self.fail_streak += 1
             delay = min(1800, 120 * 2 ** (self.fail_streak - 1))
+            if limit_hit:  # wait for the provider's session window to reset
+                u = (_probe_cache.get("data") or {}).get(self.provider) or {}
+                sr = u.get("session_reset")
+                if sr is not None:
+                    delay = max(delay, int((sr - now()).total_seconds()) + 120)
+                _probe_cache["t"] = 0.0
+                delay = min(delay, 6 * 3600)
             self.backoff_until = time.time() + delay
             rec["backoff_s"] = delay
         else:

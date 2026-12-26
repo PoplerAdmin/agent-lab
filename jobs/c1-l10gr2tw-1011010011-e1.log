@@ -1,0 +1,4 @@
+[2026-12-26T01:16:50+00:00] queued: erdos/problems/1108/mahler/L10/run_l10_gr2tg_wdisc.sh 1011010011 X^2 + X + 1;-X - 2 1 -1 2500
+[2026-12-26T01:18:35+00:00] slot 0 start (timeout 3500s)
+[2026-12-26T02:00:15+00:00] 1011010011 eps 1 rc=0: => B1, B2, T independent in J(Q)/2J(Q); with dim Sel^2 = 3 and J(Q)[2] = Z/2: J(Q)/2J(Q) = <B1, B2, T>, rank J(Q) = 2, a
+[2026-12-26T02:00:15+00:00] finished rc=0 after 2500s

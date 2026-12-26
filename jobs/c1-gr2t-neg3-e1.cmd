@@ -1,0 +1,1 @@
+bash -c cd\ erdos/problems/1108/mahler/L8r2\ \&\&\ GR2_DROP_X=1\ GR2T_EPS=1\ GR2_LMAX=60\ GR2_LMAX2=300\ /root/workspace/projects/agent-lab/.venv/bin/python\ -u\ gr2t_chabauty.py\ \'X\^7+X\^4+X+1\'\ \'X\;1\'\ \'X-1\;2\'\ 5\ \>\ out_gr2t_10010011_e1_negctl_drop1_p5.txt\ 2\>\&1 

@@ -1,0 +1,24 @@
+[2026-12-24T08:12:49+00:00] queued: erdos/problems/677/review_claude2/run_cf_review.sh
+[2026-12-24T09:43:36+00:00] slot 1 start (timeout 3000s)
+N=4 k=3 c=1.645734: reduced p/q with |alpha-p/q| < c/q^2, q <= 1000000: 33 (borderline 0); missing from Worley set: 0 []; |W restricted to q<=QB| = 87
+N=4 k=4 c=2.259709: reduced p/q with |alpha-p/q| < c/q^2, q <= 1000000: 33 (borderline 0); missing from Worley set: 0 []; |W restricted to q<=QB| = 124
+N=4 k=5 c=2.858248: reduced p/q with |alpha-p/q| < c/q^2, q <= 1000000: 45 (borderline 0); missing from Worley set: 0 []; |W restricted to q<=QB| = 125
+N=4 k=6 c=3.449525: reduced p/q with |alpha-p/q| < c/q^2, q <= 1000000: 69 (borderline 0); missing from Worley set: 0 []; |W restricted to q<=QB| = 198
+N=4 k=7 c=4.036783: reduced p/q with |alpha-p/q| < c/q^2, q <= 1000000: 75 (borderline 0); missing from Worley set: 0 []; |W restricted to q<=QB| = 267
+N=4 k=8 c=4.621578: reduced p/q with |alpha-p/q| < c/q^2, q <= 1000000: 77 (borderline 0); missing from Worley set: 0 []; |W restricted to q<=QB| = 227
+N=4 k=9 c=5.204751: reduced p/q with |alpha-p/q| < c/q^2, q <= 1000000: 51 (borderline 0); missing from Worley set: 0 []; |W restricted to q<=QB| = 158
+N=4 k=10 c=5.786798: reduced p/q with |alpha-p/q| < c/q^2, q <= 1000000: 102 (borderline 0); missing from Worley set: 0 []; |W restricted to q<=QB| = 342
+N=4 k=11 c=6.368032: reduced p/q with |alpha-p/q| < c/q^2, q <= 1000000: 118 (borderline 0); missing from Worley set: 0 []; |W restricted to q<=QB| = 379
+N=4 k=12 c=6.948658: reduced p/q with |alpha-p/q| < c/q^2, q <= 1000000: 128 (borderline 0); missing from Worley set: 0 []; |W restricted to q<=QB| = 340
+N=4 k=13 c=7.528818: reduced p/q with |alpha-p/q| < c/q^2, q <= 1000000: 134 (borderline 0); missing from Worley set: 0 []; |W restricted to q<=QB| = 413
+TOTAL MISSING 0
+N=4 k=14 c=8.108613 t0=64: CERTIFIED (alpha t0 - c/t0 > k-1: True); G+: real roots of Nm in [0,1/t0] = 0, H(alpha,0) = 738.3, largest real t-root of H(alpha,1/t) = 11.08; G-: real roots of Nm in [0,1/t0] = 0, H(alpha,0) = -84.28, largest real t-root of H(alpha,1/t) = 17.29
+N=4 k=15 c=8.688116 t0=64: CERTIFIED (alpha t0 - c/t0 > k-1: True); G+: real roots of Nm in [0,1/t0] = 0, H(alpha,0) = 853.3, largest real t-root of H(alpha,1/t) = 12.08; G-: real roots of Nm in [0,1/t0] = 0, H(alpha,0) = -97.24, largest real t-root of H(alpha,1/t) = 18.59
+N=4 k=16 c=9.267384 t0=64: CERTIFIED (alpha t0 - c/t0 > k-1: True); G+: real roots of Nm in [0,1/t0] = 0, H(alpha,0) = 976.6, largest real t-root of H(alpha,1/t) = 13.08; G-: real roots of Nm in [0,1/t0] = 0, H(alpha,0) = -111.1, largest real t-root of H(alpha,1/t) = 19.89
+N=4 k=17 c=9.846456 t0=64: CERTIFIED (alpha t0 - c/t0 > k-1: True); G+: real roots of Nm in [0,1/t0] = 0, H(alpha,0) = 1108, largest real t-root of H(alpha,1/t) = 14.08; G-: real roots of Nm in [0,1/t0] = 0, H(alpha,0) = -125.9, largest real t-root of H(alpha,1/t) = 21.18
+N=4 k=18 c=10.425367 t0=64: CERTIFIED (alpha t0 - c/t0 > k-1: True); G+: real roots of Nm in [0,1/t0] = 0, H(alpha,0) = 1248, largest real t-root of H(alpha,1/t) = 15.08; G-: real roots of Nm in [0,1/t0] = 0, H(alpha,0) = -141.7, largest real t-root of H(alpha,1/t) = 22.47
+N=4 k=19 c=11.004142 t0=64: CERTIFIED (alpha t0 - c/t0 > k-1: True); G+: real roots of Nm in [0,1/t0] = 0, H(alpha,0) = 1397, largest real t-root of H(alpha,1/t) = 16.08; G-: real roots of Nm in [0,1/t0] = 0, H(alpha,0) = -158.3, largest real t-root of H(alpha,1/t) = 23.77
+N=4 k=20 c=11.582802 t0=64: CERTIFIED (alpha t0 - c/t0 > k-1: True); G+: real roots of Nm in [0,1/t0] = 0, H(alpha,0) = 1553, largest real t-root of H(alpha,1/t) = 17.08; G-: real roots of Nm in [0,1/t0] = 0, H(alpha,0) = -175.9, largest real t-root of H(alpha,1/t) = 25.06
+N=4 k=21 c=12.161362 t0=128: CERTIFIED (alpha t0 - c/t0 > k-1: True); G+: real roots of Nm in [0,1/t0] = 0, H(alpha,0) = 1718, largest real t-root of H(alpha,1/t) = 18.08; G-: real roots of Nm in [0,1/t0] = 0, H(alpha,0) = -194.4, largest real t-root of H(alpha,1/t) = 26.35
+ALL CERTIFIED
+[2026-12-24T09:59:33+00:00] finished rc=0 after 957s

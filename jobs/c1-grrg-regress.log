@@ -1,0 +1,4 @@
+[2026-12-26T01:43:53+00:00] queued: erdos/problems/1108/mahler/L10/run_l10_grrg.sh regress_1000111011 1000111011 X;1|X^2 - X + 1;-X + 1  1450
+[2026-12-26T02:11:54+00:00] slot 1 start (timeout 1500s)
+[2026-12-26T02:31:28+00:00] grrg regress_1000111011 1000111011 F = X^9 + X^5 + X^4 + X^3 + X + 1 dropx= rc=0: => C(Q) = {inf} + [('0', '1'), ('0', '-1')] (conditional on rank J(Q) <= 2, i.e. dim Sel^2 = 2)
+[2026-12-26T02:31:28+00:00] finished rc=0 after 1174s

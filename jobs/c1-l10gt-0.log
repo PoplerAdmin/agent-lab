@@ -1,0 +1,15 @@
+[2026-12-25T21:07:18+00:00] queued: erdos/problems/1108/mahler/L10/run_l10_gr1tg.sh 0 2 70
+[2026-12-25T21:49:04+00:00] slot 0 start (timeout 12000s)
+[2026-12-25T21:49:34+00:00] 1000101011 rc=0: => C(Q) = {inf} + [('0', '1'), ('0', '-1')] + Weierstrass [] (conditional on dim Sel^2 = 2, i.e. rank J(Q) = 1)
+[2026-12-25T21:49:57+00:00] 1001111001 rc=0: => C(Q) = {inf} + [('0', '1'), ('0', '-1')] + Weierstrass [('-1', '0')] (conditional on dim Sel^2 = 2, i.e. rank J(Q) = 
+[2026-12-25T21:50:23+00:00] 1010010111 rc=0: => C(Q) = {inf} + [('0', '1'), ('0', '-1')] + Weierstrass [('-1', '0')] (conditional on dim Sel^2 = 2, i.e. rank J(Q) = 
+[2026-12-25T21:50:42+00:00] 1010111001 rc=0: => C(Q) = {inf} + [('0', '1'), ('0', '-1')] + Weierstrass [] (conditional on dim Sel^2 = 2, i.e. rank J(Q) = 1)
+[2026-12-25T21:50:59+00:00] 1011001001 rc=0: => C(Q) = {inf} + [('0', '1'), ('0', '-1')] + Weierstrass [] (conditional on dim Sel^2 = 2, i.e. rank J(Q) = 1)
+[2026-12-25T21:51:20+00:00] 1011110001 rc=0: => C(Q) = {inf} + [('0', '1'), ('0', '-1')] + Weierstrass [('-1', '0')] (conditional on dim Sel^2 = 2, i.e. rank J(Q) = 
+[2026-12-25T21:51:39+00:00] 1100111111 rc=0: => C(Q) = {inf} + [('0', '1'), ('0', '-1')] + Weierstrass [('-1', '0')] (conditional on dim Sel^2 = 2, i.e. rank J(Q) = 
+[2026-12-25T22:06:39+00:00] 1101001011 rc=0: 
+[2026-12-25T22:06:58+00:00] 1110000011 rc=0: => C(Q) = {inf} + [('0', '1'), ('0', '-1')] + Weierstrass [] (conditional on dim Sel^2 = 2, i.e. rank J(Q) = 1)
+[2026-12-25T22:07:17+00:00] 1110010101 rc=0: => C(Q) = {inf} + [('0', '1'), ('0', '-1')] + Weierstrass [] (conditional on dim Sel^2 = 2, i.e. rank J(Q) = 1)
+[2026-12-25T22:07:39+00:00] 1110011011 rc=0: => C(Q) = {inf} + [('0', '1'), ('0', '-1')] + Weierstrass [] (conditional on dim Sel^2 = 2, i.e. rank J(Q) = 1)
+[2026-12-25T22:08:07+00:00] 1110110111 rc=0: => C(Q) = {inf} + [('0', '1'), ('0', '-1')] + Weierstrass [('-1', '0')] (conditional on dim Sel^2 = 2, i.e. rank J(Q) = 
+[2026-12-25T22:08:07+00:00] finished rc=0 after 1143s

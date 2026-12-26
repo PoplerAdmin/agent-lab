@@ -1,0 +1,8 @@
+[2026-12-26T08:39:58+00:00] queued: erdos/problems/1108/mahler/L10/run_branch_rank0.sh
+[2026-12-26T09:31:59+00:00] slot 1 start (timeout 7000s)
+[2026-12-26T09:32:05+00:00] stage L=12 maxdeg=5: 51 branches, 3 excluded
+[2026-12-26T09:32:19+00:00] stage L=10 maxdeg=5: 18 branches, 2 excluded
+[2026-12-26T09:43:42+00:00] stage L=12 maxdeg=7: 108 branches, 4 excluded
+[2026-12-26T09:51:01+00:00] stage L=10 maxdeg=7: 77 branches, 3 excluded
+[2026-12-26T09:51:14+00:00] stage L=10 maxdeg=9: 77 branches, 3 excluded
+[2026-12-26T11:28:39+00:00] finished rc=124 after 7000s

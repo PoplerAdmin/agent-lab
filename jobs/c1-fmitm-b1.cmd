@@ -1,0 +1,1 @@
+bash -c erdos/problems/1108/val_fmitm1108d.sh\ \>\ erdos/problems/1108/out_val_fmitm1108d_job.txt\ 2\>\&1\;\ tail\ -1\ erdos/problems/1108/out_val_fmitm1108d_job.txt\ \|\ grep\ -q\ \'ALL\ OK\'\ \&\&\ erdos/problems/1108/run_fmitm1108d.sh\ 31\ 140\ sq\ 2 

@@ -9,6 +9,12 @@ c1-l10gr2t-a 3500 erdos/problems/1108/mahler/L10/run_l10_gr2tg.sh 1001100001 111
 c1-l10gr2t-b 3500 erdos/problems/1108/mahler/L10/run_l10_gr2tg.sh 1110111111 1111000001 
 c1-l10g-retry 3500 erdos/problems/1108/mahler/L10/run_l10_gr1g_retry.sh 1010100011 1110101111 
 c1-l10neg 3500 erdos/problems/1108/mahler/L10/run_l10_negctl.sh 
+c1-l10gr2td-1011010011 3500 erdos/problems/1108/mahler/L10/run_l10_gr2tg_div.sh 1011010011
+c1-l10gr2td-1000111101 3500 erdos/problems/1108/mahler/L10/run_l10_gr2tg_div.sh 1000111101
+c1-l10gr2td-1010101001 3500 erdos/problems/1108/mahler/L10/run_l10_gr2tg_div.sh 1010101001
+c1-l10gr2td-1011101001 3500 erdos/problems/1108/mahler/L10/run_l10_gr2tg_div.sh 1011101001
+c1-l10gr2td-1100101101 3500 erdos/problems/1108/mahler/L10/run_l10_gr2tg_div.sh 1100101101
+c1-l10gr2td-1111100001 3500 erdos/problems/1108/mahler/L10/run_l10_gr2tg_div.sh 1111100001
 c1-l10gt-1 3500 erdos/problems/1108/mahler/L10/run_l10_gr1tg.sh 1 2 70 
 c1-686-k4t3-59-0 2700 bash -c .venv/bin/python\ erdos/problems/686/k4t.py\ --fine\ --part=0-511/4096\ 59\ \>\ erdos/problems/686/out_k4t3_r59_p0-511of4096.txt\ 2\>\&1 
 c1-686-k4t3-59-1 2700 bash -c .venv/bin/python\ erdos/problems/686/k4t.py\ --fine\ --part=512-1023/4096\ 59\ \>\ erdos/problems/686/out_k4t3_r59_p512-1023of4096.txt\ 2\>\&1 

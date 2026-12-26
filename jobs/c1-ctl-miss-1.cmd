@@ -1,0 +1,1 @@
+bash -c GRR_PCOF_AUTO=1\ GRR_WDISC=1\ erdos/problems/1108/mahler/L10/run_l10_ctl_missing.sh\ grrg_r2_list.txt\ 5\,7\,11\,13\,17\,19\,23\,29\,31\,37\ 1200\;\ GRR_PCOF_AUTO=1\ erdos/problems/1108/mahler/L10/run_l10_ctl_missing.sh\ grrg_r3_list.txt\ 11\,13\,17\,19\,23\,29\,31\,37\ 1200 

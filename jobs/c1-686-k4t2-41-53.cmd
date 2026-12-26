@@ -1,0 +1,1 @@
+bash -c K4T_C=k4t2.c\ .venv/bin/python\ erdos/problems/686/k4t.py\ 41\ 47\ 49\ \>\ erdos/problems/686/out_k4t2_r41_47_49.txt\ 2\>\&1\;\ K4T_C=k4t2.c\ .venv/bin/python\ erdos/problems/686/k4t.py\ --part=0-63/64\ 53\ \>\ erdos/problems/686/out_k4t2_r53_64parts.txt\ 2\>\&1 
