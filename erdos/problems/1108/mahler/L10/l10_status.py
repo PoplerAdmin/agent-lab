@@ -36,13 +36,14 @@ for fn in sorted(os.listdir(here)):
         txt_ = open(f"{here}/{fn}").read()
         mm = re.search(r"^=> C\(Q\) = \{inf\} \+ (\[.*?\]) \(conditional", txt_, re.M)
         # session 27, _i: GRR_INTEGRAL round (run_l10_grrg_list4.sh): the run claims only the points with x in Z, which is what Mahler needs
+        integral_only = not mm
         mm = mm or re.search(r"^=> INTEGRAL POINTS: every point of C with x in Z is in (\[.*?\]) \(conditional", txt_, re.M)
         neg = f"{here}/out_negctl_grrg_{m.group(1)}{m.group(2) or ''}.txt"
         if mm and os.path.exists(neg) and re.search(r"^=> NOT decided", open(neg).read(), re.M):
             from fractions import Fraction
             xs = [Fraction(x) for x, y in ast.literal_eval(mm.group(1))]
             if not any(x.denominator == 1 and x >= 5 for x in xs):
-                excl.setdefault(m.group(1), []).append("grrg")
+                excl.setdefault(m.group(1), []).append("grrg(integral)" if integral_only else "grrg")
     # session 26: grrg torsion mode: BOTH classes decided, each with a control that is NOT decided, no integral x >= 5
     # session 27: a class may be decided in round '' or in the retry round _t (run_l10_grrg_tlist3.sh); each class claim stands alone
     m = re.match(r"out_grrg_(\d{10})_e[01](?:_t)?\.txt$", fn)
@@ -64,7 +65,7 @@ for fn in sorted(os.listdir(here)):
         if ok:
             from fractions import Fraction
             if not any(Fraction(x).denominator == 1 and Fraction(x) >= 5 for x in xs):
-                excl.setdefault(pat, []).append("grrg(torsion)")
+                excl.setdefault(pat, []).append("grrg(torsion)")  # some classes may be INTEGRAL-only claims (GRR_INTEGRAL), enough for Mahler
     # session 25: gr2t2g (three Q-factors, rank 2) decides a pattern only if ALL FOUR classes eps = 0..3 are decided
     m = re.match(r"out_gr2t2g_(\d{10})_e0\.txt$", fn)
     if m:
