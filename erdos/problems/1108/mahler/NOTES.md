@@ -892,6 +892,25 @@ Session 24 left no journal entry. This record was reconstructed in session 25 fr
   - more Chabauty primes (needs a memory-lean H_p enumeration for |H_p| > 1e6: hashed keys plus verification);
   - a candidate cap above 6e6 with chunked filtering.
 
+### Session 26, end (02:35-03:25 UTC)
+- **Rank 2 exactly for all 21 irreducible "1 <= rank J(Q) <= 2" L = 10 patterns** (dim Sel^2 = 2):
+  `FG_DEG3=8 FG_DEG4=5 L10/find_gen3.py 20` (output L10/out_find_gen3_r12_D8_D4.txt) finds, besides X;1, a second class
+  from a degree-2, 3 or 4 divisor that is independent in L*/L*^2. List: L10/grrg_r2_list.txt (PAT<TAB>gens).
+  Queued as feeder_s26 jobs c1-grrg-R2-0..3 (run_l10_grrg_list2.sh with empty suffix, so outputs are
+  out_grrg_<pat>.txt plus control out_negctl_grrg_<pat>.txt; GRR_PCOF_AUTO=1 GRR_WDISC=1; primes 5..37; 1200 s each).
+  A smoke test (1000111001, p = 5, 7, LMAX 30, no S-primary data) ran cleanly; NOT decided (stuck at about 1.8e6 and 6e4
+  candidates), so the jobs use the default LMAX 40 / LMAX2 400.
+- **Regression c1-grrg-regress (1000111011, r = 2), finished:** grrg gives the same C(Q) = {inf, (0, +-1)} as gr2g.
+  It decided at p = 5, the same prime as gr2g, with odd saturation needed at {3, 11, 43}. gr2g needed {3, 43}; the set
+  differs because the sieve modulus differs. Witnesses: 3: (11, 19), 11: (71, 103), 43: (5, 43). Output:
+  L10/out_grrg_regress_1000111011.txt.
+- **New grrg rank-3 decisions from the L1 round** (each conditional on dim Sel^2 = 3; rank 3 from find_gen3):
+  - **1010100001**: C(Q) = {inf, (0, +-1), (1, +-2)}. Decided at p = 29 through PCOF_AUTO (cp = 31; 19 bad classes in
+    cp H_p, separate from the 5 known), with odd saturation at {3, 5, 7}, witnesses 3: (47, 53, 211), 5: (19, 29, 53),
+    7: (19, 29, 43). Control (x = 0 hidden): NOT decided. Counted: L = 10 is now 127/256.
+  - **1000001011**: C(Q) = {inf, (0, +-1), (1, +-2)}. Decided at p = 13, odd saturation at {3, 5, 11}. Its control was
+    still running at 02:40 (job c1-grrg-L1-1), so it is NOT counted yet; the next session must run l10_status.py.
+
 ## Aside (not actionable: no posting)
 The OEIS A230030 %e line says 972799^2 = 111001100000110101111001100000110101 (base 5), but the correct expansion is
 111001100000110101 (18 digits; verify_sq01.py). The example string is doubled.

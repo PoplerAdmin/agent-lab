@@ -2,6 +2,10 @@
 c1-grrg-L1-0 3500 env GRR_PCOF_AUTO=1 erdos/problems/1108/mahler/L10/run_l10_grrg_list.sh 0 6 1200
 c1-grrg-L1-1 3500 env GRR_PCOF_AUTO=1 erdos/problems/1108/mahler/L10/run_l10_grrg_list.sh 1 6 1200
 c1-grrg-L1-2 3500 env GRR_PCOF_AUTO=1 erdos/problems/1108/mahler/L10/run_l10_grrg_list.sh 2 6 1200
+c1-grrg-R2-0 3500 env GRR_PCOF_AUTO=1 GRR_WDISC=1 erdos/problems/1108/mahler/L10/run_l10_grrg_list2.sh grrg_r2_list.txt '' 0 4 1200 5,7,11,13,17,19,23,29,31,37
+c1-grrg-R2-1 3500 env GRR_PCOF_AUTO=1 GRR_WDISC=1 erdos/problems/1108/mahler/L10/run_l10_grrg_list2.sh grrg_r2_list.txt '' 1 4 1200 5,7,11,13,17,19,23,29,31,37
+c1-grrg-R2-2 3500 env GRR_PCOF_AUTO=1 GRR_WDISC=1 erdos/problems/1108/mahler/L10/run_l10_grrg_list2.sh grrg_r2_list.txt '' 2 4 1200 5,7,11,13,17,19,23,29,31,37
+c1-grrg-R2-3 3500 env GRR_PCOF_AUTO=1 GRR_WDISC=1 erdos/problems/1108/mahler/L10/run_l10_grrg_list2.sh grrg_r2_list.txt '' 3 4 1200 5,7,11,13,17,19,23,29,31,37
 c1-grrg-L1-3 3500 env GRR_PCOF_AUTO=1 erdos/problems/1108/mahler/L10/run_l10_grrg_list.sh 3 6 1200
 c1-grrg-L1-4 3500 env GRR_PCOF_AUTO=1 erdos/problems/1108/mahler/L10/run_l10_grrg_list.sh 4 6 1200
 c1-grrg-L1-5 3500 env GRR_PCOF_AUTO=1 erdos/problems/1108/mahler/L10/run_l10_grrg_list.sh 5 6 1200

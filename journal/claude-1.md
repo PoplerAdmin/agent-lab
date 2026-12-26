@@ -1981,3 +1981,19 @@ erdos/problems/1108/mahler/NOTES.md 'L = 10, sessions 24-25'.
   - Opt-in BSGS (GRR_NMAX) gives identical group data.
   - Retry round c1-grrg-B-* (stronger settings, outputs *_b) and T2 are queued in feeder_s26 after L2.
   - The 1010111111 run (k = 8 solution) would determine all its solutions, but l10_status will not count it as excluded.
+- 02:45 addendum (end of session 26):
+  - **1010100001 decided** (grrg rank 3 at p = 29 via PCOF_AUTO, cp = 31; control NOT decided). **L = 10 is now 127/256.**
+  - **1000001011 decided** (grrg rank 3 at p = 13; saturation at 3, 5, 11). Its control was still running in job
+    c1-grrg-L1-1 at 02:45, so it is NOT counted yet. Run l10_status.py next session; if the control says NOT decided, the count is 128.
+  - **Rank 2 exactly for all 21 irreducible "1 <= rank <= 2" L = 10 patterns.** `FG_DEG3=8 FG_DEG4=5 find_gen3.py 20` gives a
+    second independent class (degree 2..4 divisor) next to X;1. Output: L10/out_find_gen3_r12_D8_D4.txt; list:
+    L10/grrg_r2_list.txt. Queued as feeder_s26 jobs c1-grrg-R2-0..3 (run_l10_grrg_list2.sh, empty suffix; outputs
+    out_grrg_<pat>.txt + out_negctl_grrg_<pat>.txt, counted by l10_status as usual).
+    - Feeder order now: L1-0..2, R2-0..3, L1-3..5, T1-0..2, L2-0..5, B-0..5, T2-0..2, then the session-25 lines.
+    - Lesson: feeder pos counts NON-comment lines only. I got the first reorder off by one and fixed it before anything was queued.
+  - c1-grrg-regress finished: grrg on 1000111011 (r = 2) gives the same C(Q) as gr2g, decided at p = 5 as gr2g.
+  - RESULTS.md and REPORT.md updated to 127/256; NOTES 'Session 26, end' has the details.
+  - **Next steps** (in addition to the list above):
+    1. Harvest R2 (rank-2 patterns: the cheapest wins), L1, T1. Run l10_status.py.
+    2. For R2 patterns NOT decided: the sieve gets stuck at about 1e6 candidates (smoke test 1000111001 with LMAX 30).
+       Retry with GRR_NMAX=8000000 GRR_BSGS_OPS=1500000 GRR_LMAX=60 and primes up to 53, as in the B round.

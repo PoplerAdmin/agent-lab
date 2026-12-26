@@ -591,3 +591,28 @@ Chabauty at p = 29 (sieve modulus [117180, 12, 12], primes [(('s', 103), 5), (('
     p = 29: (0, 1, 0) . E = [-14, 28, 28] . B: trace log: x0 = 16 x2 (v_z >= 1) + x0 = 13 x2 (v_z >= 1, F(x0) non-square), precision 118.0, v_p(log) = [1, 1, 1, 1]
     p = 29: (0, 0, 1) . E = [174, 232, -136] . B: trace log: x0 = 20 x2 (v_z >= 1) + Weierstrass x0 = 11 x2 (v_y >= 1/2) [working precision 480], precision 88.0, v_p(log) = [1, 1, 1, 1]
     p = 29: (-1, -1, 0) . E = [48, -46, -20] . B: trace log: x0 in F_29^2 (X^2 + 11*X + 9) x4 (v_z >= 1/2), precision 96.9, v_p(log) = [1, 2, 1, 1]
+    p = 29: (-1, 0, -1) . E = [-140, -250, 144] . B: trace log: x0 = 4 x2 (v_z >= 1) + x0 = 8 x2 (v_z >= 1, F(x0) non-square), precision 118.0, v_p(log) = [1, 1, 1, 1]
+    p = 29: log E_i from combos [(-1, -1, 0), (-1, 0, -1), (0, 0, 1)]; linearity on 2 further combos: v_p >= 88
+    p = 29: reduction of the saturated span of log J(Q) mod p: [[19, 25, 8, 1], [6, 4, 28, 9], [11, 22, 2, 7]]
+    some annihilating omega-bar is nonvanishing at each of the 5 known reductions: True
+    odd saturation needed at [3, 5, 7, 31]: {3: (47, 53, 211), 5: (19, 29, 53), 7: (19, 29, 43), 31: None}
+    PCOF_AUTO: re-sieving at p = 29 with cp = parts of e_p at [31]
+    sieve at p = 29: 19 bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)
+      PCOF: working with cp H_p, cp = 31: moduli [3780, 2, 2], 19 bad classes (separate from the 5 known)
+      Smith invariants of Lambda_p: [117180, 2, 2]; start: moduli [3780, 2, 2], 19 bad candidates
+      filter l = 5 (cofactor 156): 15 left
+      filter l = ('s', 53) (cofactor 10985): 13 left
+      filter l = ('s', 103) (cofactor 5): 9 left
+      lift coordinate 2 by 2: moduli [3780, 2, 4], 18 candidates (estimate after filters 8)
+      filter l = 19 (cofactor 43645): 10 left
+      filter l = ('s', 59) (cofactor 261): 8 left
+      lift coordinate 1 by 2: moduli [3780, 4, 4], 16 candidates (estimate after filters 8)
+      filter l = 5 (cofactor 78): 8 left
+      lift coordinate 2 by 3: moduli [3780, 4, 12], 24 candidates (estimate after filters 8)
+      filter l = 5 (cofactor 26): 8 left
+      lift coordinate 1 by 3: moduli [3780, 12, 12], 24 candidates (estimate after filters 0)
+      filter l = 23 (cofactor 33129): 10 left
+      filter l = ('s', 59) (cofactor 87): 2 left
+      filter l = ('s', 127) (cofactor 1): 0 left
+    PCOF_AUTO: sieve primes [(('s', 103), 5), (('s', 127), 1), (('s', 53), 10985), (('s', 59), 261), (('s', 59), 87), (19, 43645), (23, 33129), (29, 31), (5, 156), (5, 26), (5, 78)]; odd saturation needed at [3, 5, 7]: {3: (47, 53, 211), 5: (19, 29, 53), 7: (19, 29, 43)}
+=> C(Q) = {inf} + [('0', '1'), ('0', '-1'), ('1', '2'), ('1', '-2')] (conditional on rank J(Q) <= 3, i.e. dim Sel^2 = 3)
