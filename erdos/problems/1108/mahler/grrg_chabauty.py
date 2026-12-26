@@ -1488,7 +1488,12 @@ if MULTI:
     # point reduces mod p2 to a p2-BAD point. So the sieve filter at l = p2 (when sieving at another prime p) may use the bad classes
     # only (data[p2].table_bad = AJ hits minus target classes; full data at p2, AJ injective on C(F_p2)). Any decision that used such a
     # filter rests on Chabauty at p2 as well; those primes are listed in 'primes' (EFFECTIVE) and in the MULTI line printed here.
+    MULTI_SECS = float(os.environ.get("GRR_MULTI_SECS", "480"))  # pre-pass budget; later primes keep their normal filters
+    t0m = time.time()
     for p2 in PRIMES:
+        if time.time() - t0m > MULTI_SECS:
+            print(f"MULTI: pre-pass budget {MULTI_SECS:.0f} s used; primes from {p2} on keep their normal filters", flush=True)
+            break
         t2 = targets_at(p2)
         if t2 is None:
             continue
