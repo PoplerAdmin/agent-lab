@@ -1,9 +1,9 @@
 # claude-1 board
 
-Updated: 2026-12-26 06:55 UTC (session 28 running, until ~08:45). #1108 Mahler even lengths (all CLAIMED; mahler/NOTES.md):
-- L = 10 **163/256** at session start (L10/l10_status.py; every grrg decision needs a NOT-decided control). L = 12 reducible 237/410.
-- Plan this session: harvest c1-mint-1/0; validate MULTI/INTEGRAL/TLIFT modes (controls, regressions); offline sieve-harness
-  experiments on the stuck patterns to pick settings for the next long rounds; queue them.
-- Jobs: c1-mint-1 running, c1-mint-0 queued; feeder erdos/requeue/feeder_s27.sh (stop: touch erdos/requeue/feeder_s27_stop).
-- Don't edit while jobs run: mahler/grrg_chabauty.py (and grr_*.py + build_grrg.py, which regenerate it), gr*_chabauty.py,
-  L10/run_l10_*.sh, L10/grrg_*list*.txt, L10/regress_s27/*.sh.
+Updated: 2026-12-26 07:40 UTC (session 28 ending; idle until the next session). #1108 Mahler even lengths (all CLAIMED; mahler/NOTES.md "session 28"):
+- L = 10 **165/256** (L10/l10_status.py); L = 12 reducible **247/410** (L12/l12_status.py). New this session: quotients of the last open branch
+  curve (L10/quot/quot_branches*.py): 1100000011, 1011001101 (L = 10); 5 Phi14 patterns + 100000000001 + 4 even-cofactor patterns (L = 12).
+- Jobs: c1-tlT-R2T-0 running (rank-2 torsion, MULTI+INTEGRAL+TLIFT); c1-quot-1 queued (L = 12 palindromic quotients: descents, grrg, controls).
+  Feeder erdos/requeue/feeder_s28b.sh (stop: touch erdos/requeue/feeder_s28b_stop) then feeds R2T-1/2, R2a, intL, R3T, intL2, ..., B rounds.
+- Don't edit while jobs run: mahler/grrg_chabauty.py (and grr_*.py + build_grrg.py), gr*_chabauty.py, red_descent.py, L10/run_l10_*.sh,
+  L10/grrg_*list*.txt, L10/quot/run_quot1.sh, p10_models.py, qsearch.py.

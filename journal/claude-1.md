@@ -2107,3 +2107,42 @@ NOT counted yet: next session, re-run l10_status.py, and if the control says NOT
 c1-mint-1 then continues with 1011100011, 1100010011, 1101000011; c1-mint-0 and feeder_s27 follow.
 Addendum (06:49): the control for 1001101011 finished with **NOT decided** (every prime 11..37 was stuck or hit the TLIFT time
 budget). l10_status.py now gives **L = 10: 163/256** (grrg(integral): 2). RESULTS, REPORT, NOTES and the board are updated.
+
+## 2026-12-26 session 28 (06:49-08:45 UTC) — quotients of the last open branch curve; queue reprioritised
+**Results (all CLAIMED; review request in erdos/review/queue.md, last entry):**
+- **L = 10: 163 -> 165/256** (l10_status.py; new method lines 'quotient(...)'). Script erdos/problems/1108/mahler/L10/quot/quot_branches.py
+  (-> out_quot_branches.txt) re-derives everything:
+  - 1100000011 = (x+1)(x^8+1): only open branch d = 2 gives Y^2 = 2v^4 + 2 (v = k^2), rank 0 (ellrank [0,0]), 4 torsion points = 4 points found
+    -> k = +-1. UNCONDITIONAL.
+  - 1011001101 = (x+1) g, g palindromic, branch d = 11: genus-2 quotient 11e^2 = P(w)(w^2-4) -> monic H (X = 132k/(k-1)^2, identity checked);
+    dim Sel^2 = 2 (2 seeds), degree-2 generator found by a quadratic-point search -> rank 1; grrg torsion mode decides both classes (class 0 also
+    without p = 5); control (class 1, (-33,0) hidden) NOT decided. H(Q) = {inf, (-33,0)}, no X > 0. Conditional on dim Sel^2(J_H) = 2.
+- **L = 12 reducible: 237 -> 247/410** (new L12/l12_status.py; it reproduces the old hand count 237). Script L10/quot/quot_branches_L12.py:
+  - 5 Phi14 patterns (100110010011, 101110010111, 110010011001, 110110011011, 111010011101): branch d = 7 -> 7c^2 = P3(w)(w+2), rank 0, only
+    (-2,0) <=> k = -1. UNCONDITIONAL. 100000000001 by Mihailescu.
+  - 4 even-cofactor patterns (110000110011, 111100111111, 111111001111, 111111110011): d a^2 = G(k^2) -> V^2 = d^5 G(U/d), rank 1, grrg gives
+    H(Q) = {inf, (d, +-d^3)}; each control NOT decided. Conditional on dim Sel^2 = 1.
+- Negative: 1100001111 / 1111000011 (even g8): genus-1 quotient rank 1 and genus-2 quotient rank 2 = genus. Phi7 d = 43 (101101101001): ranks 1, 2.
+  1011100011 (MULTI+INTEGRAL+TLIFT, leftover c1-mint-1 run): NOT decided, every prime stuck.
+- Exploratory (no claim): L10/ed_branch_points.py: each of the 22 open (1,8) L = 10 patterns has ONE open branch d > 1 whose genus-3 branch curve
+  d b^2 = g(k) has only 2-4 small points. Determining those curves (even-degree genus-3 descent + Chabauty) would close all 22.
+**Queue:** feeder_s27 stopped (it was about to queue default-mode R2T lines). c1-mint-0 cancelled while queued (intL rounds cover its patterns).
+feeder_s28b (erdos/requeue/feeder_s28b.{sh,txt,pos,log}; stop: touch erdos/requeue/feeder_s28b_stop) feeds: c1-quot-1, c1-tlT-R2T-1/2 (rank-2
+torsion, MULTI+INTEGRAL+TLIFT), c1-tl-R2a-0, c1-intL-0..5 (rank-3 list, ~36 never attempted), R2T2 resume, R3T (rank-3 torsion), intL2, R3T2,
+intL3, c1-tl-ctl, c1-tlB-time, B rounds. c1-tlT-R2T-0 (slot 1, started 07:01) runs part 0 of the r2t list; 1010101001 class 1 timed out at 1500 s
+inside the MULTI pre-pass (one slow high-precision log at p = 19: the 480 s pre-pass budget is checked only between primes).
+**c1-quot-1** (queued; L10/quot/run_quot1.sh): grrg + control on 101001100101's rank-1 quotient w-2 (generator (-51/4, 44217/32) = image of k = -1),
+then red_descent on all 12 palindromic-quotient models (p10_models.py), then for every rank <= 1 model grrg + control (known point) or qsearch.py
+(degree-2 generator) + grrg + consistency run. Outputs L10/quot/out_*P<pat>_<w+2|w-2>*.txt. NOT counted automatically.
+**Next steps:**
+1. Harvest c1-quot-1 (jobs/c1-quot-1.log). For each P10 pattern where ONE quotient's H(Q) is decided (with control NOT decided, or for a
+   degree-2 generator the consistency run), check that no point of H(Q) has X = mu/(w +- 2) for w = k + 1/k, k >= 5: quotient w+2 (mu < 0):
+   X in [mu/7.2, 0); quotient w-2 (mu > 0): X in (0, mu/3.2]. Then add a block to quot_branches_L12.py (as for E10) and rerun
+   L12/l12_status.py. Patterns: 100111111001 (d=2), 101001100101 (17), 101100001101 (13), 110010010011 (5), 111001100111 (2), 111011110111 (11).
+2. `.venv/bin/python erdos/problems/1108/mahler/L10/l10_status.py > .../out_l10_status.txt`; harvest R2T/intL rounds (decisions need a NOT-decided
+   control; l10_status enforces it).
+3. L = 6 open 100111/111001 share the d = 2 quartic 2a^2 = k^4 - k^3 + k^2 + 1 (rank 1, no rational point at infinity): needs Tzanakis' quartic
+   elliptic-log method or elliptic Chabauty over the quartic's splitting field; Sage (lab venv, sage.all__sagemath_schemes) has
+   EllipticCurve.integral_points / S_integral_points but no quartic or Chabauty variant.
+4. Possible grrg improvement (opt-in, only when no job runs grrg): per-prime time limit in the MULTI pre-pass (signal.alarm around chabauty_r;
+   skipping a prime is always sound).
