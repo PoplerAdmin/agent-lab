@@ -916,6 +916,8 @@ Session 24 left no journal entry. This record was reconstructed in session 25 fr
     saturation at {3}, witness (11, 79, 89). Control: NOT decided. **L = 10 is 130/256.**
   - **1010101111**: C(Q) = {inf, (0, +-1)}. Decided at p = 19, odd saturation at {3, 7, 13, 23}. Its control was still
     running at 02:57 (c1-grrg-L1-1). It finished at 02:59 with NOT decided: counted, **L = 10 is 131/256**.
+  - **1110001001**: C(Q) = {inf, (0, +-1)}. Decided at p = 13, odd saturation at {3, 5}, witnesses 3: (5, 43, 67),
+    5: (13, 31, 37). Control: NOT decided. **L = 10 is 132/256.**
   - Also NOT decided: 1001101011 (L1-1).
 - **Rank 2 exactly for all 13 two-factor "1 <= rank J(Q) <= 2" L = 10 patterns** (11 of shape [1, 8], 2 of shape [2, 7]).
   find_gen3t.py got FG_DEG4 (degree-4 divisors) and FG_NT (target number of classes besides T). With FG_NT=2 FG_DEG3=6

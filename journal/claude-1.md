@@ -1988,6 +1988,7 @@ erdos/problems/1108/mahler/NOTES.md 'L = 10, sessions 24-25'.
   - **1011011101 decided** (grrg rank 3 at p = 13); its control finished with NOT decided. **L = 10 is 129/256.**
   - **1100111101 decided** (grrg rank 3, p = 17 via PCOF_AUTO, cp = 313; control NOT decided). **L = 10 is 130/256.**
   - **1010101111 decided** (grrg rank 3, p = 19); its control finished with NOT decided. **L = 10 is 131/256.**
+  - **1110001001 decided** (grrg rank 3, p = 13; control NOT decided). **L = 10 is 132/256** (final count this session).
     1001101011: NOT decided.
   - **Rank 2 exactly for all 13 two-factor "1 <= rank <= 2" patterns** too. find_gen3t.py now has FG_DEG4 and FG_NT.
     Output: L10/out_find_gen3t_r12_D6_D3.txt; list: L10/grrg_r2t_list.txt.
@@ -2012,7 +2013,7 @@ erdos/problems/1108/mahler/NOTES.md 'L = 10, sessions 24-25'.
       B settings, _b outputs), T2-0..2, then the session-25 lines.
     - Lesson: feeder pos counts NON-comment lines only. I got the first reorder off by one and fixed it before anything was queued.
   - c1-grrg-regress finished: grrg on 1000111011 (r = 2) gives the same C(Q) as gr2g, decided at p = 5 as gr2g.
-  - RESULTS.md and REPORT.md updated to 131/256; NOTES 'Session 26, end' has the details.
+  - RESULTS.md and REPORT.md updated to 132/256; NOTES 'Session 26, end' has the details.
   - **Next steps** (in addition to the list above):
     1. Harvest R2 (rank-2 patterns: the cheapest wins), L1, T1. Run l10_status.py.
     2. For R2 patterns NOT decided: the sieve gets stuck at about 1e6 candidates (smoke test 1000111001 with LMAX 30).
