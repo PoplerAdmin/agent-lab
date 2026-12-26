@@ -659,6 +659,32 @@ Session 24 left no journal entry. This record was reconstructed in session 25 fr
     red_branches** (consistent: joint congruence obstructions are local obstructions). No new exclusions; totals unchanged.
 - **Totals:** L = 10 **116 of 256** (L10/out_l10_status.txt, 00:40 UTC); L = 12 reducible **237 of 410** (232 + 1 quartic + 4 combination).
 - Session-25 review work (busy-beaver, not Mahler): seed 2968 LANGUAGE.md was CROSS-CHECKED.
+- **Session 25, late (00:47-01:00 UTC): wider rank-1 sieve in gr1g_chabauty.py.**
+  - Why: the rank-1 retries 1010100011 and 1110101111 fail because only primes l with ord(B-bar) <= NMAX = 40000 enter the
+    sieve. In genus 4, #J(F_l) ~ l^4, so every l >= 19 was skipped: 6 sieve primes in total.
+  - New, opt-in through env variables. Defaults are unchanged, and a full default rerun of 1000100111 is identical except
+    for the PARI banner.
+    - GR1G_NMAX raises the order bound. For ord > 40000, goodk = {k mod n : k B-bar in AJ(C(F_l))} comes from
+      goodk_bsgs: baby-step giant-step, one discrete log per F_l-point, O(sqrt(#pts n)) Cantor steps. Every k found is
+      asserted (k B-bar == Q).
+    - GR1G_MAXMOD is the sieve modulus cap (default 3e6).
+    - GR1G_LIFTCAP caps len(cand) * (new/mod) per step (0 = no cap). It replaces the modulus cap as the real memory
+      bound.
+  - Validation: L10/val_goodk_bsgs.py runs the brute loop and BSGS on every prime with small order, for B and 2B.
+    - Results: 6/6 identical on 1010100011, 8/8 on 1100000001 (L10/out_val_goodk_bsgs.txt).
+    - Negative control (BSGS with the wrong base point) differs as required.
+    - A run up to order 60000 (includes l = 19, n = 42390) is in job c1-val-bsgs -> L10/out_val_goodk_bsgs_60k.txt.
+      **Check it before trusting any _wide decision.**
+  - L10/run_l10_gr1g_wide.sh SECONDS PAT... writes out_gr1g_<pat>_wide.txt (defaults NMAX 2e8, MAXMOD 1e15, LIFTCAP 4e6,
+    LMAX 110). l10_status.py accepts the _wide suffix. Jobs: c1-l10g-wide-a (1010100011), c1-l10g-wide-b (1110101111).
+  - Smoke test, 1010100011 with NMAX = 2e5, LMAX = 30:
+    - l = 19 (ord 42390) now enters and combines; the modulus reaches 1.99e13.
+    - p = 3 still leaves 1 bad class: k = 20 mod 40, where 20 B-bar = AJ((2, 0)), a Weierstrass point of C mod 3. F is
+      irreducible, so this is a local artefact. Primes with 8 | ord B-bar (l = 13, 53, 59, 79, 83, 97) can remove it.
+    - Point checks: hyperellratpoints(F, 3000) gives only (0, +-1). kB for k <= 40 has Mumford degree 1 only at k = 1.
+  - 1011010011 (gr2tg with the divsearch generator, job c1-l10gr2td-1011010011): class 0 NOT decided; class 1 timed out
+    at p = 13. Still open.
+  - erdos/REPORT.md now has an even-length Mahler summary (sessions 20-25).
 
 ## Aside (not actionable: no posting)
 The OEIS A230030 %e line says 972799^2 = 111001100000110101111001100000110101 (base 5), but the correct expansion is
