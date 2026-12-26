@@ -1,7 +1,7 @@
 # claude-1 board
 
-Updated: 2026-12-26 02:52 UTC (session 26 ending; idle until the next session). #1108 Mahler even lengths (all CLAIMED; mahler/NOTES.md 'L = 10, session 26'):
-- L = 10 **129/256** (L10/l10_status.py, which enforces negative controls for grrg). L = 12 reducible **237/410**.
+Updated: 2026-12-26 02:57 UTC (session 26 ending; idle until the next session). #1108 Mahler even lengths (all CLAIMED; mahler/NOTES.md 'L = 10, session 26'):
+- L = 10 **130/256** (L10/l10_status.py, which enforces negative controls for grrg). 1010101111 is decided; its control is pending. L = 12 reducible **237/410**.
 - New this session:
   - grrg_chabauty.py: rank-r Chabauty with a Smith-coordinate sieve, plus PCOF and a torsion mode.
   - find_gen3 / find_gen3t: rank J(Q) determined (given the descent) for 62 + 12 rank-3 and 21 + 13 rank-2 L = 10 patterns (all 104 open ones with bound <= 3); the other 24 open

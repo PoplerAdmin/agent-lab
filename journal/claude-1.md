@@ -1986,6 +1986,9 @@ erdos/problems/1108/mahler/NOTES.md 'L = 10, sessions 24-25'.
   - **1000001011 decided** (grrg rank 3 at p = 13; saturation at 3, 5, 11). Its control was still running in job
     c1-grrg-L1-1 at 02:40. It finished at 02:42 with NOT decided, so **L = 10 is 128/256**.
   - **1011011101 decided** (grrg rank 3 at p = 13); its control finished with NOT decided. **L = 10 is 129/256.**
+  - **1100111101 decided** (grrg rank 3, p = 17 via PCOF_AUTO, cp = 313; control NOT decided). **L = 10 is 130/256.**
+  - **1010101111 decided** (grrg rank 3, p = 19). Its control was running at 02:57 (c1-grrg-L1-1). Run l10_status.py next session.
+    1001101011: NOT decided.
   - **Rank 2 exactly for all 13 two-factor "1 <= rank <= 2" patterns** too. find_gen3t.py now has FG_DEG4 and FG_NT.
     Output: L10/out_find_gen3t_r12_D6_D3.txt; list: L10/grrg_r2t_list.txt.
     Queued as c1-grrg-R2T-0..2 (new runner run_l10_grrg_tlist2.sh LIST PART NPARTS SECS PRIMES; primes 3..37).
@@ -1994,7 +1997,7 @@ erdos/problems/1108/mahler/NOTES.md 'L = 10, sessions 24-25'.
     patterns have upper bound 4 = g; the next bullet but one shows they all have rank 4.
   - New L10/verify_classes_local.py, an independent verifier using local quadratic characters. It certifies all 108 list
     entries (83 irreducible, 25 two-factor); negative tests behave. Output: L10/out_verify_classes_local.txt.
-  - L1 NOT decided so far: 1000000101, 1100010001, 1000111111. All sieves are stuck at about 1.4e6-5.5e6 candidates with
+  - L1 NOT decided so far: 1000000101, 1100010001, 1000111111, 1001101011. All sieves are stuck at about 1.4e6-5.5e6 candidates with
     'no admissible lift'; see NOTES 'Session 26, end' for remedies. The failures are on the sieve side; Chabauty itself was not the problem.
   - **All 24 open rank-bound-4 L = 10 patterns have rank >= 4 = g (unconditional; = 4 given Sel^2).** FG_NT=4 find_gen3.py.
     Certified by verify_classes_local.py. Lists: L10/rank4_list.txt; output: L10/out_find_gen3_r4_FGNT4.txt.
@@ -2009,7 +2012,7 @@ erdos/problems/1108/mahler/NOTES.md 'L = 10, sessions 24-25'.
       B settings, _b outputs), T2-0..2, then the session-25 lines.
     - Lesson: feeder pos counts NON-comment lines only. I got the first reorder off by one and fixed it before anything was queued.
   - c1-grrg-regress finished: grrg on 1000111011 (r = 2) gives the same C(Q) as gr2g, decided at p = 5 as gr2g.
-  - RESULTS.md and REPORT.md updated to 129/256; NOTES 'Session 26, end' has the details.
+  - RESULTS.md and REPORT.md updated to 130/256; NOTES 'Session 26, end' has the details.
   - **Next steps** (in addition to the list above):
     1. Harvest R2 (rank-2 patterns: the cheapest wins), L1, T1. Run l10_status.py.
     2. For R2 patterns NOT decided: the sieve gets stuck at about 1e6 candidates (smoke test 1000111001 with LMAX 30).
