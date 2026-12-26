@@ -2150,3 +2150,18 @@ Addendum (07:42): grrg got an opt-in per-prime Chabauty time limit GRR_MULTI_PSE
 Rebuilt grrg_chabauty.py: default mode byte-identical on two genus-2 regressions (E110000110011, H1011001101 e1), MULTI identical with a large
 limit, tiny limit -> all primes skipped, NOT decided. Feeder is now **feeder_s28c** (stop: touch erdos/requeue/feeder_s28c_stop; same list as
 s28b from R2T-1 on, with GRR_MULTI_PSECS=300 on every MULTI line). c1-quot-1 still queued (from s28b); R2T-0 running.
+Addendum (07:50): (a) L10/quot/p10_identities.py (+ out_p10_identities.txt): symbolic check of the maps branch curve -> both genus-2 quotients for
+all 12 P10 models: F_H(mu k/(k+-1)^2) = mu^4 d g10(k)/(k+-1)^10, plus the k >= 5 X-ranges. (b) quot_branches_L12.py has a **P10 block** that
+reads c1-quot-1's outputs and counts a pattern only if red_branches shows d = 1 Runge + exactly the model's d open, red_descent gives dim Sel^2 = 1
+and J[2] = 0, grrg decides H(Q) on the right F_H, every listed point lies on H, no point has an integer preimage k >= 5 (nfroots of
+X0 (k+-1)^2 - mu k), and the negative control says NOT decided (known point) or the _alt run without the deciding prime gives the same H(Q)
+(degree-2 generator). Until then it prints 'pending'; "=>" lines and l12_status unchanged (247/410). Positive path tested on fake outputs in
+scratch (101001100101 w-2 via control, 110010010011 w+2 via alt -> both EXCLUDED; k-root test finds k = 5 for X0 = 255/16); scratch deleted.
+So next session: just rerun quot_branches_L12.py > out_quot_branches_L12.txt and L12/l12_status.py > out_l12_status.txt, then read the P10 lines.
+(c) run_quot1.sh made resumable (replaced atomically while c1-quot-1 was still queued): each attempt ends with '## attempt finished rc=..';
+QUOT_SKIP_DONE=1 skips attempts that have the marker (only runs cut off by the job limit are redone); controls / _alt runs are now redone on
+their own when cut off. feeder_s28c restarted (pid 593488) with **c1-quot-1b** (= QUOT_SKIP_DONE=1 run_quot1.sh, 3500 s) as its first line,
+then R2T-1, R2T-2, ... (c1-quot-1's worst case is 2 x 900 s + 12 x 300 s, more than 3500 s). Interactive red_descent on a P10 model hit 55 s:
+these need the job. (d) R2T-0: 1001001111 class 0 decided for INTEGRAL points (_t, out_grrg_1001001111_e0_t.txt: integral points of class 0 =
+{inf, (0, +-1), (-1, 0)}); its control was running at 07:50 and may be cut by the job limit at ~07:59; R2T2-0 (later in the feeder) resumes part 0.
+Class 1 still needed. L = 10 status unchanged (165/256).

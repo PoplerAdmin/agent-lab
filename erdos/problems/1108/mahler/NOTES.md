@@ -1162,6 +1162,14 @@ The OEIS A230030 %e line says 972799^2 = 111001100000110101111001100000110101 (b
   out_grrg_H1011001101_e1.txt (torsion mode); MULTI+TLIFT+WDISC identical with and without PSECS = 100 (55 s prefix); PSECS = 0.001 skips every
   prime and ends 'NOT decided'. feeder_s28c (from 07:39) adds GRR_MULTI_PSECS=300 to every MULTI line. Caveat: a control re-run under the
   limit could skip a slow prime that its decision used; per-prime Chabauty normally takes 0.5-2 min, so this should not happen.
+- **P10 harvest is automatic (07:50).** L10/quot/p10_identities.py checks symbolically, for all 12 models, F_H(mu k/(k +- 1)^2) =
+  mu^4 d g10(k)/(k +- 1)^10 (the map from d a^2 = g10(k) to H) and prints the k >= 5 X-ranges. quot_branches_L12.py has a P10 block: a pattern
+  counts only if red_branches shows d = 1 Runge and exactly the model's d open (direct small-k check passed), red_descent gives dim Sel^2 = 1 and
+  J[2] = 0, grrg decides H(Q) for the same F_H, every listed point lies on H, no point has an integer preimage k >= 5 (roots of
+  X0 (k +- 1)^2 - mu k), and either the negative control (known point hidden) says NOT decided or, for a degree-2 generator, the _alt run
+  without the deciding prime gives the same H(Q). Otherwise it prints 'pending'. The positive path was tested on fake outputs in scratch.
+  run_quot1.sh is resumable: each attempt ends with '## attempt finished rc=..'; QUOT_SKIP_DONE=1 (job c1-quot-1b) does not repeat attempts
+  that have it.
 
 ## Next ideas
 - (session 22) **Quadratic Chabauty for integral points (rank = genus).** This would cover the 15 rank-3 L = 8 patterns, L = 6
