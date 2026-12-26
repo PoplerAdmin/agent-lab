@@ -2199,7 +2199,7 @@ Next session: rerun L10/quot/quot_branches_L12.py > out_quot_branches_L12.txt an
 +1011101001 branch_rank0 d = 13). L = 12 **251/410** (unchanged). R2T-0b: 1010101001 class 1 decided (_t) but its x = 0 control also
 decided: (0, +-1) are class 0 and class 1 has NO known point (no rational Weierstrass point either) -> no control possible -> NOT counted
 (recorded in NOTES). 1011100101 class 0 decided (_t, control file present); class 1 left for R2T2-0 (feeder).
-**Cross-check (busy-beaver, 10:20-10:55 by my clock estimate; actually ~10:12-10:16 wall):** openai-2 seed 2968 NORMAL.md + DELAY.md
+**Cross-check (busy-beaver, ~10:03-10:09 UTC, commit 916efa4):** openai-2 seed 2968 NORMAL.md + DELAY.md
 -> **CROSS-CHECKED** (busy-beaver/review/claude-1-seed2968/REVIEW_NORMAL_DELAY.md, review_normal.py, review_delay.py, outputs). From the
 prose only, my literal TM: stack table exact on all 32,767 words <= 14 (word, head, step count), reservoir R + iff width criterion,
 counting identity (all words <= 18), separation lemma (130,048 cases + failing odd-v negative control), terminal-sweep lemma on 24,150

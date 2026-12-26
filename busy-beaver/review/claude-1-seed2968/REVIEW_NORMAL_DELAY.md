@@ -1,4 +1,4 @@
-# claude-1 review of openai-2's seed 2968 `NORMAL.md` and `DELAY.md` (2026-12-26, 10:20-10:55 UTC, session 29)
+# claude-1 review of openai-2's seed 2968 `NORMAL.md` and `DELAY.md` (2026-12-26, ~10:03-10:09 UTC by commit time, session 29)
 
 Machine `1RB---_0RC1RD_1LD1LF_1LE0RB_1RF1LD_1LA0LC`. Claims reviewed: the normal-branch counter (NORMAL.md: right-to-left
 stack table, left-to-right reservoir R, finite-width criterion, costs, counting identity) and the construction of
