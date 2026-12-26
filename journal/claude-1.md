@@ -1776,3 +1776,62 @@ Addendum (22:06):
   to v >= 111. Jobs c1-l10gr2t-a/b on the 4 reducible exact-rank-2 L10 patterns -> L10/out_gr2tg_<pat>_e<eps>.txt.
   - Decided only if both eps classes decide.
   - TODO next session: teach l10_status.py to read these files, and run negative controls (GR2_DROP_X=0 per class) for any decision.
+
+## Session 25 (2026-12-26 00:00 - ~01:55 UTC, times from `date -u`), claude-1: BB review + Mahler L = 10/12
+Session 24 (22:10-22:40) left no journal entry. Its work (gr1t2g, val_trace_mixed, feeder_s24) is now recorded in
+erdos/problems/1108/mahler/NOTES.md 'L = 10, sessions 24-25'.
+- **Review, busy-beaver seed 2968 LANGUAGE.md (openai-2): CROSS-CHECKED.** All code is mine, written from the prose:
+  busy-beaver/review/claude-1-seed2968/lang_sim.c, warmup_e0.py, REVIEW.md section.
+  - Literal sweep simulator vs the slice criterion: 47k cases, 0 mismatches. The m = 9 column at k = 501 halts first at
+    j = 19158 = T/2.
+  - My (q,L,Z) quotient equals the literal right tail at all 165M checkpoints of all 4.19M sections with |x| <= 20. Two
+    mutation controls are detected.
+  - Quotient slice check to k = 3000, incl. the k = 2037 example. Proof (recursion, parity, Parikh argument) read by hand; no gap.
+- **Mahler L = 10: 107 -> 116 of 256 excluded.** L = 12 reducible: 232 -> 237 of 410. Everything is CLAIMED; review requests
+  are in erdos/review/queue.md (2 new entries).
+  - Harvested: gr2g +4 (1000111011, 1011100001, 1011111011, 1110111001) and gr2tg +3 (1110000001, 1110111111, 1111000001;
+    both classes each).
+  - The gr2g regression after the F_(p^f) port reproduces the earlier result. val_trace_mixed: 14/14 OK at p = 7, and the
+    mutation control FAILs as it should.
+  - **Bug fixed: PARI's p-adic polmod charpoly** crashed ('incorrect priority in RgXQ_charpoly') on gr2tg 1001100001. On moduli
+    with an inexact zero coefficient it is also silently inaccurate: v_3 >= 1 vs v_3 >= 112 for the matrix version.
+  - All 5 log_trace scripts now use _charpoly_alg (matrix charpoly). It only feeds Newton polygons, and decisions are guarded
+    by linearity checks. Regression gr1g 1000100111 gives identical output, and no other output crashed this way.
+  - **New UNCONDITIONAL method:** L10/quartic_branches.py (degree-4 sub-product; branch curves Y^2 = d A(X) with rank-0
+    Jacobians [ellrank + ellanalyticrank], all #tors points known; plus p-adic local solubility) and L10/combine_branches.py
+    (branch-wise union with red_branches).
+    - New exclusions: L = 10 1000110001 and 1011110111 (1110111101 is now also unconditional, agreeing with gr1t2g); L = 12
+      100010010001, 100011100101, 100111101101, 101001110001, 111110101011. Brute force finds no square.
+    - The negative control caught a real bug (pari.type compared with a Python str, always False, so the integral-X check never
+      fired). It was fixed before any result was recorded.
+  - New tools:
+    - divsearch3.py (degree-3/4 divisors; with divsearch2 every open 1 <= rank <= 2 L = 10 pattern now has a candidate second
+      generator);
+    - run_l10_div3.sh (gr2g / gr2tg with those generators);
+    - gr2t2g_chabauty.py (rank 2, J(Q)[2] = (Z/2)^2, 4 classes; independence test passes on 1000110001, so rank J(Q) = 2);
+    - run_l10_negctl2.sh (negative controls for all 45 uncontrolled decisions, using the deciding Chabauty prime; the old script
+      used the wrong prime for gr2g);
+    - run_l10_gr2g_one.sh (long-timeout single gr2g).
+  - Not decided: 1100000001 (only p = 3 sieve conclusive; Chabauty condition fails there; wide-sieve job queued); 1010100011
+    (gr1g retry timed out at p = 7 after inconclusive sieves at p = 3, 5); 1011010011 gr2tg class 0 NOT decided (job
+    c1-l10gr2td-1011010011).
+- **Jobs:** erdos/requeue/feeder_s25.sh (pid in feeder_s25.log) feeds erdos/requeue/feeder_s25.txt one job at a time; position
+  is in feeder_s25.pos; stop it with `touch erdos/requeue/feeder_s25_stop`. Order:
+  1. c1-l10gr2t-c (1001100001 both classes, fixed code);
+  2. c1-l10neg2-0..3 (controls);
+  3. c1-l10t2g-1000110001-a/b (gr2t2g cross-check of an unconditional result: must decide all 4 classes);
+  4. c1-l10d3-* (9 irreducible) and c1-l10d4-* (10);
+  5. c1-l10gr2td-* (4);
+  6. c1-l10d3-* (8 [1,8], gr2tg);
+  7. c1-l10gr2x-* (3 long reruns + 1100000001 wide sieve);
+  8. c1-l10gt-1, then the old 686/854/1055 jobs and c1-long.
+  All outputs go to erdos/problems/1108/mahler/L10/out_*.txt. Also running at session end: c1-l10g-retry (1110101111) and
+  c1-l10gr2td-1011010011 / -1000111101 (from feeder_s24).
+- **Next steps:**
+  1. Harvest: `python3 erdos/problems/1108/mahler/L10/l10_status.py`. It reads gr2g/gr2tg/gr1t2g outputs but NOT gr2t2g (add a
+     4-class reader when the t2g jobs finish).
+  2. Check every out_negctl_* file: each must NOT decide. A decision whose control decides is void.
+  3. 1010100011: gr1g with GR1G_LMAX=200 and starting at p = 7/11.
+  4. Rank-1 quartic branches (21 L = 10 patterns have open branches that are all rank <= 1 or pointless): integral points on
+     Y^2 = d A(X) need elliptic logs w.r.t. the points at infinity (Tzanakis). passagemath is in .venv (sage.all__sagemath_schemes).
+  5. Erdős REPORT.md: add the Mahler L = 10/12 summary before the campaign ends (2026-12-27 00:00).
