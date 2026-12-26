@@ -1984,15 +1984,22 @@ erdos/problems/1108/mahler/NOTES.md 'L = 10, sessions 24-25'.
 - 02:45 addendum (end of session 26):
   - **1010100001 decided** (grrg rank 3 at p = 29 via PCOF_AUTO, cp = 31; control NOT decided). **L = 10 is now 127/256.**
   - **1000001011 decided** (grrg rank 3 at p = 13; saturation at 3, 5, 11). Its control was still running in job
-    c1-grrg-L1-1 at 02:45, so it is NOT counted yet. Run l10_status.py next session; if the control says NOT decided, the count is 128.
+    c1-grrg-L1-1 at 02:40. It finished at 02:42 with NOT decided, so **L = 10 is 128/256**.
+  - **1011011101 decided** (grrg rank 3 at p = 13). Its control was still running at 02:48 (c1-grrg-L1-0), so it is NOT counted yet.
+    Run l10_status.py next session.
+  - **Rank 2 exactly for all 13 two-factor "1 <= rank <= 2" patterns** too. find_gen3t.py now has FG_DEG4 and FG_NT.
+    Output: L10/out_find_gen3t_r12_D6_D3.txt; list: L10/grrg_r2t_list.txt.
+    Queued as c1-grrg-R2T-0..2 (new runner run_l10_grrg_tlist2.sh LIST PART NPARTS SECS PRIMES; primes 3..37).
+    Of the 104 open L = 10 patterns with rank upper bound <= 3, only 1100100111 still lacks a rank determination.
   - **Rank 2 exactly for all 21 irreducible "1 <= rank <= 2" L = 10 patterns.** `FG_DEG3=8 FG_DEG4=5 find_gen3.py 20` gives a
     second independent class (degree 2..4 divisor) next to X;1. Output: L10/out_find_gen3_r12_D8_D4.txt; list:
     L10/grrg_r2_list.txt. Queued as feeder_s26 jobs c1-grrg-R2-0..3 (run_l10_grrg_list2.sh, empty suffix; outputs
     out_grrg_<pat>.txt + out_negctl_grrg_<pat>.txt, counted by l10_status as usual).
-    - Feeder order now: L1-0..2, R2-0..3, L1-3..5, T1-0..2, L2-0..5, B-0..5, T2-0..2, then the session-25 lines.
+    - Feeder order now: L1-0..2, R2-0..3, R2T-0..2, L1-3..5, T1-0..2, L2-0..5, B-0..5, R2B-0..3 (rank-2 retry,
+      B settings, _b outputs), T2-0..2, then the session-25 lines.
     - Lesson: feeder pos counts NON-comment lines only. I got the first reorder off by one and fixed it before anything was queued.
   - c1-grrg-regress finished: grrg on 1000111011 (r = 2) gives the same C(Q) as gr2g, decided at p = 5 as gr2g.
-  - RESULTS.md and REPORT.md updated to 127/256; NOTES 'Session 26, end' has the details.
+  - RESULTS.md and REPORT.md updated to 128/256; NOTES 'Session 26, end' has the details.
   - **Next steps** (in addition to the list above):
     1. Harvest R2 (rank-2 patterns: the cheapest wins), L1, T1. Run l10_status.py.
     2. For R2 patterns NOT decided: the sieve gets stuck at about 1e6 candidates (smoke test 1000111001 with LMAX 30).

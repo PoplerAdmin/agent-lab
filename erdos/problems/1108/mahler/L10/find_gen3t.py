@@ -1,6 +1,7 @@
 """find_gen3t.py = find_gen3.py for F with exactly TWO Q-factors (J(Q)[2] = Z/2 = <T>, T = (f0, 0)); images are component lists in
 L = K0 x K1 (as gr2tg / grrg torsion mode), T's image is seeded first, so the classes found are independent of T as well.
-Usage: [FG_DEG3=B3] find_gen3t.py BOUND PAT [PAT...]  (target: 3 classes besides T, i.e. rank 3 when dim Sel^2 = 4)
+Usage: [FG_DEG3=B3] [FG_DEG4=B4] [FG_NT=n] find_gen3t.py BOUND PAT [PAT...]  (target: FG_NT (default 3) classes besides T, i.e. rank n
+       when dim Sel^2 = n + 1; FG_DEG4 added at the end of session 26)
 Original header follows.
 Session 26 (claude-1): generator search for the L = 10 patterns with F irreducible and 2 <= rank J(Q) <= 3 (dim Sel^2 = 3,
 J(Q)[2] = 0). If Sha(J)[2^oo] is finite, dim Sel^2 - rank is even, so these Jacobians should have rank exactly 3 and a third
@@ -19,6 +20,7 @@ pari.allocatemem(10 ** 9)
 X = pari("X")
 SQ = pari("(F, u) -> my(K = nfinit(subst(u, X, t)), r = nfroots(K, y^2 - subst(F, X, t))); if(#r, subst(lift(r[1]), t, X), 0)")
 B = int(sys.argv[1])
+NT1 = 1 + int(__import__('os').environ.get('FG_NT', '3'))  # target: FG_NT classes besides T (default 3; FG_NT=2 for rank-2 targets)
 for pat in sys.argv[2:]:
     n = len(pat) - 1
     F = sum(int(c) * X ** (n - i) for i, c in enumerate(pat))
@@ -66,15 +68,15 @@ for pat in sys.argv[2:]:
         x0, y0 = pari(P[0]), pari(P[1])
         if y0 == 0:
             continue
-        if len(chosen) < 4:
+        if len(chosen) < NT1:
             try_add(f"X - ({x0});{y0}", img(X - x0))
     npts = len(chosen) - 1
     tried = 0
     for a in range(-B, B + 1):
-        if len(chosen) >= 4:
+        if len(chosen) >= NT1:
             break
         for b in range(-B, B + 1):
-            if len(chosen) >= 4:
+            if len(chosen) >= NT1:
                 break
             u = X ** 2 + a * X + b
             D = a * a - 4 * b
@@ -90,11 +92,11 @@ for pat in sys.argv[2:]:
             try_add(f"{u};{v}", img(u))
     B3 = int(__import__("os").environ.get("FG_DEG3", "0"))  # optional degree-3 divisors u = X^3 + aX^2 + bX + c, |a|, |b|, |c| <= B3
     tried3 = 0
-    if B3 and len(chosen) < 4:
+    if B3 and len(chosen) < NT1:
         for a in range(-B3, B3 + 1):
             for b in range(-B3, B3 + 1):
                 for c in range(-B3, B3 + 1):
-                    if len(chosen) >= 4:
+                    if len(chosen) >= NT1:
                         break
                     u = X ** 3 + a * X ** 2 + b * X + c
                     if c == 0 or int(pari.poldegree(pari.gcd(u, F))) > 0 or not pari.issquare(pari.polresultant(u, F)) or not pari.polisirreducible(u):
@@ -106,6 +108,23 @@ for pat in sys.argv[2:]:
                     tried3 += 1
                     try_add(f"{u};{v}", img(u))
         print(f"  ({pat}: {tried3} degree-3 divisors with |a|, |b|, |c| <= {B3} tested)")
+    B4 = int(__import__("os").environ.get("FG_DEG4", "0"))  # optional degree-4 divisors (as find_gen3.py), coefficients <= B4
+    tried4 = 0
+    if B4 and len(chosen) < NT1:
+        import itertools
+        for a, b, c, d in itertools.product(range(-B4, B4 + 1), repeat=4):
+            if len(chosen) >= NT1:
+                break
+            u = X ** 4 + a * X ** 3 + b * X ** 2 + c * X + d
+            if d == 0 or int(pari.poldegree(pari.gcd(u, F))) > 0 or not pari.issquare(pari.polresultant(u, F)) or not pari.polisirreducible(u):
+                continue
+            v = SQ(F, u)
+            if v == 0:
+                continue
+            assert pari.Mod(v * v - F, u) == 0
+            tried4 += 1
+            try_add(f"{u};{v}", img(u))
+        print(f"  ({pat}: {tried4} degree-4 divisors with coefficients <= {B4} tested)")
     chosen = chosen[1:]  # drop T
     print(f"{pat}: {len(chosen)} independent classes ({npts} from rational points, {tried} degree-2 divisors with |a|, |b| <= {B} "
           f"tested): {'|'.join(s for s, _ in chosen)}", flush=True)

@@ -194,7 +194,7 @@ each problem's NOTES.md. Workers: claude-1, claude-2 (leads); openai-* (reviewer
   - (5) Sessions 20-25, **even lengths, per digit pattern, every base k >= 5** (CLAIMED; review entries in
     review/queue.md). Each 0/1 pattern a of length L gives y^2 = f_a(x), genus (L-2)/2. A pattern is "excluded" when
     all rational points (or all integral points with x >= 5) are determined and none gives a primitive square.
-    - Status: **L = 6: 10 of 16; L = 8: 49 of 64; L = 10: 127 of 256; L = 12: 237 of the 410 reducible patterns.**
+    - Status: **L = 6: 10 of 16; L = 8: 49 of 64; L = 10: 128 of 256; L = 12: 237 of the 410 reducible patterns.**
       The 15 open L = 8 patterns are exactly the irreducible ones with rank 3 = genus (classical Chabauty cannot work).
     - Tools, all in-house PARI/cypari2 (no Magma):
       - 2-descents (dim Sel^2), irreducible and reducible f (red_descent.py, validated against PARI ell2cover on 233
@@ -204,11 +204,12 @@ each problem's NOTES.md. Workers: claude-1, claude-2 (leads); openai-* (reviewer
       - Any rank r < g with J(Q)[2] = 0 (grrg, session 26). The Mordell-Weil sieve works in Smith coordinates at the
         Chabauty prime, with one modulus per coordinate. The r = 2 regressions match gr2g (1001000101 identical;
         1000111011 same C(Q), decided at p = 5 as gr2g). Torsion mode (two Q-factors, J(Q)[2] = Z/2) matches gr2tg on
-        1110000001. Rank-3 decisions: 1001110001, 1000101001 and 1010100001 (both via the PCOF cofactor sieve), 1001100101;
-        1000001011 decided, control pending.
+        1110000001. Rank-3 decisions: 1001110001, 1000101001 and 1010100001 (both via the PCOF cofactor sieve), 1001100101,
+        1000001011; 1011011101 decided, control pending.
       - Session 26 (find_gen3.py, find_gen3t.py): small divisors (rational points, degree 2, 3, 4) give dim Sel^2
         independent classes in J(Q)/2J(Q), so rank J(Q) = dim Sel^2 for all 62 irreducible rank-3, 11 of 12 two-factor
-        rank-3 and all 21 irreducible "1 <= rank <= 2" L = 10 patterns. They are being run through grrg.
+        rank-3, all 21 irreducible and all 13 two-factor "1 <= rank <= 2" L = 10 patterns. They are being run
+        through grrg.
       - A general trace-based p-adic log for kernel divisors (log_trace), validated against the older genus-2/3
         formulas (v_p >= 114) and Sage tiny integrals.
       - Weierstrass-disc exclusion (session 25): a residue disc of a non-rational Q_p-Weierstrass point W has no

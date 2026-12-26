@@ -909,7 +909,18 @@ Session 24 left no journal entry. This record was reconstructed in session 25 fr
     cp H_p, separate from the 5 known), with odd saturation at {3, 5, 7}, witnesses 3: (47, 53, 211), 5: (19, 29, 53),
     7: (19, 29, 43). Control (x = 0 hidden): NOT decided. Counted: L = 10 is now 127/256.
   - **1000001011**: C(Q) = {inf, (0, +-1), (1, +-2)}. Decided at p = 13, odd saturation at {3, 5, 11}. Its control was
-    still running at 02:40 (job c1-grrg-L1-1), so it is NOT counted yet; the next session must run l10_status.py.
+    still running at 02:40 (job c1-grrg-L1-1). It finished at 02:42 with NOT decided, so the pattern counts: **128/256**.
+  - **1011011101**: C(Q) = {inf, (-1, +-1), (0, +-1)}. Decided at p = 13, odd saturation at {7, 11}, witnesses
+    7: (31, 37, 43), 11: (13, 19, 29). Its control was still running at 02:45 (job c1-grrg-L1-0), so it is NOT counted yet.
+- **Rank 2 exactly for all 13 two-factor "1 <= rank J(Q) <= 2" L = 10 patterns** (11 of shape [1, 8], 2 of shape [2, 7]).
+  find_gen3t.py got FG_DEG4 (degree-4 divisors) and FG_NT (target number of classes besides T). With FG_NT=2 FG_DEG3=6
+  FG_DEG4=3 BOUND 12, every pattern has 2 classes independent of T in L*/L*^2 (L = K0 x K1). Output:
+  L10/out_find_gen3t_r12_D6_D3.txt; list: L10/grrg_r2t_list.txt. Queued as feeder jobs c1-grrg-R2T-0..2. They use the new
+  runner L10/run_l10_grrg_tlist2.sh (a copy of run_l10_grrg_tlist.sh that takes the list as an argument), primes 3..37,
+  GRR_PCOF_AUTO=1 GRR_WDISC=1. Smoke test, 1011101001 class 0 with primes 3, 5, 7 and no S-primary data: at p = 7 the
+  sieve shows 0 bad classes and Chabauty reaches nonvanishing True. It then timed out in the saturation step after 50 s.
+- So, given the certified dim Sel^2 bounds, rank J(Q) is now known for every L = 10 pattern with upper bound <= 3 except
+  1100100111 (two-factor, rank-3 candidate, 2 classes).
 
 ## Aside (not actionable: no posting)
 The OEIS A230030 %e line says 972799^2 = 111001100000110101111001100000110101 (base 5), but the correct expansion is
