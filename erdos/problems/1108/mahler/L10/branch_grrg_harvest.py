@@ -38,18 +38,23 @@ def fpoly(pat):
 
 
 rank0_closed = set()
-for fn in glob.glob(f"{HERE}/out_branch_rank0_L{L}_d*.txt"):
+selmer = {}  # (pat, A, d) -> certified dim Sel^2 of J(M) from branch_rank0's descent (BR line)
+for fn in glob.glob(f"{HERE}/out_branch_rank0_L{L}_d*.txt") + glob.glob(f"{HERE}/out_branch_rank0_L{L}_d*.txt.tmp"):
     for line in open(fn):
-        if line.startswith("BR ") and "CLOSED" in line.split("|")[-1]:
+        if line.startswith("BR "):
             p = [t.strip() for t in line[3:].split("|")]
-            rank0_closed.add((p[0], p[1][4:], int(p[2][4:])))
+            if "CLOSED" in p[-1] and not fn.endswith(".tmp"):
+                rank0_closed.add((p[0], p[1][4:], int(p[2][4:])))
+            ms = len(p) > 5 and re.search(r"dim Sel\^2 = (\d+), dim J\[2\] = (\d+)", p[5])
+            if ms:
+                selmer[(p[0], p[1][4:], int(p[2][4:]))] = int(ms.group(1))
 
 brg = {}  # (pat, A, d) -> (ok, note)
-lst = f"{HERE}/branch_grrg_list.txt"
-for line in open(lst) if os.path.exists(lst) else []:
+lines_ = [ln for lst in sorted(glob.glob(f"{HERE}/branch_grrg_list*.txt")) for ln in open(lst)]
+for line in lines_:
     if line.startswith("#") or not line.strip():
         continue
-    pat, LL, A, d, M, gens, primes, dr0, dr1 = line.rstrip("\n").split("\t")
+    pat, LL, A, d, M, gens, primes, dr0, dr1 = line.rstrip("\n").split("\t")[:9]
     if int(LL) != L:
         continue
     d = int(d)
@@ -63,7 +68,18 @@ for line in open(lst) if os.path.exists(lst) else []:
         brg[(pat, A, d)] = (False, f"M mismatch: list {M}, expected {Mexp}")
         continue
     pts, ok, note = [], True, []
-    for e in (0, 1):
+    if dr1 == "-":  # irreducible M (J(Q)[2] = 0): one grrg run; decided C(Q) or INTEGRAL points, control NOT decided
+        o, c = f"{HERE}/brg/out_grrg_{pat}_d{d}.txt", f"{HERE}/brg/out_negctl_grrg_{pat}_d{d}.txt"
+        txt = open(o).read() if os.path.exists(o) else ""
+        mo = (re.search(r"^=> C\(Q\) = \{inf\} \+ (\[.*?\]) \(conditional", txt, re.M) or
+              re.search(r"^=> INTEGRAL POINTS: every point of C with x in Z is in (\[.*?\]) \(conditional", txt, re.M))
+        mc = os.path.exists(c) and re.search(r"^=> NOT decided", open(c).read(), re.M)
+        if not (mo and mc):
+            ok = False
+            note.append(f"{'decided' if mo else 'not decided'}, control {'NOT decided' if mc else 'missing/decided'}")
+        else:
+            pts = ast.literal_eval(mo.group(1))
+    for e in ((0, 1) if dr1 != "-" else ()):
         o, c = f"{HERE}/brg/out_grrg_{pat}_d{d}_e{e}.txt", f"{HERE}/brg/out_negctl_grrg_{pat}_d{d}_e{e}.txt"
         mo = os.path.exists(o) and re.search(
             rf"^=> CLASS eps = {e}: every (?:rational|INTEGRAL) point of class {e} is in \{{inf\}} \+ (\[.*?\]) \+ Weierstrass (\[.*?\])",
@@ -74,6 +90,13 @@ for line in open(lst) if os.path.exists(lst) else []:
             note.append(f"e{e}: {'decided' if mo else 'not decided'}, control {'NOT decided' if mc else 'missing/decided'}")
             continue
         pts += ast.literal_eval(mo.group(1)) + ast.literal_eval(mo.group(2))
+    if ok:  # grrg's decision is conditional on 'dim Sel^2 = S' (S = number of generators + dim J[2]): must equal the certified descent
+        S_runs = set()
+        for o in glob.glob(f"{HERE}/brg/out_grrg_{pat}_d{d}*.txt"):
+            S_runs |= {int(v) for v in re.findall(r"^=> .*\(conditional on dim Sel\^2 = (\d+)", open(o).read(), re.M)}
+        if (pat, A, d) not in selmer or S_runs != {selmer[(pat, A, d)]}:
+            ok = False
+            note.append(f"Selmer mismatch/missing: runs assume {sorted(S_runs)}, descent {selmer.get((pat, A, d))}")
     if ok:
         for X, Y in pts:
             X, Y = Fraction(X), Fraction(Y)
@@ -115,7 +138,7 @@ for line in open(RBF):
         elif (cur, A, d) in rank0_closed:
             why.append(f"d = {d}: rank-0 branch curve")
         elif (cur, A, d) in brg and brg[(cur, A, d)][0]:
-            why.append(f"d = {d}: grrg on the rank-1 branch curve, both classes decided with NOT-decided controls ({brg[(cur, A, d)][1]})")
+            why.append(f"d = {d}: grrg on the branch curve (rank < genus), decided with NOT-decided control(s) ({brg[(cur, A, d)][1]})")
         else:
             ok = False
             why.append(f"d = {d}: OPEN" + (f" (brg: {brg[(cur, A, d)][1]})" if (cur, A, d) in brg else ""))

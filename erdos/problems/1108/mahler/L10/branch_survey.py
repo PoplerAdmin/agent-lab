@@ -23,6 +23,8 @@ else:
 br = {}
 for d_ in (5, 7, 9):
     fn = f"{HERE}/out_branch_rank0_L{L}_d{d_}.txt"
+    if not os.path.exists(fn) and os.path.exists(fn + ".tmp"):
+        fn += ".tmp"  # stage still running (partial; informational)
     if not os.path.exists(fn):
         continue
     for line in open(fn):
@@ -32,6 +34,7 @@ for d_ in (5, 7, 9):
             br[(pat, A, d)] = parts
 cur = None
 cands = []
+exc = []
 nlines = 0
 for line in open(RBF):
     m = re.match(r"pattern (\d+): f = .*: OPEN", line)
@@ -48,6 +51,7 @@ for line in open(RBF):
     opens = [int(x) for x in re.findall(r"d = (\d+): OPEN", items)]
     stat = []
     ok = True
+    exact = True
     for d in opens:
         b = br.get((cur, A, d))
         if b is None:
@@ -60,15 +64,18 @@ for line in open(RBF):
         if "CLOSED" in verdict:
             stat.append(f"d={d}: CLOSED(rank0)")
         elif mm and int(mm.group(3)) < g and int(mm.group(1)) <= 1:
-            stat.append(f"d={d}: Chabauty-able (g={g}, rank in [{mm.group(2)},{mm.group(3)}], J[2] dim {mm.group(1)}) M = {M}")
+            stat.append(f"d={d}: Chabauty-able{' EXACT' if mm.group(2) == mm.group(3) else ''} (g={g}, rank in [{mm.group(2)},{mm.group(3)}], J[2] dim {mm.group(1)}) M = {M}")
+            exact = exact and mm.group(2) == mm.group(3)
         else:
             stat.append(f"d={d}: other ({summ[:60]}; {verdict[:40]})"); ok = False
     nlines += 1
-    tag = "CANDIDATE" if ok and opens else "-"
+    tag = ("CANDIDATE-EXACT" if exact else "CANDIDATE") if ok and opens else "-"
+    if ok and opens and exact:
+        exc.append(cur)
     print(f"{cur} | A = {A} | open d = {opens} | {tag}")
     for s in stat:
         print("     " + s)
     if ok and opens:
         cands.append(cur)
 print(f"=> L = {L}: {len(openp)} open patterns; grrg candidates (some A-line fully closed/Chabauty-able): "
-      f"{len(set(cands))}: {sorted(set(cands))}")
+      f"{len(set(cands))}: {sorted(set(cands))}; with every open branch of EXACT rank: {sorted(set(exc))}")

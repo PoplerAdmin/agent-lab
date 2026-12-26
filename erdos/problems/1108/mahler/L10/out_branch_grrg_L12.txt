@@ -1,2 +1,4 @@
-101101111001 | A = x^5 + 1 | d = 1: rank-0 branch curve | d = 2: grrg on the rank-1 branch curve, both classes decided with NOT-decided controls (H(Q) affine points [('-2', '0'), ('2', '-8'), ('2', '8')], k = X/2: ['-1', '1']) | d = 11: obstruction mod 8 | d = 22: OPEN (brg: e0: not decided, control missing/decided; e1: not decided, control missing/decided)
+100011111111 | A = x^2 + x + 1 | d = 1: Runge | d = 3: OPEN (brg: not decided, control missing/decided) | d = 7: obstruction mod 8 | d = 21: obstruction mod 8
+101011110111 | A = x^2 + x + 1 | d = 1: Runge | d = 3: OPEN (brg: not decided, control missing/decided)
+101101111001 | A = x^5 + 1 | d = 1: rank-0 branch curve | d = 2: grrg on the branch curve (rank < genus), decided with NOT-decided control(s) (H(Q) affine points [('-2', '0'), ('2', '-8'), ('2', '8')], k = X/2: ['-1', '1']) | d = 11: obstruction mod 8 | d = 22: OPEN (brg: e0: not decided, control missing/decided; e1: not decided, control missing/decided)
 => 0 L = 12 patterns excluded by branch_grrg_harvest.py

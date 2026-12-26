@@ -4,7 +4,7 @@ generator should exist (heuristic only; it is NOT used in any proof: a found gen
 Steps: (1) rational points (PARI hyperellratpoints, height <= 1000) -> classes [P - inf] = (X - x0; y0); (2) degree-2 divisors
 D = div(u, v), u = X^2 + aX + b irreducible, |a|, |b| <= BOUND, v linear with v^2 = F mod u (as divsearch2.py); (3) greedy
 selection of classes that are independent in J(Q)/2J(Q) (x - theta images in L = Q[t]/F: no nonempty product is a square).
-Usage: [FG_DEG3=B3] find_gen3.py BOUND PAT [PAT...] (FG_DEG3: also degree-3 divisors, coefficients <= B3; FG_DEG4 likewise degree 4). Output per pattern: 'PAT: k independent classes: u;v|u;v|...' (k <= 3).
+Usage: [FG_DEG3=B3] find_gen3.py BOUND PAT|F:<poly> [...] (FG_DEG3: also degree-3 divisors, coefficients <= B3; FG_DEG4 likewise degree 4). Output per pattern: 'PAT: k independent classes: u;v|u;v|...' (k <= 3).
 """
 import sys
 
@@ -17,8 +17,11 @@ SQ = pari("(F, u) -> my(K = nfinit(subst(u, X, t)), r = nfroots(K, y^2 - subst(F
 B = int(sys.argv[1])
 NT = int(__import__('os').environ.get('FG_NT', '3'))  # target number of classes (default 3; FG_NT=4 for the rank-bound-4 patterns, added end of session 26)
 for pat in sys.argv[2:]:
-    n = len(pat) - 1
-    F = sum(int(c) * X ** (n - i) for i, c in enumerate(pat))
+    if pat.startswith("F:"):  # session 29: an arbitrary monic odd-degree F (e.g. a branch curve M = d^n C(X/d)), given as 'F:<poly in X>'
+        F = pari(pat[2:])
+    else:
+        n = len(pat) - 1
+        F = sum(int(c) * X ** (n - i) for i, c in enumerate(pat))
     assert pari.polisirreducible(F)
     pari(f"nfL = nfinit(subst({F}, X, t))")
     modT = pari.subst(F, "X", "t")
