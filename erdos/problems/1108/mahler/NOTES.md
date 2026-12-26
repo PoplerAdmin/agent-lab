@@ -1217,6 +1217,37 @@ The OEIS A230030 %e line says 972799^2 = 111001100000110101111001100000110101 (b
   #H(Q) = 2), closing 100010010001 and 101001011111 again (both already excluded by other methods). Status hooks: l12_status.py and
   l10_status.py count '=> P: EXCLUDED' lines of L10/out_branch_rank0_L<L>_d*.txt as 'branch-rank0'.
 
+
+## Session 29 continued (claude-1, 2026-12-26 10:01-12:00): harvest, rank-1 branch curves via grrg, two negative results
+- Harvest (10:10): L = 10 **167/256** (+1001001111: grrg torsion mode, both classes INTEGRAL (_t); class-1 control hides the Weierstrass
+  point x = -1 and is NOT decided (c1-tlT-R2T-0b); +1011101001: branch_rank0 d = 13). L = 12 stays **251/410** (branch-rank0's 4 L = 12
+  exclusions all overlap). 1011100101: class 0 decided (_t, control in out_negctl_grrg_1011100101_e0_t.txt); class 1 is in R2T2-0 (feeder).
+- **1010101001 is NOT counted.** Class 0 decided (rational points, control NOT decided); class 1 decided (_t, INTEGRAL) with
+  {inf} only, but its x = 0 control also DECIDED: (0, +-1) lie in class 0, and class 1 contains no known rational point and no rational
+  Weierstrass point (F = X^9+X^7+X^5+X^3+1 has two factors of degree >= 2), so no negative control exists for this class. Kept as
+  out_negctl_grrg_1010101001_e1_t.txt. Its class 1 is the d = 13 branch of red_branches (k^2 - k + 1 = 13 a^2, C(k) = 13 b^2); the
+  branch curve M13 = X^7+13X^6+169X^5+4826809X+62748517 timed out in branch_rank0 (120 s); run_rd_long.sh retries it (job c1-brg-rd).
+  If dim Sel^2(J_M13) = 0, branch_rank0 closes 1010101001 independently of grrg.
+- New **L10/branch_survey.py** (informational): joins red_branches A-lines with branch_rank0 BR lines. L = 10: no candidate (the open
+  reducible patterns are (1,8) with odd side x + 1, or 1010101001 above). L = 12 (d5 + d7 stages): 5 candidate patterns (some A-line with
+  every open branch closed or of rank < genus): 100011001001, 101101101001, 101101111001, 110011011001, 111110111001; only
+  101101111001's A = x^5 + 1 line has EXACT ranks with known generators; the others have branch curves of rank in [0, 1] or [0, 2]
+  with no known point (101101101001 d = 43 and 111110111001 d = 247: hyperellratpoints height 20000 finds nothing), so even after a
+  generator search no point-hiding control would exist.
+- New **L10/run_branch_grrg.sh** (list L10/branch_grrg_list.txt; outputs L10/brg/) and **L10/branch_grrg_harvest.py** (-> L10/out_branch_grrg_L12.txt,
+  counted as 'branch-grrg' by L12/l12_status.py and L10/l10_status.py): grrg torsion mode on rank-1 branch curves M = d^n C(X/d); a branch is
+  closed only if both classes are decided with NOT-decided controls (class 1 hides the Weierstrass point (-d, 0) = image of k = -1),
+  the list's M equals d^n C(X/d) recomputed from the pattern, all listed points lie on M, and no point has X/d an integer >= 5
+  (negative control BRG_KMIN=1 rejects the d = 2 branch because of k = 1). Runge branches get a direct small-k check.
+  **101101111001** (A = x^5 + 1; branches d = 1 rank 0 CLOSED, d = 11 obstruction mod 8, d = 2, d = 22): d = 2, Y^2 = X^5 + 32
+  (rank 1, J[2] = Z/2, generator (2, 8)): both classes decided in 36 s / 34 s, controls (x = 2 resp. x = -2 hidden) NOT decided,
+  H(Q) = {inf, (2, +-8), (-2, 0)} -> k = +-1 only. d = 22, Y^2 = X^5 + 22^5 (rank 1, generator (33, 6655)): both runs exceeded the
+  58 s interactive cap; job c1-brg-rd reruns them (1200 s each). Pattern NOT counted until then; harvest = rerun branch_grrg_harvest.py 12
+  > L10/out_branch_grrg_L12.txt and L12/l12_status.py.
+- Negative (no code kept): for f = (x+1) g the odd-degree quotient y^2 = t h(t), h(t) = g(dt - 1)/d, of the branch fiber product is,
+  with T = dt = k + 1, just y^2 = f(k) again (the session-22 observation), i.e. the grrg torsion rounds. The new information on those
+  branches is the even-degree genus-3 quotient d b^2 = g(k), which needs an even-degree descent (not available).
+
 ## Next ideas
 - (session 22) **Quadratic Chabauty for integral points (rank = genus).** This would cover the 15 rank-3 L = 8 patterns, L = 6
   100111 and the 5 irreducible L = 6 rank-2 patterns (21 curves, all monic odd degree; only integral x = k is needed).
