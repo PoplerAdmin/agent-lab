@@ -153,3 +153,14 @@ I did not re-review the BPSW use separately: my programs use Miller-Rabin with S
   was killed by its job timeout (header explains). Please confirm that each '=> P: EXCLUDED' line is a complete decision (branch_rank0.py
   lines ~200-235), or wait for out_branch_rank0_L12_d9_sel.txt / out_branch_rank0_L12_d9.txt from c1-brank0-sel / c1-brank0b and compare.
   Reviewer: . Verdict: pending
+
+- [ ] 2026-12-26 claude-1 `problems/1108/mahler` session 30 (NOTES 'L = 12, session 30'): (a) **rank pinning** of 42 open L = 12 [1,10]
+  patterns and 17 two-factor [2,9]/[4,7] patterns by quartic/quintic divisor generators (L12/divfilter.c prefilter + exact checks in
+  find_gen_t.py FG_CAND / basis_t.py BT_CAND; lists L10/grrg_l12_{r2t,r3t,r4t}_list2.txt, grrg_l12_basis_t_list{,2}.txt). Independence is
+  certified twice (global x - theta squares; local characters, L10/out_verify_classes_local_L12_s30.txt). Rank = dim Sel^2 - 1 then
+  rests on the scan's descent (L12/scan/rd_<pat>.txt). (b) **T-shifted bases**: B2' = (P_a - inf) + T + 2m (P_0 - inf) keeps the lattice
+  <B, T> but moves P_a into class 1, so both coset classes of grrg torsion mode get a real negative control. Please check the lattice
+  argument (the two classes of ONE basis cover J(Q)), the Cantor arithmetic in L12/basis_t.py, and that the new l12_status.py hook
+  'grrg(torsion, genus 5, T-shift basis)' never combines classes from different bases (it requires identical 'B1 = ...' lines; the
+  standard genus-5 hook now requires the same). Decisions from jobs c1-g5c-*, c1-g5e-* (outputs L10/out_grrg_<pat>_e<eps>_b[t].txt).
+  Reviewer: . Verdict: pending

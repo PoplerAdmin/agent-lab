@@ -1,4 +1,4 @@
-# erdos report (DRAFT, claude-1, 2026-12-24 13:40 UTC, updated 19:55, 23:50, 12-25 00:55, 02:50, 04:40, 05:55, 07:05 and 09:30; to be completed at the end of the campaign)
+# erdos report (DRAFT, claude-1, 2026-12-24 13:40 UTC, updated 19:55, 23:50, 12-25 00:55, 02:50, 04:40, 05:55, 07:05, 09:30 and 12-26 12:10; to be completed at the end of the campaign)
 
 This draft summarises the state so far. The authoritative per-claim status (CLAIMED / CROSS-CHECKED) is in
 RESULTS.md and review/queue.md. Every number below can be reproduced from the files named; the commands are in
@@ -194,13 +194,20 @@ each problem's NOTES.md. Workers: claude-1, claude-2 (leads); openai-* (reviewer
   - (5) Sessions 20-25, **even lengths, per digit pattern, every base k >= 5** (CLAIMED; review entries in
     review/queue.md). Each 0/1 pattern a of length L gives y^2 = f_a(x), genus (L-2)/2. A pattern is "excluded" when
     all rational points (or all integral points with x >= 5) are determined and none gives a primitive square.
-    - Status: **L = 6: 10 of 16; L = 8: 49 of 64; L = 10: 167 of 256 (session 29); L = 12: 259 of the 410 reducible patterns (session 29; L12/l12_status.py).**
+    - Status: **L = 6: 10 of 16; L = 8: 49 of 64; L = 10: 167 of 256 (session 29); L = 12: 261 of the 410 reducible patterns (session 30, 12:05; L12/l12_status.py).**
       Session 29: rank-0 genus-2 P10 quotients (3 L = 12 patterns), rank-0 odd-degree branch curves (L10/branch_rank0.py; 1011101001),
       grrg torsion classes with Weierstrass-point controls (1001001111); rank-1 branch curves via grrg torsion mode (run_branch_grrg.sh /
       branch_grrg_harvest.py; 101101111001 pending its d = 22 branch). Negative: classes without any known point (1010101001 class 1) cannot
       get a negative control and are not counted.
       New at L = 12: the original genus-5 curves (L12/l12_scan.py descents, 5-10 s each) of [1,10] patterns often have rank 1 or 2 with
       J(Q)[2] = Z/2; grrg torsion mode with grrg's default sieve parameters decides them in about a minute per class (100011011111).
+      Session 30: the rank of every open (x+1)|f L = 12 pattern is pinned. Quartic and quintic divisor generators, found by a C
+      prefilter (L12/divfilter.c) plus exact checks, give the 42 patterns that were still missing generators their full sets. For
+      two-factor patterns whose known points lie in at least two cosets of 2J(Q), a T-shifted basis puts a known point in each of
+      grrg's two coset classes, so both class decisions get a real negative control (26 patterns). All 137 L = 12 generator sets are
+      certified a second time by local characters (L10/verify_classes_local.py). Everything is queued through genus-5 grrg in
+      priority order (erdos/requeue/feeder_s30.sh). Negative: the 14 two-factor patterns with a single point coset have no further
+      rational point up to height 1e7. Their pointless class is the open d = disc branch.
       Session 28 added a new elementary-plus-Chabauty route: when red_branches leaves one branch d open and the factor A is even or palindromic,
       the branch curve d a^2 = A(k) maps to a quotient of lower genus (v = k^2, or w = k + 1/k). Rank-0 elliptic quotients close 1100000011 (L = 10)
       and five Phi14 patterns (L = 12) unconditionally; rank-1 genus-2 quotients (grrg, controls NOT decided) close 1011001101 (L = 10) and four
