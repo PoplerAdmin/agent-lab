@@ -68,12 +68,3 @@ MULTI: p = 19: nonvanishing at all 3 targets: True; its filter keeps only the 16
     p = 23: (0, 1, 0) . E = [-37, 21, 18] . B: trace log: x0 = 19 x4 (v_z >= 1/2, F(x0) non-square), precision 96.8, v_p(log) = [1, 1, 1, 1]
     p = 23: (0, 0, 1) . E = [112, 76, 170] . B: trace log: x0 = 5 x4 (v_z >= 1/2), precision 96.8, v_p(log) = [1, 1, 1, 1]
     p = 23: (-1, -1, 0) . E = [45, -5, -30] . B: trace log: x0 = 7 x2 (v_z >= 1) + inf x2 (v_t >= 1/2), precision 96.8, v_p(log) = [1, 1, 1, 1]
-    p = 23: (-1, 0, -1) . E = [-104, -60, -182] . B: trace log: x0 in F_23^2 (X^2 + 15*X + 17) x4 (v_z >= 1/2), precision 96.8, v_p(log) = [1, 1, 1, 1]
-    p = 23: log E_i from combos [(-1, -1, 0), (-1, 0, -1), (0, 0, 1)]; linearity on 2 further combos: v_p >= 99
-    p = 23: reduction of the saturated span of log J(Q) mod p: [[20, 6, 20, 11], [14, 2, 13, 2], [18, 8, 21, 10]]
-MULTI: p = 23: nonvanishing at all 3 targets: True; its filter keeps only the 16 bad classes
-    p = 29: short kernel vectors v with v . B = 0 mod p: [[5, -32, -20], [44, 36, -17], [-114, 104, -174]]
-    p = 29: (1, 0, 0) . E = [5, -32, -20] . B: trace log: x0 in F_29^2 (X^2 + X + 14) x4 (v_z >= 1/2), precision 96.9, v_p(log) = [1, 1, 1, 1]
-    p = 29: (0, 1, 0) . E = [44, 36, -17] . B: trace log: x0 = 14 x2 (v_z >= 1, F(x0) non-square) + x0 = 17 x2 (v_z >= 1, F(x0) non-square), precision 118.0, v_p(log) = [1, 1, 1, 1]
-    p = 29: (0, 0, 1) . E = [-114, 104, -174] . B: trace log: x0 in F_29^2 (X^2 + 19*X + 13) x4 (v_z >= 1/2), precision 96.9, v_p(log) = [1, 1, 1, 1]
-    p = 29: (-1, -1, 0) . E = [-49, -4, 37] . B: trace log: x0 = 9 x2 (v_z >= 1) + x0 = 8 x2 (v_z >= 1, F(x0) non-square), precision 118.0, v_p(log) = [1, 1, 1, 1]

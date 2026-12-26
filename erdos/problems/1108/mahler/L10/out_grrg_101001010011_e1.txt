@@ -1,0 +1,69 @@
+PARI stack size set to 2000000000 bytes, maximum size set to 2000011264
+F = X^11 + X^9 + X^6 + X^4 + X + 1; disc = [-1, 1; 11, 2; 107, 1; 91768697, 1]
+Phi_i leading terms: ['0', '0', '-2/5*t^5', '-2/3*t^3', '-4/5*t^5 - 2*t']
+B1 = (X, 1)
+B2 = (X^4 - 2*X^3 + 3*X^2 - 2*X + 3, -X^3 + 5*X^2 + 5)
+T = (X + 1, 0) (Weierstrass divisor of X + 1)
+=> B1..B2, T independent in J(Q)/2J(Q) (all 7 nonzero combinations non-square); with dim Sel^2 = 3 and J(Q)[2] = Z/2: rank J(Q) = 2 and G = <B1..B2, T> has odd index m in J(Q)
+CLASS eps = 1: this run treats the rational points Q with m[Q - inf] in eps T + <B1..B2>
+known affine rational points (naive height <= 1000): [('0', '1'), ('0', '-1')] + inf; Weierstrass: ['-1']
+odd part of gcd of #J(F_l), l in [3, 5, 7, 13, 17, 19, 23, 29, 31, 37, 41, 43]: 1 (J(Q)[2] = Z/2 from the factorisation of F)
+  l = 3: #J = 312, ords [26, 26], tower d = [26, 2], |H| = 52, exponent 26, AJ hits 4, density 0.0769
+  l = 5: #J = 5216, ords [326, 652], tower d = [326, 2], |H| = 652, exponent 652, AJ hits 1, density 0.0015
+  l = 7: #J = 17800, ords [4450, 4450], tower d = [4450, 1], |H| = 4450, exponent 4450, AJ hits 1, density 0.0002
+  l = 13: #J = 263448, ords [21954, 21954], tower d = [21954, 6], |H| = 131724, exponent 21954, AJ hits 8, density 0.0001
+  l = 17: #J = 1163456, ords [36358, 145432], tower d = [36358, 8], |H| = 290864, exponent 145432, AJ hits 4, density 0.0000
+  l = 19: #J = 2406288, ords [300786, 200524], tower d = [300786, 2], |H| = 601572, exponent 601572, AJ hits 3, density 0.0000
+  l = 23: skipped (group too large for the enumeration cap)
+  l = 29: skipped (group too large for the enumeration cap)
+  l = 31: skipped (group too large for the enumeration cap)
+  l = 37: skipped (group too large for the enumeration cap)
+  l = 41: skipped (group too large for the enumeration cap)
+  l = 43: skipped (group too large for the enumeration cap)
+  l = 47: skipped (group too large for the enumeration cap)
+  l = 53: skipped (group too large for the enumeration cap)
+  l = 59: skipped (group too large for the enumeration cap)
+  l = 61: skipped (group too large for the enumeration cap)
+  l = 67: skipped (group too large for the enumeration cap)
+  l = 71: skipped (group too large for the enumeration cap)
+  l = 73: skipped (group too large for the enumeration cap)
+  l = 79: skipped (group too large for the enumeration cap)
+    p = 3: 4 of 4 known reductions have AJ - 1 T-bar in H_p (targets of class 1)
+sieve for p = 3 (#J = 312, ords [26, 26], |H_p| = 52, 4 points of C(F_p) with AJ in H_p)
+    sieve at p = 3: 0 bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)
+    p = 5: 1 of 4 known reductions have AJ - 1 T-bar in H_p (targets of class 1)
+sieve for p = 5 (#J = 5216, ords [326, 652], |H_p| = 652, 1 points of C(F_p) with AJ in H_p)
+    sieve at p = 5: 0 bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)
+    p = 7: 1 of 4 known reductions have AJ - 1 T-bar in H_p (targets of class 1)
+sieve for p = 7 (#J = 17800, ords [4450, 4450], |H_p| = 4450, 1 points of C(F_p) with AJ in H_p)
+    sieve at p = 7: 0 bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)
+    p = 13: 4 of 4 known reductions have AJ - 1 T-bar in H_p (targets of class 1)
+sieve for p = 13 (#J = 263448, ords [21954, 21954], |H_p| = 131724, 8 points of C(F_p) with AJ in H_p)
+    sieve at p = 13: 4 bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)
+      Smith invariants of Lambda_p: [21954, 6]; start: moduli [21954, 6], 4 bad candidates
+      filter l = 5 (cofactor 326): 0 left
+    p = 17: 1 of 4 known reductions have AJ - 1 T-bar in H_p (targets of class 1)
+sieve for p = 17 (#J = 1163456, ords [36358, 145432], |H_p| = 290864, 4 points of C(F_p) with AJ in H_p)
+    sieve at p = 17: 3 bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)
+      Smith invariants of Lambda_p: [145432, 2]; start: moduli [145432, 2], 3 bad candidates
+      filter l = 3 (cofactor 13): 0 left
+    p = 19: 1 of 4 known reductions have AJ - 1 T-bar in H_p (targets of class 1)
+sieve for p = 19 (#J = 2406288, ords [300786, 200524], |H_p| = 601572, 3 points of C(F_p) with AJ in H_p)
+    sieve at p = 19: 2 bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)
+      Smith invariants of Lambda_p: [601572, 1]; start: moduli [601572, 1], 2 bad candidates
+      lift coordinate 1 by 2: moduli [601572, 2], 4 candidates (estimate after filters 2)
+      filter l = 3 (cofactor 13): 2 left
+      lift coordinate 1 by 3: moduli [601572, 6], 6 candidates (estimate after filters 0)
+      filter l = 13 (cofactor 3659): 0 left
+Chabauty at p = 3 (sieve modulus 3, primes [(3, 1)])
+    p = 3: short kernel vectors v with v . B = 0 mod p: [[2, 2], [-12, 14]]
+    p = 3: (1, 0) . E = [2, 2] . B: trace log: Weierstrass x0 = 2 x2 (v_y >= 1/2) + inf x3 (v_t >= 1/3) [working precision 1920], precision 60.9, v_p(log) = [4, 2, 2, 1, 1]
+    p = 3: (0, 1) . E = [-12, 14] . B: trace log: inf x1 (v_t >= 1) + x0 in F_3^2 (X^2 + 1) x4 (v_z >= 1/2), precision 93.7, v_p(log) = [1, 1, 1, 1, 1]
+    p = 3: (-1, -1) . E = [10, -16] . B: trace log: inf x1 (v_t >= 1) + x0 = 0 x2 (v_z >= 1) + Weierstrass x0 = 2 x2 (v_y >= 1/2) [working precision 480], precision 85.0, v_p(log) = [1, 1, 1, 1, 2]
+    p = 3: (-1, 1) . E skipped (x-valuations ['0', '0', '0', '0', '-2']; deg u != 2 (split-pair log implemented for two points only); trace: roots in a Weierstrass disc over F_(p^f))
+    p = 3: (0, 2) . E = [-24, 28] . B: trace log: inf x1 (v_t >= 1) + x0 in F_3^2 (X^2 + 1) x4 (v_z >= 1/2), precision 93.7, v_p(log) = [1, 1, 1, 1, 1]
+    p = 3: log E_i from combos [(-1, -1), (0, 1)]; linearity on 2 further combos: v_p >= 66
+    p = 3: reduction of the saturated span of log J(Q) mod p: [[0, 0, 0, 2, 1], [1, 1, 2, 2, 2]]
+    some annihilating omega-bar is nonvanishing at each of the 4 known reductions: True
+    odd saturation needed at [3, 13]: {3: (19, 43), 13: (3, 67)}
+=> CLASS eps = 1: every rational point of class 1 is in {inf} + [('0', '1'), ('0', '-1')] + Weierstrass [('-1', '0')] (conditional on dim Sel^2 = 3, i.e. rank J(Q) = 2)
