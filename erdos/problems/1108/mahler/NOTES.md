@@ -1454,8 +1454,29 @@ The OEIS A230030 %e line says 972799^2 = 111001100000110101111001100000110101 (b
   Interactive preliminary run (BF = 3e5) on the first 8 open L = 12 targets: EXCLUDED 100000101111, 100010000001, 100010111001,
   100111010001, 101100101011, 101101010101 (16 primes <= 89 suffice for 100010000001's d = 31 branch); not excluded 100011111111,
   101011110111. The authoritative run is job **c1-pell-s30** (L12/pell_targets_s30.txt: control 1111, the 2 open L = 10 patterns with
-  such a factor (1010101001, 1111110111) and the 41 open L = 12 ones; output L12/out_pell_sieve_s30.txt). New hooks 'pell-sieve' in
-  L12/l12_status.py and L10/l10_status.py read L12/out_pell_sieve*.txt (tested with stand-in files in the scratch tree).
+  such a factor (1010101001, 1111110111) and the 41 open L = 12 ones; output L12/out_pell_sieve_s30.txt). The first job c1-pell-s30
+  (PS_PMAX = 20000) was cancelled before it started (open branches would cost ~100 s each and overrun the timeout) and requeued as
+  **c1-pell-s30b** with PS_PMAX = 3000 (enough: check_pell closes every closable branch with p < 3000).
+  **Independent re-verification L12/check_pell.py** (same worker, but different algorithms at every step): fundamental unit from the
+  continued fraction of sqrt(D) (no quadunit); representatives = ALL solutions of x^2 - D y^2 = Delta with 0 <= y <= v sqrt(|Delta| /
+  (2(u - 1))) (Nagell, Introduction to Number Theory, Thm 108a, fundamental solutions of each class), with all signs (no qfbsolve);
+  sieve by CRT merging of allowed residue sets mod lcm(orders) (no fixed array mod N); brute-force orbit check for |k| <= 1e5.
+  Output L12/out_check_pell_s30.txt (44 targets, ~17 s total): **VERIFIED EXCLUDED: L = 10 1010101001; L = 12 100000101111,
+  100010000001, 100010111001, 100111010001, 101100101011, 101101010101, 101110101001, 110000010111, 110010101001, 110100011001,
+  110101010001, 110111000001, 111001010001, 111010000011, 111010100001, 111101000001 (16)**; NOT VERIFIED: control 1111, 1111110111 and
+  the other 25 L = 12 targets; it agrees with all 8 interactive pell_sieve verdicts.
+  Counting rule (hooks 'pell-sieve' in L12/l12_status.py and L10/l10_status.py): a pattern counts only if L12/out_pell_sieve*.txt says
+  EXCLUDED AND L12/out_check_pell*.txt says VERIFIED EXCLUDED (tested in the scratch tree: +6 at L = 12 and +1 at L = 10 with
+  stand-ins; unverified stand-in lines rejected).
+  **Structural limit (negative result), L12/pell_open_points.py -> L12/out_pell_open_points_s30.txt:** the 27 unclosed branches are
+  24 d = 3 branches of q = X^2 + X + 1 and 3 d = 2 branches of X^2 + 1 (one is the control 1111), and EVERY one of them holds a real
+  integral point: k = 1 on all 24 d = 3 branches (q(1) = 3 and f(1) = 9: these patterns have nine 1-digits), k = -1 on the d = 2
+  branches of 110101010111 and 111101010101 (f(-1) a square), k = -1, 1, 7 for 1111. A class holding a real point can never be closed
+  by a congruence sieve, so the method is exhausted on these targets (18 branches keep exactly that class; 8 keep one more class
+  with no point of |k| <= 1e5, irrelevant since the real-point class stays open). Separating k = 1 from the other members of its class
+  (all with log k > 10^7) needs Chabauty/Skolem-type input; Baker-type bounds are far larger, so size arguments do not help.
+  No open L = 12 pattern has an indefinite quadratic or a cubic factor without a definite quadratic one (checked), so the method
+  has no further targets at L = 12.
 - Negative results: (i) c1-brg-r3b (rank-3 genus-4 d = 3 branch curve of 101011110111, 3300 s per run) NOT decided: the TLIFT sieve is
   stuck at p = 23, 29, 31, 37 ('no admissible lift'). c1-brg-r3a (the same for 100011111111) was cancelled after ~10 min for that
   reason; both patterns are now in the T-shift lists as genus-5 curves instead. (ii) The 14 open [2,9] patterns whose known points lie
