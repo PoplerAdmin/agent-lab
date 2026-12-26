@@ -1973,3 +1973,11 @@ erdos/problems/1108/mahler/NOTES.md 'L = 10, sessions 24-25'.
   4. The 4 [9] patterns stuck at 2 classes (1000000011, 1010000111, 1010111111, 1110001011) and 1100100111: degree-4
      divisor search.
   5. Rank 2..4 / 1..4 patterns: parity suggests rank 2 or 4. If a 3rd class turns up, rank is 4 = g (Chabauty impossible).
+- 02:40 addendum:
+  - **1001100101 decided** (grrg rank 3; control NOT decided). **L = 10 is now 126/256.**
+  - Degree-4 divisors (find_gen3 FG_DEG4=5) complete the rank-3 determination for all 62 irreducible rank <= 3 patterns. The
+    4 new ones are appended to grrg_r3_list.txt; the running list parts pick them up by index.
+  - grrg skips primes dividing generator denominators.
+  - Opt-in BSGS (GRR_NMAX) gives identical group data.
+  - Retry round c1-grrg-B-* (stronger settings, outputs *_b) and T2 are queued in feeder_s26 after L2.
+  - The 1010111111 run (k = 8 solution) would determine all its solutions, but l10_status will not count it as excluded.

@@ -589,3 +589,5 @@ Chabauty at p = 29 (sieve modulus [117180, 12, 12], primes [(('s', 103), 5), (('
     p = 29: short kernel vectors v with v . B = 0 mod p: [[-34, 18, -8], [-14, 28, 28], [174, 232, -136]]
     p = 29: (1, 0, 0) . E = [-34, 18, -8] . B: trace log: x0 in F_29^2 (X^2 + 25*X + 14) x4 (v_z >= 1/2), precision 96.9, v_p(log) = [1, 1, 1, 1]
     p = 29: (0, 1, 0) . E = [-14, 28, 28] . B: trace log: x0 = 16 x2 (v_z >= 1) + x0 = 13 x2 (v_z >= 1, F(x0) non-square), precision 118.0, v_p(log) = [1, 1, 1, 1]
+    p = 29: (0, 0, 1) . E = [174, 232, -136] . B: trace log: x0 = 20 x2 (v_z >= 1) + Weierstrass x0 = 11 x2 (v_y >= 1/2) [working precision 480], precision 88.0, v_p(log) = [1, 1, 1, 1]
+    p = 29: (-1, -1, 0) . E = [48, -46, -20] . B: trace log: x0 in F_29^2 (X^2 + 11*X + 9) x4 (v_z >= 1/2), precision 96.9, v_p(log) = [1, 2, 1, 1]

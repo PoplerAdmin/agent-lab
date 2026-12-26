@@ -466,7 +466,14 @@ print("known affine rational points (naive height <= 1000):", [(str(x), str(y)) 
       [str(x) for x in knownW])
 assert TORS or not knownW
 
-good_l = [l for l in range(3, 400) if pari.isprime(l) and discF % l != 0]
+DEN = 1  # session 26: primes dividing a denominator of some generator's Mumford coefficients are skipped (no reduction there)
+for _B in BS:
+    for _pol in _B:
+        _d = int(pari.denominator(pari.content(_pol)))
+        DEN = DEN * _d // math.gcd(DEN, _d)
+if DEN > 1:
+    print(f"generator coefficients have denominators: primes dividing {DEN} are not used")
+good_l = [l for l in range(3, 400) if pari.isprime(l) and discF % l != 0 and DEN % l != 0]
 tors = 0
 for l in good_l[:12]:
     tors = math.gcd(tors, nJ(l))
@@ -911,7 +918,7 @@ def saturated_at(q, lmax=None, qmax=30000):
         lmax = int(os.environ.get("GRR_SATLMAX", "400"))  # larger values need hyperellcharpoly at large l (slow: ~1 s per prime at l ~ 800)
     global SAT_L
     if SAT_L is None or SAT_L[-1] < lmax:
-        SAT_L = [l for l in range(3, lmax + 1) if pari.isprime(l) and discF % l != 0]
+        SAT_L = [l for l in range(3, lmax + 1) if pari.isprime(l) and discF % l != 0 and DEN % l != 0]
     rows, ls = [], []
     for l in SAT_L:
         if l > lmax:

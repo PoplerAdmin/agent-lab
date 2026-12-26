@@ -4,7 +4,7 @@ generator should exist (heuristic only; it is NOT used in any proof: a found gen
 Steps: (1) rational points (PARI hyperellratpoints, height <= 1000) -> classes [P - inf] = (X - x0; y0); (2) degree-2 divisors
 D = div(u, v), u = X^2 + aX + b irreducible, |a|, |b| <= BOUND, v linear with v^2 = F mod u (as divsearch2.py); (3) greedy
 selection of classes that are independent in J(Q)/2J(Q) (x - theta images in L = Q[t]/F: no nonempty product is a square).
-Usage: [FG_DEG3=B3] find_gen3.py BOUND PAT [PAT...] (FG_DEG3: also degree-3 divisors, coefficients <= B3). Output per pattern: 'PAT: k independent classes: u;v|u;v|...' (k <= 3).
+Usage: [FG_DEG3=B3] find_gen3.py BOUND PAT [PAT...] (FG_DEG3: also degree-3 divisors, coefficients <= B3; FG_DEG4 likewise degree 4). Output per pattern: 'PAT: k independent classes: u;v|u;v|...' (k <= 3).
 """
 import sys
 
@@ -85,5 +85,22 @@ for pat in sys.argv[2:]:
                     tried3 += 1
                     try_add(f"{u};{v}", img(u))
         print(f"  ({pat}: {tried3} degree-3 divisors with |a|, |b|, |c| <= {B3} tested)")
+    B4 = int(__import__("os").environ.get("FG_DEG4", "0"))  # optional degree-4 divisors u = X^4 + aX^3 + bX^2 + cX + d, coefficients <= B4
+    tried4 = 0
+    if B4 and len(chosen) < 3:
+        import itertools
+        for a, b, c, d in itertools.product(range(-B4, B4 + 1), repeat=4):
+            if len(chosen) >= 3:
+                break
+            u = X ** 4 + a * X ** 3 + b * X ** 2 + c * X + d
+            if d == 0 or not pari.issquare(pari.polresultant(u, F)) or not pari.polisirreducible(u):
+                continue
+            v = SQ(F, u)
+            if v == 0:
+                continue
+            assert pari.Mod(v * v - F, u) == 0
+            tried4 += 1
+            try_add(f"{u};{v}", img(u))
+        print(f"  ({pat}: {tried4} degree-4 divisors with coefficients <= {B4} tested)")
     print(f"{pat}: {len(chosen)} independent classes ({npts} from rational points, {tried} degree-2 divisors with |a|, |b| <= {B} "
           f"tested): {'|'.join(s for s, _ in chosen)}", flush=True)

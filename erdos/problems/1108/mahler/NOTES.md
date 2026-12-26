@@ -870,6 +870,22 @@ Session 24 left no journal entry. This record was reconstructed in session 25 fr
   - Settings: 1200 s per run, primes 11..37, GRR_LMAX 40, GRR_LMAX2 400, GRR_CMAX 1e6, GRR_PCOF_AUTO=1.
   - Both list runners are resumable.
   - l10_status counts grrg / grrg(torsion) only with controls that are NOT decided.
+- 02:30-02:40:
+  - **1001100101 decided** by grrg (rank 3; control NOT decided). **L = 10 is now 126/256.**
+  - find_gen3 FG_DEG4=5 (degree-4 divisors) gives third classes for the last 4 irreducible patterns (1000000011, 1010000111,
+    1010111111, 1110001011; out_find_gen3_rest3_D4.txt), appended to grrg_r3_list.txt (now 62).
+  - So **every open irreducible L = 10 pattern with dim Sel^2 = 3 has rank exactly 3**. 1010111111 carries the genuine
+    solution 11677^2 at k = 8: a grrg decision there would show that k = 8 is its only base (not an exclusion).
+  - grrg now skips the primes dividing generator denominators. The degree-4 class of 1010000111 has v with denominator 3.
+    Tested.
+  - **Opt-in GRR_NMAX (BSGS membership in <B1>)** for groups larger than GRR_CMAX, with budget GRR_BSGS_OPS. It gives
+    identical group data to the dict version on 1001000101, l = 3..23, and is faster. The default is off.
+  - The retry round c1-grrg-B-* (run_l10_grrg_list2.sh, outputs out_grrg_<pat>_b.txt) uses:
+    - BSGS up to 8e6 (budget 1.5e6);
+    - full-data sieve primes l < 60;
+    - Chabauty primes 11..53;
+    - GRR_WDISC=1 and GRR_PCOF_AUTO=1.
+    It is queued after L2; T2 (torsion resume) follows. l10_status accepts _b outputs with their controls.
 - Ideas to make the rank-3 sieve stronger next time:
   - larger GRR_LMAX2 (costly: hyperellcharpoly takes about 1 s per prime at l ~ 800);
   - GRR_WDISC=1;
