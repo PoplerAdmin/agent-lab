@@ -24,6 +24,7 @@ if "=> 1101111011: EXCLUDED" in open(f"{here}/out_l10_singular_ec.txt").read():
 if os.path.exists(f"{here}/out_cover_ec.txt"):
     for m in re.finditer(r"^(\d{10}): E = .*\n.*-> EXCLUDED", open(f"{here}/out_cover_ec.txt").read(), re.M):
         excl.setdefault(m.group(1), []).append("elliptic(cover t = X^3)")
+tors_seen = set()
 for fn in sorted(os.listdir(here)):
     m = re.match(r"out_(gr1g|gr1tg|gr1t2g|gr2g)_(\d{10})(?:_wide|_wdisc|_idx)?\.txt$", fn)  # _wide, _wdisc, _idx: session 25 runs (GR1G_NMAX; GR1G_WDISC=1; GR2_IDXSAT=1)
     if m and re.search(r"^=> C\(Q\)", open(f"{here}/{fn}").read(), re.M):
@@ -40,16 +41,23 @@ for fn in sorted(os.listdir(here)):
             if not any(x.denominator == 1 and x >= 5 for x in xs):
                 excl.setdefault(m.group(1), []).append("grrg")
     # session 26: grrg torsion mode: BOTH classes decided, each with a control that is NOT decided, no integral x >= 5
-    m = re.match(r"out_grrg_(\d{10})_e0\.txt$", fn)
-    if m:
+    # session 27: a class may be decided in round '' or in the retry round _t (run_l10_grrg_tlist3.sh); each class claim stands alone
+    m = re.match(r"out_grrg_(\d{10})_e[01](?:_t)?\.txt$", fn)
+    if m and m.group(1) not in tors_seen:
+        tors_seen.add(m.group(1))
         pat, ok, xs = m.group(1), True, []
         for e in (0, 1):
-            fo, fn_ = f"{here}/out_grrg_{pat}_e{e}.txt", f"{here}/out_negctl_grrg_{pat}_e{e}.txt"
-            mm = os.path.exists(fo) and re.search(rf"^=> CLASS eps = {e}: every rational point of class {e} is in \{{inf\}} \+ (\[.*?\]) \+ Weierstrass", open(fo).read(), re.M)
-            if not (mm and os.path.exists(fn_) and re.search(r"^=> CLASS eps = \d: NOT decided", open(fn_).read(), re.M)):
+            found = None
+            for sfx in ("", "_t"):
+                fo, fn_ = f"{here}/out_grrg_{pat}_e{e}{sfx}.txt", f"{here}/out_negctl_grrg_{pat}_e{e}{sfx}.txt"
+                mm = os.path.exists(fo) and re.search(rf"^=> CLASS eps = {e}: every rational point of class {e} is in \{{inf\}} \+ (\[.*?\]) \+ Weierstrass", open(fo).read(), re.M)
+                if mm and os.path.exists(fn_) and re.search(r"^=> CLASS eps = \d: NOT decided", open(fn_).read(), re.M):
+                    found = mm
+                    break
+            if not found:
                 ok = False
                 break
-            xs += [x for x, y in ast.literal_eval(mm.group(1))]
+            xs += [x for x, y in ast.literal_eval(found.group(1))]
         if ok:
             from fractions import Fraction
             if not any(Fraction(x).denominator == 1 and Fraction(x) >= 5 for x in xs):

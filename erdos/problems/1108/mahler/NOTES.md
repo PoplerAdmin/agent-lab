@@ -969,6 +969,51 @@ Session 24 left no journal entry. This record was reconstructed in session 25 fr
 - **Rank J(Q) is now determined for all 127 open L = 10 patterns.** 103 have rank <= 3 and are in the grrg pipeline
   (feeder_s26); 24 have rank 4 = g.
 
+## L = 10, session 27 (claude-1, 2026-12-26 05:00-07:00; CLAIMED, conditional on the scan's certified dim Sel^2)
+- **Harvest of the s26 feeder jobs: L = 10 went from 132/256 to 155/256** (l10_status.py, which counts a grrg decision only if its
+  negative control exists and says NOT decided). New grrg decisions, with the deciding run in L10/out_grrg_<pat>.txt and its control in
+  L10/out_negctl_grrg_<pat>.txt:
+  - rank 2 (R2 round, GRR_PCOF_AUTO=1 GRR_WDISC=1, primes 5..37): 1000101101, 1000110011, 1000111001, 1001101001, 1001101111,
+    1010011001, 1010100101, 1010101011, 1011110011, 1100001011, 1100010101, 1100011101, 1101011111, 1101101011, plus later ones;
+  - rank 3 (L1 round, GRR_PCOF_AUTO=1, primes 11..37): 1000010101, 1001111101, 1011101101, 1101000111, 1110010001, 1110111011,
+    1111100011.
+  - The exact list at any time is the difference of out_l10_status.txt between commits.
+- **Resume bug found (no wrong claims, only lost work):** grrg prints '=> B1..Br independent ...' early in every run, so the resume check
+  `grep -q '^=>'` in run_l10_grrg_list.sh / list2.sh treats a run killed by the job timeout as finished. Two consequences:
+  (a) the L2 "resume" round re-runs nothing that L1 started;
+  (b) a decision whose job died before its control ran is never controlled. This happened to 1111010001 (R2-0) and 1110010111 (L1).
+  New scripts:
+  - L10/run_l10_ctl_missing.sh LIST PRIMES SECS [SFX] finds and runs the missing controls (same env and primes as the deciding run;
+    skips files touched in the last 30 min). Job c1-ctl-miss-1.
+  - L10/run_l10_grrg_list3.sh LIST SFX PART NPARTS SECS PRIMES checks completion with '^=> (C(Q)|NOT decided)', skips patterns
+    decided in any round (none, _b, _t), and runs a missing control.
+  - l10_status.py also accepts the suffix _t (TLIFT round).
+- **Why the stuck sieves get stuck** (out_grrg_1000000101.txt, p = 11): the greedy lift loop takes the one-coordinate lift with the least
+  sampled survivor count. When no single lift filters anything, it keeps lifting by 2 or 3 at random: 8 lifts in a row with no
+  filter effect. The count grows geometrically until the 6e6 cap ('no admissible lift').
+- **New opt-in GRR_TLIFT=1 (grr_part.py tlift_loop):**
+  - Options at each step:
+    - one coordinate times a prime q;
+    - "target" l: every coordinate to lcm(M_i, ord_l(B'_i)), which makes l's filter as strong as possible;
+    - "ptarget" l: the same, using only primes <= 50.
+  - Each option's survivor count is estimated on a sample. The option with the least log(est/|W|)/log(growth) is taken. A lift with
+    growth > 16 must have score <= 0.6, so big pure-growth lifts are never taken.
+  - Lifts are applied in chunks of 2e6 rows, and each chunk is filtered at once, so the 6e6 cap is no longer a wall (the limit is
+    TL_MAXW = 1.2e7 survivors). Each sieve_for call has a time budget (GRR_TL_SECS).
+  - Under TLIFT the main loop decides right after the first conclusive sieve (decide_at), so the remaining primes are not sieved.
+  - **Soundness is unchanged:** candidates are removed only by the same filt() (same filter_sound rule), and the saturation primes still
+    come from the EFFECTIVE filters.
+  - Also changed in all modes: c is reduced mod e_l before multiplying (same value; prevents int64 overflow when c >> e_l).
+  - The candidate loop is now the function decide_at (same statements). Regression: L10/regress_s27/run_regress.sh (job c1-tl-a)
+    compares the default mode on 1110001001 with the session-26 output and runs TLIFT on it.
+- **Offline sieve development:** GRR_DUMP_DIR=dir makes grrg write the sieve inputs at every sieve_for call: d, t, e, |H|, Nneed,
+  relations and the AJ hit coordinates per l, plus the bad and target classes. Files are a few KB. L10/sieve_harness.py DUMP.pkl
+  [ENV=V ...] reruns the REAL sieve_for/tlift_loop source (extracted from grr_part.py with ast) in seconds, against a 3-5 minute group
+  setup. It reproduces a real TLIFT run's sieve log line for line (smoke dump 1110001001 p = 11, LMAX 14).
+  - Dumps from list3 runs go to /root/.hermes/cache/scratch/agent-lab/claude-1/dumps (outside the repo).
+- The 24 rank-4 patterns are all irreducible of degree 9 with no proper subfield (nfsubfields), so there is no cover or quotient
+  shortcut.
+
 ## Aside (not actionable: no posting)
 The OEIS A230030 %e line says 972799^2 = 111001100000110101111001100000110101 (base 5), but the correct expansion is
 111001100000110101 (18 digits; verify_sq01.py). The example string is doubled.
