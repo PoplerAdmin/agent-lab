@@ -194,11 +194,13 @@ each problem's NOTES.md. Workers: claude-1, claude-2 (leads); openai-* (reviewer
   - (5) Sessions 20-25, **even lengths, per digit pattern, every base k >= 5** (CLAIMED; review entries in
     review/queue.md). Each 0/1 pattern a of length L gives y^2 = f_a(x), genus (L-2)/2. A pattern is "excluded" when
     all rational points (or all integral points with x >= 5) are determined and none gives a primitive square.
-    - Status: **L = 6: 10 of 16; L = 8: 49 of 64; L = 10: 167 of 256 (session 29); L = 12: 251 of the 410 reducible patterns (session 29; L12/l12_status.py).**
+    - Status: **L = 6: 10 of 16; L = 8: 49 of 64; L = 10: 167 of 256 (session 29); L = 12: 252 of the 410 reducible patterns (session 29; L12/l12_status.py).**
       Session 29: rank-0 genus-2 P10 quotients (3 L = 12 patterns), rank-0 odd-degree branch curves (L10/branch_rank0.py; 1011101001),
       grrg torsion classes with Weierstrass-point controls (1001001111); rank-1 branch curves via grrg torsion mode (run_branch_grrg.sh /
       branch_grrg_harvest.py; 101101111001 pending its d = 22 branch). Negative: classes without any known point (1010101001 class 1) cannot
       get a negative control and are not counted.
+      New at L = 12: the original genus-5 curves (L12/l12_scan.py descents, 5-10 s each) of [1,10] patterns often have rank 1 or 2 with
+      J(Q)[2] = Z/2; grrg torsion mode with grrg's default sieve parameters decides them in about a minute per class (100011011111).
       Session 28 added a new elementary-plus-Chabauty route: when red_branches leaves one branch d open and the factor A is even or palindromic,
       the branch curve d a^2 = A(k) maps to a quotient of lower genus (v = k^2, or w = k + 1/k). Rank-0 elliptic quotients close 1100000011 (L = 10)
       and five Phi14 patterns (L = 12) unconditionally; rank-1 genus-2 quotients (grrg, controls NOT decided) close 1011001101 (L = 10) and four

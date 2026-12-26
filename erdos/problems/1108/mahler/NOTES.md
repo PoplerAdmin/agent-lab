@@ -1290,6 +1290,22 @@ The OEIS A230030 %e line says 972799^2 = 111001100000110101111001100000110101 (b
 - run_rd_long.sh (replaced atomically) also reads partial .txt.tmp stage files, so 110000010111's d = 41 branch curve (timed out at
   300 s in the d = 9 stage) is retried with 900 s in c1-brg-rd.
 
+
+### Session 29, 10:42-11:00: the genus-5 route works (L = 12 252/410)
+- New L12/find_gen_t.py: generator search for F = (X+1) g (x - theta images in Q x Q[t]/g, T = (g(-1), -1 - theta)); on 3 patterns its
+  count for T + known points equals red_descent's 'independent images'. Among the 17 scanned [1,10]/[2,9] patterns with dim Sel^2 = 3,
+  J[2] = Z/2 (rank in [1, 2]) it finds a second generator (a degree-2 divisor: X^2 + 1 or X^2 + X + 1) for 5 [1,10] patterns:
+  100011011111, 100011111101, 101101100001, 110011111111, 110110001111 -> L10/grrg_l12_r2t_list.txt (rank exactly 2). None for 7 more.
+- **100011011111 EXCLUDED** (L = 12 -> **252/410**): grrg torsion mode on y^2 = X^11+X^7+X^6+X^4+X^3+X^2+X+1, generators (0,1) and
+  div(X^2+1, -X+1) (grrg: B1, B2, T independent, rank 2), with grrg's DEFAULT sieve parameters (GRR_LMAX=80, GRR_CMAX=400000,
+  GRR_LMAX2=0): class 0 and class 1 both 'every rational point ... in {inf} + [(0, +-1)] + Weierstrass [(-1, 0)]', controls hiding
+  x = 0 (class 0) and x = -1 (class 1) NOT decided; about 55 s per run (run interactively with 58-70 s caps; outputs
+  L10/out_grrg_100011011111_e*.txt, L10/out_negctl_grrg_100011011111_e*.txt). Lesson: run_l10_grrg.sh's L = 10 defaults
+  (GRR_LMAX=40, GRR_LMAX2=400, GRR_CMAX=1e6) and the INTEGRAL options did NOT finish within 58 s on this genus-5 curve, grrg's own
+  defaults did. The genus-5 jobs were requeued with the default parameters: c1-l12-g5-r1 (L10/grrg_l12_r1t_list.txt, now 9 rank-1
+  patterns incl. 5 from scan slices 7-9) and c1-l12-g5-r2 (the 5 rank-2 patterns; 100011011111 is skipped as done).
+- Scan: 10/20 slices done interactively (~80 of 159 patterns); the rest in c1-l12-scan.
+
 ## Next ideas
 - (session 22) **Quadratic Chabauty for integral points (rank = genus).** This would cover the 15 rank-3 L = 8 patterns, L = 6
   100111 and the 5 irreducible L = 6 rank-2 patterns (21 curves, all monic odd degree; only integral x = k is needed).
