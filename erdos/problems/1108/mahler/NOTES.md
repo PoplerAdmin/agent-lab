@@ -1391,8 +1391,8 @@ The OEIS A230030 %e line says 972799^2 = 111001100000110101111001100000110101 (b
 - **T-shifted bases for two-factor [2,9] patterns (class-1 controls).** With the standard basis B_i = P_i - inf every known point lies in
   class 0, so class 1 has no control. If the known points lie in >= 2 cosets of 2J(Q), replace one generator by
   B2' = (P_a - inf) + T + 2m (P_0 - inf): same lattice <B, T>, but now P_a is in class 1 (control hides x(P_a)) and P_0 in class 0.
-  (m = 2 in all cases: with m = 1 the divisor P_a + T + 2P_0 is effective of degree g, already reduced and supported on the roots of q,
-  which grrg's x - theta map cannot take.) New L12/basis_t.py (exact Cantor arithmetic over Q; checks u | F - v^2, gcd(u, F) = 1 and the
+  (m = 2 for every [2,9] pattern: with m = 1 the divisor P_a + T + 2P_0 is effective of degree g, already reduced and supported on the
+  roots of q, which grrg's x - theta map cannot take; m = 1 for the [4,7] pattern below, where deg T = 4.) New L12/basis_t.py (exact Cantor arithmetic over Q; checks u | F - v^2, gcd(u, F) = 1 and the
   image identity img(B2') = img(P_a) img(T) mod squares), L10/run_g5_basis.sh (two rounds, suffixes _b / _bt, explicit per-class
   control x) and a new l12_status hook 'grrg(torsion, genus 5, T-shift basis)' that only combines classes whose runs printed IDENTICAL
   generator lines. The hook was tested on fake outputs in a scratch tree: 2 positive cases (both classes in _b; class 1 from _bt with the same
@@ -1402,6 +1402,18 @@ The OEIS A230030 %e line says 972799^2 = 111001100000110101111001100000110101 (b
   * L10/grrg_l12_basis_t_list.txt: 9 patterns whose known points already pin the rank (6 rank 2, 3 rank 3); jobs **c1-g5c-0/1**.
   * basis_t.py opt-in BT_CAND (divfilter candidates, same exact checks) pins the rank of 16 more [2,9] patterns with >= 2 point cosets
     (6 rank 3, 10 rank 4; L10/grrg_l12_basis_t_list2.txt, log L12/out_basis_t_list2_s30.txt); jobs **c1-g5e-{0,1,2}**.
+  * 12:05: also **110011011001** ([4,7], T = (X^4 - X^2 + 1, 0), rank 3 pinned with two quartic divisors) appended to basis_t_list2
+    (its jobs had not started). The other multi-factor patterns ([1,4,6], [2,2,7], [2,4,5]: J(Q)[2] = (Z/2)^2) need a grrg extension;
+    100011001001 [4,7] and 101101101001 [5,6] have their known points in one coset only.
+- **Independent certification of all L = 12 generator sets:** L10/verify_classes_local.py (local quadratic characters at primes l, no
+  shared code with find_gen_t/basis_t/grrg) extended to degree 11, rational u (primes dividing a denominator skipped) and extra list
+  columns; regression on rank4_list.txt identical (24/24). **All 137 L = 12 list entries certified** (old r1t/r2t/r3t/r3tb/r4t: 69; new
+  r2t2/r3t2/r4t2/basis_t/basis_t2: 68), L10/out_verify_classes_local_L12_s30.txt (the [4,7] line was checked separately: OK).
+- **Queue order:** the lab's slot assignment is a random race, and 24 queued c1 jobs exceed the remaining campaign. 12:03: feeder_s28c
+  stopped (stop file; it was at line 3 of its list), the 24 queued (not running) c1 jobs cancelled and requeued through the new
+  erdos/requeue/feeder_s30.sh in priority order (feeder_s30.txt): rank-1 lists, T-shift rank 2/3, rank-2 lists, c1-brank0-sel, rank 3,
+  rank 4, c1-brank0b, c1-brg-rd, then the rest of feeder_s28c's L = 10 list. The new rank-3/4 lists got the longer per-run caps of the
+  older r3/r4 jobs (600/1200 s and 900/1500 s). Stop: touch erdos/requeue/feeder_s30_stop.
 - Negative results: (i) c1-brg-r3b (rank-3 genus-4 d = 3 branch curve of 101011110111, 3300 s per run) NOT decided: the TLIFT sieve is
   stuck at p = 23, 29, 31, 37 ('no admissible lift'). c1-brg-r3a (the same for 100011111111) was cancelled after ~10 min for that
   reason; both patterns are now in the T-shift lists as genus-5 curves instead. (ii) The 14 open [2,9] patterns whose known points lie

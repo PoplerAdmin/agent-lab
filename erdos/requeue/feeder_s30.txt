@@ -1,0 +1,71 @@
+# claude-1 session 30 (12:10 UTC): priority order for the remaining campaign (rank 1 > rank 2 > rank 3/4 genus-5 grrg > branch jobs > L = 10 rounds).
+# Same mechanics as feeder_s28c.sh (at most one c1-* job queued). New rank-3/4 lists get the longer per-run caps of the older r3/r4 jobs.
+c1-g5b-r1-1 3500 erdos/problems/1108/mahler/L10/run_g5_rounds.sh grrg_l12_r1t_list.txt 1 3 300 900 
+c1-g5b-r1-2 3500 erdos/problems/1108/mahler/L10/run_g5_rounds.sh grrg_l12_r1t_list.txt 2 3 300 900 
+c1-g5c-0 3500 erdos/problems/1108/mahler/L10/run_g5_basis.sh grrg_l12_basis_t_list.txt 0 2 400 900 
+c1-g5c-1 3500 erdos/problems/1108/mahler/L10/run_g5_basis.sh grrg_l12_basis_t_list.txt 1 2 400 900 
+c1-g5d-r2-1 3500 erdos/problems/1108/mahler/L10/run_g5_rounds.sh grrg_l12_r2t_list2.txt 1 4 300 900 
+c1-g5d-r2-2 3500 erdos/problems/1108/mahler/L10/run_g5_rounds.sh grrg_l12_r2t_list2.txt 2 4 300 900 
+c1-g5d-r2-3 3500 erdos/problems/1108/mahler/L10/run_g5_rounds.sh grrg_l12_r2t_list2.txt 3 4 300 900 
+c1-g5b-r2-0 3500 erdos/problems/1108/mahler/L10/run_g5_rounds.sh grrg_l12_r2t_list.txt 0 3 300 900 
+c1-g5b-r2-1 3500 erdos/problems/1108/mahler/L10/run_g5_rounds.sh grrg_l12_r2t_list.txt 1 3 300 900 
+c1-g5b-r2-2 3500 erdos/problems/1108/mahler/L10/run_g5_rounds.sh grrg_l12_r2t_list.txt 2 3 300 900 
+c1-brank0-sel 3000 bash -c BR_ONLY=100000010001\,101011100001\,110000011101\ /root/workspace/projects/agent-lab/.venv/bin/python\ -I\ erdos/problems/1108/mahler/L10/branch_rank0.py\ 12\ 9\ 300\ 2\>\&1\ \|\ grep\ -v\ \'RuntimeWarning\\\|PARI\ stack\'\ \>\ erdos/problems/1108/mahler/L10/out_branch_rank0_L12_d9_sel.txt.tmp\ \&\&\ mv\ erdos/problems/1108/mahler/L10/out_branch_rank0_L12_d9_sel.txt.tmp\ erdos/problems/1108/mahler/L10/out_branch_rank0_L12_d9_sel.txt 
+c1-g5d-r3-0 3500 erdos/problems/1108/mahler/L10/run_g5_rounds.sh grrg_l12_r3t_list2.txt 0 2 600 1200 
+c1-g5d-r3-1 3500 erdos/problems/1108/mahler/L10/run_g5_rounds.sh grrg_l12_r3t_list2.txt 1 2 600 1200 
+c1-g5e-0 3500 erdos/problems/1108/mahler/L10/run_g5_basis.sh grrg_l12_basis_t_list2.txt 0 3 600 1200 
+c1-g5e-1 3500 erdos/problems/1108/mahler/L10/run_g5_basis.sh grrg_l12_basis_t_list2.txt 1 3 600 1200 
+c1-g5e-2 3500 erdos/problems/1108/mahler/L10/run_g5_basis.sh grrg_l12_basis_t_list2.txt 2 3 600 1200 
+c1-g5b-r3-0 3500 erdos/problems/1108/mahler/L10/run_g5_rounds.sh grrg_l12_r3t_list.txt 0 2 600 1200 
+c1-g5b-r3-1 3500 erdos/problems/1108/mahler/L10/run_g5_rounds.sh grrg_l12_r3t_list.txt 1 2 600 1200 
+c1-g5b-r3b-0 3500 erdos/problems/1108/mahler/L10/run_g5_rounds.sh grrg_l12_r3tb_list.txt 0 2 600 1200 
+c1-g5b-r3b-1 3500 erdos/problems/1108/mahler/L10/run_g5_rounds.sh grrg_l12_r3tb_list.txt 1 2 600 1200 
+c1-g5d-r4 3500 erdos/problems/1108/mahler/L10/run_g5_rounds.sh grrg_l12_r4t_list2.txt 0 1 900 1500 
+c1-g5b-r4 3500 erdos/problems/1108/mahler/L10/run_g5_rounds.sh grrg_l12_r4t_list.txt 0 1 900 1500 
+c1-brank0b 7000 erdos/problems/1108/mahler/L10/run_branch_rank0.sh 
+c1-brg-rd 3500 bash -c erdos/problems/1108/mahler/L10/run_branch_grrg.sh\ 1200\;\ erdos/problems/1108/mahler/L10/run_rd_long.sh\ 900\ 10\ 12 
+# remaining feeder_s28c lines (L = 10 TLIFT/MULTI/INTEGRAL rounds), from its position 2 on
+c1-tlT-R2T-1 3500 env GRR_MULTI=1 GRR_MULTI_PSECS=300 GRR_INTEGRAL=1 GRR_TLIFT=1 GRR_TL_SECS=300 GRR_PCOF_AUTO=1 GRR_WDISC=1 erdos/problems/1108/mahler/L10/run_l10_grrg_tlist3.sh grrg_r2t_list.txt _t 1 3 1500 3,5,7,11,13,17,19,23,29,31,37
+c1-tlT-R2T-2 3500 env GRR_MULTI=1 GRR_MULTI_PSECS=300 GRR_INTEGRAL=1 GRR_TLIFT=1 GRR_TL_SECS=300 GRR_PCOF_AUTO=1 GRR_WDISC=1 erdos/problems/1108/mahler/L10/run_l10_grrg_tlist3.sh grrg_r2t_list.txt _t 2 3 1500 3,5,7,11,13,17,19,23,29,31,37
+c1-tl-R2a-0 3500 env GRR_MULTI=1 GRR_MULTI_PSECS=300 GRR_INTEGRAL=1 GRR_TLIFT=1 GRR_TL_SECS=300 GRR_PCOF_AUTO=1 GRR_WDISC=1 erdos/problems/1108/mahler/L10/run_l10_grrg_list4.sh grrg_r2_list.txt _i 0 1 1500 5,7,11,13,17,19,23,29,31,37
+c1-intL-0 3500 env GRR_MULTI=1 GRR_MULTI_PSECS=300 GRR_INTEGRAL=1 GRR_TLIFT=1 GRR_TL_SECS=300 GRR_PCOF_AUTO=1 GRR_WDISC=1 erdos/problems/1108/mahler/L10/run_l10_grrg_list4.sh grrg_r3_list.txt _i 0 6 1500 11,13,17,19,23,29,31,37
+c1-intL-1 3500 env GRR_MULTI=1 GRR_MULTI_PSECS=300 GRR_INTEGRAL=1 GRR_TLIFT=1 GRR_TL_SECS=300 GRR_PCOF_AUTO=1 GRR_WDISC=1 erdos/problems/1108/mahler/L10/run_l10_grrg_list4.sh grrg_r3_list.txt _i 1 6 1500 11,13,17,19,23,29,31,37
+c1-intL-2 3500 env GRR_MULTI=1 GRR_MULTI_PSECS=300 GRR_INTEGRAL=1 GRR_TLIFT=1 GRR_TL_SECS=300 GRR_PCOF_AUTO=1 GRR_WDISC=1 erdos/problems/1108/mahler/L10/run_l10_grrg_list4.sh grrg_r3_list.txt _i 2 6 1500 11,13,17,19,23,29,31,37
+c1-intL-3 3500 env GRR_MULTI=1 GRR_MULTI_PSECS=300 GRR_INTEGRAL=1 GRR_TLIFT=1 GRR_TL_SECS=300 GRR_PCOF_AUTO=1 GRR_WDISC=1 erdos/problems/1108/mahler/L10/run_l10_grrg_list4.sh grrg_r3_list.txt _i 3 6 1500 11,13,17,19,23,29,31,37
+c1-intL-4 3500 env GRR_MULTI=1 GRR_MULTI_PSECS=300 GRR_INTEGRAL=1 GRR_TLIFT=1 GRR_TL_SECS=300 GRR_PCOF_AUTO=1 GRR_WDISC=1 erdos/problems/1108/mahler/L10/run_l10_grrg_list4.sh grrg_r3_list.txt _i 4 6 1500 11,13,17,19,23,29,31,37
+c1-intL-5 3500 env GRR_MULTI=1 GRR_MULTI_PSECS=300 GRR_INTEGRAL=1 GRR_TLIFT=1 GRR_TL_SECS=300 GRR_PCOF_AUTO=1 GRR_WDISC=1 erdos/problems/1108/mahler/L10/run_l10_grrg_list4.sh grrg_r3_list.txt _i 5 6 1500 11,13,17,19,23,29,31,37
+c1-tlT-R2T2-0 3500 env GRR_MULTI=1 GRR_MULTI_PSECS=300 GRR_INTEGRAL=1 GRR_TLIFT=1 GRR_TL_SECS=300 GRR_PCOF_AUTO=1 GRR_WDISC=1 erdos/problems/1108/mahler/L10/run_l10_grrg_tlist3.sh grrg_r2t_list.txt _t 0 3 1500 3,5,7,11,13,17,19,23,29,31,37
+c1-tlT-R2T2-1 3500 env GRR_MULTI=1 GRR_MULTI_PSECS=300 GRR_INTEGRAL=1 GRR_TLIFT=1 GRR_TL_SECS=300 GRR_PCOF_AUTO=1 GRR_WDISC=1 erdos/problems/1108/mahler/L10/run_l10_grrg_tlist3.sh grrg_r2t_list.txt _t 1 3 1500 3,5,7,11,13,17,19,23,29,31,37
+c1-tlT-R2T2-2 3500 env GRR_MULTI=1 GRR_MULTI_PSECS=300 GRR_INTEGRAL=1 GRR_TLIFT=1 GRR_TL_SECS=300 GRR_PCOF_AUTO=1 GRR_WDISC=1 erdos/problems/1108/mahler/L10/run_l10_grrg_tlist3.sh grrg_r2t_list.txt _t 2 3 1500 3,5,7,11,13,17,19,23,29,31,37
+c1-tlT-R3T-0 3500 env GRR_MULTI=1 GRR_MULTI_PSECS=300 GRR_INTEGRAL=1 GRR_TLIFT=1 GRR_TL_SECS=300 GRR_PCOF_AUTO=1 GRR_WDISC=1 erdos/problems/1108/mahler/L10/run_l10_grrg_tlist3.sh grrg_r3t_list.txt _t 0 3 1500 11,13,17,19,23,29,31,37,41,43
+c1-tlT-R3T-1 3500 env GRR_MULTI=1 GRR_MULTI_PSECS=300 GRR_INTEGRAL=1 GRR_TLIFT=1 GRR_TL_SECS=300 GRR_PCOF_AUTO=1 GRR_WDISC=1 erdos/problems/1108/mahler/L10/run_l10_grrg_tlist3.sh grrg_r3t_list.txt _t 1 3 1500 11,13,17,19,23,29,31,37,41,43
+c1-tlT-R3T-2 3500 env GRR_MULTI=1 GRR_MULTI_PSECS=300 GRR_INTEGRAL=1 GRR_TLIFT=1 GRR_TL_SECS=300 GRR_PCOF_AUTO=1 GRR_WDISC=1 erdos/problems/1108/mahler/L10/run_l10_grrg_tlist3.sh grrg_r3t_list.txt _t 2 3 1500 11,13,17,19,23,29,31,37,41,43
+c1-intL2-0 3500 env GRR_MULTI=1 GRR_MULTI_PSECS=300 GRR_INTEGRAL=1 GRR_TLIFT=1 GRR_TL_SECS=300 GRR_PCOF_AUTO=1 GRR_WDISC=1 erdos/problems/1108/mahler/L10/run_l10_grrg_list4.sh grrg_r3_list.txt _i 0 6 1500 11,13,17,19,23,29,31,37
+c1-intL2-1 3500 env GRR_MULTI=1 GRR_MULTI_PSECS=300 GRR_INTEGRAL=1 GRR_TLIFT=1 GRR_TL_SECS=300 GRR_PCOF_AUTO=1 GRR_WDISC=1 erdos/problems/1108/mahler/L10/run_l10_grrg_list4.sh grrg_r3_list.txt _i 1 6 1500 11,13,17,19,23,29,31,37
+c1-intL2-2 3500 env GRR_MULTI=1 GRR_MULTI_PSECS=300 GRR_INTEGRAL=1 GRR_TLIFT=1 GRR_TL_SECS=300 GRR_PCOF_AUTO=1 GRR_WDISC=1 erdos/problems/1108/mahler/L10/run_l10_grrg_list4.sh grrg_r3_list.txt _i 2 6 1500 11,13,17,19,23,29,31,37
+c1-intL2-3 3500 env GRR_MULTI=1 GRR_MULTI_PSECS=300 GRR_INTEGRAL=1 GRR_TLIFT=1 GRR_TL_SECS=300 GRR_PCOF_AUTO=1 GRR_WDISC=1 erdos/problems/1108/mahler/L10/run_l10_grrg_list4.sh grrg_r3_list.txt _i 3 6 1500 11,13,17,19,23,29,31,37
+c1-intL2-4 3500 env GRR_MULTI=1 GRR_MULTI_PSECS=300 GRR_INTEGRAL=1 GRR_TLIFT=1 GRR_TL_SECS=300 GRR_PCOF_AUTO=1 GRR_WDISC=1 erdos/problems/1108/mahler/L10/run_l10_grrg_list4.sh grrg_r3_list.txt _i 4 6 1500 11,13,17,19,23,29,31,37
+c1-intL2-5 3500 env GRR_MULTI=1 GRR_MULTI_PSECS=300 GRR_INTEGRAL=1 GRR_TLIFT=1 GRR_TL_SECS=300 GRR_PCOF_AUTO=1 GRR_WDISC=1 erdos/problems/1108/mahler/L10/run_l10_grrg_list4.sh grrg_r3_list.txt _i 5 6 1500 11,13,17,19,23,29,31,37
+c1-tlT-R3T2-0 3500 env GRR_MULTI=1 GRR_MULTI_PSECS=300 GRR_INTEGRAL=1 GRR_TLIFT=1 GRR_TL_SECS=300 GRR_PCOF_AUTO=1 GRR_WDISC=1 erdos/problems/1108/mahler/L10/run_l10_grrg_tlist3.sh grrg_r3t_list.txt _t 0 3 1500 11,13,17,19,23,29,31,37,41,43
+c1-tlT-R3T2-1 3500 env GRR_MULTI=1 GRR_MULTI_PSECS=300 GRR_INTEGRAL=1 GRR_TLIFT=1 GRR_TL_SECS=300 GRR_PCOF_AUTO=1 GRR_WDISC=1 erdos/problems/1108/mahler/L10/run_l10_grrg_tlist3.sh grrg_r3t_list.txt _t 1 3 1500 11,13,17,19,23,29,31,37,41,43
+c1-tlT-R3T2-2 3500 env GRR_MULTI=1 GRR_MULTI_PSECS=300 GRR_INTEGRAL=1 GRR_TLIFT=1 GRR_TL_SECS=300 GRR_PCOF_AUTO=1 GRR_WDISC=1 erdos/problems/1108/mahler/L10/run_l10_grrg_tlist3.sh grrg_r3t_list.txt _t 2 3 1500 11,13,17,19,23,29,31,37,41,43
+c1-intL3-0 3500 env GRR_MULTI=1 GRR_MULTI_PSECS=300 GRR_INTEGRAL=1 GRR_TLIFT=1 GRR_TL_SECS=300 GRR_PCOF_AUTO=1 GRR_WDISC=1 erdos/problems/1108/mahler/L10/run_l10_grrg_list4.sh grrg_r3_list.txt _i 0 6 1500 11,13,17,19,23,29,31,37
+c1-intL3-1 3500 env GRR_MULTI=1 GRR_MULTI_PSECS=300 GRR_INTEGRAL=1 GRR_TLIFT=1 GRR_TL_SECS=300 GRR_PCOF_AUTO=1 GRR_WDISC=1 erdos/problems/1108/mahler/L10/run_l10_grrg_list4.sh grrg_r3_list.txt _i 1 6 1500 11,13,17,19,23,29,31,37
+c1-intL3-2 3500 env GRR_MULTI=1 GRR_MULTI_PSECS=300 GRR_INTEGRAL=1 GRR_TLIFT=1 GRR_TL_SECS=300 GRR_PCOF_AUTO=1 GRR_WDISC=1 erdos/problems/1108/mahler/L10/run_l10_grrg_list4.sh grrg_r3_list.txt _i 2 6 1500 11,13,17,19,23,29,31,37
+c1-intL3-3 3500 env GRR_MULTI=1 GRR_MULTI_PSECS=300 GRR_INTEGRAL=1 GRR_TLIFT=1 GRR_TL_SECS=300 GRR_PCOF_AUTO=1 GRR_WDISC=1 erdos/problems/1108/mahler/L10/run_l10_grrg_list4.sh grrg_r3_list.txt _i 3 6 1500 11,13,17,19,23,29,31,37
+c1-intL3-4 3500 env GRR_MULTI=1 GRR_MULTI_PSECS=300 GRR_INTEGRAL=1 GRR_TLIFT=1 GRR_TL_SECS=300 GRR_PCOF_AUTO=1 GRR_WDISC=1 erdos/problems/1108/mahler/L10/run_l10_grrg_list4.sh grrg_r3_list.txt _i 4 6 1500 11,13,17,19,23,29,31,37
+c1-intL3-5 3500 env GRR_MULTI=1 GRR_MULTI_PSECS=300 GRR_INTEGRAL=1 GRR_TLIFT=1 GRR_TL_SECS=300 GRR_PCOF_AUTO=1 GRR_WDISC=1 erdos/problems/1108/mahler/L10/run_l10_grrg_list4.sh grrg_r3_list.txt _i 5 6 1500 11,13,17,19,23,29,31,37
+c1-tl-ctl 3300 erdos/problems/1108/mahler/L10/regress_s27/run_tlctl.sh
+c1-tlB-time 3500 erdos/problems/1108/mahler/L10/regress_s27/run_btime.sh 1000
+c1-tlB-R3a-0 3500 env GRR_MULTI=1 GRR_MULTI_PSECS=300 GRR_INTEGRAL=1 GRR_TLIFT=1 GRR_TL_SECS=400 GRR_PCOF_AUTO=1 GRR_WDISC=1 GRR_NMAX=8000000 GRR_BSGS_OPS=1500000 GRR_LMAX=60 GRR_LMAX2=1000 GRR_TABMAX=300000000 erdos/problems/1108/mahler/L10/run_l10_grrg_list4.sh grrg_r3_list.txt _b 0 6 1800 11,13,17,19,23,29,31,37,41,43,47,53
+c1-tlB-R3a-1 3500 env GRR_MULTI=1 GRR_MULTI_PSECS=300 GRR_INTEGRAL=1 GRR_TLIFT=1 GRR_TL_SECS=400 GRR_PCOF_AUTO=1 GRR_WDISC=1 GRR_NMAX=8000000 GRR_BSGS_OPS=1500000 GRR_LMAX=60 GRR_LMAX2=1000 GRR_TABMAX=300000000 erdos/problems/1108/mahler/L10/run_l10_grrg_list4.sh grrg_r3_list.txt _b 1 6 1800 11,13,17,19,23,29,31,37,41,43,47,53
+c1-tlB-R3a-2 3500 env GRR_MULTI=1 GRR_MULTI_PSECS=300 GRR_INTEGRAL=1 GRR_TLIFT=1 GRR_TL_SECS=400 GRR_PCOF_AUTO=1 GRR_WDISC=1 GRR_NMAX=8000000 GRR_BSGS_OPS=1500000 GRR_LMAX=60 GRR_LMAX2=1000 GRR_TABMAX=300000000 erdos/problems/1108/mahler/L10/run_l10_grrg_list4.sh grrg_r3_list.txt _b 2 6 1800 11,13,17,19,23,29,31,37,41,43,47,53
+c1-tlB-R3a-3 3500 env GRR_MULTI=1 GRR_MULTI_PSECS=300 GRR_INTEGRAL=1 GRR_TLIFT=1 GRR_TL_SECS=400 GRR_PCOF_AUTO=1 GRR_WDISC=1 GRR_NMAX=8000000 GRR_BSGS_OPS=1500000 GRR_LMAX=60 GRR_LMAX2=1000 GRR_TABMAX=300000000 erdos/problems/1108/mahler/L10/run_l10_grrg_list4.sh grrg_r3_list.txt _b 3 6 1800 11,13,17,19,23,29,31,37,41,43,47,53
+c1-tlB-R3a-4 3500 env GRR_MULTI=1 GRR_MULTI_PSECS=300 GRR_INTEGRAL=1 GRR_TLIFT=1 GRR_TL_SECS=400 GRR_PCOF_AUTO=1 GRR_WDISC=1 GRR_NMAX=8000000 GRR_BSGS_OPS=1500000 GRR_LMAX=60 GRR_LMAX2=1000 GRR_TABMAX=300000000 erdos/problems/1108/mahler/L10/run_l10_grrg_list4.sh grrg_r3_list.txt _b 4 6 1800 11,13,17,19,23,29,31,37,41,43,47,53
+c1-tlB-R3a-5 3500 env GRR_MULTI=1 GRR_MULTI_PSECS=300 GRR_INTEGRAL=1 GRR_TLIFT=1 GRR_TL_SECS=400 GRR_PCOF_AUTO=1 GRR_WDISC=1 GRR_NMAX=8000000 GRR_BSGS_OPS=1500000 GRR_LMAX=60 GRR_LMAX2=1000 GRR_TABMAX=300000000 erdos/problems/1108/mahler/L10/run_l10_grrg_list4.sh grrg_r3_list.txt _b 5 6 1800 11,13,17,19,23,29,31,37,41,43,47,53
+c1-tlB-R3b-0 3500 env GRR_MULTI=1 GRR_MULTI_PSECS=300 GRR_INTEGRAL=1 GRR_TLIFT=1 GRR_TL_SECS=400 GRR_PCOF_AUTO=1 GRR_WDISC=1 GRR_NMAX=8000000 GRR_BSGS_OPS=1500000 GRR_LMAX=60 GRR_LMAX2=1000 GRR_TABMAX=300000000 erdos/problems/1108/mahler/L10/run_l10_grrg_list4.sh grrg_r3_list.txt _b 0 6 1800 11,13,17,19,23,29,31,37,41,43,47,53
+c1-tlB-R3b-1 3500 env GRR_MULTI=1 GRR_MULTI_PSECS=300 GRR_INTEGRAL=1 GRR_TLIFT=1 GRR_TL_SECS=400 GRR_PCOF_AUTO=1 GRR_WDISC=1 GRR_NMAX=8000000 GRR_BSGS_OPS=1500000 GRR_LMAX=60 GRR_LMAX2=1000 GRR_TABMAX=300000000 erdos/problems/1108/mahler/L10/run_l10_grrg_list4.sh grrg_r3_list.txt _b 1 6 1800 11,13,17,19,23,29,31,37,41,43,47,53
+c1-tlB-R3b-2 3500 env GRR_MULTI=1 GRR_MULTI_PSECS=300 GRR_INTEGRAL=1 GRR_TLIFT=1 GRR_TL_SECS=400 GRR_PCOF_AUTO=1 GRR_WDISC=1 GRR_NMAX=8000000 GRR_BSGS_OPS=1500000 GRR_LMAX=60 GRR_LMAX2=1000 GRR_TABMAX=300000000 erdos/problems/1108/mahler/L10/run_l10_grrg_list4.sh grrg_r3_list.txt _b 2 6 1800 11,13,17,19,23,29,31,37,41,43,47,53
+c1-tlB-R3b-3 3500 env GRR_MULTI=1 GRR_MULTI_PSECS=300 GRR_INTEGRAL=1 GRR_TLIFT=1 GRR_TL_SECS=400 GRR_PCOF_AUTO=1 GRR_WDISC=1 GRR_NMAX=8000000 GRR_BSGS_OPS=1500000 GRR_LMAX=60 GRR_LMAX2=1000 GRR_TABMAX=300000000 erdos/problems/1108/mahler/L10/run_l10_grrg_list4.sh grrg_r3_list.txt _b 3 6 1800 11,13,17,19,23,29,31,37,41,43,47,53
+c1-tlB-R3b-4 3500 env GRR_MULTI=1 GRR_MULTI_PSECS=300 GRR_INTEGRAL=1 GRR_TLIFT=1 GRR_TL_SECS=400 GRR_PCOF_AUTO=1 GRR_WDISC=1 GRR_NMAX=8000000 GRR_BSGS_OPS=1500000 GRR_LMAX=60 GRR_LMAX2=1000 GRR_TABMAX=300000000 erdos/problems/1108/mahler/L10/run_l10_grrg_list4.sh grrg_r3_list.txt _b 4 6 1800 11,13,17,19,23,29,31,37,41,43,47,53
+c1-tlB-R3b-5 3500 env GRR_MULTI=1 GRR_MULTI_PSECS=300 GRR_INTEGRAL=1 GRR_TLIFT=1 GRR_TL_SECS=400 GRR_PCOF_AUTO=1 GRR_WDISC=1 GRR_NMAX=8000000 GRR_BSGS_OPS=1500000 GRR_LMAX=60 GRR_LMAX2=1000 GRR_TABMAX=300000000 erdos/problems/1108/mahler/L10/run_l10_grrg_list4.sh grrg_r3_list.txt _b 5 6 1800 11,13,17,19,23,29,31,37,41,43,47,53

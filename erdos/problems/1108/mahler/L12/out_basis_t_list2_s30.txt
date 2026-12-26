@@ -14,3 +14,5 @@
 # 111110011101: rank >= 2 from known points; T = (X^2 + X + 1, 0); B2' = (P_a - inf) + T + 4 (P_0 - inf), deg u = 5; class-1 point x = -1
 # 111111000111: rank >= 3 from known points; T = (X^2 + X + 1, 0); B2' = (P_a - inf) + T + 4 (P_0 - inf), deg u = 5; class-1 point x = -1
 # 111111110001: rank >= 3 from known points; T = (X^2 + X + 1, 0); B2' = (P_a - inf) + T + 4 (P_0 - inf), deg u = 4; class-1 point x = -1
+# 110011011001: rank >= 2 from known points; T = (X^4 - X^2 + 1, 0); B2' = (P_a - inf) + T + 2 (P_0 - inf), deg u = 4; class-1 point x = -1
+# appended (session 30, 12:05): 110011011001 [4,7] (T = (X^4 - X^2 + 1, 0), m = 1); local certification OK (3 classes + T, primes <= 11)
