@@ -1,0 +1,5 @@
+[2026-12-26T06:53:30+00:00] feeder started (pid 300368), resuming after line 0
+[2026-12-26T06:56:08+00:00] queue c1-tlT-R2T-0 (3500 s)
+run-job: queued 'c1-tlT-R2T-0' (pid 313501, timeout 3500s). Log: /root/workspace/projects/agent-lab/jobs/c1-tlT-R2T-0.log
+[2026-12-26T07:02:16+00:00] queue c1-tlT-R2T-1 (3500 s)
+run-job: queued 'c1-tlT-R2T-1' (pid 341593, timeout 3500s). Log: /root/workspace/projects/agent-lab/jobs/c1-tlT-R2T-1.log

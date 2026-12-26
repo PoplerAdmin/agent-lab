@@ -1,0 +1,7 @@
+1100000011: f = (x + 1)(x^8 + 1), R = 2; branch d = 1 closed by red_branches (Runge, Kmax = 5; direct check k in [5, 5]: no square, re-checked); remaining branch d = 2: 2 b^2 = g(k)
+  C: Y^2 = 2 v^4 + 2 (v = k^2, Y = 2b); Jacobian E = [0, 0, 0, -16, 0]: ellrank bounds [0, 0], analytic rank 0, #E(Q)_tors = 4; points found: [(-1, -2), (-1, 2), (1, -2), (1, 2)]
+=> 1100000011: EXCLUDED (unconditional: rank E(Q) = 0, C(Q) = the 4 points found, v = k^2 in [-1, 1] gives k = +-1)
+1011001101: f = (x + 1)(x^8 - x^7 + 2*x^6 - x^5 + x^4 - x^3 + 2*x^2 - x + 1), R = 11; branch d = 1 closed by red_branches (Runge, Kmax = 299; direct check k in [5, 299]: no square, re-checked); remaining branch d = 11: 11 b^2 = g(k)
+  H: Y^2 = X^5 + 649*X^4 + 113256*X^3 + 8433216*X^2 + 278296128*X + 3339553536 = X + 33 * (X^4 + 616*X^3 + 92928*X^2 + 5366592*X + 101198592); identity F_H(132k/(k-1)^2) = 132^4*11*g(k)(k+1)^2/(k-1)^10 checked; k >= 5 gives X in (0, 41.25]
+  dim Sel^2(J_H) = 2 (red_descent): True; class 0 decided: True; class 1 decided: True; control (class 1, (-33,0) hidden) NOT decided: True; class 0 again without p = 5: True
+=> 1011001101: EXCLUDED (conditional on dim Sel^2(J_H) = 2: H(Q) = {inf, (-33, 0)} has no point with X > 0)
