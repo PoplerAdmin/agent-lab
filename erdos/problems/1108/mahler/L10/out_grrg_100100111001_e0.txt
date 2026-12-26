@@ -1,0 +1,51 @@
+PARI stack size set to 2000000000 bytes, maximum size set to 2000011264
+F = X^11 + X^8 + X^5 + X^4 + X^3 + 1; disc = [-1, 1; 5, 2; 7, 2; 430709491, 1]
+Phi_i leading terms: ['0', '0', '-2/5*t^5', '-2/3*t^3', '-2*t']
+B1 = (X, 1)
+T = (X + 1, 0) (Weierstrass divisor of X + 1)
+=> B1..B1, T independent in J(Q)/2J(Q) (all 3 nonzero combinations non-square); with dim Sel^2 = 2 and J(Q)[2] = Z/2: rank J(Q) = 1 and G = <B1..B1, T> has odd index m in J(Q)
+CLASS eps = 0: this run treats the rational points Q with m[Q - inf] in eps T + <B1..B1>
+known affine rational points (naive height <= 1000): [('0', '1'), ('0', '-1')] + inf; Weierstrass: ['-1']
+odd part of gcd of #J(F_l), l in [3, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47]: 1 (J(Q)[2] = Z/2 from the factorisation of F)
+  l = 3: #J = 432, ords [108], tower d = [108], |H| = 108, exponent 108, AJ hits 4, density 0.0370
+  l = 11: #J = 152992, ords [38248], tower d = [38248], |H| = 38248, exponent 38248, AJ hits 5, density 0.0001
+  l = 13: #J = 177660, ords [4935], tower d = [4935], |H| = 4935, exponent 4935, AJ hits 3, density 0.0006
+  l = 17: skipped (group too large for the enumeration cap)
+  l = 19: skipped (group too large for the enumeration cap)
+  l = 23: #J = 6271680, ords [261320], tower d = [261320], |H| = 261320, exponent 261320, AJ hits 3, density 0.0000
+  l = 29: skipped (group too large for the enumeration cap)
+  l = 31: skipped (group too large for the enumeration cap)
+  l = 37: skipped (group too large for the enumeration cap)
+  l = 41: skipped (group too large for the enumeration cap)
+  l = 43: skipped (group too large for the enumeration cap)
+  l = 47: skipped (group too large for the enumeration cap)
+  l = 53: skipped (group too large for the enumeration cap)
+  l = 59: skipped (group too large for the enumeration cap)
+  l = 61: skipped (group too large for the enumeration cap)
+  l = 67: skipped (group too large for the enumeration cap)
+  l = 71: skipped (group too large for the enumeration cap)
+  l = 73: skipped (group too large for the enumeration cap)
+  l = 79: skipped (group too large for the enumeration cap)
+    p = 3: 4 of 4 known reductions have AJ - 0 T-bar in H_p (targets of class 0)
+sieve for p = 3 (#J = 432, ords [108], |H_p| = 108, 4 points of C(F_p) with AJ in H_p)
+    sieve at p = 3: 0 bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)
+    p = 11: 3 of 4 known reductions have AJ - 0 T-bar in H_p (targets of class 0)
+sieve for p = 11 (#J = 152992, ords [38248], |H_p| = 38248, 5 points of C(F_p) with AJ in H_p)
+    sieve at p = 11: 2 bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)
+      Smith invariants of Lambda_p: [38248]; start: moduli [38248], 2 bad candidates
+      filter l = 13 (cofactor 705): 0 left
+    p = 13: 3 of 4 known reductions have AJ - 0 T-bar in H_p (targets of class 0)
+sieve for p = 13 (#J = 177660, ords [4935], |H_p| = 4935, 3 points of C(F_p) with AJ in H_p)
+    sieve at p = 13: 0 bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)
+    p = 23: 3 of 4 known reductions have AJ - 0 T-bar in H_p (targets of class 0)
+sieve for p = 23 (#J = 6271680, ords [261320], |H_p| = 261320, 3 points of C(F_p) with AJ in H_p)
+    sieve at p = 23: 0 bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)
+Chabauty at p = 3 (sieve modulus 3, primes [(3, 1)])
+    p = 3: short kernel vectors v with v . B = 0 mod p: [[108]]
+    p = 3: (1,) . E = [108] . B: trace log: Weierstrass x0 = 1 x2 (v_y >= 1/2) + inf x3 (v_t >= 1/3) [working precision 480], precision 60.9, v_p(log) = [1, 1, 1, 1, 1]
+    p = 3: (2,) . E = [216] . B: trace log: Weierstrass x0 = 1 x2 (v_y >= 1/2) + inf x3 (v_t >= 1/3) [working precision 480], precision 60.9, v_p(log) = [1, 1, 1, 1, 1]
+    p = 3: log E_i from combos [(1,)]; linearity on 1 further combos: v_p >= 69
+    p = 3: reduction of the saturated span of log J(Q) mod p: [[2, 2, 2, 1, 1]]
+    some annihilating omega-bar is nonvanishing at each of the 4 known reductions: True
+    odd saturation needed at [3]: {3: (43,)}
+=> CLASS eps = 0: every rational point of class 0 is in {inf} + [('0', '1'), ('0', '-1')] + Weierstrass [('-1', '0')] (conditional on dim Sel^2 = 2, i.e. rank J(Q) = 1)

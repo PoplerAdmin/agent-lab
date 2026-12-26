@@ -1,0 +1,105 @@
+PARI stack size set to 2000000000 bytes, maximum size set to 2000011264
+F = X^11 + X^8 + X^5 + X^4 + X^3 + 1; disc = [-1, 1; 5, 2; 7, 2; 430709491, 1]
+Phi_i leading terms: ['0', '0', '-2/5*t^5', '-2/3*t^3', '-2*t']
+B1 = (X, 1)
+T = (X + 1, 0) (Weierstrass divisor of X + 1)
+=> B1..B1, T independent in J(Q)/2J(Q) (all 3 nonzero combinations non-square); with dim Sel^2 = 2 and J(Q)[2] = Z/2: rank J(Q) = 1 and G = <B1..B1, T> has odd index m in J(Q)
+CLASS eps = 0: this run treats the rational points Q with m[Q - inf] in eps T + <B1..B1>
+NEGATIVE CONTROL: known points with x in ['0'] hidden; a correct run must NOT decide C(Q)
+known affine rational points (naive height <= 1000): [] + inf; Weierstrass: ['-1']
+odd part of gcd of #J(F_l), l in [3, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47]: 1 (J(Q)[2] = Z/2 from the factorisation of F)
+  l = 3: #J = 432, ords [108], tower d = [108], |H| = 108, exponent 108, AJ hits 4, density 0.0370
+  l = 11: #J = 152992, ords [38248], tower d = [38248], |H| = 38248, exponent 38248, AJ hits 5, density 0.0001
+  l = 13: #J = 177660, ords [4935], tower d = [4935], |H| = 4935, exponent 4935, AJ hits 3, density 0.0006
+  l = 17: skipped (group too large for the enumeration cap)
+  l = 19: skipped (group too large for the enumeration cap)
+  l = 23: #J = 6271680, ords [261320], tower d = [261320], |H| = 261320, exponent 261320, AJ hits 3, density 0.0000
+  l = 29: skipped (group too large for the enumeration cap)
+  l = 31: skipped (group too large for the enumeration cap)
+  l = 37: skipped (group too large for the enumeration cap)
+  l = 41: skipped (group too large for the enumeration cap)
+  l = 43: skipped (group too large for the enumeration cap)
+  l = 47: skipped (group too large for the enumeration cap)
+  l = 53: skipped (group too large for the enumeration cap)
+  l = 59: skipped (group too large for the enumeration cap)
+  l = 61: skipped (group too large for the enumeration cap)
+  l = 67: skipped (group too large for the enumeration cap)
+  l = 71: skipped (group too large for the enumeration cap)
+  l = 73: skipped (group too large for the enumeration cap)
+  l = 79: skipped (group too large for the enumeration cap)
+    p = 3: 2 of 2 known reductions have AJ - 0 T-bar in H_p (targets of class 0)
+sieve for p = 3 (#J = 432, ords [108], |H_p| = 108, 4 points of C(F_p) with AJ in H_p)
+    sieve at p = 3: 2 bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)
+      Smith invariants of Lambda_p: [108]; start: moduli [108], 2 bad candidates
+      lift coordinate 0 by 2: moduli [216], 4 candidates (estimate after filters 2)
+      filter l = 11 (cofactor 4781): 2 left
+      lift coordinate 0 by 5: moduli [1080], 10 candidates (estimate after filters 2)
+      filter l = 13 (cofactor 329): 2 left
+      lift coordinate 0 by 7: moduli [7560], 14 candidates (estimate after filters 2)
+      filter l = 11 (cofactor 683): 4 left
+      filter l = 13 (cofactor 47): 2 left
+      lift coordinate 0 by 47: moduli [355320], 94 candidates (estimate after filters 2)
+      filter l = 13 (cofactor 1): 2 left
+      lift coordinate 0 by 139: moduli [49389480], 278 candidates (estimate after filters 2)
+      filter l = 23 (cofactor 1): 2 left
+      lift coordinate 0 by 683: moduli [33733014840], 1366 candidates (estimate after filters 2)
+      filter l = 11 (cofactor 1): 2 left
+      stuck: 2 candidates mod [33733014840], no admissible lift
+    sieve for p = 3: not conclusive
+    p = 11: 1 of 2 known reductions have AJ - 0 T-bar in H_p (targets of class 0)
+sieve for p = 11 (#J = 152992, ords [38248], |H_p| = 38248, 5 points of C(F_p) with AJ in H_p)
+    sieve at p = 11: 4 bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)
+      Smith invariants of Lambda_p: [38248]; start: moduli [38248], 4 bad candidates
+      filter l = 13 (cofactor 705): 2 left
+      lift coordinate 0 by 3: moduli [114744], 6 candidates (estimate after filters 2)
+      filter l = 3 (cofactor 9): 2 left
+      lift coordinate 0 by 3: moduli [344232], 6 candidates (estimate after filters 2)
+      filter l = 3 (cofactor 3): 2 left
+      lift coordinate 0 by 3: moduli [1032696], 6 candidates (estimate after filters 2)
+      filter l = 3 (cofactor 1): 2 left
+      lift coordinate 0 by 5: moduli [5163480], 10 candidates (estimate after filters 2)
+      filter l = 13 (cofactor 47): 2 left
+      lift coordinate 0 by 47: moduli [242683560], 94 candidates (estimate after filters 2)
+      filter l = 13 (cofactor 1): 2 left
+      lift coordinate 0 by 139: moduli [33733014840], 278 candidates (estimate after filters 2)
+      filter l = 23 (cofactor 1): 2 left
+      stuck: 2 candidates mod [33733014840], no admissible lift
+    sieve for p = 11: not conclusive
+    p = 13: 1 of 2 known reductions have AJ - 0 T-bar in H_p (targets of class 0)
+sieve for p = 13 (#J = 177660, ords [4935], |H_p| = 4935, 3 points of C(F_p) with AJ in H_p)
+    sieve at p = 13: 2 bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)
+      Smith invariants of Lambda_p: [4935]; start: moduli [4935], 2 bad candidates
+      lift coordinate 0 by 2: moduli [9870], 4 candidates (estimate after filters 2)
+      filter l = 3 (cofactor 18): 2 left
+      lift coordinate 0 by 2: moduli [19740], 4 candidates (estimate after filters 2)
+      filter l = 3 (cofactor 9): 2 left
+      lift coordinate 0 by 2: moduli [39480], 4 candidates (estimate after filters 2)
+      filter l = 11 (cofactor 683): 2 left
+      lift coordinate 0 by 3: moduli [118440], 6 candidates (estimate after filters 2)
+      filter l = 3 (cofactor 3): 2 left
+      lift coordinate 0 by 3: moduli [355320], 6 candidates (estimate after filters 2)
+      filter l = 3 (cofactor 1): 2 left
+      lift coordinate 0 by 139: moduli [49389480], 278 candidates (estimate after filters 2)
+      filter l = 23 (cofactor 1): 2 left
+      lift coordinate 0 by 683: moduli [33733014840], 1366 candidates (estimate after filters 2)
+      filter l = 11 (cofactor 1): 2 left
+      stuck: 2 candidates mod [33733014840], no admissible lift
+    sieve for p = 13: not conclusive
+    p = 23: 1 of 2 known reductions have AJ - 0 T-bar in H_p (targets of class 0)
+sieve for p = 23 (#J = 6271680, ords [261320], |H_p| = 261320, 3 points of C(F_p) with AJ in H_p)
+    sieve at p = 23: 2 bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)
+      Smith invariants of Lambda_p: [261320]; start: moduli [261320], 2 bad candidates
+      lift coordinate 0 by 3: moduli [783960], 6 candidates (estimate after filters 2)
+      filter l = 3 (cofactor 9): 2 left
+      lift coordinate 0 by 3: moduli [2351880], 6 candidates (estimate after filters 2)
+      filter l = 3 (cofactor 3): 2 left
+      lift coordinate 0 by 3: moduli [7055640], 6 candidates (estimate after filters 2)
+      filter l = 3 (cofactor 1): 2 left
+      lift coordinate 0 by 7: moduli [49389480], 14 candidates (estimate after filters 2)
+      filter l = 11 (cofactor 683): 4 left
+      filter l = 13 (cofactor 1): 2 left
+      lift coordinate 0 by 683: moduli [33733014840], 1366 candidates (estimate after filters 2)
+      filter l = 11 (cofactor 1): 2 left
+      stuck: 2 candidates mod [33733014840], no admissible lift
+    sieve for p = 23: not conclusive
+=> CLASS eps = 0: NOT decided by this run

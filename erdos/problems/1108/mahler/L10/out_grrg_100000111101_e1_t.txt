@@ -1,0 +1,49 @@
+PARI stack size set to 2000000000 bytes, maximum size set to 2000011264
+F = X^11 + X^5 + X^4 + X^3 + X^2 + 1; disc = [-1, 1; 13, 2; 17, 1; 367, 1; 1228861, 1]
+Phi_i leading terms: ['0', '0', '-2/5*t^5', '-2/3*t^3', '-2*t']
+B1 = (X, 1)
+B2 = (X^4 - 3*X^3 + 5*X^2 + X + 1, -2*X^3 + 22*X^2 + 6*X + 3)
+T = (X + 1, 0) (Weierstrass divisor of X + 1)
+=> B1..B2, T independent in J(Q)/2J(Q) (all 7 nonzero combinations non-square); with dim Sel^2 = 3 and J(Q)[2] = Z/2: rank J(Q) = 2 and G = <B1..B2, T> has odd index m in J(Q)
+CLASS eps = 1: this run treats the rational points Q with m[Q - inf] in eps T + <B1..B2>
+known affine rational points (naive height <= 1000): [('0', '1'), ('0', '-1')] + inf; Weierstrass: ['-1']
+odd part of gcd of #J(F_l), l in [3, 5, 7, 11, 19, 23, 29, 31, 37, 41, 43, 47]: 1 (J(Q)[2] = Z/2 from the factorisation of F)
+  l = 3: #J = 264, ords [132, 132], tower d = [132, 1], |H| = 132, exponent 132, AJ hits 4, density 0.0303
+  l = 5: #J = 4940, ords [190, 1235], tower d = [190, 13], |H| = 2470, exponent 2470, AJ hits 5, density 0.0020
+  l = 7: #J = 16344, ords [1362, 1362], tower d = [1362, 2], |H| = 2724, exponent 1362, AJ hits 1, density 0.0004
+  l = 11: #J = 254094, ords [42349, 127047], tower d = [42349, 3], |H| = 127047, exponent 127047, AJ hits 7, density 0.0001
+  l = 19: #J = 2852240, ords [356530, 713060], tower d = [356530, 2], |H| = 713060, exponent 713060, AJ hits 9, density 0.0000
+  l = 23: #J = 5765968, ords [18967, 1441492], tower d = [18967, 76], |H| = 1441492, exponent 1441492, AJ hits 10, density 0.0000
+  l = 29: skipped (group too large for the enumeration cap)
+  l = 31: skipped (group too large for the enumeration cap)
+  l = 37: skipped (group too large for the enumeration cap)
+S-primary sieve data (S = [2, 3, 5, 7, 11, 13, 19, 101, 227, 353, 1459, 42349]): 27 primes l in [40, 400]
+    p = 3: 4 of 4 known reductions have AJ - 1 T-bar in H_p (targets of class 1)
+sieve for p = 3 (#J = 264, ords [132, 132], |H_p| = 132, 4 points of C(F_p) with AJ in H_p)
+    sieve at p = 3: 0 bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)
+Chabauty at p = 3 (sieve modulus 3, primes [(3, 1)])
+    p = 3: short kernel vectors v with v . B = 0 mod p: [[-8, -4], [7, -13]]
+    p = 3: (1, 0) . E = [-8, -4] . B: trace log: inf x1 (v_t >= 1) + Weierstrass x0 = 2 x4 (v_y >= 1/4) [working precision 480], precision 85.0, v_p(log) = [1, 2, 1, 1, 1]
+    p = 3: (0, 1) . E = [7, -13] . B: trace log: inf x1 (v_t >= 2) + x0 = 0 x4 (v_z >= 1/2), precision 93.7, v_p(log) = [1, 2, 3, 4, 2]
+    p = 3: (-1, -1) . E = [1, 17] . B: trace log: inf x1 (v_t >= 1) + x0 in F_3^2 (X^2 + 2*X + 2) x4 (v_z >= 1/2), precision 93.7, v_p(log) = [1, 2, 1, 1, 1]
+    p = 3: (-1, 1) . E = [15, -9] . B: ['1/5', '1/5', '1/5', '1/5', '1/5'] [trace log agrees to v_p >= 106], precision 34.6, v_p(log) = [3, 6, 1, 1, 1]
+    p = 3: log E_i from combos [(-1, -1), (-1, 1)]; linearity on 2 further combos: v_p >= 40
+    p = 3: reduction of the saturated span of log J(Q) mod p: [[2, 0, 1, 1, 1], [2, 0, 0, 0, 0]]
+    some annihilating omega-bar is nonvanishing at each of the 4 known reductions: False
+    p = 5: 1 of 4 known reductions have AJ - 1 T-bar in H_p (targets of class 1)
+sieve for p = 5 (#J = 4940, ords [190, 1235], |H_p| = 2470, 5 points of C(F_p) with AJ in H_p)
+    sieve at p = 5: 4 bad AJ classes in H_p (points of C(F_p) that are not reductions of known points)
+      Smith invariants of Lambda_p: [2470, 1]; start: moduli [2470, 1], 4 bad candidates
+      filter l = ('s', 157) (cofactor 110): 2 left
+      tlift 1: ('ptarget', 19) growth 20: moduli [2470, 20], 2 -> 0 candidates (estimate 0, score -0.46, 0 s)
+Chabauty at p = 5 (sieve modulus [2470, 20], primes [(('s', 157), 11), (('s', 157), 110), (('s', 313), 14), (('s', 47), 2), (19, 35653), (5, 1), (7, 681)])
+    p = 5: short kernel vectors v with v . B = 0 mod p: [[-28, 39], [-54, -13]]
+    p = 5: (1, 0) . E = [-28, 39] . B: trace log: inf x1 (v_t >= 1) + Weierstrass x0 = 4 x4 (v_y >= 1/3) [working precision 480], precision 86.0, v_p(log) = [1, 1, 1, 2, 1]
+    p = 5: (0, 1) . E = [-54, -13] . B: trace log: inf x1 (v_t >= 1) + x0 = 2 x2 (v_z >= 1) + Weierstrass x0 = 4 x2 (v_y >= 1/2) [working precision 480], precision 86.0, v_p(log) = [1, 1, 2, 1, 1]
+    p = 5: (-1, -1) . E = [82, -26] . B: trace log: inf x1 (v_t >= 1) + x0 = 1 x2 (v_z >= 1) + x0 = 3 x2 (v_z >= 1, F(x0) non-square), precision 116.0, v_p(log) = [2, 1, 1, 1, 1]
+    p = 5: (-1, 1) . E = [-26, -52] . B: trace log: inf x1 (v_t >= 1) + x0 = 0 x2 (v_z >= 1) + x0 = 3 x2 (v_z >= 1, F(x0) non-square), precision 116.0, v_p(log) = [1, 1, 1, 1, 2]
+    p = 5: log E_i from combos [(-1, -1), (-1, 1)]; linearity on 2 further combos: v_p >= 86
+    p = 5: reduction of the saturated span of log J(Q) mod p: [[3, 3, 1, 0, 1], [2, 1, 0, 2, 1]]
+    some annihilating omega-bar is nonvanishing at each of the 1 known reductions: True
+    odd saturation needed at [3, 5, 13, 19]: {3: (3, 11), 5: (5, 19), 13: (5, 23), 19: (5, 23)}
+=> CLASS eps = 1: every rational point of class 1 is in {inf} + [('0', '1'), ('0', '-1')] + Weierstrass [('-1', '0')] (conditional on dim Sel^2 = 3, i.e. rank J(Q) = 2)

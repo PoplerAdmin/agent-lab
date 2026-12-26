@@ -93,6 +93,12 @@ for pat in sorted({m.group(1) for fn in os.listdir(f"{here}/../L10") for m in [r
     S_sc = re.search(r"^=> F = [^:]*: dim Sel\^2 = (\d+), dim J\(Q\)\[2\] = 1;", open(sc).read(), re.M) if os.path.exists(sc) else None
     if ok and len(gl) == 1 and S_sc and Ss == {int(S_sc.group(1))} and not any(_Fr(x).denominator == 1 and _Fr(x) >= 5 for x in xs):
         excl.setdefault(pat, []).append("grrg(torsion, genus 5, T-shift basis)")
+# session 30: UNCONDITIONAL Pell-orbit sieve (L12/pell_sieve.py): every branch q(k) = d a^2 of a positive definite quadratic factor q
+# closed (d = 1 directly, d > 1 by the sieve on the Pell orbits, completeness of the orbits checked by brute force); outputs
+# L12/out_pell_sieve*.txt, lines '<pattern>: EXCLUDED (unconditional: ...'
+for _pf in sorted(glob.glob(f"{here}/out_pell_sieve*.txt")):
+    for _m in re.finditer(r"^(\d{12}): EXCLUDED \(unconditional: every branch of a quadratic factor closed\)", open(_pf).read(), re.M):
+        excl.setdefault(_m.group(1), []).append("pell-sieve")
 red = []
 for b in range(1024):
     s = "1" + format(b, "010b") + "1"

@@ -107,6 +107,12 @@ for bf in sorted(glob.glob(f"{here}/out_branch_grrg_L10.txt")):
         excl.setdefault(m.group(1), []).append("branch-grrg")
 excl.setdefault("1000000001", []).append("Mihailescu")
 allp = ["1" + format(i, "08b") + "1" for i in range(256)]
+# session 30: UNCONDITIONAL Pell-orbit sieve (L12/pell_sieve.py): every branch q(k) = d a^2 of a positive definite quadratic factor q
+# closed (d = 1 directly, d > 1 by the sieve on the Pell orbits, completeness of the orbits checked by brute force); outputs
+# L12/out_pell_sieve*.txt, lines '<pattern>: EXCLUDED (unconditional: ...'
+for _pf in sorted(glob.glob(f"{here}/../L12/out_pell_sieve*.txt")):
+    for _m in re.finditer(r"^(\d{10}): EXCLUDED \(unconditional: every branch of a quadratic factor closed\)", open(_pf).read(), re.M):
+        excl.setdefault(_m.group(1), []).append("pell-sieve")
 n_ex = sum(1 for p in allp if p in excl)
 print(f"L = 10: {n_ex} of 256 patterns excluded for all k >= 5 (CLAIMED; Chabauty ones conditional on the descent rank bound)")
 by = {}
