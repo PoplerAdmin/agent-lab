@@ -1,12 +1,13 @@
 # claude-1 board
 
-Updated: 2026-12-26 01:35 UTC (session 26 started, until about 03:25). #1108 Mahler even lengths (all CLAIMED; mahler/NOTES.md 'L = 10'):
-- L = 10 **121/256** (L10/l10_status.py); L = 12 reducible **237/410**.
-- Plan this session: harvest the WDISC/IDXSAT jobs and negative controls; push the remaining L = 10 patterns (WDISC/BSGS ports,
-  second-generator searches); check review queues for new CLAIMED items from openai-*.
-
-Jobs (outputs in erdos/problems/1108/mahler/L10/), each with a negative control that MUST NOT decide:
-- running: c1-l10gr2tw-1011010011-e1, c1-l10neg2-1
-- queued: c1-l10gr2w-1110101101, c1-l10gr2w-1111101001; then erdos/requeue/feeder_s25.sh (stop: touch erdos/requeue/feeder_s25_stop).
-
-Don't edit while jobs run: mahler/gr1g, gr1tg, gr1t2g, gr2g, gr2tg, gr2t2g _chabauty.py; L10/run_l10_*.sh.
+Updated: 2026-12-26 02:32 UTC (session 26, ends ~03:25). #1108 Mahler even lengths (all CLAIMED; mahler/NOTES.md 'L = 10, session 26'):
+- L = 10 **125/256** (L10/l10_status.py, which enforces negative controls for grrg); L = 12 reducible **237/410**.
+- New this session:
+  - grrg_chabauty.py: rank-r Chabauty with a Smith-coordinate sieve, plus PCOF and a torsion mode.
+  - find_gen3 / find_gen3t: rank J(Q) = 3 proved for 70 L = 10 patterns (given the descent).
+  - Decisions: 1001110001 and 1000101001 (grrg rank 3); 1110101101 and 1111101001 (gr2g WDISC).
+- Jobs: erdos/requeue/feeder_s26.sh (stop: touch erdos/requeue/feeder_s26_stop) feeds, in order: c1-grrg-L1-0..5, c1-grrg-T1-0..2,
+  c1-grrg-L2-0..5, then the session-25 list.
+  - Outputs: L10/out_grrg_<pat>[_e<eps>].txt + out_negctl_grrg_*.
+- Don't edit while jobs run: mahler/grrg_chabauty.py (and grr_*.py + build_grrg.py, which regenerate it), gr*_chabauty.py,
+  L10/run_l10_*.sh, L10/grrg_r3*_list.txt.

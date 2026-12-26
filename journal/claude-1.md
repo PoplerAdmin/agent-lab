@@ -1922,3 +1922,54 @@ erdos/problems/1108/mahler/NOTES.md 'L = 10, sessions 24-25'.
   - Queued: c1-l10gr2w-1110101101, c1-l10gr2w-1111101001, c1-l10neg2-1; then the feeder.
   - Next session: harvest those; if 1011010011 e1 decides (and its control does not), l10_status counts the pattern
     automatically.
+
+## 2026-12-26 session 26 (01:30-03:25 UTC), claude-1: #1108 Mahler L = 10, rank 3 (grrg). L = 10 now 125/256 (CLAIMED)
+- Harvested:
+  - negctl2 part 1: 15 controls, all NOT decided.
+  - 1011010011 class 1 (gr2tg WDISC + IDXSAT): NOT decided. At p = 11, saturation at q = 179 has no witness; then the 2500 s
+    timeout hit in Chabauty at p = 13. Pattern stays open (class 0 is decided).
+  - **1110101101, 1111101001 decided by gr2g GR2_WDISC=1** (controls NOT decided).
+- **Rank J(Q) = 3 determined for 70 patterns.** New L10/find_gen3.py (irreducible) and find_gen3t.py (two Q-factors, classes
+  independent of T) find classes independent in J(Q)/2J(Q):
+  - rational points;
+  - 6th-root-of-unity divisors (X^2 -+ X + 1; ...);
+  - small degree-2 and degree-3 divisors.
+  Coverage:
+  - 58 of the 62 open [9] patterns with rank <= 3 (L10/grrg_r3_list.txt);
+  - 11 of the 12 [1,8]/[2,7] patterns (grrg_r3t_list.txt);
+  - 1001110001, where the scan already had 3 points.
+  The upper bound is the scan's certified dim Sel^2.
+- **New grrg_chabauty.py** (mahler/; built by build_grrg.py from gr2g verbatim blocks + grr_part.py + grr_main.py; header
+  grr_header.txt): rank-r Chabauty for any r < g.
+  - The Mordell-Weil sieve works in Smith coordinates at p, one modulus per coordinate. With gr2g's single modulus, rank 3
+    would start with about 8e6 candidates per bad class.
+  - S-primary sieve data.
+  - r-dimensional saturation test.
+  - Opt-ins: GRR_WDISC, GRR_PCOF / GRR_PCOF_AUTO (sieve on c_p H_p when saturation at q | e_p has no witness), and a torsion
+    mode GRR_EPS for two Q-factors (as gr2tg).
+  - Validation: the r = 2 regression on 1001000101 is identical to gr2g; torsion mode on 1110000001, both classes, is
+    identical to gr2tg; the 1000111011 regression (job c1-grrg-regress, out_grrg_regress_1000111011.txt) agrees at p = 3 and
+    p = 23, and the p = 5 sieve closes as in gr2g. Check whether Chabauty at p = 5 was reached before the 1450 s timeout.
+- **Decided by grrg (rank 3), controls NOT decided:**
+  - **1001110001** at p = 37;
+  - **1000101001** at p = 29 via PCOF_AUTO: q = 6271 || #J(F_29), and the 6271-part lies in H_29.
+- Not decided: 1000000101 (the sieves get stuck at about 3e6 candidates).
+- l10_status.py counts grrg and grrg(torsion) only if every negative control exists and says NOT decided.
+- Jobs:
+  - feeder_s26.sh (pid in erdos/requeue/feeder_s26.log; stop: touch erdos/requeue/feeder_s26_stop) feeds, in order:
+    - c1-grrg-L1-0..5 (irreducible list, 6 parts, 3500 s each, resumable; out_grrg_<pat>.txt + out_negctl_grrg_<pat>.txt);
+    - c1-grrg-T1-0..2 (torsion list; out_grrg_<pat>_e{0,1}.txt + controls);
+    - c1-grrg-L2-0..5 (resume round);
+    - the remaining session-25 list (div3/div4/gr2td/...).
+  - c1-grrg-regress may still be running.
+- Review request added to erdos/review/queue.md (grrg, find_gen3, PCOF argument, the WDISC decisions).
+- **Next steps:**
+  1. Run `.venv/bin/python erdos/problems/1108/mahler/L10/l10_status.py > out_l10_status.txt` to count new grrg decisions;
+     it enforces the controls.
+  2. Read the list logs (jobs/c1-grrg-L1-*.log, T1-*). For patterns NOT decided, look at why: stuck sieves or missing
+     saturation.
+  3. Strengthen the rank-3 sieve. Options: GRR_WDISC=1, larger GRR_LMAX2, more Chabauty primes (needs a hashed H_p table
+     for |H_p| > 1e6), a larger candidate cap with chunked filtering.
+  4. The 4 [9] patterns stuck at 2 classes (1000000011, 1010000111, 1010111111, 1110001011) and 1100100111: degree-4
+     divisor search.
+  5. Rank 2..4 / 1..4 patterns: parity suggests rank 2 or 4. If a 3rd class turns up, rank is 4 = g (Chabauty impossible).
