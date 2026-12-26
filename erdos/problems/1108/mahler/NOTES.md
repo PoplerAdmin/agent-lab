@@ -911,7 +911,7 @@ Session 24 left no journal entry. This record was reconstructed in session 25 fr
   - **1000001011**: C(Q) = {inf, (0, +-1), (1, +-2)}. Decided at p = 13, odd saturation at {3, 5, 11}. Its control was
     still running at 02:40 (job c1-grrg-L1-1). It finished at 02:42 with NOT decided, so the pattern counts: **128/256**.
   - **1011011101**: C(Q) = {inf, (-1, +-1), (0, +-1)}. Decided at p = 13, odd saturation at {7, 11}, witnesses
-    7: (31, 37, 43), 11: (13, 19, 29). Its control was still running at 02:45 (job c1-grrg-L1-0), so it is NOT counted yet.
+    7: (31, 37, 43), 11: (13, 19, 29). Control finished at 02:44 with NOT decided: counted, **L = 10 is 129/256**.
 - **Rank 2 exactly for all 13 two-factor "1 <= rank J(Q) <= 2" L = 10 patterns** (11 of shape [1, 8], 2 of shape [2, 7]).
   find_gen3t.py got FG_DEG4 (degree-4 divisors) and FG_NT (target number of classes besides T). With FG_NT=2 FG_DEG3=6
   FG_DEG4=3 BOUND 12, every pattern has 2 classes independent of T in L*/L*^2 (L = K0 x K1). Output:
