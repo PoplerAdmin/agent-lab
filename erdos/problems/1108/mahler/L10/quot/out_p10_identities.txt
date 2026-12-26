@@ -1,0 +1,13 @@
+100111111001 d = 2 quotient w+2: mu = -16, F_H = X^5 + 102*X^4 + 2432*X^3 + 22528*X^2 + 90112*X + 131072; identity F_H(mu k/(k+1)^2) = Y(k)^2 OK; k >= 5 gives X in [-2.222, 0.000)
+100111111001 d = 2 quotient w-2: mu = 8, F_H = X^5 + 38*X^4 + 576*X^3 + 3584*X^2 + 9216*X + 8192; identity F_H(mu k/(k-1)^2) = Y(k)^2 OK; k >= 5 gives X in (0.000, 2.500]
+101001100101 d = 17 quotient w+2: mu = -289, F_H = X^5 + 1173*X^4 + 412692*X^3 + 63893565*X^2 + 4513725403*X + 118587876497; identity F_H(mu k/(k+1)^2) = Y(k)^2 OK; k >= 5 gives X in [-40.139, 0.000)
+101001100101 d = 17 quotient w-2: mu = 51, F_H = X^5 + 357*X^4 + 34680*X^3 + 1282293*X^2 + 20295603*X + 115008417; identity F_H(mu k/(k-1)^2) = Y(k)^2 OK; k >= 5 gives X in (0.000, 15.938]
+101100001101 d = 13 quotient w+2: mu = -169, F_H = X^5 + 832*X^4 + 182351*X^3 + 16708185*X^2 + 690233687*X + 10604499373; identity F_H(mu k/(k+1)^2) = Y(k)^2 OK; k >= 5 gives X in [-23.472, 0.000)
+101100001101 d = 13 quotient w-2: mu = 39, F_H = X^5 + 312*X^4 + 20787*X^3 + 573417*X^2 + 6940323*X + 30074733; identity F_H(mu k/(k-1)^2) = Y(k)^2 OK; k >= 5 gives X in (0.000, 12.188]
+110010010011 d = 5 quotient w+2: mu = -25, F_H = X^5 + 130*X^4 + 6250*X^3 + 109375*X^2 + 781250*X + 1953125; identity F_H(mu k/(k+1)^2) = Y(k)^2 OK; k >= 5 gives X in [-3.472, 0.000)
+110010010011 d = 5 quotient w-2: mu = 15, F_H = X^5 + 130*X^4 + 3750*X^3 + 39375*X^2 + 168750*X + 253125; identity F_H(mu k/(k-1)^2) = Y(k)^2 OK; k >= 5 gives X in (0.000, 4.688]
+111001100111 d = 2 quotient w+2: mu = -16, F_H = X^5 + 78*X^4 + 1824*X^3 + 18432*X^2 + 81920*X + 131072; identity F_H(mu k/(k+1)^2) = Y(k)^2 OK; k >= 5 gives X in [-2.222, 0.000)
+111001100111 d = 2 quotient w-2: mu = 8, F_H = X^5 + 62*X^4 + 880*X^3 + 4608*X^2 + 10240*X + 8192; identity F_H(mu k/(k-1)^2) = Y(k)^2 OK; k >= 5 gives X in (0.000, 2.500]
+111011110111 d = 11 quotient w+2: mu = -121, F_H = X^5 + 440*X^4 + 75867*X^3 + 5797836*X^2 + 194871710*X + 2357947691; identity F_H(mu k/(k+1)^2) = Y(k)^2 OK; k >= 5 gives X in [-16.806, 0.000)
+111011110111 d = 11 quotient w-2: mu = 55, F_H = X^5 + 352*X^4 + 33275*X^3 + 1197900*X^2 + 18301250*X + 100656875; identity F_H(mu k/(k-1)^2) = Y(k)^2 OK; k >= 5 gives X in (0.000, 17.188]
+=> all P10 quotient identities verified
